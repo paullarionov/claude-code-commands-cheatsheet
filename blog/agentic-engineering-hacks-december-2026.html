@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A summary of Matt Van Horn's December 2026 agentic engineering hacks: multi-model setups, cross-model plan review, background computer use, fail-closed spend limits and overnight builds, plus the settings you should not copy blindly.">
+<meta name="keywords" content="agentic engineering, Claude Code workflow, T3 Code, Compound Engineering, cross-model review, background computer use, bypass permissions, Matt Van Horn, AI coding agents">
+<meta name="author" content="Claude Guides">
+<meta name="robots" content="index, follow">
+<link rel="alternate" type="application/rss+xml" title="Claude Guides Blog RSS" href="https://claude-guides.com/blog/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="canonical" href="https://claude-guides.com/blog/agentic-engineering-hacks-december-2026.html">
+
+<!-- Open Graph / Social -->
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://claude-guides.com/blog/agentic-engineering-hacks-december-2026.html">
+<meta property="og:title" content="Agentic Engineering Hacks, December 2026: What to Copy and What to Skip">
+<meta property="og:description" content="14 agentic engineering hacks from a heavy user, which habits transfer and which settings are risky to copy.">
+<meta property="og:image" content="https://claude-guides.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:site_name" content="Claude Code Cheatsheet">
+<meta property="og:locale" content="en_US">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@anthropic">
+<meta name="twitter:url" content="https://claude-guides.com/blog/agentic-engineering-hacks-december-2026.html">
+<meta name="twitter:title" content="Agentic Engineering Hacks, December 2026: What to Copy and What to Skip">
+<meta name="twitter:description" content="14 agentic engineering hacks from a heavy user, which habits transfer and which settings are risky to copy.">
+<meta name="twitter:image" content="https://claude-guides.com/og-image.png">
+<meta name="twitter:image:alt" content="Agentic Engineering Hacks, December 2026: What to Copy and What to Skip">
+
+<!-- Article Meta -->
+<meta property="article:published_time" content="2026-12-06T00:00:00Z">
+<meta property="article:modified_time" content="2026-12-06T00:00:00Z">
+<meta property="article:section" content="Blog">
+<meta property="article:tag" content="Agentic Engineering">
+<meta property="article:tag" content="Claude Code">
+<meta property="article:tag" content="Workflow">
+<meta property="article:tag" content="AI Tools">
+
+<title>Agentic Engineering Hacks, December 2026: What to Copy and What to Skip — Claude Guides</title>
+
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Agentic Engineering Hacks, December 2026: What to Copy and What to Skip",
+  "description": "A summary of Matt Van Horn's December 2026 agentic engineering hacks: multi-model setups, cross-model plan review, background computer use, fail-closed spend limits and overnight builds, plus the settings you should not copy blindly.",
+  "image": "https://claude-guides.com/og-image.png",
+  "author": {"@type": "Person", "name": "Claude Guides"},
+  "publisher": {
+    "@type": "Organization",
+    "name": "Claude Guides",
+    "logo": {"@type": "ImageObject", "url": "https://claude-guides.com/favicon.svg"}
+  },
+  "datePublished": "2026-12-06T00:00:00Z",
+  "dateModified": "2026-12-06T00:00:00Z",
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://claude-guides.com/blog/agentic-engineering-hacks-december-2026.html"},
+  "wordCount": 2700,
+  "keywords": ["Agentic Engineering", "Claude Code", "Multi-Model Workflow", "AI Coding Agents", "Agent Permissions"]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://claude-guides.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://claude-guides.com/blog/"},
+    {"@type": "ListItem", "position": 3, "name": "Agentic Engineering Hacks, December 2026: What to Copy and What to Skip", "item": "https://claude-guides.com/blog/agentic-engineering-hacks-december-2026.html"}
+  ]
+}
+</script>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+  :root {
+    --bg:           #FAF8F5;
+    --surface:      #FFFFFF;
+    --border:       #EDE6DC;
+    --border-faint: #F4EFE8;
+    --text:         #1C1917;
+    --text-2:       #7C6F65;
+    --text-3:       #B0A499;
+    --accent:       #C96442;
+    --key-bg:       #F2EBE1;
+    --key-border:   #E3D6C8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: Inter, -apple-system, system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 12px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  header {
+    text-align: center;
+    padding: 28px 24px 18px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 28px;
+  }
+
+  header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.6px;
+    color: var(--text);
+    line-height: 1.15;
+    margin-bottom: 10px;
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  header p.lede {
+    font-size: 13px;
+    color: var(--text-2);
+    max-width: 640px;
+    margin: 0 auto 10px;
+  }
+
+  .post-meta {
+    font-size: 11px;
+    color: var(--text-3);
+    margin-top: 8px;
+  }
+
+  .post-meta span + span::before { content: " · "; }
+
+  .back-link {
+    display: inline-block;
+    margin: 16px 0 0 24px;
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 11px;
+    transition: color 0.18s;
+  }
+
+  .back-link:hover { color: var(--text); }
+
+  main {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 24px 40px;
+  }
+
+  article {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 32px;
+  }
+
+  .tldr {
+    background: rgba(201, 100, 66, 0.06);
+    border: 1px solid var(--key-border);
+    border-radius: 6px;
+    padding: 14px 16px;
+    margin-bottom: 28px;
+  }
+
+  .tldr strong { color: var(--accent); display: block; margin-bottom: 6px; font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; }
+  .tldr p { margin: 0; font-size: 12px; color: var(--text); }
+
+  h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    margin-top: 32px;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--border-faint);
+  }
+
+  h2:first-child { margin-top: 0; }
+
+  h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    margin-top: 24px;
+    margin-bottom: 12px;
+  }
+
+  p {
+    margin-bottom: 14px;
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  ul, ol {
+    margin: 16px 0 16px 20px;
+    padding: 0;
+  }
+
+  li {
+    margin-bottom: 10px;
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  code {
+    background: var(--key-bg);
+    border: 1px solid var(--key-border);
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-family: 'SF Mono', 'Fira Code', ui-monospace, monospace;
+    font-size: 11px;
+    color: var(--text);
+  }
+
+  pre {
+    background: var(--key-bg);
+    border: 1px solid var(--key-border);
+    border-radius: 6px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    margin: 16px 0;
+  }
+
+  pre code {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    font-size: 11px;
+    line-height: 1.55;
+  }
+
+  .tip {
+    background: rgba(201, 100, 66, 0.08);
+    border-left: 4px solid var(--accent);
+    padding: 16px;
+    margin: 20px 0;
+    border-radius: 4px;
+  }
+
+  .tip strong { color: var(--accent); }
+
+  .cta {
+    margin-top: 32px;
+    padding: 20px;
+    background: var(--key-bg);
+    border: 1px solid var(--key-border);
+    border-radius: 6px;
+    text-align: center;
+  }
+
+  .cta a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .cta a:hover { text-decoration: underline; }
+
+  .related {
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-faint);
+  }
+
+  .related h3 { margin-top: 0; }
+  .related ul { margin-left: 18px; }
+  .related a { color: var(--accent); text-decoration: none; }
+  .related a:hover { text-decoration: underline; }
+
+  footer {
+    padding: 24px;
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+    font-size: 11px;
+    color: var(--text-2);
+  }
+
+  footer a { color: var(--accent); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  @media (max-width: 640px) {
+    article { padding: 20px; }
+    h2 { font-size: 18px; }
+    h3 { font-size: 14px; }
+    header h1 { font-size: 20px; line-height: 1.3; }
+  }
+
+  /* Navbar */
+  .navbar {
+    position: fixed; top: 0; left: 0; right: 0;
+    background: var(--surface);
+    border-bottom: 1px solid var(--accent);
+    z-index: 1000;
+    padding: 0;
+  }
+  .nav-container {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 20px;
+  }
+  .logo {
+    font-weight: 600; color: var(--text); text-decoration: none;
+    margin-right: 40px; display: flex; align-items: center; gap: 8px;
+  }
+  .logo-img { height: 24px; width: 24px; }
+  .nav-menu {
+    list-style: none; display: flex; gap: 30px;
+    margin: 0; padding: 0; align-items: center;
+  }
+  .nav-menu a { color: var(--text); text-decoration: none; font-weight: 500; transition: color 0.2s; }
+  .nav-menu a:hover { color: var(--accent); }
+  .dropdown { position: relative; }
+  .dropdown-toggle { cursor: pointer; }
+  .dropdown-menu {
+    display: none; position: absolute; top: 100%; left: 0;
+    background: var(--surface); border: 1px solid var(--accent);
+    border-radius: 4px; list-style: none; margin: 8px 0 0 0;
+    padding: 8px 0; min-width: 200px;
+  }
+  .dropdown:hover .dropdown-menu { display: block; }
+  .dropdown-menu li a { display: block; padding: 8px 16px; color: var(--text); }
+  .dropdown-menu li a:hover { background: rgba(201, 100, 66, 0.1); color: var(--accent); }
+
+  main, [role="main"] { padding-top: 50px; }
+  body > header, body > section { padding-top: 50px; }
+
+  @media (max-width: 768px) {
+    .nav-menu { gap: 15px; }
+    .logo { margin-right: 20px; font-size: 14px; }
+    .nav-container { padding: 10px 16px; }
+    .dropdown-menu { min-width: 150px; }
+    .dropdown-menu li a { padding: 6px 12px; font-size: 14px; }
+  }
+
+  .nav-menu a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .dropdown-menu li a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="/" class="logo"><img src="/favicon.svg" alt="Claude Code logo" class="logo-img">Claude Guides</a>
+    <ul class="nav-menu">
+      <li><a href="/cheatsheet-landing-page.html">Features</a></li>
+      <li><a href="/blog/">Blog</a></li>
+      <li><a href="https://www.linkedin.com/in/paullarionov/" target="_blank" aria-label="Contact on LinkedIn (opens in new window)">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<a href="/blog/" class="back-link">← All posts</a>
+
+<header>
+  <h1>Agentic Engineering Hacks, December 2026: What to Copy and What to Skip</h1>
+  <p class="lede">One heavy user's December 2026 stack, summarized: the habits that transfer, the tooling that is specific to him, and the settings you should think twice about.</p>
+  <div class="post-meta">
+    <span>December 6, 2026</span>
+    <span>11 min read</span>
+    <span>Cost Optimization</span>
+  </div>
+</header>
+
+<main>
+<article>
+
+<div class="tldr">
+  <strong>TL;DR</strong>
+  <p>Matt Van Horn's December 2026 edition of his "agentic engineering hacks" series is a snapshot of one heavy user's stack: a multi-model setup driven from a phone through T3 Code, a different model reviewing every plan, background computer use, pooled subscriptions with a fail-closed proxy, and prompts pushed into overnight, ambitious territory. This guide summarizes the 14 hacks, separates the transferable habits from the author-specific tooling, and flags the settings you should not copy without thinking.</p>
+</div>
+
+<h2>About This Summary</h2>
+
+<p>This is an independent summary and commentary on Matt Van Horn's X article "Every Agentic Engineering Hack I Know (December 2026)", published December 5, 2026: <a href="https://x.com/mvanhorn/status/2129342988807725062">x.com/mvanhorn</a>. Van Horn co-founded June (the "self-driving oven") and maintains the open-source projects last30days and Printing Press. It is the fourth edition of the series, following March (Claude Code hacks), June (agentic engineering hacks) and an October piece on personal agents. All claims about tools, benchmarks, star counts and results below are the author's own, reported as he states them, and we have not independently verified them. Read the original for the full detail and the exact commands.</p>
+
+<h2>The Meta-Rule: Assume Your Workflow Is Obsolete Every 30 Days</h2>
+
+<p>The article's framing habit is simple. Every 30 days, assume your current workflow is out of date, test the new models and tools, and be willing to throw out what you love. Van Horn says he used to run a 90-day cycle, which was slow enough that he nearly missed T3 Code. If you take only one idea away, take this one: schedule the review. It echoes a point from our piece on <a href="/blog/ai-agent-infrastructure-2027.html">AI infrastructure</a>, that harness choices should be revisited as models change.</p>
+
+<h2>The 14 Hacks at a Glance</h2>
+
+<h3>1. A desktop-plus-mobile agent client (T3 Code)</h3>
+<p>The author swapped his terminal workspace for T3 Code, built by Theo and Julius, mainly because its desktop and mobile apps stay in sync. He reports that about 19% of his threads now start from his phone, and that existing Claude Code skills carry over automatically. Three details he highlights: a sidebar that sorts threads into Input, Working and Settled (inbox-zero for agents), a keyboard shortcut for a blank scratch thread with number keys to jump between threads, and inline HTML rendering so design options can be compared inside a thread. He also credits Orca as a strong project-first alternative with git worktrees.</p>
+<p><strong>Transferable idea:</strong> triage agent threads like email, and prefer a client where you can start and steer work from anywhere.</p>
+
+<h3>2. Background computer use and browser tools</h3>
+<p>After benchmarking 16 browser and Mac computer-use tools on one Apple Silicon machine, he left Claude in Chrome and Codex's native computer use because agents kept stealing focus or handing work back. His picks: cua-driver in embedded background mode for native Mac apps, Ardia for browsing if you will switch browsers, and OpenCode browse if you stay in Chrome. As a showcase, an agent built a 17-slide Keynote deck with animations by driving the app directly. His standing rule for agent config is worth copying: never steal foreground focus, prefer snapshots over screenshots, and close every tab you opened.</p>
+
+<h3>3. Multiple frontier models, plus a "consultant"</h3>
+<p>He splits his day between Gemini 4 Neon and Claude Opus 5.5, pinned at the top of his client, and uses live context handoff to move a thread from one model to the other. For an agent team that was stuck on a multi-day failure, he brought in the largest model and framed it as an outside engineering consultant hired to audit and replace the previous approach. The takeaway: when an approach has dug itself a hole, give a stronger model explicit permission to discard it.</p>
+
+<h3>4. An "abliterated" model as an escape hatch</h3>
+<p>The author keeps a model with its refusal behavior removed pinned as a third option, to finish errands a mainstream model declined. His example involved adding a government ID number to an airline account, which Opus 5.5 refused to type. <strong>Be careful here.</strong> Refusals around identity documents and credentials exist for security reasons, and routing such data through an unvetted, safety-stripped model through a third-party gateway carries real privacy and security risk. The portable lesson is context handoff between models, not bypassing safeguards.</p>
+
+<h3>5. A different model reviews every plan, and every frustration becomes a skill</h3>
+<p>Everything starts with a plan command and then a work command from the Compound Engineering plugin. The upgrade is having a second model audit the plan for edge cases, missing invariants and over-engineering before work begins. He also turns any repeated annoyance into a reusable skill. He goes further than most people would: he says he no longer reads plans or code. Treat that as his risk tolerance, not a universal recommendation. Cross-model review plus reusable skills is the portable part, and it matches the "evals" layer in our <a href="/blog/ai-agent-infrastructure-2027.html">AI infrastructure guide</a>. For skills in general, see <a href="/blog/best-claude-skills-october-2026.html">the best Claude skills of October 2026</a>.</p>
+
+<h3>6. Pool subscriptions and block overage</h3>
+<p>To avoid surprise rate limits across several providers, he puts every usage meter in his menu bar with Headroom, and uses ccswap to auto-pick whichever account has quota left. His wrapper runs the agent through a local proxy with a fail-closed flag, so paid extra usage cannot fire by accident. The idea worth borrowing is the fail-closed default: when the budget is exhausted, stop rather than silently spend. For Claude-specific limit habits, see our <a href="/blog/claude-token-limits-22-rules.html">22 rules for token limits</a>.</p>
+
+<h3>7. iOS voice typing, meeting prep and a sunset</h3>
+<p>He argues that voice typing now works inside iPhone keyboards in apps like Granola, Monologue and Wispr Flow, and dictated much of the article that way. Two meeting habits: run his last30days research tool on any company or person before a call, and pull raw transcripts after the call to draft follow-ups against real context. He also notes that GOG CLI, a Google Workspace command-line tool he used to recommend, is shutting down in February, so avoid building new workflows around it.</p>
+
+<h3>8. Copy the design of a video you love</h3>
+<p>For launch videos in HyperFrames, he does not describe motion design from scratch. He downloads a reference video, drops it in a folder with the README and a music track, and asks the agent to analyze the transitions, palette, typography rhythm and beat timing, then build a version inspired by it. Name the exact elements you like, such as the shader gradient or the beat cuts. Make sure you only use references in ways that respect their copyright and licensing.</p>
+
+<h3>9. Share plans as private HTML pages</h3>
+<p>Instead of pasting markdown plans into chat, he has the agent build a clean HTML page and publish it to a private hosting service, then create a revocable viewer link for colleagues. He discloses that he is a board advisor to Automattic. The portable habit: hand non-technical teammates a visual page, not a markdown dump.</p>
+
+<h3>10. Make your prompts "a little delusional"</h3>
+<p>Quoting a post from Poteto, he argues that the biggest bottleneck is ambition. His tactics: batch a dozen unrelated projects overnight and expect only a couple to pay off, rewrite a bloated app from scratch while you sleep, use the GPU credits included in a subscription tier, and when a thread goes sideways, screenshot it into a fresh thread and ask a second agent to rewrite the first one's instructions. He reports striking research results from the GPU-credit experiment. We have not verified them, so treat them as his claims.</p>
+
+<h3>11. Personal agent versus your own machine</h3>
+<p>After adopting T3 mobile, he says his messages to a cloud personal agent dropped by about two-thirds, because a client connected to the machine at home can reach local files, the browser, a fingerprint-gated password manager and every skill he has written. Cloud agents still win for zero-friction errands. He glues the tools together with two of his open-source projects: Agent Tincan, which lets agents call each other, and Agent Cookie, which syncs browser sessions so remote agents stay signed in.</p>
+
+<h3>12. Autonomous bots, four months on</h3>
+<p>A tight core of bots survived from his August experiments: a bot-builder, an always-on VM backbone for relays and keep-alives, and a handful of recurring research and utility jobs. His honest verdict is mixed. He likes the always-on model for cloud hosting, remains unconvinced about autonomous bots in general, and keeps interactive threads he steers by phone. His habit worth stealing is to fix an open-source tool that annoys you in the same hour, by opening a pull request from a planning thread.</p>
+
+<h3>13. Unattended permissions, with secrets handled separately</h3>
+<p>The author runs his agents with permission prompts turned off so six parallel threads never stall on "May I run ls?", and shows the config for Claude Code, Antigravity CLI and Codex. To keep secrets out of chat and plaintext files, he wires the 1Password CLI to a fingerprint prompt. See the next section before copying any of this.</p>
+
+<h3>14. AI psychosis is still real</h3>
+<p>The closing hack is a reminder. Building with agents is addictive, and a pocket-sized engineering rig makes it worse. Building has gone to near-zero friction while finding users has not, so ask whether you are solving a real user problem or just enjoying the loop, and give distribution the same intensity as your agent loops.</p>
+
+<h2>Read This Before You Copy Anything</h2>
+
+<p>The article ends with a "copy-paste kit" and suggests pasting the whole piece into your agent and letting it set everything up. That is exactly where you should slow down.</p>
+
+<ul>
+<li><strong>Bypassing permissions is a trade-off, not a default.</strong> Turning off all approval prompts, or giving an agent full filesystem access and no sandbox, means a mistaken command or a prompt injection from a web page can act with your full privileges. If you do it, do it in an isolated environment or throwaway machine, keep least-privilege credentials, and keep backups. Our <a href="/blog/claude-code-permissions-guide.html">permissions guide</a> and <a href="/blog/claude-code-hooks-guide.html">hooks guide</a> cover safer middle grounds such as allow-lists and hooks that block dangerous commands.</li>
+<li><strong>Don't pipe unknown scripts into a shell.</strong> Install commands of the form <code>curl ... | bash</code> run whatever the server returns. Read the script, or install from a package manager you trust.</li>
+<li><strong>Don't let an agent rewrite your settings blindly.</strong> The suggestion to paste config blocks and have the agent apply them "without overwriting your hooks" still deserves a diff review.</li>
+<li><strong>Disabling sleep on a home machine</strong> is a power and security decision. Know what is reachable remotely while it stays awake.</li>
+<li><strong>Refusals are signals.</strong> Handing identity documents or credentials to a model specifically chosen to ignore refusals is a different risk profile from ordinary automation.</li>
+<li><strong>Not reading plans or code</strong> works for a prolific hobbyist shipping many small things. For production systems, customer data or money, keep human review and automated tests.</li>
+<li><strong>Verify claims yourself.</strong> Star counts, benchmark rankings and research results are the author's reports. Test a tool on your own workload before you rebuild your stack around it.</li>
+</ul>
+
+<h2>What to Take Away</h2>
+
+<ol>
+<li><strong>Schedule a 30-day workflow review</strong> and actually test new models and tools.</li>
+<li><strong>Use cross-model review</strong> on plans before the work starts.</li>
+<li><strong>Turn repeated pain into skills</strong> so improvements compound across every model.</li>
+<li><strong>Fail closed on spending.</strong> Make your usage proxy stop instead of billing overage.</li>
+<li><strong>Give agents a standing etiquette</strong>: no focus stealing, prefer snapshots, clean up tabs.</li>
+<li><strong>Share plans as pages</strong>, not raw markdown, with non-technical colleagues.</li>
+<li><strong>Be ambitious in what you ask for</strong>, but be conservative about what an agent is allowed to touch.</li>
+<li><strong>Remember distribution.</strong> Building is cheap now. Users are not.</li>
+</ol>
+
+<p>For running several agents safely at once, see our guides to <a href="/blog/claude-code-subagents-guide.html">subagents</a> and <a href="/blog/claude-code-cloud-sessions-parallel-agents.html">parallel cloud sessions</a>.</p>
+
+<h2>Source</h2>
+
+<ul>
+<li>Matt Van Horn, "Every Agentic Engineering Hack I Know (December 2026)", X, December 5, 2026: <a href="https://x.com/mvanhorn/status/2129342988807725062">x.com/mvanhorn/status/2129342988807725062</a></li>
+</ul>
+
+<div class="cta">
+  <p>Every Claude Code command, flag and shortcut in one place.</p>
+  <p><a href="/">Open the Claude Code Cheatsheet →</a></p>
+</div>
+
+<div class="related">
+  <h3>Related reading</h3>
+  <ul>
+    <li><a href="/blog/ai-agent-infrastructure-2027.html">The Era of Digital Employees: Why 2027 Belongs to AI System Architects</a></li>
+    <li><a href="/blog/claude-code-permissions-guide.html">Claude Code Permissions Guide</a></li>
+    <li><a href="/blog/claude-code-subagents-guide.html">Claude Code Subagents Guide</a></li>
+    <li><a href="/blog/best-claude-skills-october-2026.html">Best Claude Skills, October 2026</a></li>
+  </ul>
+</div>
+
+</article>
+</main>
+
+<footer>
+<p>Claude Code is built by Anthropic. Need help? Check the official <a href="https://documentation.anthropic.com/claude-code/">Claude Code documentation</a> or <a href="https://www.linkedin.com/in/paullarionov/">reach out on LinkedIn</a>.</p>
+</footer>
+
+</body>
+</html>

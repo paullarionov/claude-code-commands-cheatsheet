@@ -1,6 +1,20 @@
 {
   "posts": [
     {
+      "url": "/blog/agentic-engineering-hacks-december-2026.html",
+      "title": "Agentic Engineering Hacks, December 2026: What to Copy and What to Skip",
+      "excerpt": "Summary of 14 agentic engineering hacks from Matt Van Horn's December 2026 stack: cross-model plan review, background computer use, fail-closed spend limits, and a clear list of what not to copy blindly.",
+      "date": "2026-12-06",
+      "readTime": 11,
+      "category": "Workflow",
+      "tags": [
+        "Agentic Engineering",
+        "Claude Code",
+        "Workflow",
+        "AI Tools"
+      ]
+    },
+    {
       "url": "/blog/ai-agent-infrastructure-2027.html",
       "title": "The Era of Digital Employees: Why 2027 Belongs to AI System Architects",
       "excerpt": "Why identical AI models give very different results: memory, skills, automated evals and supervised agents form a new kind of intellectual capital. Seven layers, a 30-day plan, metrics and risks.",

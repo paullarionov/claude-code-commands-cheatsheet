@@ -6,12 +6,21 @@
     <atom:link href="https://claude-guides.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Practical guides, field reports, and research on Claude Code, AI agents, prompt engineering, and automation.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 05 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 00:00:00 GMT</lastBuildDate>
     <image>
       <url>https://claude-guides.com/og-image.png</url>
       <title>Claude Guides Blog</title>
       <link>https://claude-guides.com/blog/</link>
     </image>
+
+    <item>
+      <title>Agentic Engineering Hacks, December 2026: What to Copy and What to Skip</title>
+      <link>https://claude-guides.com/blog/agentic-engineering-hacks-december-2026.html</link>
+      <guid isPermaLink="true">https://claude-guides.com/blog/agentic-engineering-hacks-december-2026.html</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <category>Workflow</category>
+      <description>Summary of 14 agentic engineering hacks from Matt Van Horn's December 2026 stack: cross-model plan review, background computer use, fail-closed spend limits, and a clear list of what not to copy blindly.</description>
+    </item>
 
     <item>
       <title>The Era of Digital Employees: Why 2027 Belongs to AI System Architects</title>
