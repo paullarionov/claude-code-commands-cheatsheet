@@ -209,6 +209,10 @@
   .nav-menu { list-style: none; display: flex; gap: 30px; margin: 0; padding: 0; align-items: center; }
   .nav-menu a { color: var(--text); text-decoration: none; font-weight: 500; transition: color 0.2s; }
   .nav-menu a:hover { color: var(--accent); }
+  .nav-menu a[aria-current="page"] {
+    color: var(--accent);
+    box-shadow: inset 0 -2px 0 var(--accent);
+  }
   .dropdown { position: relative; }
   .dropdown-toggle { cursor: pointer; }
   .dropdown-menu { display: none; position: absolute; top: 100%; left: 0; background: var(--surface); border: 1px solid var(--accent); border-radius: 4px; list-style: none; margin: 8px 0 0 0; padding: 8px 0; min-width: 200px; }
@@ -306,8 +310,9 @@
   <div class="nav-container">
     <a href="/" class="logo"><img src="/favicon.svg" alt="Claude Code logo" class="logo-img">Claude Guides</a>
     <ul class="nav-menu">
-      <li><a href="/cheatsheet-landing-page.html">Features</a></li>
-      <li><a href="/blog/">Blog</a></li>
+      <li><a href="/">Certification</a></li>
+      <li><a href="/cheatsheet.html">Cheatsheet</a></li>
+      <li><a href="/blog/" aria-current="page">Blog</a></li>
       <li><a href="https://www.linkedin.com/in/paullarionov/" target="_blank" aria-label="Contact on LinkedIn (opens in new window)">Contact</a></li>
     </ul>
   </div>
@@ -363,7 +368,7 @@
 </main>
 
 <footer>
-  <p>&copy; 2026 Claude Guides. <a href="/">Back to cheatsheet</a></p>
+  <p>&copy; 2026 Claude Guides. <a href="/cheatsheet.html">Back to cheatsheet</a></p>
 </footer>
 
 <script src="/js/navbar-loader.js"></script>

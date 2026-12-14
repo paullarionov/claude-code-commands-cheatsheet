@@ -7,7 +7,7 @@ const LANGS = [
 
 test.describe('cheatsheet translations', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/index.html');
+    await page.goto('/cheatsheet.html');
   });
 
   test('every data-i18n key used in the markup is defined', async ({ page }) => {

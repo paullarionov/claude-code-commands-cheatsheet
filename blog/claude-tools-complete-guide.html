@@ -324,6 +324,10 @@
   }
   .nav-menu a { color: var(--text); text-decoration: none; font-weight: 500; transition: color 0.2s; }
   .nav-menu a:hover { color: var(--accent); }
+  .nav-menu a[aria-current="page"] {
+    color: var(--accent);
+    box-shadow: inset 0 -2px 0 var(--accent);
+  }
   .dropdown { position: relative; }
   .dropdown-toggle { cursor: pointer; }
   .dropdown-menu {
@@ -357,8 +361,9 @@
   <div class="nav-container">
     <a href="/" class="logo"><img src="/favicon.svg" alt="Claude Code logo" class="logo-img">Claude Guides</a>
     <ul class="nav-menu">
-      <li><a href="/cheatsheet-landing-page.html">Features</a></li>
-      <li><a href="/blog/">Blog</a></li>
+      <li><a href="/">Certification</a></li>
+      <li><a href="/cheatsheet.html">Cheatsheet</a></li>
+      <li><a href="/blog/" aria-current="page">Blog</a></li>
       <li><a href="https://www.linkedin.com/in/paullarionov/" target="_blank" aria-label="Contact on LinkedIn (opens in new window)">Contact</a></li>
     </ul>
   </div>
@@ -485,7 +490,7 @@
 <p>You can also define your own. Drop a markdown file in <code>.claude/commands/</code> (project-scoped) or <code>~/.claude/commands/</code> (global). The file's contents are the prompt that runs when you invoke it. Perfect for <code>/deploy</code>, <code>/test-all</code>, <code>/fix-lint</code>.</p>
 
 <div class="tip">
-  <strong>The cheatsheet.</strong> Keep the <a href="/">slash command reference</a> open in a tab. You will use five commands per hour and the muscle memory is worth a few minutes of browsing.
+  <strong>The cheatsheet.</strong> Keep the <a href="/cheatsheet.html">slash command reference</a> open in a tab. You will use five commands per hour and the muscle memory is worth a few minutes of browsing.
 </div>
 
 <h3>CLAUDE.md</h3>
@@ -521,7 +526,7 @@ Don't modify /config without approval.</code></pre>
 <p>For the next step up, see the <a href="/blog/claude-managed-agents-playbook.html">managed agents playbook</a>, or learn how self-learning agents extend this stack in the <a href="/blog/hermes-self-learning-agent.html">Hermes guide</a>.</p>
 
 <div class="cta">
-  Want the full Claude Code reference? <a href="/">Open the cheatsheet →</a>
+  Want the full Claude Code reference? <a href="/cheatsheet.html">Open the cheatsheet →</a>
 </div>
 
 <div class="related">
@@ -536,7 +541,7 @@ Don't modify /config without approval.</code></pre>
 </main>
 
 <footer>
-  <p>&copy; 2026 Claude Guides. <a href="/">Back to cheatsheet</a> · <a href="/blog/">All posts</a></p>
+  <p>&copy; 2026 Claude Guides. <a href="/cheatsheet.html">Back to cheatsheet</a> · <a href="/blog/">All posts</a></p>
 </footer>
 
 <script src="/js/navbar-loader.js"></script>

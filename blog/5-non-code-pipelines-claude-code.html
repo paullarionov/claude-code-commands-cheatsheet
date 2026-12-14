@@ -324,6 +324,10 @@
   }
   .nav-menu a { color: var(--text); text-decoration: none; font-weight: 500; transition: color 0.2s; }
   .nav-menu a:hover { color: var(--accent); }
+  .nav-menu a[aria-current="page"] {
+    color: var(--accent);
+    box-shadow: inset 0 -2px 0 var(--accent);
+  }
   .dropdown { position: relative; }
   .dropdown-toggle { cursor: pointer; }
   .dropdown-menu {
@@ -357,8 +361,9 @@
   <div class="nav-container">
     <a href="/" class="logo"><img src="/favicon.svg" alt="Claude Code logo" class="logo-img">Claude Guides</a>
     <ul class="nav-menu">
-      <li><a href="/cheatsheet-landing-page.html">Features</a></li>
-      <li><a href="/blog/">Blog</a></li>
+      <li><a href="/">Certification</a></li>
+      <li><a href="/cheatsheet.html">Cheatsheet</a></li>
+      <li><a href="/blog/" aria-current="page">Blog</a></li>
       <li><a href="https://www.linkedin.com/in/paullarionov/" target="_blank" aria-label="Contact on LinkedIn (opens in new window)">Contact</a></li>
     </ul>
   </div>
@@ -492,10 +497,10 @@
 
 <p>Claude Code is the most useful orchestration layer in tech right now, and almost nobody is using it that way. The five pipelines above are recurring, high-margin, and low-overhead. Pick the one closest to your existing network and build it this week. You can spin up agent infrastructure with <a href="/blog/claude-managed-agents-playbook.html">Managed Agents</a> if you want to host it for clients — or keep it as a freelance service on top of your own setup.</p>
 
-<p>The business nobody's building is the one Claude Code makes easy. Reference commands on the <a href="/">cheatsheet</a>; more playbooks on the <a href="/blog/">blog index</a>.</p>
+<p>The business nobody's building is the one Claude Code makes easy. Reference commands on the <a href="/cheatsheet.html">cheatsheet</a>; more playbooks on the <a href="/blog/">blog index</a>.</p>
 
 <div class="cta">
-  Want the full Claude Code reference? <a href="/">Open the cheatsheet →</a>
+  Want the full Claude Code reference? <a href="/cheatsheet.html">Open the cheatsheet →</a>
 </div>
 
 <div class="related">
@@ -510,7 +515,7 @@
 </main>
 
 <footer>
-  <p>&copy; 2026 Claude Guides. <a href="/">Back to cheatsheet</a> · <a href="/blog/">All posts</a></p>
+  <p>&copy; 2026 Claude Guides. <a href="/cheatsheet.html">Back to cheatsheet</a> · <a href="/blog/">All posts</a></p>
 </footer>
 
 <script src="/js/navbar-loader.js"></script>

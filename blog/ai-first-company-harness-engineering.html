@@ -324,6 +324,10 @@
   }
   .nav-menu a { color: var(--text); text-decoration: none; font-weight: 500; transition: color 0.2s; }
   .nav-menu a:hover { color: var(--accent); }
+  .nav-menu a[aria-current="page"] {
+    color: var(--accent);
+    box-shadow: inset 0 -2px 0 var(--accent);
+  }
   .dropdown { position: relative; }
   .dropdown-toggle { cursor: pointer; }
   .dropdown-menu {
@@ -357,8 +361,9 @@
   <div class="nav-container">
     <a href="/" class="logo"><img src="/favicon.svg" alt="Claude Code logo" class="logo-img">Claude Guides</a>
     <ul class="nav-menu">
-      <li><a href="/cheatsheet-landing-page.html">Features</a></li>
-      <li><a href="/blog/">Blog</a></li>
+      <li><a href="/">Certification</a></li>
+      <li><a href="/cheatsheet.html">Cheatsheet</a></li>
+      <li><a href="/blog/" aria-current="page">Blog</a></li>
       <li><a href="https://www.linkedin.com/in/paullarionov/" target="_blank" aria-label="Contact on LinkedIn (opens in new window)">Contact</a></li>
     </ul>
   </div>
@@ -509,10 +514,10 @@
 
 <h2>The bottom line</h2>
 
-<p>Harness engineering is becoming standard. Nothing in CREAO's stack is proprietary — AWS, GitHub Actions, Claude, Statsig, Linear, Sentry, Graphite. The competitive edge is the decision to redesign everything around these tools and the willingness to pay the transition cost. If you're mapping your own path, our <a href="/blog/6-month-roadmap-ai-automation-builder.html">6-month automation-builder roadmap</a> lays out the skills curve, and <a href="/blog/claude-code-2-months-review.html">our 2-month Claude Code review</a> covers what breaks at scale. Ready to wire up the harness? Start with <a href="/">the cheatsheet</a>.</p>
+<p>Harness engineering is becoming standard. Nothing in CREAO's stack is proprietary — AWS, GitHub Actions, Claude, Statsig, Linear, Sentry, Graphite. The competitive edge is the decision to redesign everything around these tools and the willingness to pay the transition cost. If you're mapping your own path, our <a href="/blog/6-month-roadmap-ai-automation-builder.html">6-month automation-builder roadmap</a> lays out the skills curve, and <a href="/blog/claude-code-2-months-review.html">our 2-month Claude Code review</a> covers what breaks at scale. Ready to wire up the harness? Start with <a href="/cheatsheet.html">the cheatsheet</a>.</p>
 
 <div class="cta">
-  Want the full Claude Code reference? <a href="/">Open the cheatsheet →</a>
+  Want the full Claude Code reference? <a href="/cheatsheet.html">Open the cheatsheet →</a>
 </div>
 
 <div class="related">
@@ -527,7 +532,7 @@
 </main>
 
 <footer>
-  <p>&copy; 2026 Claude Guides. <a href="/">Back to cheatsheet</a> · <a href="/blog/">All posts</a></p>
+  <p>&copy; 2026 Claude Guides. <a href="/cheatsheet.html">Back to cheatsheet</a> · <a href="/blog/">All posts</a></p>
 </footer>
 
 <script src="/js/navbar-loader.js"></script>

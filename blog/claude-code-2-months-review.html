@@ -324,6 +324,10 @@
   }
   .nav-menu a { color: var(--text); text-decoration: none; font-weight: 500; transition: color 0.2s; }
   .nav-menu a:hover { color: var(--accent); }
+  .nav-menu a[aria-current="page"] {
+    color: var(--accent);
+    box-shadow: inset 0 -2px 0 var(--accent);
+  }
   .dropdown { position: relative; }
   .dropdown-toggle { cursor: pointer; }
   .dropdown-menu {
@@ -357,8 +361,9 @@
   <div class="nav-container">
     <a href="/" class="logo"><img src="/favicon.svg" alt="Claude Code logo" class="logo-img">Claude Guides</a>
     <ul class="nav-menu">
-      <li><a href="/cheatsheet-landing-page.html">Features</a></li>
-      <li><a href="/blog/">Blog</a></li>
+      <li><a href="/">Certification</a></li>
+      <li><a href="/cheatsheet.html">Cheatsheet</a></li>
+      <li><a href="/blog/" aria-current="page">Blog</a></li>
       <li><a href="https://www.linkedin.com/in/paullarionov/" target="_blank" aria-label="Contact on LinkedIn (opens in new window)">Contact</a></li>
     </ul>
   </div>
@@ -546,10 +551,10 @@ Use zod for request body validation.</code></pre>
 
 <p>Claude Code isn't a tool. It's a partner that reads the entire codebase, follows your standards, runs tests, remembers your preferences, and gets better every time you use it.</p>
 
-<p>Developers who learn to work <em>with</em> it — not paste into it — are shipping at a pace that was unthinkable a year ago. Stop saving articles. Start building. If you want the short reference, the <a href="/">cheatsheet</a> and <a href="/blog/best-practices.html">best practices</a> pages are the fastest way in. If you want deeper territory, the <a href="/blog/boris-cherny-15-hidden-features.html">15 hidden features write-up</a> is a good next stop.</p>
+<p>Developers who learn to work <em>with</em> it — not paste into it — are shipping at a pace that was unthinkable a year ago. Stop saving articles. Start building. If you want the short reference, the <a href="/cheatsheet.html">cheatsheet</a> and <a href="/blog/best-practices.html">best practices</a> pages are the fastest way in. If you want deeper territory, the <a href="/blog/boris-cherny-15-hidden-features.html">15 hidden features write-up</a> is a good next stop.</p>
 
 <div class="cta">
-  Want the full Claude Code reference? <a href="/">Open the cheatsheet →</a>
+  Want the full Claude Code reference? <a href="/cheatsheet.html">Open the cheatsheet →</a>
 </div>
 
 <div class="related">
@@ -564,7 +569,7 @@ Use zod for request body validation.</code></pre>
 </main>
 
 <footer>
-  <p>&copy; 2026 Claude Guides. <a href="/">Back to cheatsheet</a> · <a href="/blog/">All posts</a></p>
+  <p>&copy; 2026 Claude Guides. <a href="/cheatsheet.html">Back to cheatsheet</a> · <a href="/blog/">All posts</a></p>
 </footer>
 
 <script src="/js/navbar-loader.js"></script>
