@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Make Claude Code faster and cheaper: the right model and effort, fast mode, small context with /clear and /compact, and subagents for verbose work.">
-<meta name="keywords" content="Claude Code, performance optimization, caching, token efficiency, fast mode, model selection, latency reduction, API optimization">
 <meta name="author" content="Claude Guides">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://claude-guides.com/blog/performance-optimization.html">
@@ -23,7 +22,7 @@
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@anthropic">
+<meta name="twitter:site" content="@paullarionov">
 <meta name="twitter:url" content="https://claude-guides.com/blog/performance-optimization.html">
 <meta name="twitter:title" content="Claude Code Performance: How to Make It Faster and Cheaper">
 <meta name="twitter:description" content="Make Claude Code faster and cheaper: the right model and effort, fast mode, small context with /clear and /compact, and subagents for verbose work.">
@@ -71,8 +70,10 @@
 <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
   :root {
     --bg:           #FAF8F5;
@@ -354,12 +355,39 @@
   }
   body > header, body > main { padding-top: 50px; }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://claude-guides.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://claude-guides.com/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Claude Code Performance: How to Make It Faster and Cheaper",
+      "item": "https://claude-guides.com/blog/performance-optimization.html"
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/css/site.css">
 </head>
 <body>
 
 <nav class="navbar">
   <div class="nav-container">
-    <a href="/" class="logo"><img src="/favicon.svg" alt="Claude Code logo" class="logo-img">Claude Guides</a>
+    <a href="/" class="logo"><img src="/favicon.svg" alt="Claude Code logo" class="logo-img" width="24" height="24">Claude Guides</a>
     <ul class="nav-menu">
       <li><a href="/">Certification</a></li>
       <li><a href="/cheatsheet.html">Cheatsheet</a></li>
@@ -375,7 +403,7 @@
 
 
 
-<a href="index.html" class="back-link">← Back to Cheatsheet</a>
+<a href="/cheatsheet.html" class="back-link">← Back to Cheatsheet</a>
 
 <header>
   <h1>Claude Code Performance Optimization: Faster and Cheaper</h1>
@@ -473,11 +501,9 @@
 </article>
 </main>
 
-<footer id="footer">
+<div class="page-notes">
 <p class="sources">Updated November 17, 2026 against the official docs: <a href="https://code.claude.com/docs/en/costs" target="_blank" rel="noopener">Manage costs effectively</a>, <a href="https://code.claude.com/docs/en/fast-mode" target="_blank" rel="noopener">Fast mode</a>, <a href="https://code.claude.com/docs/en/interactive-mode" target="_blank" rel="noopener">Interactive mode</a>.</p>
-© 2025 Claude Guides. Built with ❤️ for developers using Claude Code.
-</footer>
-
+</div>
 <script>
   // Load night theme preference on page load
   document.addEventListener('DOMContentLoaded', function() {
@@ -489,5 +515,9 @@
 </script>
 
 <script src="/js/navbar-loader.js"></script>
+<footer class="site-footer">
+  <span><a href="/">Certification</a> · <a href="/cheatsheet.html">Cheatsheet</a> · <a href="/blog/">Blog</a> · <a href="https://github.com/paullarionov/claude-certified-architect">GitHub</a> · <a href="https://www.linkedin.com/in/paullarionov/">LinkedIn</a> · <a href="https://x.com/paullarionov">X</a></span>
+  <span>© 2026 Claude Guides by Paul Larionov. Independent community project, not affiliated with or endorsed by Anthropic.</span>
+</footer>
 </body>
 </html>

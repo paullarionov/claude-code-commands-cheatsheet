@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="A complete prompt engineering guide for Claude: anatomy of a prompt, zero-shot, few-shot, CoT, ReAct, RAG, PAL, and the techniques that actually move quality.">
-<meta name="keywords" content="prompt engineering, Claude prompts, chain of thought, few-shot, RAG, ReAct, LLM, prompt techniques">
 <meta name="author" content="Claude Guides">
 <meta name="robots" content="index, follow">
 <link rel="alternate" type="application/rss+xml" title="Claude Guides Blog RSS" href="https://claude-guides.com/blog/feed.xml">
@@ -26,7 +25,7 @@
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@anthropic">
+<meta name="twitter:site" content="@paullarionov">
 <meta name="twitter:url" content="https://claude-guides.com/blog/prompt-engineering-complete-guide.html">
 <meta name="twitter:title" content="The Complete Prompt Engineering Guide for Claude">
 <meta name="twitter:description" content="Anatomy, techniques, and trade-offs — the prompt engineering methods that actually move model quality in real work.">
@@ -57,7 +56,7 @@
   "headline": "The Complete Prompt Engineering Guide for Claude",
   "description": "Anatomy, techniques, and trade-offs — the prompt engineering methods that actually move model quality in real work.",
   "image": "https://claude-guides.com/og-image.png",
-  "author": {"@type": "Organization", "name": "Claude Guides"},
+  "author": {"@type": "Person", "name": "Paul Larionov", "url": "https://www.linkedin.com/in/paullarionov/"},
   "publisher": {
     "@type": "Organization",
     "name": "Claude Guides",
@@ -82,8 +81,8 @@
 }
 </script>
 
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
   :root {
     --bg:           #FAF8F5;
@@ -354,12 +353,13 @@
   .nav-menu a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .dropdown-menu li a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 </style>
+<link rel="stylesheet" href="/css/site.css">
 </head>
 <body>
 
 <nav class="navbar">
   <div class="nav-container">
-    <a href="/" class="logo"><img src="/favicon.svg" alt="Claude Code logo" class="logo-img">Claude Guides</a>
+    <a href="/" class="logo"><img src="/favicon.svg" alt="Claude Code logo" class="logo-img" width="24" height="24">Claude Guides</a>
     <ul class="nav-menu">
       <li><a href="/">Certification</a></li>
       <li><a href="/cheatsheet.html">Cheatsheet</a></li>
@@ -597,10 +597,10 @@ print(remaining)  # 37</code></pre>
 </article>
 </main>
 
-<footer>
-  <p>&copy; 2026 Claude Guides. <a href="/cheatsheet.html">Back to cheatsheet</a> · <a href="/blog/">All posts</a></p>
-</footer>
-
 <script src="/js/navbar-loader.js"></script>
+<footer class="site-footer">
+  <span><a href="/">Certification</a> · <a href="/cheatsheet.html">Cheatsheet</a> · <a href="/blog/">Blog</a> · <a href="https://github.com/paullarionov/claude-certified-architect">GitHub</a> · <a href="https://www.linkedin.com/in/paullarionov/">LinkedIn</a> · <a href="https://x.com/paullarionov">X</a></span>
+  <span>© 2026 Claude Guides by Paul Larionov. Independent community project, not affiliated with or endorsed by Anthropic.</span>
+</footer>
 </body>
 </html>

@@ -3,11 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Claude Guides — AI Cheatsheets, Commands & Hands-On Guides for Claude Code</title>
+<title>Claude Code Cheatsheet: Every Command, Shortcut and Flag</title>
 
 <!-- SEO -->
-<meta name="description" content="Claude and AI guides plus cheatsheets — a compact reference for every Claude Code command, shortcut, slash command, MCP server, memory setting, skill, and agent, with deeper guides on prompt engineering, agents, and AI automation.">
-<meta name="keywords" content="Claude guides, AI guides, Claude Code cheatsheet, keyboard shortcuts, slash commands, MCP servers, memory management, agents, skills, prompt engineering, AI automation, Anthropic, CLI reference">
+<meta name="description" content="Interactive Claude Code cheatsheet in 30 languages: every keyboard shortcut, slash command, CLI flag, MCP setting, skill and agent on one page, Mac or Windows.">
 <meta name="robots" content="index, follow">
 <meta name="author" content="claude-guides.com">
 <link rel="canonical" href="https://claude-guides.com/cheatsheet.html">
@@ -15,22 +14,22 @@
 <!-- Open Graph / Social -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://claude-guides.com/cheatsheet.html">
-<meta property="og:title" content="Claude Guides — AI Cheatsheets & Hands-On Guides for Claude Code">
-<meta property="og:description" content="Claude and AI guides plus cheatsheets. Every Claude Code command, shortcut, and flag — with deeper guides on prompt engineering, agents, MCP, and AI automation.">
+<meta property="og:title" content="Claude Code Cheatsheet: Every Command, Shortcut and Flag">
+<meta property="og:description" content="Every Claude Code shortcut, slash command, CLI flag, MCP setting, skill and agent on one interactive page, in 30 languages, for Mac and Windows.">
 <meta property="og:image" content="https://claude-guides.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
-<meta property="og:site_name" content="Claude Code Cheatsheet">
+<meta property="og:site_name" content="Claude Guides">
 <meta property="og:locale" content="en_US">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@anthropic">
+<meta name="twitter:site" content="@paullarionov">
 <meta name="twitter:creator" content="@paullarionov">
 <meta name="twitter:url" content="https://claude-guides.com/cheatsheet.html">
-<meta name="twitter:title" content="Claude Guides — AI Cheatsheets & Hands-On Guides for Claude Code">
-<meta name="twitter:description" content="Claude and AI guides plus cheatsheets. Every Claude Code command, shortcut, and flag — with deeper guides on prompt engineering, agents, and AI automation.">
+<meta name="twitter:title" content="Claude Code Cheatsheet: Every Command, Shortcut and Flag">
+<meta name="twitter:description" content="Every Claude Code shortcut, slash command, CLI flag, MCP setting, skill and agent on one interactive page, in 30 languages, for Mac and Windows.">
 <meta name="twitter:image" content="https://claude-guides.com/og-image.png">
 <meta name="twitter:image:alt" content="Claude Guides — AI cheatsheets and hands-on guides for Claude Code">
 
@@ -87,40 +86,7 @@
 }
 </script>
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Claude Guides",
-  "url": "https://claude-guides.com/",
-  "logo": "https://claude-guides.com/favicon.svg",
-  "description": "Claude and AI guides plus cheatsheets — a reference for Claude Code with deeper guides on prompt engineering, agents, MCP, and AI automation.",
-  "sameAs": [
-    "https://www.linkedin.com/in/paullarionov/",
-    "https://t.me/prompt_design"
-  ]
-}
-</script>
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "Claude Guides",
-  "alternateName": "Claude Code Cheatsheet",
-  "url": "https://claude-guides.com/",
-  "inLanguage": ["en", "ru", "zh", "ja", "es"],
-  "publisher": {"@type": "Organization", "name": "Claude Guides"},
-  "potentialAction": {
-    "@type": "SearchAction",
-    "target": {
-      "@type": "EntryPoint",
-      "urlTemplate": "https://claude-guides.com/blog/?q={search_term_string}"
-    },
-    "query-input": "required name=search_term_string"
-  }
-}
-</script>
 
 <script type="application/ld+json">
 {
@@ -178,8 +144,8 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
   :root {
     --bg:           #FAF8F5;
@@ -392,7 +358,7 @@
   .span2 { grid-row: span 2; }
 
   /* ── Footer ──────────────────────────────────── */
-  footer {
+  .cheat-ref {
     background: var(--text);
     color: #C8BCB2;
     padding: 12px 22px;
@@ -404,7 +370,7 @@
     line-height: 1.7;
   }
 
-  body.night-theme footer {
+  body.night-theme .cheat-ref {
     background: var(--surface);
     color: var(--text-2);
   }
@@ -548,7 +514,7 @@
     color: var(--text-2);
   }
 
-  footer code {
+  .cheat-ref code {
     background: rgba(255,255,255,0.08);
     border: 1px solid rgba(255,255,255,0.1);
     padding: 1px 5px;
@@ -557,8 +523,8 @@
     font-size: 8px;
   }
 
-  footer a { color: #EDE4DA; text-decoration: none; }
-  footer a:hover { text-decoration: underline; }
+  .cheat-ref a { color: #EDE4DA; text-decoration: none; }
+  .cheat-ref a:hover { text-decoration: underline; }
 
   /* ── Limits Widget ──────────────────────────── */
   .limits-widget {
@@ -972,7 +938,7 @@
     .section { box-shadow: none; border: 1px solid #ddd; }
     main { gap: 6px; padding: 0 8px 12px; }
     header { padding: 16px 12px 12px; }
-    footer { font-size: 7.5px; padding: 6px 12px; }
+    .cheat-ref { font-size: 7.5px; padding: 6px 12px; }
   }
 
   @media (max-width: 900px) {
@@ -1229,12 +1195,13 @@
     }
   }
 </style>
+<link rel="stylesheet" href="/css/site.css">
 </head>
 <body>
 
 <nav class="navbar">
   <div class="nav-container">
-    <a href="/" class="logo"><img src="/favicon.svg" alt="Claude Code logo" class="logo-img">Claude Guides</a>
+    <a href="/" class="logo"><img src="/favicon.svg" alt="Claude Code logo" class="logo-img" width="24" height="24">Claude Guides</a>
     <ul class="nav-menu">
       <li><a href="/">Certification</a></li>
       <li><a href="/cheatsheet.html" aria-current="page">Cheatsheet</a></li>
@@ -1939,7 +1906,7 @@ document.addEventListener('DOMContentLoaded', initializeBlogPreview);
   </a>
 </section>
 
-<footer id="footer">
+<div id="footer" class="cheat-ref">
   <div class="footer-group">
     <span class="footer-label">Permission Modes:</span>
     <code>default</code> prompts &middot;
@@ -1963,7 +1930,7 @@ document.addEventListener('DOMContentLoaded', initializeBlogPreview);
     <a href="https://www.linkedin.com/in/paullarionov" target="_blank" rel="noopener">Paul Larionov</a> &middot;
     <a href="https://t.me/prompt_design" target="_blank" rel="noopener">Silikonoviy Meshok</a> 
   </div>
-</footer>
+</div>
 
 <script>
 // ── Translations ────────────────────────────────────────────────────────────
@@ -2618,5 +2585,9 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 
 <script src="js/navbar-loader.js"></script>
+<footer class="site-footer">
+  <span><a href="/">Certification</a> · <a href="/cheatsheet.html">Cheatsheet</a> · <a href="/blog/">Blog</a> · <a href="https://github.com/paullarionov/claude-certified-architect">GitHub</a> · <a href="https://www.linkedin.com/in/paullarionov/">LinkedIn</a> · <a href="https://x.com/paullarionov">X</a></span>
+  <span>© 2026 Claude Guides by Paul Larionov. Independent community project, not affiliated with or endorsed by Anthropic.</span>
+</footer>
 </body>
 </html>

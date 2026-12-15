@@ -3,9 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Master Claude Code architectural patterns, agents, and autonomous workflows. Learn research → plan → execute patterns, subagents, MCP servers, and advanced features for production AI development.">
-  <meta name="keywords" content="Claude Code, architectural patterns, agents, AI development, autonomous workflows, MCP servers, cloud tasks, subagents">
-  <meta name="author" content="Claude Guides">
+  <meta name="description" content="Claude Code architectural patterns for production: research, plan and execute loops, subagents, MCP servers and autonomous workflows, with examples.">
+    <meta name="author" content="Claude Guides">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://claude-guides.com/blog/claude-code-architectural-patterns.html">
 
@@ -23,7 +22,7 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:site" content="@anthropic">
+  <meta name="twitter:site" content="@paullarionov">
   <meta name="twitter:url" content="https://claude-guides.com/blog/claude-code-architectural-patterns.html">
   <meta name="twitter:title" content="Claude Code Architectural Patterns & Advanced Workflows">
   <meta name="twitter:description" content="Master Research → Plan → Execute patterns, agents, and production AI development.">
@@ -39,7 +38,7 @@
   <meta property="article:tag" content="Agents">
   <meta property="article:tag" content="Workflows">
 
-  <title>Claude Code Architectural Patterns & Advanced Workflows — Complete Guide</title>
+  <title>Claude Code Architectural Patterns and Advanced Workflows</title>
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
@@ -47,8 +46,10 @@
   <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
 
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+<style>
 
     :root {
       --bg:           #FAF8F5;
@@ -204,7 +205,7 @@
       font-size: 12px;
     }
 
-    .feature-box h4 {
+    .feature-box h3 {
       font-size: 13px;
       font-weight: 600;
       margin-bottom: 8px;
@@ -305,12 +306,72 @@
       .logo { font-size: 13px; }
     }
   </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Claude Code Architectural Patterns",
+  "description": "Agent orchestration, multi-agent workflows, and the architectural patterns that scale beyond one-off scripts.",
+  "image": "https://claude-guides.com/og-image.png",
+  "author": {
+    "@type": "Person",
+    "name": "Paul Larionov",
+    "url": "https://www.linkedin.com/in/paullarionov/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Claude Guides",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://claude-guides.com/favicon.svg"
+    }
+  },
+  "datePublished": "2026-04-12",
+  "dateModified": "2026-04-12",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://claude-guides.com/blog/claude-code-architectural-patterns.html"
+  },
+  "keywords": [
+    "Architecture",
+    "Agents",
+    "Workflows"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://claude-guides.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://claude-guides.com/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Claude Code Architectural Patterns",
+      "item": "https://claude-guides.com/blog/claude-code-architectural-patterns.html"
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/css/site.css">
 </head>
 <body>
 
 <nav class="navbar">
   <div class="nav-container">
-    <a href="/" class="logo"><img src="/favicon.svg" alt="Claude Code logo" class="logo-img">Claude Guides</a>
+    <a href="/" class="logo"><img src="/favicon.svg" alt="Claude Code logo" class="logo-img" width="24" height="24">Claude Guides</a>
     <ul class="nav-menu">
       <li><a href="/">Certification</a></li>
       <li><a href="/cheatsheet.html">Cheatsheet</a></li>
@@ -324,7 +385,7 @@
 
 
 
-  <a href="index.html" class="back-link">← Back to Cheatsheet</a>
+  <a href="/cheatsheet.html" class="back-link">← Back to Cheatsheet</a>
 
   <header>
     <h1>Claude Code Architectural Patterns & Advanced Workflows</h1>
@@ -379,19 +440,19 @@
       <p>Claude Code has three ways to inject knowledge into existing context:</p>
 
       <div class="feature-box">
-        <h4>Commands</h4>
+        <h3>Commands</h3>
         <p>"Knowledge injected into existing context — simple user-invoked prompt templates for workflow orchestration."</p>
         <p>Use when: You need a quick, repeatable workflow. Examples: <code>/batch</code>, <code>/simplify</code>, <code>/commit</code></p>
       </div>
 
       <div class="feature-box">
-        <h4>Skills</h4>
+        <h3>Skills</h3>
         <p>"Knowledge injected into existing context — configurable, preloadable, auto-discoverable, with context forking."</p>
         <p>Use when: You need more complexity and customization than commands. Skills can be triggered automatically based on conditions.</p>
       </div>
 
       <div class="feature-box">
-        <h4>Memory (CLAUDE.md Files & @path Imports)</h4>
+        <h3>Memory (CLAUDE.md Files & @path Imports)</h3>
         <p>Persistent context via CLAUDE.md files and @path imports with auto-memory and rules organization.</p>
         <p>Use when: You need rules, conventions, or project-specific knowledge that applies across all sessions.</p>
       </div>
@@ -534,22 +595,22 @@ agent-3: .git/worktrees/feature-api
       <p>Different teams emphasize distinct approaches to Claude Code workflows:</p>
 
       <div class="feature-box">
-        <h4>Everything Claude Code (148k references)</h4>
+        <h3>Everything Claude Code (148k references)</h3>
         <p>Focus: Instinct scoring, AgentShield safety, multi-language rules. Best for: Large teams with diverse tech stacks.</p>
       </div>
 
       <div class="feature-box">
-        <h4>Superpowers (143k references)</h4>
+        <h3>Superpowers (143k references)</h3>
         <p>Focus: TDD-first, Iron Laws, whole-plan review. Best for: Quality-obsessed teams, large refactors, greenfield projects.</p>
       </div>
 
       <div class="feature-box">
-        <h4>Get Shit Done (50k references)</h4>
+        <h3>Get Shit Done (50k references)</h3>
         <p>Focus: Fresh 200K contexts, wave execution, XML plans. Best for: Speed-first teams, MVPs, rapid iteration.</p>
       </div>
 
       <div class="feature-box">
-        <h4>BMAD-METHOD (44k references)</h4>
+        <h3>BMAD-METHOD (44k references)</h3>
         <p>Focus: Full SDLC, agent personas, 22+ platforms. Best for: Enterprise teams, compliance-heavy projects, complex workflows.</p>
       </div>
 
@@ -568,11 +629,13 @@ agent-3: .git/worktrees/feature-api
     </article>
   </main>
 
-  <footer>
-    <p><strong>Last updated:</strong> April 12, 2026</p>
-    <p><a href="index.html">← Back to Claude Code Cheatsheet</a></p>
-  </footer>
-
+  <div class="page-notes">
+<p><strong>Last updated:</strong> April 12, 2026</p>
+</div>
 <script src="/js/navbar-loader.js"></script>
+<footer class="site-footer">
+  <span><a href="/">Certification</a> · <a href="/cheatsheet.html">Cheatsheet</a> · <a href="/blog/">Blog</a> · <a href="https://github.com/paullarionov/claude-certified-architect">GitHub</a> · <a href="https://www.linkedin.com/in/paullarionov/">LinkedIn</a> · <a href="https://x.com/paullarionov">X</a></span>
+  <span>© 2026 Claude Guides by Paul Larionov. Independent community project, not affiliated with or endorsed by Anthropic.</span>
+</footer>
 </body>
 </html>

@@ -31,8 +31,8 @@ const html = `<!doctype html>
          font-family: 'SF Mono', ui-monospace, monospace; }
 </style>
 <div class="brand"><img src="data:image/svg+xml;base64,${logo}" alt=""><span>Claude Guides</span></div>
-<h1>AI Cheatsheets &amp; <em>Hands-On Guides</em></h1>
-<p>Every Claude Code command, shortcut, MCP server, skill and agent — in one place.</p>
+<h1>Claude &amp; AI <em>Certification Prep</em></h1>
+<p>Free study guide, 260 practice questions and timed exams. Plus the Claude Code cheatsheet.</p>
 <div class="url">claude-guides.com</div>`;
 
 const browser = await chromium.launch();

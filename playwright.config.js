@@ -20,7 +20,9 @@ module.exports = defineConfig({
   ],
   webServer: {
     // The site is plain static files served from the repo root, same as GitHub Pages.
-    command: `python3 -m http.server ${PORT} --bind 127.0.0.1`,
+    // http.server's default listen backlog is 5: parallel workers loading image-heavy
+    // pages overflowed it and got ERR_CONNECTION_RESET. 128 matches a normal server.
+    command: `python3 -c "import http.server as h; h.ThreadingHTTPServer.request_queue_size = 128; h.test(HandlerClass=h.SimpleHTTPRequestHandler, ServerClass=h.ThreadingHTTPServer, port=${PORT}, bind='127.0.0.1')"`,
     url: `http://127.0.0.1:${PORT}/index.html`,
     reuseExistingServer: !process.env.CI,
     stdout: 'ignore',

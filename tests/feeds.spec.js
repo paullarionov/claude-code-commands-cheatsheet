@@ -5,7 +5,7 @@ const { ROOT, read, posts, exists } = require('./helpers');
 
 // sitemap.xml drifted for months: 9 posts missing and 8 entries pointing at
 // root URLs for pages that live under blog/. Both files are generated now.
-test('feed.xml and sitemap.xml are in sync with blog-posts.json', () => {
+test('feed.xml, sitemap.xml and the blog index are in sync with blog-posts.json', () => {
   execFileSync('node', [path.join(ROOT, 'scripts/generate-feeds.mjs'), '--check'], {
     cwd: ROOT,
     stdio: 'pipe',

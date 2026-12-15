@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Claude Code cheat sheet on one page: slash commands, keyboard shortcuts, input prefixes and CLI flags, checked against the official docs in November 2026.">
-<meta name="keywords" content="Claude Code cheat sheet, Claude Code commands, slash commands cheat sheet, Claude Code keyboard shortcuts, Claude Code CLI flags">
 <meta name="author" content="Claude Guides">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://claude-guides.com/cheatsheet-landing-page.html">
@@ -19,7 +18,7 @@
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@anthropic">
+<meta name="twitter:site" content="@paullarionov">
 <meta name="twitter:title" content="Claude Code Cheat Sheet: Commands, Shortcuts and Flags">
 <meta name="twitter:description" content="Claude Code cheat sheet on one page: slash commands, keyboard shortcuts, input prefixes and CLI flags, checked against the official docs in November 2026.">
 <meta name="twitter:image" content="https://claude-guides.com/og-image.png">
@@ -32,8 +31,10 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
   :root {
     --bg:           #FAF8F5;
@@ -439,8 +440,8 @@
   .cs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
   .cs-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 20px; overflow-x: auto; }
   .cs-wide { grid-column: 1 / -1; }
-  .cs-card h3 { font-size: 16px; margin-bottom: 12px; color: var(--text); }
-  .cs-card h3.cs-sub { margin-top: 24px; }
+  .cs-card h2 { font-size: 16px; margin-bottom: 12px; color: var(--text); }
+  .cs-card h2.cs-sub { margin-top: 24px; }
   .cs-card th, .cs-card td { padding: 8px 10px; }
   .cs-card td:first-child { white-space: nowrap; color: var(--text); }
   .cheatsheet code, header code { background: var(--key-bg); border: 1px solid var(--key-border); border-radius: 3px; padding: 1px 5px; font-family: 'SF Mono', ui-monospace, monospace; font-size: 11px; }
@@ -465,12 +466,72 @@
   }
   body > header, body > main { padding-top: 50px; }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Claude Code Cheat Sheet: Commands, Shortcuts and Flags",
+  "description": "The Claude Code cheat sheet on one page: slash commands, keyboard shortcuts, input prefixes and CLI flags, checked against the official docs.",
+  "image": "https://claude-guides.com/og-image.png",
+  "author": {
+    "@type": "Person",
+    "name": "Paul Larionov",
+    "url": "https://www.linkedin.com/in/paullarionov/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Claude Guides",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://claude-guides.com/favicon.svg"
+    }
+  },
+  "datePublished": "2026-04-08",
+  "dateModified": "2026-04-08",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://claude-guides.com/cheatsheet-landing-page.html"
+  },
+  "keywords": [
+    "Claude Code",
+    "Features",
+    "Reference"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://claude-guides.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://claude-guides.com/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Claude Code Cheat Sheet: Commands, Shortcuts and Flags",
+      "item": "https://claude-guides.com/cheatsheet-landing-page.html"
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/css/site.css">
 </head>
 <body>
 
 <nav class="navbar">
   <div class="nav-container">
-    <a href="/" class="logo"><img src="/favicon.svg" alt="Claude Code logo" class="logo-img">Claude Guides</a>
+    <a href="/" class="logo"><img src="/favicon.svg" alt="Claude Code logo" class="logo-img" width="24" height="24">Claude Guides</a>
     <ul class="nav-menu">
       <li><a href="/">Certification</a></li>
       <li><a href="/cheatsheet.html" aria-current="page">Cheatsheet</a></li>
@@ -519,7 +580,7 @@
 
 <header>
   <h1>Claude Code Cheat Sheet</h1>
-  <p>The commands, shortcuts and flags you use every day, on one page. Type <code>/</code> in Claude Code for the full command list, or open the <a href="index.html">complete interactive cheatsheet</a> in five languages.</p>
+  <p>The commands, shortcuts and flags you use every day, on one page. Type <code>/</code> in Claude Code for the full command list, or open the <a href="/cheatsheet.html">complete interactive cheatsheet</a> in five languages.</p>
 </header>
 
 <main>
@@ -528,7 +589,7 @@
     <p class="cs-note">Checked against the official <a href="https://code.claude.com/docs/en/commands" target="_blank" rel="noopener">commands</a>, <a href="https://code.claude.com/docs/en/interactive-mode" target="_blank" rel="noopener">interactive mode</a> and <a href="https://code.claude.com/docs/en/cli-reference" target="_blank" rel="noopener">CLI reference</a> docs on November 17, 2026. Shortcuts can vary by terminal; on macOS, Option shortcuts need Option set as Meta.</p>
     <div class="cs-grid">
       <div class="cs-card cs-wide">
-        <h3>Slash commands</h3>
+        <h2>Slash commands</h2>
         <div class="cs-split">
         <table>
           <thead><tr><th>Command</th><th>What it does</th></tr></thead>
@@ -561,7 +622,7 @@
         </div>
       </div>
       <div class="cs-card">
-        <h3>Keyboard shortcuts</h3>
+        <h2>Keyboard shortcuts</h2>
         <table>
           <thead><tr><th>Keys</th><th>What it does</th></tr></thead>
           <tbody>
@@ -582,7 +643,7 @@
         </table>
       </div>
       <div class="cs-card">
-        <h3>Input prefixes</h3>
+        <h2>Input prefixes</h2>
         <table>
           <thead><tr><th>Type</th><th>What it does</th></tr></thead>
           <tbody>
@@ -592,7 +653,7 @@
           <tr><td><code>?</code></td><td>Show the shortcut help panel (on empty input)</td></tr>
           </tbody>
         </table>
-        <h3 class="cs-sub">CLI commands and flags</h3>
+        <h2 class="cs-sub">CLI commands and flags</h2>
         <table>
           <thead><tr><th>Command</th><th>What it does</th></tr></thead>
           <tbody>
@@ -833,14 +894,9 @@
   <section style="text-align: center; margin-top: 48px; padding: 40px 24px; background: var(--accent-light); border-radius: 12px;">
     <h2 style="color: var(--text); margin-bottom: 16px;">Ready to Master Claude Code?</h2>
     <p style="color: var(--text-2); margin-bottom: 24px; max-width: 500px; margin-left: auto; margin-right: auto;">Start with the main cheatsheet page to explore all keyboard shortcuts, commands, and configurations in one comprehensive reference.</p>
-    <a href="index.html" class="cta-button" style="background: var(--accent); color: white; border: none; text-decoration: none;">Open Main Cheatsheet</a>
+    <a href="/cheatsheet.html" class="cta-button" style="background: var(--accent); color: white; border: none; text-decoration: none;">Open Main Cheatsheet</a>
   </section>
 </main>
-
-<footer>
-  <p>Claude Code Cheatsheet — A comprehensive reference for Claude Code users</p>
-  <p style="margin-top: 8px;">Made with ❤️ by <a href="https://www.linkedin.com/in/paullarionov/">Paul Larionov</a> | <a href="https://github.com/paullarionov">GitHub</a></p>
-</footer>
 
 <script>
   // Dark theme toggle
@@ -891,5 +947,9 @@
 </script>
 
 <script src="js/navbar-loader.js"></script>
+<footer class="site-footer">
+  <span><a href="/">Certification</a> · <a href="/cheatsheet.html">Cheatsheet</a> · <a href="/blog/">Blog</a> · <a href="https://github.com/paullarionov/claude-certified-architect">GitHub</a> · <a href="https://www.linkedin.com/in/paullarionov/">LinkedIn</a> · <a href="https://x.com/paullarionov">X</a></span>
+  <span>© 2026 Claude Guides by Paul Larionov. Independent community project, not affiliated with or endorsed by Anthropic.</span>
+</footer>
 </body>
 </html>
