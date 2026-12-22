@@ -114,6 +114,7 @@
 
   "practice-title": "練習",
   "practice-lede": "每題作答後都能看到答案、解題思路與出處。",
+  "practice-lede-practical": "每題作答後都能看到答案與解題思路。",
   "practice-so-far": "目前你已作答 {total} 題中的 {seen} 題；上次答錯 {missed} 題。",
   "practice-start": { "other": "開始練習（{n} 題）" },
   "practice-empty-set": "這個範圍內沒有題目",
@@ -155,8 +156,8 @@
 
   "session-title": "第 {n} 題，共 {total} 題 · {code}",
   "session-heading": "第 {n} 題，共 {total} 題",
-  "session-name-exam": "{code} 考試模式",
-  "session-name-practice": "{code} 練習",
+  "session-name-exam": "{code} · 考試模式",
+  "session-name-practice": "{code} · 練習",
   "session-time-left-label": "剩餘時間",
   "session-clock": "剩餘 {time}",
   "session-submit": "交卷",
@@ -220,6 +221,8 @@
   "offer-title": "準備好挑戰更難的 {code} 題目了嗎？",
   "offer-body-count": "你已嘗試 {free} 道免費 {code} 題目中的 {tried} 道。Premium 新增 {extra} 道更難的題目與完整模擬考：120 分鐘 {full} 題，每次重新抽題。一次付費 {price} 涵蓋全部五項考試，享 10 天退款保證。",
   "offer-body": "你已嘗試 {free} 道免費 {code} 題目中的 {tried} 道。Premium 新增更難的題目與完整模擬考：120 分鐘 {full} 題，每次重新抽題。一次付費 {price} 涵蓋全部五項考試，享 10 天退款保證。",
+  "offer-body-practical-count": "你已嘗試實作測驗 {free} 道題目中的 {tried} 道。Premium 新增 {extra} 道更難的題目與完整模擬考：120 分鐘 {full} 題，每次重新抽題。一次付費 {price} 涵蓋全部五項考試，享 10 天退款保證。",
+  "offer-body-practical": "你已嘗試實作測驗 {free} 道題目中的 {tried} 道。Premium 新增更難的題目與完整模擬考：120 分鐘 {full} 題，每次重新抽題。一次付費 {price} 涵蓋全部五項考試，享 10 天退款保證。",
 
   "share-title": "分享這次結果",
   "share-save": "儲存圖片",

@@ -114,6 +114,7 @@
 
   "practice-title": "Práctica",
   "practice-lede": "Ve la respuesta, el razonamiento y las fuentes después de cada pregunta.",
+  "practice-lede-practical": "Ve la respuesta y el razonamiento después de cada pregunta.",
   "practice-so-far": "Hasta ahora has respondido {seen} de {total}; {missed} falladas en el último intento.",
   "practice-start": { "one": "Empezar a practicar ({n} pregunta)", "many": "Empezar a practicar ({n} preguntas)", "other": "Empezar a practicar ({n} preguntas)" },
   "practice-empty-set": "No hay preguntas en este conjunto",
@@ -155,8 +156,8 @@
 
   "session-title": "Pregunta {n} de {total} · {code}",
   "session-heading": "Pregunta {n} de {total}",
-  "session-name-exam": "{code} Modo examen",
-  "session-name-practice": "{code} Práctica",
+  "session-name-exam": "{code} · Modo examen",
+  "session-name-practice": "{code} · Práctica",
   "session-time-left-label": "Tiempo restante",
   "session-clock": "Quedan {time}",
   "session-submit": "Entregar",
@@ -220,6 +221,8 @@
   "offer-title": "¿Te animas con preguntas más difíciles de {code}?",
   "offer-body-count": "Has intentado {tried} de las {free} preguntas gratuitas de {code}. Premium añade {extra} más difíciles y simulacros completos: {full} preguntas en 120 minutos, con una selección nueva cada vez. {price} en un solo pago cubre los cinco exámenes, con garantía de reembolso de 10 días.",
   "offer-body": "Has intentado {tried} de las {free} preguntas gratuitas de {code}. Premium añade preguntas más difíciles y simulacros completos: {full} preguntas en 120 minutos, con una selección nueva cada vez. {price} en un solo pago cubre los cinco exámenes, con garantía de reembolso de 10 días.",
+  "offer-body-practical-count": "Has intentado {tried} de las {free} preguntas de la prueba práctica. Premium añade {extra} más difíciles y simulacros completos: {full} preguntas en 120 minutos, con una selección nueva cada vez. {price} en un solo pago cubre los cinco exámenes, con garantía de reembolso de 10 días.",
+  "offer-body-practical": "Has intentado {tried} de las {free} preguntas de la prueba práctica. Premium añade preguntas más difíciles y simulacros completos: {full} preguntas en 120 minutos, con una selección nueva cada vez. {price} en un solo pago cubre los cinco exámenes, con garantía de reembolso de 10 días.",
 
   "share-title": "Comparte este resultado",
   "share-save": "Guardar imagen",

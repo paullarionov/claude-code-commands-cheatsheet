@@ -114,6 +114,7 @@
 
   "practice-title": "Prática",
   "practice-lede": "Veja a resposta, o raciocínio e as fontes depois de cada questão.",
+  "practice-lede-practical": "Veja a resposta e o raciocínio depois de cada questão.",
   "practice-so-far": "Até agora você respondeu {seen} de {total}; errou {missed} na última tentativa.",
   "practice-start": { "one": "Começar a praticar ({n} questão)", "many": "Começar a praticar ({n} questões)", "other": "Começar a praticar ({n} questões)" },
   "practice-empty-set": "Nenhuma questão neste conjunto",
@@ -155,8 +156,8 @@
 
   "session-title": "Questão {n} de {total} · {code}",
   "session-heading": "Questão {n} de {total}",
-  "session-name-exam": "{code} Modo prova",
-  "session-name-practice": "{code} Prática",
+  "session-name-exam": "{code} · Modo prova",
+  "session-name-practice": "{code} · Prática",
   "session-time-left-label": "Tempo restante",
   "session-clock": "Faltam {time}",
   "session-submit": "Entregar",
@@ -220,6 +221,8 @@
   "offer-title": "Que tal questões mais difíceis do {code}?",
   "offer-body-count": "Você já tentou {tried} das {free} questões gratuitas do {code}. O Premium adiciona {extra} mais difíceis e simulados completos: {full} questões em 120 minutos, sorteadas de novo a cada vez. {price} em pagamento único cobre os cinco exames, com garantia de reembolso de 10 dias.",
   "offer-body": "Você já tentou {tried} das {free} questões gratuitas do {code}. O Premium adiciona questões mais difíceis e simulados completos: {full} questões em 120 minutos, sorteadas de novo a cada vez. {price} em pagamento único cobre os cinco exames, com garantia de reembolso de 10 dias.",
+  "offer-body-practical-count": "Você já tentou {tried} das {free} questões do teste prático. O Premium adiciona {extra} mais difíceis e simulados completos: {full} questões em 120 minutos, sorteadas de novo a cada vez. {price} em pagamento único cobre os cinco exames, com garantia de reembolso de 10 dias.",
+  "offer-body-practical": "Você já tentou {tried} das {free} questões do teste prático. O Premium adiciona questões mais difíceis e simulados completos: {full} questões em 120 minutos, sorteadas de novo a cada vez. {price} em pagamento único cobre os cinco exames, com garantia de reembolso de 10 dias.",
 
   "share-title": "Compartilhe este resultado",
   "share-save": "Salvar imagem",

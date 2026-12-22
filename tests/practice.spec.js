@@ -661,7 +661,9 @@ test.describe('CCAR-F practical test', () => {
     await mockNetwork(page);
     await withoutPremium(page);
     await page.goto('/practice/#/ccar-f-practical');
+    await expect(practiceForm(page)).toContainText('See the answer and the reasoning after every question.');   // no sources to promise
     await practiceForm(page).locator('button[type=submit]').click();
+    await expect(page.locator('.session-name')).toHaveText('CCAR-F Practical test · Practice');
     const { id, answer } = await shown(page);
     const wrong = ['A', 'B', 'C', 'D'].find(letter => letter !== answer);
     await page.locator('label.opt', { has: page.locator(`#opt-${wrong}`) }).click();
@@ -689,7 +691,7 @@ test.describe('CCAR-F practical test', () => {
     await expect(examForm(page)).toContainText('Questions are drawn at random from the set.');
     await full.locator('input').check();
     await examForm(page).locator('button[type=submit]').click();
-    await expect(page.locator('.session-name')).toContainText('CCAR-F Practical test');
+    await expect(page.locator('.session-name')).toHaveText('CCAR-F Practical test · Exam mode');
     await expect(page.locator('.q-head h1')).toHaveText('Question 1 of 60');
 
     // One right answer, nine wrong, fifty left open.
@@ -728,7 +730,9 @@ test.describe('CCAR-F practical test', () => {
     await examForm(page).locator('button[type=submit]').click();
     await page.locator('#end').click();
     await page.locator('#dialog .btn.primary').click();
-    await expect(page.locator('section.premium.offer')).toContainText('Premium adds 100 harder ones');
+    const offer = page.locator('section.premium.offer');
+    await expect(offer).toContainText('You have tried 0 of the 60 practical test questions. Premium adds 100 harder ones');
+    await expect(offer).not.toContainText('free CCAR-F questions');   // the practical test is not the free exam bank
   });
 
   test('progress is kept by question id, so it carries over to another language', async ({ page }) => {

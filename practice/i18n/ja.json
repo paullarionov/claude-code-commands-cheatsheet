@@ -114,6 +114,7 @@
 
   "practice-title": "練習",
   "practice-lede": "1問ごとに、正解、考え方、出典を確認できます。",
+  "practice-lede-practical": "1問ごとに、正解と考え方を確認できます。",
   "practice-so-far": "これまでに{total}問中{seen}問に解答し、直近の解答で{missed}問を間違えています。",
   "practice-start": { "other": "練習を開始（{n}問）" },
   "practice-empty-set": "このセットには問題がありません",
@@ -155,8 +156,8 @@
 
   "session-title": "{total}問中{n}問目 · {code}",
   "session-heading": "{total}問中{n}問目",
-  "session-name-exam": "{code} 試験モード",
-  "session-name-practice": "{code} 練習",
+  "session-name-exam": "{code} · 試験モード",
+  "session-name-practice": "{code} · 練習",
   "session-time-left-label": "残り時間",
   "session-clock": "残り {time}",
   "session-submit": "提出",
@@ -220,6 +221,8 @@
   "offer-title": "{code} のより難しい問題に挑戦しませんか？",
   "offer-body-count": "{code} の無料問題{free}問のうち{tried}問に挑戦しました。Premium では、より難しい問題{extra}問と、本番形式の模擬試験（120分で{full}問、毎回新しく出題）が加わります。買い切り {price} で5つの試験すべてに対応し、10日間の返金保証付きです。",
   "offer-body": "{code} の無料問題{free}問のうち{tried}問に挑戦しました。Premium では、より難しい問題と、本番形式の模擬試験（120分で{full}問、毎回新しく出題）が加わります。買い切り {price} で5つの試験すべてに対応し、10日間の返金保証付きです。",
+  "offer-body-practical-count": "実践テスト{free}問のうち{tried}問に挑戦しました。Premium では、より難しい問題{extra}問と、本番形式の模擬試験（120分で{full}問、毎回新しく出題）が加わります。買い切り {price} で5つの試験すべてに対応し、10日間の返金保証付きです。",
+  "offer-body-practical": "実践テスト{free}問のうち{tried}問に挑戦しました。Premium では、より難しい問題と、本番形式の模擬試験（120分で{full}問、毎回新しく出題）が加わります。買い切り {price} で5つの試験すべてに対応し、10日間の返金保証付きです。",
 
   "share-title": "結果をシェア",
   "share-save": "画像を保存",

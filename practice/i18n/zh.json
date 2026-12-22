@@ -114,6 +114,7 @@
 
   "practice-title": "练习",
   "practice-lede": "每道题后都能看到答案、解题思路和出处。",
+  "practice-lede-practical": "每道题后都能看到答案和解题思路。",
   "practice-so-far": "目前你已作答 {total} 道中的 {seen} 道；上次答错 {missed} 道。",
   "practice-start": { "other": "开始练习（{n} 道题）" },
   "practice-empty-set": "此范围内没有题目",
@@ -155,8 +156,8 @@
 
   "session-title": "第 {n} 题，共 {total} 题 · {code}",
   "session-heading": "第 {n} 题，共 {total} 题",
-  "session-name-exam": "{code} 考试模式",
-  "session-name-practice": "{code} 练习",
+  "session-name-exam": "{code} · 考试模式",
+  "session-name-practice": "{code} · 练习",
   "session-time-left-label": "剩余时间",
   "session-clock": "剩余 {time}",
   "session-submit": "交卷",
@@ -220,6 +221,8 @@
   "offer-title": "准备好挑战更难的 {code} 题目了吗？",
   "offer-body-count": "你已尝试 {free} 道免费 {code} 题中的 {tried} 道。Premium 新增 {extra} 道更难的题目和完整模拟考试：120 分钟 {full} 道题，每次重新抽题。一次性 {price} 覆盖全部五门考试，享 10 天退款保证。",
   "offer-body": "你已尝试 {free} 道免费 {code} 题中的 {tried} 道。Premium 新增更难的题目和完整模拟考试：120 分钟 {full} 道题，每次重新抽题。一次性 {price} 覆盖全部五门考试，享 10 天退款保证。",
+  "offer-body-practical-count": "你已尝试实操测试 {free} 道题中的 {tried} 道。Premium 新增 {extra} 道更难的题目和完整模拟考试：120 分钟 {full} 道题，每次重新抽题。一次性 {price} 覆盖全部五门考试，享 10 天退款保证。",
+  "offer-body-practical": "你已尝试实操测试 {free} 道题中的 {tried} 道。Premium 新增更难的题目和完整模拟考试：120 分钟 {full} 道题，每次重新抽题。一次性 {price} 覆盖全部五门考试，享 10 天退款保证。",
 
   "share-title": "分享这次结果",
   "share-save": "保存图片",

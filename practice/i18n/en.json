@@ -114,6 +114,7 @@
 
   "practice-title": "Practice",
   "practice-lede": "See the answer, the reasoning and the sources after every question.",
+  "practice-lede-practical": "See the answer and the reasoning after every question.",
   "practice-so-far": "So far you answered {seen} of {total}; {missed} missed on the last try.",
   "practice-start": { "one": "Start practice ({n} question)", "other": "Start practice ({n} questions)" },
   "practice-empty-set": "No questions in this set",
@@ -155,8 +156,8 @@
 
   "session-title": "Question {n} of {total} · {code}",
   "session-heading": "Question {n} of {total}",
-  "session-name-exam": "{code} Exam mode",
-  "session-name-practice": "{code} Practice",
+  "session-name-exam": "{code} · Exam mode",
+  "session-name-practice": "{code} · Practice",
   "session-time-left-label": "Time left",
   "session-clock": "{time} left",
   "session-submit": "Submit",
@@ -220,6 +221,8 @@
   "offer-title": "Ready for a harder {code} set?",
   "offer-body-count": "You have tried {tried} of the {free} free {code} questions. Premium adds {extra} harder ones and full-length mock exams: {full} questions in 120 minutes, drawn fresh each time. {price} once covers all five exams, with a 10-day money-back guarantee.",
   "offer-body": "You have tried {tried} of the {free} free {code} questions. Premium adds harder ones and full-length mock exams: {full} questions in 120 minutes, drawn fresh each time. {price} once covers all five exams, with a 10-day money-back guarantee.",
+  "offer-body-practical-count": "You have tried {tried} of the {free} practical test questions. Premium adds {extra} harder ones and full-length mock exams: {full} questions in 120 minutes, drawn fresh each time. {price} once covers all five exams, with a 10-day money-back guarantee.",
+  "offer-body-practical": "You have tried {tried} of the {free} practical test questions. Premium adds harder ones and full-length mock exams: {full} questions in 120 minutes, drawn fresh each time. {price} once covers all five exams, with a 10-day money-back guarantee.",
 
   "share-title": "Share this result",
   "share-save": "Save image",

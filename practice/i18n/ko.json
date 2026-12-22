@@ -114,6 +114,7 @@
 
   "practice-title": "연습",
   "practice-lede": "문제마다 정답, 풀이 근거, 출처를 바로 확인하세요.",
+  "practice-lede-practical": "문제마다 정답과 풀이 근거를 바로 확인하세요.",
   "practice-so-far": "지금까지 {total}문제 중 {seen}문제를 풀었고, 마지막 시도에서 {missed}문제를 틀렸습니다.",
   "practice-start": { "other": "연습 시작 ({n}문제)" },
   "practice-empty-set": "이 세트에는 문제가 없습니다",
@@ -155,8 +156,8 @@
 
   "session-title": "{total}문제 중 {n}번 · {code}",
   "session-heading": "{total}문제 중 {n}번",
-  "session-name-exam": "{code} 시험 모드",
-  "session-name-practice": "{code} 연습",
+  "session-name-exam": "{code} · 시험 모드",
+  "session-name-practice": "{code} · 연습",
   "session-time-left-label": "남은 시간",
   "session-clock": "{time} 남음",
   "session-submit": "제출",
@@ -220,6 +221,8 @@
   "offer-title": "더 어려운 {code} 문제에 도전해 볼까요?",
   "offer-body-count": "{code} 무료 문제 {free}개 중 {tried}개를 풀었습니다. Premium은 더 어려운 문제 {extra}개와 실전 모의고사(120분에 {full}문제, 매번 새로 출제)를 추가합니다. 1회 결제 {price}로 5개 시험을 모두 이용할 수 있으며, 10일 환불 보장이 적용됩니다.",
   "offer-body": "{code} 무료 문제 {free}개 중 {tried}개를 풀었습니다. Premium은 더 어려운 문제와 실전 모의고사(120분에 {full}문제, 매번 새로 출제)를 추가합니다. 1회 결제 {price}로 5개 시험을 모두 이용할 수 있으며, 10일 환불 보장이 적용됩니다.",
+  "offer-body-practical-count": "실전 테스트 문제 {free}개 중 {tried}개를 풀었습니다. Premium은 더 어려운 문제 {extra}개와 실전 모의고사(120분에 {full}문제, 매번 새로 출제)를 추가합니다. 1회 결제 {price}로 5개 시험을 모두 이용할 수 있으며, 10일 환불 보장이 적용됩니다.",
+  "offer-body-practical": "실전 테스트 문제 {free}개 중 {tried}개를 풀었습니다. Premium은 더 어려운 문제와 실전 모의고사(120분에 {full}문제, 매번 새로 출제)를 추가합니다. 1회 결제 {price}로 5개 시험을 모두 이용할 수 있으며, 10일 환불 보장이 적용됩니다.",
 
   "share-title": "결과 공유",
   "share-save": "이미지 저장",

@@ -430,6 +430,7 @@ dialog .row { justify-content: flex-end; }
 
   "practice-title": "Practice",
   "practice-lede": "See the answer, the reasoning and the sources after every question.",
+  "practice-lede-practical": "See the answer and the reasoning after every question.",
   "practice-so-far": "So far you answered {seen} of {total}; {missed} missed on the last try.",
   "practice-start": { "one": "Start practice ({n} question)", "other": "Start practice ({n} questions)" },
   "practice-empty-set": "No questions in this set",
@@ -471,8 +472,8 @@ dialog .row { justify-content: flex-end; }
 
   "session-title": "Question {n} of {total} · {code}",
   "session-heading": "Question {n} of {total}",
-  "session-name-exam": "{code} Exam mode",
-  "session-name-practice": "{code} Practice",
+  "session-name-exam": "{code} · Exam mode",
+  "session-name-practice": "{code} · Practice",
   "session-time-left-label": "Time left",
   "session-clock": "{time} left",
   "session-submit": "Submit",
@@ -536,6 +537,8 @@ dialog .row { justify-content: flex-end; }
   "offer-title": "Ready for a harder {code} set?",
   "offer-body-count": "You have tried {tried} of the {free} free {code} questions. Premium adds {extra} harder ones and full-length mock exams: {full} questions in 120 minutes, drawn fresh each time. {price} once covers all five exams, with a 10-day money-back guarantee.",
   "offer-body": "You have tried {tried} of the {free} free {code} questions. Premium adds harder ones and full-length mock exams: {full} questions in 120 minutes, drawn fresh each time. {price} once covers all five exams, with a 10-day money-back guarantee.",
+  "offer-body-practical-count": "You have tried {tried} of the {free} practical test questions. Premium adds {extra} harder ones and full-length mock exams: {full} questions in 120 minutes, drawn fresh each time. {price} once covers all five exams, with a 10-day money-back guarantee.",
+  "offer-body-practical": "You have tried {tried} of the {free} practical test questions. Premium adds harder ones and full-length mock exams: {full} questions in 120 minutes, drawn fresh each time. {price} once covers all five exams, with a 10-day money-back guarantee.",
 
   "share-title": "Share this result",
   "share-save": "Save image",
@@ -1578,7 +1581,7 @@ function practiceForm(exam) {
   const toggle = h('button', { type: 'button', cls: 'linkish', onclick: () => { setAll(picked().length < domains.length); sync(); } });
   const form = h('form', { cls: 'panel', onchange: sync, onsubmit: submit },
     h('h3', null, t('practice-title')),
-    h('p', null, t('practice-lede')),
+    h('p', null, exam.practical ? t('practice-lede-practical') : t('practice-lede')),   // the practical test has no sources
     byDomain(exam) && h('fieldset', null,
       h('legend', null, t('form-domains')),
       domains.map(d => h('label', { cls: 'check' },
@@ -2043,7 +2046,9 @@ function resultsOffer(exam) {
   const vars = { code: exam.code, tried, free, extra, full: fullLength(exam), price: PREMIUM.price };
   return h('section', { cls: 'panel premium offer' },
     h('h2', null, t('offer-title', { code: exam.code })),
-    h('p', null, extra ? t('offer-body-count', vars) : t('offer-body', vars)),
+    h('p', null, exam.practical   // the practical test is not the free exam bank
+      ? (extra ? t('offer-body-practical-count', vars) : t('offer-body-practical', vars))
+      : (extra ? t('offer-body-count', vars) : t('offer-body', vars))),
     h('div', { cls: 'row' }, buyLink('results', t('premium-buy', { price: PREMIUM.price }), { cls: 'btn primary' })));
 }
 

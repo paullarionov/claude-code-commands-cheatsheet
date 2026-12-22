@@ -114,6 +114,7 @@
 
   "practice-title": "Luyện tập",
   "practice-lede": "Xem đáp án, lập luận và nguồn sau mỗi câu hỏi.",
+  "practice-lede-practical": "Xem đáp án và lập luận sau mỗi câu hỏi.",
   "practice-so-far": "Đến nay bạn đã trả lời {seen} trên {total} câu; {missed} câu sai ở lần gần nhất.",
   "practice-start": { "other": "Bắt đầu luyện tập ({n} câu)" },
   "practice-empty-set": "Không có câu hỏi nào trong bộ này",
@@ -155,8 +156,8 @@
 
   "session-title": "Câu {n} trên {total} · {code}",
   "session-heading": "Câu {n} trên {total}",
-  "session-name-exam": "{code} Chế độ thi",
-  "session-name-practice": "{code} Luyện tập",
+  "session-name-exam": "{code} · Chế độ thi",
+  "session-name-practice": "{code} · Luyện tập",
   "session-time-left-label": "Thời gian còn lại",
   "session-clock": "Còn {time}",
   "session-submit": "Nộp bài",
@@ -220,6 +221,8 @@
   "offer-title": "Sẵn sàng cho bộ {code} khó hơn?",
   "offer-body-count": "Bạn đã làm {tried} trên {free} câu {code} miễn phí. Premium thêm {extra} câu khó hơn và đề thi thử đầy đủ: {full} câu trong 120 phút, mỗi lần một đề mới. {price} một lần cho cả năm kỳ thi, kèm bảo đảm hoàn tiền trong 10 ngày.",
   "offer-body": "Bạn đã làm {tried} trên {free} câu {code} miễn phí. Premium thêm các câu khó hơn và đề thi thử đầy đủ: {full} câu trong 120 phút, mỗi lần một đề mới. {price} một lần cho cả năm kỳ thi, kèm bảo đảm hoàn tiền trong 10 ngày.",
+  "offer-body-practical-count": "Bạn đã làm {tried} trên {free} câu của bài kiểm tra thực hành. Premium thêm {extra} câu khó hơn và đề thi thử đầy đủ: {full} câu trong 120 phút, mỗi lần một đề mới. {price} một lần cho cả năm kỳ thi, kèm bảo đảm hoàn tiền trong 10 ngày.",
+  "offer-body-practical": "Bạn đã làm {tried} trên {free} câu của bài kiểm tra thực hành. Premium thêm các câu khó hơn và đề thi thử đầy đủ: {full} câu trong 120 phút, mỗi lần một đề mới. {price} một lần cho cả năm kỳ thi, kèm bảo đảm hoàn tiền trong 10 ngày.",
 
   "share-title": "Chia sẻ kết quả này",
   "share-save": "Lưu ảnh",

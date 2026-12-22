@@ -114,6 +114,7 @@
 
   "practice-title": "Pratik",
   "practice-lede": "Her sorudan sonra cevabı, gerekçesini ve kaynakları görün.",
+  "practice-lede-practical": "Her sorudan sonra cevabı ve gerekçesini görün.",
   "practice-so-far": "Şu ana kadar {total} sorudan {seen} tanesini cevapladınız; son denemede {missed} tanesini kaçırdınız.",
   "practice-start": { "one": "Pratiğe başla ({n} soru)", "other": "Pratiğe başla ({n} soru)" },
   "practice-empty-set": "Bu sette soru yok",
@@ -155,8 +156,8 @@
 
   "session-title": "Soru {n}/{total} · {code}",
   "session-heading": "Soru {n}/{total}",
-  "session-name-exam": "{code} Sınav modu",
-  "session-name-practice": "{code} Pratik",
+  "session-name-exam": "{code} · Sınav modu",
+  "session-name-practice": "{code} · Pratik",
   "session-time-left-label": "Kalan süre",
   "session-clock": "{time} kaldı",
   "session-submit": "Gönder",
@@ -220,6 +221,8 @@
   "offer-title": "Daha zor bir {code} setine hazır mısınız?",
   "offer-body-count": "Ücretsiz {free} {code} sorusundan {tried} tanesini denediniz. Premium {extra} daha zor soru ve tam uzunlukta deneme sınavları ekler: 120 dakikada {full} soru, her seferinde yeniden seçilir. Tek seferlik {price} beş sınavın tümünü kapsar ve 10 gün içinde para iade garantilidir.",
   "offer-body": "Ücretsiz {free} {code} sorusundan {tried} tanesini denediniz. Premium daha zor sorular ve tam uzunlukta deneme sınavları ekler: 120 dakikada {full} soru, her seferinde yeniden seçilir. Tek seferlik {price} beş sınavın tümünü kapsar ve 10 gün içinde para iade garantilidir.",
+  "offer-body-practical-count": "Uygulamalı testin {free} sorusundan {tried} tanesini denediniz. Premium {extra} daha zor soru ve tam uzunlukta deneme sınavları ekler: 120 dakikada {full} soru, her seferinde yeniden seçilir. Tek seferlik {price} beş sınavın tümünü kapsar ve 10 gün içinde para iade garantilidir.",
+  "offer-body-practical": "Uygulamalı testin {free} sorusundan {tried} tanesini denediniz. Premium daha zor sorular ve tam uzunlukta deneme sınavları ekler: 120 dakikada {full} soru, her seferinde yeniden seçilir. Tek seferlik {price} beş sınavın tümünü kapsar ve 10 gün içinde para iade garantilidir.",
 
   "share-title": "Bu sonucu paylaşın",
   "share-save": "Görseli kaydet",
