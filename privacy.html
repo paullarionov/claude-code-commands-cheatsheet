@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Privacy policy | Claude Guides</title>
-<meta name="description" content="What Claude Guides collects, where it is kept and who processes it: no analytics, no cookies, progress stored in your browser, payments by Dodo Payments.">
+<meta name="description" content="What Claude Guides collects, where it is kept and who processes it: cookieless analytics, no cookies, progress stored in your browser, payments by Dodo Payments.">
 <link rel="canonical" href="https://claude-guides.com/privacy.html">
 <meta property="og:title" content="Privacy policy | Claude Guides">
 <meta property="og:image" content="https://claude-guides.com/og-image.png">
@@ -26,6 +26,7 @@
   .also { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--text-2); font-size: 15px; }
 </style>
 <link rel="stylesheet" href="/css/site.css">
+<script src="/js/analytics.js" defer></script>
 </head>
 <body>
 <script>try { if (localStorage.getItem('nightTheme') === 'enabled') document.body.classList.add('night-theme'); } catch (e) {}</script>
@@ -42,8 +43,8 @@
 </nav>
 <main>
 <h1>Privacy policy</h1>
-<p class="updated">Last updated 22 December 2026</p>
-<p>Claude Guides (claude-guides.com) is run by Paul Larionov. This page explains what information the site handles and why. In short: there are no analytics, no advertising and no cookies, your practice progress stays in your browser, and payments are handled by Dodo Payments.</p>
+<p class="updated">Last updated 22 December 2026 (analytics added)</p>
+<p>Claude Guides (claude-guides.com) is run by Paul Larionov. This page explains what information the site handles and why. In short: there is no advertising and there are no cookies, visits are counted with cookieless analytics that cannot follow you from one day to the next, your practice progress stays in your browser, and payments are handled by Dodo Payments.</p>
 
 <h2>What stays in your browser</h2>
 <p>The site uses your browser’s local storage, not cookies, for:</p>
@@ -62,6 +63,10 @@
 <li><strong>Fonts.</strong> Most pages load the Inter font from Google Fonts, which receives your IP address.</li>
 <li><strong>License server.</strong> If you use Premium, your browser sends your license key and activation ID to our license server (a Cloudflare Worker), which checks them with Dodo Payments. It does not store your progress or any other personal data, and keeps only a “this key is valid” answer for up to an hour.</li>
 </ul>
+
+<h2>Analytics</h2>
+<p>To learn which pages help and where visitors give up, the site uses <a href="https://posthog.com/privacy" rel="noopener">PostHog</a> (PostHog Inc., servers in the United States) in its cookieless mode. It sets no cookies and stores nothing in your browser. PostHog tells visits apart with a hash of your IP address, browser details and a salt that changes every day, so the same visitor cannot be recognised on another day, and it uses the IP address to look up your country.</p>
+<p>It records the pages you open, the referring site, your browser, device type and country, page speed, the links and buttons you click, and on the practice page a few steps without personal content: that a practice session or exam started or finished (with the exam, the number of questions and the score), which Premium buy button was clicked, and whether a license key was activated. It never receives your license key, your email address, your answers to individual questions or the question text. There is no session recording. The legal basis is our legitimate interest in improving the site; you can block it with any content blocker without losing anything on the site. Events are deleted when the retention period of our PostHog plan ends.</p>
 
 <h2>Payments</h2>
 <p>Premium is sold by Dodo Payments, the merchant of record. Dodo collects your name, email address, billing country and payment details to process the payment, calculate tax and send your receipt and license key, under the <a href="https://dodopayments.com/privacy-policy" rel="noopener">Dodo Payments privacy policy</a>. We never see your card details. We can see the order record in Dodo: your email address, country, amount, date and license key, which we use to provide support and refunds.</p>

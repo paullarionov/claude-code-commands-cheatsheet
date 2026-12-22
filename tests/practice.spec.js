@@ -368,6 +368,18 @@ test.describe('the site leads into the practice page', () => {
     for (const code of CODES) await expect(page.locator(`a[href="/practice/#/${code}"]`)).toHaveCount(1);
   });
 
+  test('social proof: real numbers and a quote anyone can check', async ({ page }) => {
+    await page.goto('/');
+    const proof = page.locator('section.proof');
+    await expect(proof.locator('.proof-stat')).toHaveCount(4);
+    await expect(proof.locator('a[href$="/stargazers"]')).toContainText('stars on GitHub');
+    await expect(proof.locator('figcaption a')).toHaveAttribute('href', 'https://github.com/paullarionov/claude-certified-architect/issues/51');
+    await withPremium(page);
+    await mockNetwork(page);
+    await page.goto('/practice/');
+    await expect(page.locator('.premium .proof a')).toHaveAttribute('href', /issues\/51$/);
+  });
+
   test('the practice-questions post hides answers and ends with a way into the practice test', async ({ page }) => {
     await page.goto('/blog/claude-certified-architect-practice-questions.html');
     const answers = page.locator('details.answer');
@@ -376,5 +388,66 @@ test.describe('the site leads into the practice page', () => {
     await answers.first().locator('summary').click();
     await expect(answers.first()).toContainText('Answer: B.');
     await expect(page.locator('.cta a')).toHaveAttribute('href', '/practice/#/ccar-f');
+  });
+});
+
+test.describe('cookieless analytics', () => {
+  // The site is served as claude-guides.com from the local files, and PostHog's loader is replaced by one
+  // that leaves the snippet's queue in place, so the test can read every call the page made.
+  async function asLiveSite(page, baseURL) {
+    await page.route('https://claude-guides.com/**', async route => {
+      const url = new URL(route.request().url());
+      return route.fulfill({ response: await route.fetch({ url: baseURL + url.pathname + url.search }) });
+    });
+    await page.route('https://us-assets.i.posthog.com/**', route => route.fulfill({ contentType: 'text/javascript', headers: { 'access-control-allow-origin': '*' }, body: 'window.__phLoaded = true;' }));
+    await page.route('https://us.i.posthog.com/**', route => route.fulfill({ json: {} }));
+  }
+  const calls = page => page.evaluate(() => Array.from(window.posthog || []).map(call => JSON.parse(JSON.stringify(call))));
+
+  test('runs only on the live site, without cookies, and records the funnel without personal data', async ({ page, baseURL, context }) => {
+    await asLiveSite(page, baseURL);
+    await withPremium(page);
+    await mockNetwork(page);
+    await page.goto('https://claude-guides.com/practice/?payment_id=pay_1&status=succeeded&license_key=KEY-GOOD&email=a%40b.c');
+    await expect(page.locator('#premium-status')).toContainText('Premium is unlocked');
+    await expect.poll(() => page.evaluate(() => window.__phLoaded)).toBe(true);
+
+    const [, config] = await page.evaluate(() => window.posthog._i[0]);
+    expect(config.cookieless_mode).toBe('always');
+    expect(config.disable_session_recording).toBe(true);
+    let seen = await calls(page);
+    const event = name => seen.find(call => call[0] === 'capture' && call[1] === name);
+    expect(event('checkout_returned')[2]).toEqual({ status: 'succeeded', with_key: true });
+    expect(event('license_activated')).toBeTruthy();
+    expect(JSON.stringify(seen)).not.toContain('KEY-GOOD');
+    expect(JSON.stringify(seen)).not.toContain('a@b.c');
+
+    await page.goto('https://claude-guides.com/practice/#/ccao-f');
+    await page.getByRole('button', { name: /Start practice/ }).click();
+    seen = await calls(page);
+    expect(seen.find(call => call[1] === 'session_started')[2]).toEqual({ exam: 'ccao-f', mode: 'practice', questions: 150, premium: true });
+    expect(await context.cookies('https://claude-guides.com')).toEqual([]);
+  });
+
+  test('a buy click names where it came from', async ({ page, baseURL }) => {
+    await asLiveSite(page, baseURL);
+    await withPremium(page);
+    await mockNetwork(page);
+    await page.goto('https://claude-guides.com/practice/');
+    await page.locator('#buy').evaluate(link => link.addEventListener('click', event => event.preventDefault()));   // stay on the page
+    await page.locator('#buy').click();
+    expect(await calls(page)).toContainEqual(['capture', 'checkout_clicked', { placement: 'offer' }, { transport: 'sendBeacon' }]);
+  });
+
+  test('local copies of the site send nothing', async ({ page }) => {
+    const posthog = [];
+    page.on('request', request => /posthog\.com/.test(request.url()) && posthog.push(request.url()));
+    await mockNetwork(page);
+    await withPremium(page);
+    await page.goto('/practice/');
+    await expect(page.locator('.exam-row')).toHaveCount(5);
+    await page.goto('/');
+    expect(await page.evaluate(() => typeof window.posthog)).toBe('undefined');
+    expect(posthog).toEqual([]);
   });
 });

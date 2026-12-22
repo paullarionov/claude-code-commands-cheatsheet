@@ -229,6 +229,18 @@
   .hero-shot img { width: 100%; aspect-ratio: 1400 / 1060; object-fit: cover; object-position: top; }
   .stats b { color: var(--text); font-size: 20px; margin-right: 4px; }
 
+  /* ── Social proof ───────────────────────────── */
+  .proof-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 8px 0 24px; }
+  .proof-stat { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 16px 18px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text-2); text-decoration: none; font-size: 14px; }
+  a.proof-stat:hover { border-color: var(--accent); }
+  .proof-stat b { color: var(--text); font-size: 26px; letter-spacing: -0.5px; }
+  .quote { margin: 0 0 8px; padding-left: 18px; border-left: 3px solid var(--accent); max-width: 62ch; }
+  .quote blockquote { margin: 0; }
+  .quote blockquote p { font-size: 19px; color: var(--text); margin: 0 0 6px; }
+  .quote figcaption { color: var(--text-2); font-size: 14px; }
+  .quote figcaption a { color: var(--accent-ink); }
+  @media (max-width: 760px) { .proof-grid { grid-template-columns: repeat(2, 1fr); } }
+
   .hero-shot { display: block; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 24px 60px -24px rgba(60, 40, 20, 0.35); transform: rotate(1deg); }
 
   /* ── Steps ──────────────────────────────────── */
@@ -303,6 +315,7 @@
   }
 </style>
 <link rel="stylesheet" href="/css/site.css">
+<script src="/js/analytics.js" defer></script>
 </head>
 <body>
 <script>
@@ -344,6 +357,20 @@
       <img fetchpriority="high" src="/img/certification/practice-explanation.webp" width="1400" height="1272" alt="A practice question after answering: the chosen wrong option is red, the correct option is green, and every option has an explanation and a documentation source">
     </a>
   </div>
+
+  <section class="proof" aria-labelledby="proof">
+    <h2 id="proof">Built in the open, used by thousands</h2>
+    <div class="proof-grid">
+      <a class="proof-stat" href="https://github.com/paullarionov/claude-certified-architect/stargazers"><b>5,600+</b><span>stars on GitHub</span></a>
+      <a class="proof-stat" href="https://github.com/paullarionov/claude-certified-architect/forks"><b>1,300+</b><span>forks</span></a>
+      <a class="proof-stat" href="https://github.com/paullarionov/claude-certified-architect/graphs/contributors"><b>27</b><span>contributors: translations, fixes and tools</span></a>
+      <p class="proof-stat"><b>6,990</b><span>people visited the repository in the two weeks to December 22, 2026</span></p>
+    </div>
+    <figure class="quote">
+      <blockquote><p>“…it's the most complete resource I've found for the Claude Certified Architect - Foundations exam.”</p></blockquote>
+      <figcaption>michaeljune0, about the study guide, <a href="https://github.com/paullarionov/claude-certified-architect/issues/51">on GitHub</a></figcaption>
+    </figure>
+  </section>
 
   <section aria-labelledby="start">
     <h2 id="start">Start here</h2>

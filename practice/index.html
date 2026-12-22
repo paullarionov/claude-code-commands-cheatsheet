@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <!-- License keys are typed here: the page may only talk to itself, the free banks and the license server. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://paullarionov.github.io https://cert-prep-api.paul-larionov.workers.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://us-assets.i.posthog.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://paullarionov.github.io https://cert-prep-api.paul-larionov.workers.dev https://us.i.posthog.com https://us-assets.i.posthog.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Claude Certification Practice Tests: Free and Premium Mock Exams</title>
 <meta name="description" content="Practice tests for all five Claude certification exams: 260 free questions with explained answers, plus Premium with 500 more scenario questions and full-length 70-question mock exams. Works offline.">
@@ -230,6 +230,7 @@ th + th, td { padding-left: 1rem; text-align: right; white-space: nowrap; font-v
 /* Results */
 .score { font-size: 2.25rem; }
 .panel.premium .guarantee { margin: .75rem 0 0; font-size: .875rem; }
+.panel.premium .proof { margin: .75rem 0 0; color: var(--muted); }
 .premium-strip .linkish { font-weight: 600; }
 .panel.premium.offer { margin: 2rem 0 0; }
 .check.locked { color: var(--muted); }
@@ -268,6 +269,7 @@ dialog .row { justify-content: flex-end; }
 /* site.css fixes the navbar to the top; here it scrolls away so the session bar can stick at top: 0. */
 .navbar { position: static; --surface: var(--bg); --text: var(--ink); }
 </style>
+<script src="/js/analytics.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main" id="skip">Skip to content</a>
@@ -414,6 +416,25 @@ async function forgetOfflineBanks() {
   } catch (err) { /* no Cache API here, so nothing was kept */ }
 }
 
+// Funnel events for the site's cookieless analytics (js/analytics.js); a no-op where it does not run.
+// Never pass a license key, an email or question text here.
+// Events from before the deferred analytics script has run (the return from checkout) wait for it.
+const earlyEvents = [];
+let analyticsReady = document.readyState !== 'loading';
+document.addEventListener('DOMContentLoaded', () => {
+  analyticsReady = true;
+  earlyEvents.splice(0).forEach(args => track(...args));
+});
+function track(event, props, beacon) {
+  if (!analyticsReady) return void earlyEvents.push([event, props, beacon]);
+  try { if (window.posthog) window.posthog.capture(event, props, beacon ? { transport: 'sendBeacon' } : undefined); } catch (err) { /* analytics never breaks the page */ }
+}
+
+// Every way to the checkout, so the analytics can tell which one sells.
+function buyLink(placement, text, attrs) {
+  return h('a', { ...attrs, href: checkoutUrl(), onclick: () => track('checkout_clicked', { placement }, true) }, text);
+}
+
 function checkoutUrl() {
   const back = location.origin + location.pathname;
   return PREMIUM.checkout + (PREMIUM.checkout.includes('?') ? '&' : '?') + 'redirect_url=' + encodeURIComponent(back);
@@ -466,10 +487,12 @@ async function activateKey(key) {
     const body = await response.json().catch(() => ({}));
     if (response.ok && body.instance_id && body.sig) {
       setLicense({ key, instance: body.instance_id, sig: body.sig });
+      track('license_activated');
       premium.notice = { text: 'Premium is unlocked on this device. Thank you! Your license key is also in the email from Dodo Payments: use it to unlock Premium on up to 2 more browsers or devices. Pick an exam below to start.' };
       return true;
     }
     premium.notice = { bad: true, text: ACTIVATE_ERRORS[body.error] || 'The license server did not answer. Try again in a minute.' };
+    track('license_activation_failed', { reason: ACTIVATE_ERRORS[body.error] ? body.error : 'server' });
   } catch (err) {
     premium.notice = { bad: true, text: 'The license server could not be reached. Check your connection and try again.' };
   }
@@ -483,6 +506,7 @@ async function claimFromUrl() {
   if ((!raw && !status) || !premiumOn()) return;
   ['license_key', 'payment_id', 'status', 'email'].forEach(name => params.delete(name));
   history.replaceState(null, '', location.pathname + (params.toString() ? '?' + params : '') + location.hash);   // the key leaves the address bar at once
+  track('checkout_returned', { status: status || 'unknown', with_key: !!raw });
   if (raw) await activateKey(raw.split(',')[0].trim());
   else if (status === 'succeeded') {
     premium.notice = { text: 'Thank you! Your payment went through. Your license key is in the email from Dodo Payments: enter it under “I already have a license key” below.' };
@@ -724,6 +748,7 @@ function begin(exam, mode, questions) {
   }
   lastLeft = Infinity;
   persist('session');
+  track('session_started', { exam: slug(exam), mode, questions: questions.length, premium: !!license });
   go(`#/${slug(exam)}/session`);
 }
 
@@ -819,6 +844,8 @@ function finish(timedOut) {
     items: items.map(({ id, pick }) => ({ id, pick })),
   };
   persist('result');
+  const correct = items.filter(item => { const q = questionsById.get(item.id); return q && item.pick === q.answer; }).length;
+  track('session_finished', { exam: slug(exam), mode: s.mode, answered: items.length, percent: Math.round(100 * correct / items.length), timed_out: !!timedOut, premium: !!license });
   go(`#/${slug(exam)}/results`);
 }
 
@@ -967,7 +994,10 @@ function premiumPanel() {
       h('li', null, `Your readiness score, spaced repetition and weakest-domain drills then cover ${total ? `all ${freeCount() + total} questions` : 'the Premium questions too'}.`),
       h('li', null, `One purchase covers all five exams, about ${perExam()} each: less than a quarter of a single $125 exam fee. Lifetime access, including new questions and new exams. No subscription, no account.`),
       h('li', null, 'Use your license key on up to 3 browsers or devices at a time; you can move it from one to another.')),
-    h('div', { cls: 'row' }, h('a', { cls: 'btn primary', href: checkoutUrl(), id: 'buy' }, `Get Premium for ${PREMIUM.price}`)),
+    h('div', { cls: 'row' }, buyLink('offer', `Get Premium for ${PREMIUM.price}`, { cls: 'btn primary', id: 'buy' })),
+    h('p', { cls: 'proof small' }, 'From the open study guide with 5,600+ stars and 27 contributors on GitHub. ',
+      '“…it\'s the most complete resource I\'ve found for the Claude Certified Architect - Foundations exam.” ',
+      h('a', { href: 'https://github.com/paullarionov/claude-certified-architect/issues/51' }, 'michaeljune0 on GitHub')),
     h('p', { cls: 'guarantee' }, h('strong', null, '10-day money-back guarantee. '),
       'Not useful to you? Write to ', h('a', { href: `mailto:${SUPPORT}?subject=Premium%20refund` }, SUPPORT),
       ' within 10 days of purchase for a full refund. No questions asked. ',
@@ -1104,7 +1134,7 @@ function examForm(exam) {
         h('span', { cls: 'num' }, `${Math.round(examSeconds(exam, n) / 60)} min`))),
       premiumOn() && !license && available < full ? h('label', { cls: 'check locked' },
         h('input', { type: 'radio', name: 'size', value: full, disabled: true }),
-        h('span', null, `${plural(full, 'question')}, full length · `, h('a', { href: checkoutUrl() }, 'with Premium')),
+        h('span', null, `${plural(full, 'question')}, full length · `, buyLink('locked_exam', 'with Premium')),
         h('span', { cls: 'num' }, '120 min')) : null),
     h('button', { type: 'submit', cls: 'btn primary' }, 'Start exam'));
 }
@@ -1185,7 +1215,7 @@ function viewExam(exam) {
       premiumOn() && !license && n ? h('p', { cls: 'notice' },
         premium.counts && premium.counts[slug(exam)] ? `Premium adds ${premium.counts[slug(exam)]} harder questions to this exam` : 'Premium adds harder questions to this exam',
         n < fullLength(exam) ? `, enough for a full-length mock exam of ${fullLength(exam)} questions in 120 minutes. ` : `, so every ${fullLength(exam)}-question mock exam is a new draw. `,
-        h('a', { href: checkoutUrl() }, `Get Premium for ${PREMIUM.price}`), ' · ',
+        buyLink('exam_page', `Get Premium for ${PREMIUM.price}`), ' · ',
         h('button', { type: 'button', cls: 'linkish', onclick: () => showPremium(true) }, 'I have a license key')) : null,
       resumeNotice(),
       n ? readinessSection(exam) : null,
@@ -1481,7 +1511,7 @@ function resultsOffer(exam) {
     h('p', null, `You have tried ${tried} of the ${free} free ${exam.code} questions. Premium adds `,
       extra ? `${extra} harder ones` : 'harder ones', ` and full-length mock exams: ${fullLength(exam)} questions in 120 minutes, drawn fresh each time. `,
       `${PREMIUM.price} once covers all five exams, with a 10-day money-back guarantee.`),
-    h('div', { cls: 'row' }, h('a', { cls: 'btn primary', href: checkoutUrl() }, `Get Premium for ${PREMIUM.price}`)));
+    h('div', { cls: 'row' }, buyLink('results', `Get Premium for ${PREMIUM.price}`, { cls: 'btn primary' })));
 }
 
 function viewResults(exam) {
