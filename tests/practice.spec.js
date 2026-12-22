@@ -3,7 +3,7 @@ const { test, expect } = require('@playwright/test');
 // The practice page reads the free banks from GitHub Pages and Premium from the cert-prep-api worker.
 // Both are mocked here, so the tests need no network and no real license.
 const FREE = 'https://paullarionov.github.io/claude-certified-architect/exams';
-const API = 'https://api.test';
+const API = 'https://cert-prep-api.paul-larionov.workers.dev';   // the real address, so the page's CSP is tested too; every call is mocked
 const CHECKOUT = 'https://checkout.dodopayments.com/buy/pdt_test';
 const CODES = ['ccao-f', 'ccdv-f', 'ccdv-p', 'ccar-f', 'ccar-p'];
 const GOOD = { key: 'KEY-GOOD', instance: 'lki_1', sig: 'S'.repeat(43) };
@@ -89,7 +89,9 @@ test.describe('practice page', () => {
     await expect(panel).toContainText('$29 once');
     await expect(panel).toContainText('500 more scenario questions');
     await expect(panel.locator('.guarantee')).toContainText('10-day money-back guarantee');
-    await expect(panel.locator('.guarantee a')).toHaveAttribute('href', /^mailto:support@claude-guides\.com/);
+    await expect(panel.locator('.guarantee a[href^="mailto:"]')).toHaveAttribute('href', /^mailto:support@claude-guides\.com/);
+    await expect(panel.getByRole('link', { name: 'Refund policy' })).toHaveAttribute('href', '/refund.html');
+    await expect(panel).toContainText('up to 3 browsers or devices');
     const href = await page.locator('#buy').getAttribute('href');
     const url = new URL(href);
     expect(url.origin + url.pathname).toBe(CHECKOUT);

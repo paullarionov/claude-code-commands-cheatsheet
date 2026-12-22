@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<!-- License keys are typed here: the page may only talk to itself, the free banks and the license server. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://paullarionov.github.io https://cert-prep-api.paul-larionov.workers.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Claude Certification Practice Tests: Free and Premium Mock Exams</title>
 <meta name="description" content="Practice tests for all five Claude certification exams: 260 free questions with explained answers, plus Premium with 500 more scenario questions and full-length 70-question mock exams. Works offline.">
 <link rel="canonical" href="https://claude-guides.com/practice/">
@@ -285,7 +288,7 @@ dialog .row { justify-content: flex-end; }
 <footer class="site-foot">
   <div class="wrap">
     <p>Questions are written from public documentation. None come from real exams. This is an independent community project and is not affiliated with Anthropic.</p>
-    <p>Premium is a one-time purchase with a 10-day money-back guarantee: write to <a href="mailto:support@claude-guides.com">support@claude-guides.com</a>. Payments, taxes and invoices are handled by Dodo Payments, the merchant of record.</p>
+    <p>Premium is a one-time purchase with a 10-day money-back guarantee: write to <a href="mailto:support@claude-guides.com">support@claude-guides.com</a>. Payments, taxes and invoices are handled by Dodo Payments, the merchant of record. <a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a> · <a href="/refund.html">Refund policy</a></p>
     <p>Your progress stays in this browser. To move it to another device, save it to a file here and load that file there.</p>
     <div class="row">
       <a class="tap" href="https://github.com/paullarionov/claude-certified-architect" rel="noopener">Free questions on GitHub</a>
@@ -951,11 +954,13 @@ function premiumPanel() {
       h('li', null, `Full-length mock exams: ${FORMAT_TEXT}, sampled by the official domain weights.`),
       h('li', null, 'Readiness by domain, spaced-repetition review, missed and saved questions, and drills on your weakest domain, across the whole bank.'),
       h('li', null, 'Every answer explained and linked to the official documentation, like the free questions.'),
-      h('li', null, `One purchase covers all five exams, about ${perExam()} each. Lifetime access, including new questions and new exams. No subscription, no account.`)),
+      h('li', null, `One purchase covers all five exams, about ${perExam()} each. Lifetime access, including new questions and new exams. No subscription, no account.`),
+      h('li', null, 'Use your license key on up to 3 browsers or devices at a time; you can move it from one to another.')),
     h('div', { cls: 'row' }, h('a', { cls: 'btn primary', href: checkoutUrl(), id: 'buy' }, `Get Premium for ${PREMIUM.price}`)),
     h('p', { cls: 'guarantee' }, h('strong', null, '10-day money-back guarantee. '),
       'Not useful to you? Write to ', h('a', { href: `mailto:${SUPPORT}?subject=Premium%20refund` }, SUPPORT),
-      ' within 10 days of purchase for a full refund. No questions asked.'),
+      ' within 10 days of purchase for a full refund. No questions asked. ',
+      h('a', { href: '/refund.html' }, 'Refund policy'), ' · ', h('a', { href: '/terms.html' }, 'Terms')),
     h('details', null,
       h('summary', null, 'I already have a license key'),
       h('form', { onsubmit: unlock },
