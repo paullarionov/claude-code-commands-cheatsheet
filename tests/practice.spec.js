@@ -196,4 +196,98 @@ test.describe('practice page', () => {
     await page.getByRole('button', { name: 'Start drill' }).click();   // replaces the unfinished session
     await expect(page.locator('.session-name')).toContainText('Practice');
   });
+
+  test('spaced repetition: misses are due at once, right answers come back later', async ({ page }) => {
+    await mockNetwork(page);
+    await withoutPremium(page);
+    await storeHistory(page);
+    await page.goto('/practice/');
+    await expect(page.locator('.exam-row').first().locator('.due')).toHaveText('2 questions due for review');
+
+    await page.goto('/practice/#/ccao-f');
+    await expect(page.getByRole('radio', { name: /Only due for review/ })).toBeEnabled();
+    await page.getByRole('radio', { name: /Only due for review/ }).check();
+    await expect(page.getByRole('button', { name: /Start practice/ })).toHaveText('Start practice (2 questions)');
+
+    await page.getByRole('button', { name: 'Review 2 due questions' }).click();
+    for (let i = 0; i < 2; i++) {
+      await page.locator('label.opt').first().click();   // A is right
+      await page.getByRole('button', { name: 'Check answer' }).click();
+      await page.getByRole('button', { name: /Next question|See results/ }).click();
+    }
+    const history = await page.evaluate(() => JSON.parse(localStorage.getItem('claude-cert-practice:history')));
+    expect(history['ccao-f-001'].streak).toBe(2);   // was 1 right in a row: next review in 3 days
+    expect(history['ccao-f-003'].streak).toBe(1);   // was a miss: next review tomorrow
+    await page.goto('/practice/#/ccao-f');
+    await expect(page.locator('.readiness')).toContainText('Nothing is due for review right now');
+  });
+
+  test('progress moves to another device through a file, merged by the later answer', async ({ page, browser }) => {
+    await mockNetwork(page);
+    await withoutPremium(page);
+    await storeHistory(page);
+    await page.addInitScript(() => localStorage.setItem('claude-cert-practice:stars', JSON.stringify({ 'ccao-f-002': true })));
+    await page.goto('/practice/');
+    const [file] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Save progress to a file' }).click()]);
+    expect(file.suggestedFilename()).toMatch(/^claude-cert-progress-\d{4}-\d{2}-\d{2}\.json$/);
+    const data = JSON.parse(require('fs').readFileSync(await file.path(), 'utf8'));
+    expect(data.app).toBe('claude-cert-practice');
+    expect(Object.keys(data.history)).toHaveLength(3);
+    expect(data.stars).toEqual({ 'ccao-f-002': true });
+
+    // The other device already answered ccao-f-001, later than the file did: that answer stays.
+    const other = await browser.newPage({ serviceWorkers: 'block' });
+    await mockNetwork(other);
+    await withoutPremium(other);
+    await other.addInitScript(() => localStorage.setItem('claude-cert-practice:history',
+      JSON.stringify({ 'ccao-f-001': { ok: false, at: Date.now(), streak: 0 } })));
+    await other.goto('/practice/');
+    await other.locator('#import-file').setInputFiles({ name: 'bad.json', mimeType: 'application/json', buffer: Buffer.from('{"nope":1}') });
+    await expect(other.locator('dialog')).toContainText('This is not a progress file');
+    await other.getByRole('button', { name: 'OK' }).click();
+
+    await other.locator('#import-file').setInputFiles(await file.path());
+    await expect(other.locator('dialog')).toContainText('Added 2 answers and 1 saved question');
+    await other.getByRole('button', { name: 'OK' }).click();
+    const merged = await other.evaluate(() => JSON.parse(localStorage.getItem('claude-cert-practice:history')));
+    expect(merged['ccao-f-001'].ok).toBe(false);
+    expect(Object.keys(merged)).toHaveLength(3);
+    await expect(other.locator('.exam-row').first().locator('.due')).toHaveText('2 questions due for review');
+    await other.close();
+  });
+});
+
+// Two days ago: 001 right once (due after 1 day), 002 right twice (due after 3 days). Just now: 003 missed (due at once).
+const storeHistory = page => page.addInitScript(() => {
+  if (localStorage.getItem('claude-cert-practice:history')) return;   // a reload keeps what the test answered
+  const ago = Date.now() - 2 * 24 * 60 * 60 * 1000;
+  localStorage.setItem('claude-cert-practice:history', JSON.stringify({
+    'ccao-f-001': { ok: true, at: ago, streak: 1 },
+    'ccao-f-002': { ok: true, at: ago, streak: 2 },
+    'ccao-f-003': { ok: false, at: Date.now(), streak: 0 },
+  }));
+});
+
+test.describe('practice page offline', () => {
+  test.use({ serviceWorkers: 'allow' });
+
+  test('after one visit the page and the free banks load without a network', async ({ page, context }) => {
+    await context.route(`${FREE}/**`, route => {
+      const code = /exams\/([a-z]{4}-[fp])\//.exec(route.request().url())[1];
+      return route.fulfill({ json: bank(code, 1, 50), headers: { 'access-control-allow-origin': '*' } });
+    });
+    await withoutPremium(page);
+    await page.goto('/practice/');
+    await page.evaluate(() => navigator.serviceWorker.ready);
+    await page.reload();   // now the worker controls the page and keeps what it fetches
+    await expect(page.locator('.exam-row')).toHaveCount(5);
+    await expect.poll(() => page.evaluate(async url => !!(await caches.match(url)), `${FREE}/ccar-p/questions.en.json`)).toBe(true);
+
+    await context.unroute(`${FREE}/**`);
+    await context.route(`${FREE}/**`, route => route.abort('internetdisconnected'));
+    await context.setOffline(true);
+    await page.reload();
+    await expect(page.locator('.exam-row')).toHaveCount(5);
+    await expect(page.locator('.exam-row').first()).toContainText('50 practice questions');
+  });
 });

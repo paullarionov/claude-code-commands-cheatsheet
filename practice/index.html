@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Claude Certification Practice Tests: Free and Premium Mock Exams</title>
-<meta name="description" content="Practice tests for all five Claude certification exams: 260 free questions with explained answers, plus Premium with 500 more scenario questions and full-length 60-question mock exams.">
+<meta name="description" content="Practice tests for all five Claude certification exams: 260 free questions with explained answers, plus Premium with 500 more scenario questions and full-length 70-question mock exams. Works offline.">
 <link rel="canonical" href="https://claude-guides.com/practice/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://claude-guides.com/practice/">
@@ -17,6 +17,7 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/practice/manifest.webmanifest">
 <meta name="theme-color" content="#C96442">
 <style>
 :root {
@@ -134,6 +135,8 @@ section { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--l
 .exam-row h2 a { color: var(--ink); text-decoration: none; }
 .exam-row h2 a::after { content: ""; position: absolute; inset: 0; }
 .exam-row:hover h2 a { text-decoration: underline; text-decoration-thickness: 2px; }
+.exam-row .due { margin: 0.35rem 0 0; font-weight: 600; }
+.exam-row .due a { position: relative; color: var(--accent); }   /* above the row-wide link */
 .exam-row p { margin-top: .375rem; }
 
 .notice { margin-top: 1.5rem; padding: 1rem; border: 1px solid var(--accent); border-radius: .5rem; background: var(--accent-soft); }
@@ -283,8 +286,12 @@ dialog .row { justify-content: flex-end; }
   <div class="wrap">
     <p>Questions are written from public documentation. None come from real exams. This is an independent community project and is not affiliated with Anthropic.</p>
     <p>Premium is a one-time purchase with a 10-day money-back guarantee: write to <a href="mailto:support@claude-guides.com">support@claude-guides.com</a>. Payments, taxes and invoices are handled by Dodo Payments, the merchant of record.</p>
+    <p>Your progress stays in this browser. To move it to another device, save it to a file here and load that file there.</p>
     <div class="row">
       <a class="tap" href="https://github.com/paullarionov/claude-certified-architect" rel="noopener">Free questions on GitHub</a>
+      <button type="button" class="linkish" id="export">Save progress to a file</button>
+      <button type="button" class="linkish" id="import">Load progress from a file</button>
+      <input type="file" id="import-file" accept=".json,application/json" hidden>
       <button type="button" class="linkish" id="reset">Reset my progress</button>
     </div>
   </div>
@@ -386,6 +393,17 @@ function setLicense(lic) {
   license = lic;
   saved.license = lic;
   persist('license');
+  if (!lic) forgetOfflineBanks();
+}
+
+// The service worker keeps the Premium banks for offline use; they go when Premium leaves this device.
+async function forgetOfflineBanks() {
+  try {
+    for (const name of await caches.keys()) {
+      const cache = await caches.open(name);
+      for (const request of await cache.keys()) if (request.url.startsWith(`${PREMIUM.api}/v1/bank/`)) await cache.delete(request);
+    }
+  } catch (err) { /* no Cache API here, so nothing was kept */ }
 }
 
 function checkoutUrl() {
@@ -485,11 +503,11 @@ function removeLicense() {
 /* ---------- Saved state (kept in memory, mirrored to localStorage when it is available) ---------- */
 
 const has = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
+const isMap = value => !!value && typeof value === 'object' && !Array.isArray(value);
 
 // Runs at start and again whenever another tab writes, so this tab never saves on top of stale data.
 function loadSaved() {
   const history = read('history'), stars = read('stars');
-  const isMap = value => value && typeof value === 'object' && !Array.isArray(value);
   saved.session = stillValid(read('session'), true);
   saved.result = stillValid(read('result'));
   saved.history = isMap(history) ? history : {};
@@ -624,6 +642,13 @@ function ask(title, body, okLabel, onOk, cancelLabel) {
   dialog.showModal();
 }
 
+function tell(title, text) {
+  if (!dialog.showModal) { window.alert(`${title}\n\n${text}`); return; }
+  dialog.replaceChildren(h('h2', { id: 'dialog-title' }, title), h('p', null, text),
+    h('div', { cls: 'row' }, h('button', { type: 'button', cls: 'btn primary', onclick: () => dialog.close() }, 'OK')));
+  dialog.showModal();
+}
+
 /* ---------- Building a session ---------- */
 
 // Splits n seats across buckets in proportion to weight (largest remainder),
@@ -663,10 +688,14 @@ function sampleByWeight(exam, length) {
   return pools.flatMap((p, i) => p.pool.slice(0, counts[i]));
 }
 
-// Unseen first, then missed last time, then answered correctly. The sort is stable, so each group stays shuffled.
-function unseenAndMissedFirst(questions) {
-  const rank = q => (!saved.history[q.id] ? 0 : saved.history[q.id].ok ? 2 : 1);
+// Due for review first (a miss is due at once), then unseen, then the rest. The sort is stable, so each group stays shuffled.
+function dueAndUnseenFirst(questions) {
+  const rank = q => (isDue(q) ? 0 : !saved.history[q.id] ? 1 : 2);
   return questions.slice().sort((a, b) => rank(a) - rank(b));
+}
+
+function startReview(exam) {
+  startFresh('Start review', () => begin(exam, 'practice', shuffle(exam.questions.filter(isDue))));
 }
 
 function begin(exam, mode, questions) {
@@ -699,8 +728,17 @@ function choose(letter) {
   render({ focusId: 'opt-' + letter });
 }
 
+/* Spaced repetition: a miss is due again at once; each right answer in a row pushes the next review further out. */
+const DAY = 24 * 60 * 60 * 1000;
+const REVIEW_DAYS = [0, 1, 3, 7, 16, 35];   // indexed by right answers in a row
+const streakOf = entry => (!entry ? 0 : Number.isInteger(entry.streak) ? Math.min(Math.max(entry.streak, 0), REVIEW_DAYS.length - 1)
+  : entry.ok ? 1 : 0);   // answers saved before streaks existed
+const dueAt = entry => entry.at + REVIEW_DAYS[streakOf(entry)] * DAY;
+const isDue = q => !!saved.history[q.id] && Date.now() >= dueAt(saved.history[q.id]);
+
 function record(item) {
-  saved.history[item.id] = { ok: isRight(item), at: Date.now() };
+  const ok = isRight(item), before = saved.history[item.id];
+  saved.history[item.id] = { ok, at: Date.now(), streak: ok ? Math.min(streakOf(before) + 1, REVIEW_DAYS.length - 1) : 0 };
 }
 
 function verdictText(item) {
@@ -873,6 +911,7 @@ function resumeNotice() {
 }
 
 const premiumCount = exam => exam.questions.filter(isPremium).length;
+const dueCount = exam => exam.questions.filter(isDue).length;
 
 function premiumNotice() {
   if (!premium.notice) return null;
@@ -910,7 +949,7 @@ function premiumPanel() {
     h('ul', null,
       h('li', null, total ? `${total} more scenario questions across all five exams, harder than the free set.` : 'Hundreds more scenario questions across all five exams, harder than the free set.'),
       h('li', null, `Full-length mock exams: ${FORMAT_TEXT}, sampled by the official domain weights.`),
-      h('li', null, 'Readiness by domain, review of missed and saved questions, and drills on your weakest domain, across the whole bank.'),
+      h('li', null, 'Readiness by domain, spaced-repetition review, missed and saved questions, and drills on your weakest domain, across the whole bank.'),
       h('li', null, 'Every answer explained and linked to the official documentation, like the free questions.'),
       h('li', null, `One purchase covers all five exams, about ${perExam()} each. Lifetime access, including new questions and new exams. No subscription, no account.`)),
     h('div', { cls: 'row' }, h('a', { cls: 'btn primary', href: checkoutUrl(), id: 'buy' }, `Get Premium for ${PREMIUM.price}`)),
@@ -932,12 +971,13 @@ function viewHome() {
         h('p', { cls: 'muted' },
           exam.questions.length ? plural(exam.questions.length, 'practice question') : 'No questions written yet',
           premiumCount(exam) ? ` (${premiumCount(exam)} Premium)` : '',
-          ' · exam guide dated ', isoDate(exam.blueprint.version))));
+          ' · exam guide dated ', isoDate(exam.blueprint.version)),
+        dueCount(exam) ? h('p', { cls: 'due' }, h('a', { href: '#/' + slug(exam) }, `${plural(dueCount(exam), 'question')} due for review`)) : null));
   return {
     title: SITE,
     nodes: [
       h('h1', H1, 'Practice questions for the Claude certification exams'),
-      h('p', { cls: 'lede' }, 'Scenario questions written from public documentation. Every answer links to the official source and shows the date it was checked.'),
+      h('p', { cls: 'lede' }, 'Scenario questions written from public documentation. Every answer links to the official source and shows the date it was checked. Works offline after your first visit.'),
       premiumNotice(),
       resumeNotice(),
       premiumPanel(),
@@ -954,7 +994,8 @@ function practiceForm(exam) {
   const missed = seen.filter(wasMissed);
   const savedQs = exam.questions.filter(q => isSaved(q.id));
   const SETS = [
-    { value: 'smart', label: 'All, unseen and missed first', size: exam.questions.length },
+    { value: 'smart', label: 'All, due reviews and unseen first', size: exam.questions.length },
+    { value: 'due', label: 'Only due for review (spaced repetition)', size: exam.questions.filter(isDue).length, test: isDue },
     { value: 'missed', label: 'Only missed on the last try', size: missed.length, test: wasMissed },
     { value: 'saved', label: 'Only saved for review', size: savedQs.length, test: q => isSaved(q.id) },
     { value: 'random', label: 'All, in random order', size: exam.questions.length },
@@ -996,7 +1037,7 @@ function practiceForm(exam) {
   function submit(event) {
     event.preventDefault();
     const questions = shuffle(pool());
-    begin(exam, 'practice', form.elements.set.value === 'smart' ? unseenAndMissedFirst(questions) : questions);
+    begin(exam, 'practice', form.elements.set.value === 'smart' ? dueAndUnseenFirst(questions) : questions);
   }
   sync();
   return form;
@@ -1064,8 +1105,9 @@ function readiness(exam) {
 function readinessSection(exam) {
   const r = readiness(exam);
   if (!r.answered) return null;
+  const due = dueCount(exam);
   const drill = () => startFresh('Start drill', () => begin(exam, 'practice',
-    unseenAndMissedFirst(shuffle(exam.questions.filter(q => q.domain === r.weakest.id)))));
+    dueAndUnseenFirst(shuffle(exam.questions.filter(q => q.domain === r.weakest.id)))));
   return h('section', { cls: 'readiness', 'aria-labelledby': 'ready-title' },
     h('h2', { id: 'ready-title' }, 'Your readiness'),
     r.answered < READY_MIN
@@ -1076,7 +1118,13 @@ function readinessSection(exam) {
     h('ul', { cls: 'domain-list' }, r.domains.map(d => h('li', null,
       h('div', null, h('span', null, d.name), h('span', { cls: 'num' }, d.total ? `${d.correct} of ${d.total} · ${percent(d)}%` : 'not tried yet')),
       h('span', { cls: 'bar' }, h('i', { style: `width:${d.total ? percent(d) : 0}%` }))))),
-    h('div', { cls: 'row' }, h('button', { type: 'button', cls: 'btn', onclick: drill }, `Drill your weakest domain: ${r.weakest.name}`)));
+    h('p', { cls: 'muted small' }, due
+      ? `${plural(due, 'question')} ${due === 1 ? 'is' : 'are'} due for review. `
+      : 'Nothing is due for review right now. ',
+      'A missed question comes back at once; each right answer in a row brings it back later: after 1, 3, 7, 16 and then 35 days.'),
+    h('div', { cls: 'row' },
+      due ? h('button', { type: 'button', cls: 'btn primary', id: 'review-due', onclick: () => startReview(exam) }, `Review ${plural(due, 'due question')}`) : null,
+      h('button', { type: 'button', cls: 'btn', onclick: drill }, `Drill your weakest domain: ${r.weakest.name}`)));
 }
 
 function viewExam(exam) {
@@ -1323,14 +1371,16 @@ function canShareFiles() {
   } catch (err) { return false; }
 }
 
+function download(blob, fileName) {
+  const link = h('a', { href: URL.createObjectURL(blob), download: fileName });
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+}
+
 function saveImage(canvas, fileName) {
-  canvas.toBlob(blob => {
-    const link = h('a', { href: URL.createObjectURL(blob), download: fileName });
-    document.body.append(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-  }, 'image/png');
+  canvas.toBlob(blob => download(blob, fileName), 'image/png');
 }
 
 // Called straight from the click with a file made earlier: Safari refuses navigator.share after an async step.
@@ -1476,6 +1526,55 @@ function resetProgress() {
   });
 }
 
+/* ---------- Moving progress between devices: a file with the question history and saved questions ---------- */
+
+const PROGRESS_APP = 'claude-cert-practice';
+const QUESTION_ID = /^[a-z0-9][a-z0-9-]*$/i;   // also keeps names such as __proto__ out of the maps
+
+function exportProgress() {
+  const data = { app: PROGRESS_APP, version: 1, exported: new Date().toISOString(), history: saved.history, stars: saved.stars };
+  download(new Blob([JSON.stringify(data)], { type: 'application/json' }), `claude-cert-progress-${data.exported.slice(0, 10)}.json`);
+  announce('Your progress was saved to a file.');
+}
+
+// Merges, never replaces: for each question the later answer wins, and saved questions add up.
+function mergeProgress(data) {
+  let answers = 0, stars = 0;
+  for (const [id, entry] of Object.entries(isMap(data.history) ? data.history : {})) {
+    if (!QUESTION_ID.test(id) || !isMap(entry) || typeof entry.ok !== 'boolean' || !Number.isFinite(entry.at)) continue;
+    if (saved.history[id] && saved.history[id].at >= entry.at) continue;
+    saved.history[id] = { ok: entry.ok, at: entry.at, streak: streakOf(entry) };
+    answers++;
+  }
+  for (const [id, on] of Object.entries(isMap(data.stars) ? data.stars : {})) {
+    if (!QUESTION_ID.test(id) || on !== true || isSaved(id)) continue;
+    saved.stars[id] = true;
+    stars++;
+  }
+  persist('history');
+  persist('stars');
+  return { answers, stars };
+}
+
+async function importProgress(event) {
+  const input = event.currentTarget, file = input.files[0];
+  input.value = '';   // the same file can be chosen again
+  if (!file) return;
+  let data = null;
+  try { data = JSON.parse(await file.text()); } catch (err) { /* reported below */ }
+  if (!isMap(data) || data.app !== PROGRESS_APP) {
+    return tell('This is not a progress file', 'Choose the file made with “Save progress to a file” on this page.');
+  }
+  const { answers, stars } = mergeProgress(data);
+  render();
+  tell('Progress loaded', answers || stars
+    ? `Added ${plural(answers, 'answer')} and ${plural(stars, 'saved question')}. Where both devices answered a question, the later answer was kept.`
+    : 'Everything in the file was already here, so nothing changed.');
+}
+
+document.getElementById('export').addEventListener('click', exportProgress);
+document.getElementById('import').addEventListener('click', () => document.getElementById('import-file').click());
+document.getElementById('import-file').addEventListener('change', importProgress);
 document.getElementById('reset').addEventListener('click', resetProgress);
 document.getElementById('skip').addEventListener('click', event => {
   event.preventDefault();   // "#main" would otherwise be read as a route
@@ -1492,6 +1591,8 @@ window.addEventListener('storage', event => {
 setInterval(tick, 1000);
 render();
 loadAll();
+// Keeps a copy of the page and the banks, so practice works offline after the first visit.
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/practice/sw.js').catch(() => {});
 </script>
 </body>
 </html>
