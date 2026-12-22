@@ -16,7 +16,6 @@ import { LANGS, homePath as home } from '../i18n/langs.mjs';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://claude-guides.com';
 const REPO = 'https://github.com/paullarionov/claude-certified-architect';
-const PAGES = 'https://paullarionov.github.io/claude-certified-architect';
 
 
 const file = lang => (lang.code === 'en' ? 'index.html' : `${lang.code}/index.html`);
@@ -109,7 +108,8 @@ function build(lang, template, dict, dicts) {
     lang: lang.hreflang, dir: lang.dir || 'ltr', locale: lang.locale, url: SITE + home(lang), home: home(lang),
     practice: lang.code === 'en' ? '/practice/' : `/practice/?lang=${lang.code}`,
     guide: `${REPO}/blob/main/guide_${lang.code}.md`,
-    practical: `${PAGES}/practical_test_${lang.practical ? lang.code : 'en'}.html`,
+    // The practical test runs in the trainer, in this language where a translation exists, else in English.
+    practical: `${lang.code === 'en' ? '/practice/' : `/practice/?lang=${lang.code}`}#/ccar-f-practical`,
     hreflang: hreflang(), 'faq-jsonld': faqJsonLd(dict), 'lang-switch': langSwitch(lang, dict), 'lang-suggest': langSuggest(lang, dicts),
   };
   // Meta tags and JSON-LD descriptions are attribute or JSON text: the dictionary keeps them plain.

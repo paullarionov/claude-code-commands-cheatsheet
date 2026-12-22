@@ -355,6 +355,9 @@ dialog .row { justify-content: flex-end; }
   "home-exam-meta": "{questions} · exam guide dated {date}",
   "home-exam-meta-premium": "{questions} ({premium} Premium) · exam guide dated {date}",
   "home-due": { "one": "{n} question due for review", "other": "{n} questions due for review" },
+  "practical-title": "Practical test",
+  "practical-meta": { "one": "{n} question in {language}", "other": "{n} questions in {language}" },
+  "practical-lede": { "one": "The study guide's practical test: {n} scenario question in {language}, with the reasoning behind each right answer.", "other": "The study guide's practical test: {n} scenario questions in {language}, with the reasoning behind each right answer." },
 
   "resume-exam": "Unfinished exam-mode session for {code}: question {n} of {total}, {time} left on the clock.",
   "resume-practice": "Unfinished practice session for {code}: question {n} of {total}.",
@@ -417,6 +420,7 @@ dialog .row { justify-content: flex-end; }
   "exam-title": "Exam mode",
   "exam-lede-weighted": "Timed at the real exam's pace ({full} questions in 120 minutes), with no feedback until you submit. Questions are sampled in proportion to the domain weights.",
   "exam-lede-even": "Timed at the real exam's pace ({full} questions in 120 minutes), with no feedback until you submit. Questions are spread evenly across the domains, because no weights are known.",
+  "exam-lede-practical": "Timed at the real exam's pace ({full} questions in 120 minutes), with no feedback until you submit. Questions are drawn at random from the set.",
   "exam-length-all": { "one": "All {n} question", "other": "All {n} questions" },
   "exam-full-length": "{count}, full length",
   "exam-minutes": { "one": "{n} min", "other": "{n} min" },
@@ -456,6 +460,7 @@ dialog .row { justify-content: flex-end; }
   "ready-score": "{percent}% {note}",
   "ready-weighted": "weighted by domain",
   "ready-basis": { "one": "From your last answer to each of the {n} question you have tried, out of {total}. A common rule of thumb is to reach 80% or more in every domain before you book. The real exam passes at 720 of 1,000 on a scale that is not published, so this is not a predicted score.", "other": "From your last answer to each of the {n} questions you have tried, out of {total}. A common rule of thumb is to reach 80% or more in every domain before you book. The real exam passes at 720 of 1,000 on a scale that is not published, so this is not a predicted score." },
+  "ready-basis-overall": { "one": "From your last answer to the {n} question you have tried, out of {total}. This is the share you answered correctly, not a predicted exam score.", "other": "From your last answer to each of the {n} questions you have tried, out of {total}. This is the share you answered correctly, not a predicted exam score." },
   "ready-due": { "one": "{n} question is due for review. {spacing}", "other": "{n} questions are due for review. {spacing}" },
   "ready-none-due": "Nothing is due for review right now. {spacing}",
   "ready-spacing": "A missed question comes back at once; each right answer in a row brings it back later: after 1, 3, 7, 16 and then 35 days.",
@@ -628,9 +633,9 @@ const LANG_NAMES = {
   vi: 'Tiếng Việt', zh: '简体中文', 'zh-tw': '繁體中文',
 };
 const LANG_STORE = 'claude-guides:lang';   // shared with the rest of the site, and outside STORE so a progress reset keeps it
-// The study guide has the 60-question CCAR-F practical test translated into these.
-const PRACTICAL_TESTS = ['es', 'fr', 'ja', 'ko', 'pt-br', 'ru', 'uk', 'zh'];
-const PRACTICAL_TEST_URL = code => `https://paullarionov.github.io/claude-certified-architect/practical_test_${code}.html`;
+// The study guide's 60-question CCAR-F practical test exists in these languages; others get it in English.
+const PRACTICAL_LANGS = ['en', 'es', 'fr', 'ja', 'ko', 'pt-br', 'ru', 'uk', 'zh'];
+const practicalLang = () => (PRACTICAL_LANGS.includes(lang) ? lang : 'en');
 // English is inline, so it needs no request and is the per-key fallback for every other language.
 const EN = JSON.parse(document.getElementById('i18n-en').textContent);
 
@@ -699,6 +704,12 @@ async function setLanguage(code, save) {
   translateStatic();
   // Every language has its own home page: the logo and Certification lead back to it.
   for (const link of document.querySelectorAll('.navbar .logo, .navbar a[data-i18n="nav-certification"]')) link.href = lang === 'en' ? '/' : `/${lang}/`;
+  // The practical test follows the language; on the first load loadAll fetches it once the language is known.
+  if (!loading && practical && practical.lang !== practicalLang()) {
+    const next = await loadPractical(practicalLang());
+    if (wantedLang !== code) return;
+    swapPractical(next);
+  }
   render();
 }
 
@@ -751,10 +762,14 @@ function translateStatic() {
 /* ---------- Data ---------- */
 
 let exams = [];        // one entry per code, in CODES order; a bank that did not load has failed: true
+let practical = null;  // the CCAR-F practical test, a set of its own in the reader's language
 let loading = true;
 const questionsById = new Map();
-const slug = exam => exam.code.toLowerCase();
-const findExam = name => exams.find(exam => slug(exam) === (name || '').toLowerCase());
+// key names a set in saved sessions and in the address; code is what the reader sees ("CCAR-F" for both CCAR-F sets).
+const slug = exam => exam.key.toLowerCase();
+const allSets = () => (practical ? exams.concat(practical) : exams);
+const findExam = name => allSets().find(exam => slug(exam) === (name || '').toLowerCase());
+const PRACTICAL_KEY = 'CCAR-F-PRACTICAL';
 
 async function loadBank(code) {
   try {
@@ -771,9 +786,54 @@ async function loadBank(code) {
     const questions = bank.questions.concat(extraQuestions).filter(q => isObject(q) && typeof q.id === 'string' && domainIds.includes(q.domain)
       && isObject(q.options) && isObject(q.explanations) && has(q.options, q.answer)
       && Array.isArray(q.sources) && q.sources.every(isObject));
-    return { code: code.toUpperCase(), name: typeof bank.title === 'string' ? bank.title : '', blueprint: bank.blueprint, domains, questions };
+    return { key: code.toUpperCase(), code: code.toUpperCase(), name: typeof bank.title === 'string' ? bank.title : '', blueprint: bank.blueprint, domains, questions };
   } catch (err) {
-    return { code: code.toUpperCase(), failed: true, domains: [], questions: [] };
+    return { key: code.toUpperCase(), code: code.toUpperCase(), failed: true, domains: [], questions: [] };
+  }
+}
+
+// The practical test has no domains, sources or per-option explanations: one explanation for the right answer.
+// It becomes a set with a single unnamed domain, so sampling, history and spaced repetition work unchanged,
+// and its explanation sits under the right option. A missing translation falls back to English.
+async function loadPractical(code) {
+  const isObject = value => !!value && typeof value === 'object';
+  for (const bankLang of code === 'en' ? ['en'] : [code, 'en']) {
+    try {
+      const response = await fetch(`${FREE_BANKS}/ccar-f/practical/questions.${bankLang}.json`);
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      const bank = await response.json();
+      const questions = (Array.isArray(bank.questions) ? bank.questions : [])
+        .filter(q => isObject(q) && typeof q.id === 'string' && typeof q.question === 'string' && isObject(q.options) && has(q.options, q.answer))
+        .map(q => ({
+          id: q.id, lang: bankLang, domain: 'all', topic: typeof q.topic === 'string' ? q.topic : '', scenario: q.scenario, question: q.question,
+          options: q.options, answer: q.answer, explanations: typeof q.explanation === 'string' ? { [q.answer]: q.explanation } : {}, sources: [],
+        }));
+      if (!questions.length) throw new Error('Empty bank');
+      return { key: PRACTICAL_KEY, code: 'CCAR-F', practical: true, lang: bankLang, blueprint: null, domains: [{ id: 'all', name: '', weight: null }], questions };
+    } catch (err) { /* try English, then give up */ }
+  }
+  return { key: PRACTICAL_KEY, code: 'CCAR-F', practical: true, lang: 'en', failed: true, domains: [], questions: [] };
+}
+
+// Puts a newly loaded practical test in place of the old one. Ids are the same in every language, so history,
+// saved questions and sessions carry over; only a pick on a question whose right letter moved is translated.
+function swapPractical(next) {
+  const before = practical;
+  if (before) for (const q of before.questions) questionsById.delete(q.id);
+  practical = next;
+  for (const q of next.questions) questionsById.set(q.id, q);
+  if (!before) return;
+  const answerIn = (set, id) => { const q = set.questions.find(x => x.id === id); return q && q.answer; };
+  for (const name of ['session', 'result']) {
+    const run = saved[name];
+    if (!run || run.exam !== PRACTICAL_KEY) continue;
+    for (const item of run.items) {
+      const was = answerIn(before, item.id), now = answerIn(next, item.id);
+      if (item.pick == null || !was || !now || was === now) continue;
+      item.pick = item.pick === was ? now : item.pick === now ? was : item.pick;   // right stays right, wrong stays wrong
+    }
+    saved[name] = stillValid(run, name === 'session');
+    persist(name);
   }
 }
 
@@ -782,10 +842,9 @@ async function loadAll() {
   premium.ids.clear();
   questionsById.clear();
   if (premiumOn() && !license) loadCatalog();   // counts for the offer; the page does not wait for them
-  exams = await Promise.all(CODES.map(loadBank));
-  for (const exam of exams) for (const q of exam.questions) questionsById.set(q.id, q);
+  [exams, practical] = await Promise.all([Promise.all(CODES.map(loadBank)), langReady.then(() => loadPractical(practicalLang()))]);
+  for (const exam of allSets()) for (const q of exam.questions) questionsById.set(q.id, q);
   loadSaved();
-  await langReady;
   loading = false;
   render();
   tick();
@@ -978,7 +1037,7 @@ function persist(name) {
 
 // A stored session or result can outlive the question bank it was made from; drop what no longer matches.
 function stillValid(run, isSession) {
-  if (!run || !Array.isArray(run.items) || !exams.some(e => e.code === run.exam)) return null;
+  if (!run || !Array.isArray(run.items) || !allSets().some(e => e.key === run.exam)) return null;
   if (run.mode !== 'practice' && run.mode !== 'exam') return null;
   if (isSession && run.mode === 'exam' && !Number.isFinite(run.endsAt)) return null;
   run.items = run.items.filter(item => {
@@ -1150,7 +1209,7 @@ function startReview(exam) {
 
 function begin(exam, mode, questions) {
   saved.session = {
-    exam: exam.code,
+    exam: exam.key,
     mode,
     pos: 0,
     items: questions.map(q => ({ id: q.id, pick: null })),   // pick is the option letter
@@ -1161,7 +1220,7 @@ function begin(exam, mode, questions) {
   }
   lastLeft = Infinity;
   persist('session');
-  track('session_started', { exam: slug(exam), mode, questions: questions.length, premium: !!license });
+  track('session_started', { exam: slug(exam), mode, questions: questions.length, premium: !!license, lang });
   go(`#/${slug(exam)}/session`);
 }
 
@@ -1258,7 +1317,7 @@ function finish(timedOut) {
   };
   persist('result');
   const correct = items.filter(item => { const q = questionsById.get(item.id); return q && item.pick === q.answer; }).length;
-  track('session_finished', { exam: slug(exam), mode: s.mode, answered: items.length, percent: Math.round(100 * correct / items.length), timed_out: !!timedOut, premium: !!license });
+  track('session_finished', { exam: slug(exam), mode: s.mode, answered: items.length, percent: Math.round(100 * correct / items.length), timed_out: !!timedOut, premium: !!license, lang });
   go(`#/${slug(exam)}/results`);
 }
 
@@ -1344,14 +1403,23 @@ function viewUnavailable() {
 }
 
 function examTitle(exam) {
-  return [h('span', { cls: 'code' }, exam.code), exam.name ? ' ' + exam.name : null];
+  return [h('span', { cls: 'code' }, exam.code), examName(exam) ? ' ' + examName(exam) : null];
 }
+
+// The practical test is named in the reader's language; the exams keep the title their bank gives.
+const examName = exam => (exam.practical ? t('practical-title') : exam.name);
+// The set as plain text, for page titles: "CCAR-F" alone would not tell the practical test from the exam.
+const setLabel = exam => (exam.practical ? `${exam.code} ${examName(exam)}` : exam.code);
+// The set as a node: the exams by their code, the practical test by its full name.
+const setName = exam => (exam.practical ? examTitle(exam) : h('span', { cls: 'code' }, exam.code));
+// Only a set with several domains has anything to say per domain; the practical test has one, unnamed.
+const byDomain = exam => exam.domains.length > 1;
 
 function resumeNotice() {
   const s = saved.session;
   if (!s) return null;
   const exam = findExam(s.exam);
-  const vars = { code: h('span', { cls: 'code' }, exam.code), n: s.pos + 1, total: s.items.length };
+  const vars = { code: setName(exam), n: s.pos + 1, total: s.items.length };
   return h('div', { cls: 'notice' },
     h('p', null, s.mode === 'exam' ? tn('resume-exam', { ...vars, time: clock(secondsLeft(s)) }) : tn('resume-practice', vars)),
     h('div', { cls: 'row' },
@@ -1459,10 +1527,20 @@ function viewHome() {
       premiumNotice(),
       resumeNotice(),
       license ? premiumPanel() : premiumStrip(),
-      h('ul', { cls: 'exam-list' }, exams.map(row)),
+      h('ul', { cls: 'exam-list' }, exams.map(row), practicalRow()),
       license ? null : premiumPanel(),
     ],
   };
+}
+
+// The practical test sits right after the exams, as a set of its own; if it could not be loaded it is left out.
+function practicalRow() {
+  if (!practical || practical.failed) return null;
+  const n = practical.questions.length, due = dueCount(practical);
+  return h('li', { cls: 'exam-row practical-row' },
+    h('h2', null, h('a', { href: '#/' + slug(practical) }, examTitle(practical))),
+    h('p', { cls: 'muted' }, tp('practical-meta', n, { language: LANG_NAMES[practical.lang] })),
+    due ? h('p', { cls: 'due' }, h('a', { href: '#/' + slug(practical) }, tp('home-due', due))) : null);
 }
 
 function examMeta(exam) {
@@ -1477,8 +1555,9 @@ function examMeta(exam) {
 // The questions are English only for now; say so, and point to the practical test where the study guide has it translated.
 function languageNote() {
   if (lang === 'en') return null;
+  const inYours = practical && !practical.failed && practical.lang === lang;
   return h('p', { cls: 'muted' }, t('home-questions-english'),
-    PRACTICAL_TESTS.includes(lang) ? [' ', h('a', { href: PRACTICAL_TEST_URL(lang), hreflang: lang }, t('home-practical-test', { language: LANG_NAMES[lang] }))] : null);
+    inYours ? [' ', h('a', { href: '#/' + slug(practical) }, t('home-practical-test', { language: LANG_NAMES[lang] }))] : null);
 }
 
 function practiceForm(exam) {
@@ -1500,7 +1579,7 @@ function practiceForm(exam) {
   const form = h('form', { cls: 'panel', onchange: sync, onsubmit: submit },
     h('h3', null, t('practice-title')),
     h('p', null, t('practice-lede')),
-    h('fieldset', null,
+    byDomain(exam) && h('fieldset', null,
       h('legend', null, t('form-domains')),
       domains.map(d => h('label', { cls: 'check' },
         h('input', { type: 'checkbox', name: 'domain', value: d.id, checked: true }),
@@ -1517,7 +1596,7 @@ function practiceForm(exam) {
     start);
 
   function boxes() { return Array.from(form.querySelectorAll('[name=domain]')); }
-  function picked() { return boxes().filter(box => box.checked).map(box => box.value); }
+  function picked() { return boxes().length ? boxes().filter(box => box.checked).map(box => box.value) : domains.map(d => d.id); }
   function setAll(on) { boxes().forEach(box => { box.checked = on; }); }
   function pool() {
     const ids = picked(), set = SETS.find(x => x.value === form.elements.set.value);
@@ -1550,7 +1629,7 @@ function examForm(exam) {
   }
   return h('form', { cls: 'panel', onsubmit: submit },
     h('h3', null, t('exam-title')),
-    h('p', null, weighted ? t('exam-lede-weighted', { full }) : t('exam-lede-even', { full })),
+    h('p', null, exam.practical ? t('exam-lede-practical', { full }) : weighted ? t('exam-lede-weighted', { full }) : t('exam-lede-even', { full })),
     h('fieldset', null,
       h('legend', null, t('form-length')),
       lengths.map(n => {
@@ -1568,6 +1647,7 @@ function examForm(exam) {
 }
 
 function blueprintSection(exam) {
+  if (!exam.blueprint) return null;
   const count = id => exam.questions.filter(q => q.domain === id).length;
   return h('section', null,
     h('h2', null, t('blueprint-title')),
@@ -1615,20 +1695,23 @@ function readinessSection(exam) {
     h('h2', { id: 'ready-title' }, t('ready-title')),
     r.answered < READY_MIN
       ? h('p', null, t('ready-min', { min: READY_MIN, n: r.answered }))
-      : [h('p', { cls: 'ready-score' }, tn('ready-score', { percent: r.score, note: h('span', { cls: 'muted' }, t('ready-weighted')) })),
-         h('p', { cls: 'muted small' }, tp('ready-basis', r.answered, { total: exam.questions.length }))],
-    h('ul', { cls: 'domain-list' }, r.domains.map(d => h('li', null,
+      : byDomain(exam)
+        ? [h('p', { cls: 'ready-score' }, tn('ready-score', { percent: r.score, note: h('span', { cls: 'muted' }, t('ready-weighted')) })),
+           h('p', { cls: 'muted small' }, tp('ready-basis', r.answered, { total: exam.questions.length }))]
+        : [h('p', { cls: 'ready-score' }, t('percent', { n: r.score })),
+           h('p', { cls: 'muted small' }, tp('ready-basis-overall', r.answered, { total: exam.questions.length }))],
+    byDomain(exam) ? h('ul', { cls: 'domain-list' }, r.domains.map(d => h('li', null,
       h('div', null, h('span', null, d.name), h('span', { cls: 'num' }, d.total ? domainScore(d) : t('domain-not-tried'))),
-      h('span', { cls: 'bar' }, h('i', { style: `width:${d.total ? percent(d) : 0}%` }))))),
+      h('span', { cls: 'bar' }, h('i', { style: `width:${d.total ? percent(d) : 0}%` }))))) : null,
     h('p', { cls: 'muted small' }, due ? tp('ready-due', due, { spacing: t('ready-spacing') }) : t('ready-none-due', { spacing: t('ready-spacing') })),
     h('div', { cls: 'row' },
       due ? h('button', { type: 'button', cls: 'btn primary', id: 'review-due', onclick: () => startReview(exam) }, tp('ready-review', due)) : null,
-      h('button', { type: 'button', cls: 'btn', onclick: drill }, t('ready-drill', { domain: r.weakest.name }))));
+      byDomain(exam) ? h('button', { type: 'button', cls: 'btn', onclick: drill }, t('ready-drill', { domain: r.weakest.name })) : null));
 }
 
 // What Premium adds to this exam, with the way to buy it and the way in for a key already bought.
 function premiumExamNotice(exam, n) {
-  const extra = premium.counts && premium.counts[slug(exam)];
+  const extra = premium.counts && premium.counts[exam.code.toLowerCase()];
   const vars = {
     adds: extra ? tp('premium-adds-count', extra) : t('premium-adds'),
     full: fullLength(exam),
@@ -1639,7 +1722,7 @@ function premiumExamNotice(exam, n) {
 }
 
 function viewExam(exam) {
-  const title = t('exam-page-title', { code: exam.code, site: t('site-title') });
+  const title = t('exam-page-title', { code: setLabel(exam), site: t('site-title') });
   if (exam.failed) {
     return { title, nodes: [h('h1', H1, examTitle(exam)), h('p', null, t('error-bank-failed')), h('p', null, h('a', { cls: 'tap', href: '#/' }, t('exam-all-exams')))] };
   }
@@ -1648,8 +1731,9 @@ function viewExam(exam) {
     title,
     nodes: [
       h('h1', H1, examTitle(exam)),
-      n ? h('p', { cls: 'lede' }, premiumCount(exam) ? tp('exam-lede-premium', n, { premium: premiumCount(exam) }) : tp('exam-lede', n)) : null,
-      premiumOn() && !license && n ? premiumExamNotice(exam, n) : null,
+      n ? h('p', { cls: 'lede' }, exam.practical ? tp('practical-lede', n, { language: LANG_NAMES[exam.lang] })
+        : premiumCount(exam) ? tp('exam-lede-premium', n, { premium: premiumCount(exam) }) : tp('exam-lede', n)) : null,
+      premiumOn() && !license && n && !exam.practical ? premiumExamNotice(exam, n) : null,   // Premium adds nothing to the practical test itself
       resumeNotice(),
       n ? readinessSection(exam) : null,
       n ? h('div', { cls: 'start' }, practiceForm(exam), examForm(exam))
@@ -1660,8 +1744,15 @@ function viewExam(exam) {
   };
 }
 
+// Question text is in its bank's language (English for the exams), which may not be the page's. Marking it
+// lets screen readers pronounce it right and keeps its punctuation in place on a right-to-left page.
+function inBankLang(q) {
+  const code = q.lang || 'en';
+  return { lang: code, dir: RTL.includes(code) ? 'rtl' : 'ltr' };
+}
+
 function questionText(q, tag) {
-  return [q.scenario ? h('p', { cls: 'scenario' }, rich(q.scenario)) : null, h(tag, { cls: 'question' }, rich(q.question))];
+  return [q.scenario ? h('p', { cls: 'scenario', ...inBankLang(q) }, rich(q.scenario)) : null, h(tag, { cls: 'question', ...inBankLang(q) }, rich(q.question))];
 }
 
 // Options keep their authored letters: the readable bank and wrong-answer reports refer to them.
@@ -1669,11 +1760,11 @@ const lettersOf = q => Object.keys(q.options).sort();
 
 function optionGroup(q, item) {
   return h('fieldset', { cls: 'options', id: 'answers' },
-    h('legend', null, rich(q.question)),
+    h('legend', inBankLang(q), rich(q.question)),
     lettersOf(q).map(letter => h('label', { cls: 'opt' },
       h('input', { type: 'radio', name: 'answer', id: 'opt-' + letter, checked: item.pick === letter, onchange: () => choose(letter) }),
-      h('span', { cls: 'letter' }, letter + '.'),
-      h('span', null, rich(q.options[letter])))),
+      h('span', { cls: 'letter', ...inBankLang(q) }, letter + '.'),
+      h('span', inBankLang(q), rich(q.options[letter])))),
     h('p', { cls: 'keys' }, t('session-keys', { n: lettersOf(q).length })));
 }
 
@@ -1698,17 +1789,18 @@ function answerReview(q, item) {
   };
   const reportUrl = `${REPO}/issues/new?template=wrong-answer.yml&title=` + encodeURIComponent('Wrong answer: ' + q.id)
     + '&question=' + encodeURIComponent(q.id);
-  const checked = q.status === 'verified' ? t('review-checked-person', { date: isoDate(q.verified_on) }) : t('review-checked-ai', { date: isoDate(q.verified_on) });
+  // The practical test has neither sources nor a check date: those lines are left out, not shown empty.
+  const checked = !q.verified_on ? null
+    : q.status === 'verified' ? t('review-checked-person', { date: isoDate(q.verified_on) }) : t('review-checked-ai', { date: isoDate(q.verified_on) });
   return h('div', { cls: 'review' },
     h('ol', { cls: 'review-opts' }, lettersOf(q).map(letter =>
       h('li', { cls: letter === q.answer ? 'is-correct' : letter === item.pick ? 'is-wrong' : null },
-        h('p', { cls: 'opt-line' }, h('span', { cls: 'letter' }, letter + '.'), h('span', null, rich(q.options[letter]))),
+        h('p', { cls: 'opt-line' }, h('span', { cls: 'letter', ...inBankLang(q) }, letter + '.'), h('span', inBankLang(q), rich(q.options[letter]))),
         mark(letter),
-        q.explanations[letter] ? h('p', { cls: 'why' }, rich(q.explanations[letter])) : null))),
+        q.explanations[letter] ? h('p', { cls: 'why', ...inBankLang(q) }, rich(q.explanations[letter])) : null))),
     h('div', { cls: 'refs' },
-      h('p', { cls: 'label' }, t('review-sources')),
-      h('ul', { cls: 'plain' }, q.sources.map(src => h('li', null, sourceLink(src)))),
-      h('p', null, checked),
+      q.sources.length ? [h('p', { cls: 'label' }, t('review-sources')), h('ul', { cls: 'plain' }, q.sources.map(src => h('li', null, sourceLink(src))))] : null,
+      checked ? h('p', null, checked) : null,
       h('p', null, outLink(t('review-ask-claude'), askClaudeUrl(q), 'tap')),
       q.volatile ? h('p', { cls: 'volatile' }, t('review-volatile')) : null,
       isPremium(q) ? h('p', null, h('span', { cls: 'muted small code' }, q.id))
@@ -1758,22 +1850,21 @@ function sessionActions(s, item) {
 function viewSession(exam) {
   const s = saved.session, item = current(), q = questionsById.get(item.id);
   const isExam = s.mode === 'exam';
-  const domain = exam.domains.find(d => d.id === q.domain);
   return {
-    title: t('session-title', { n: s.pos + 1, total: s.items.length, code: exam.code }),
+    title: t('session-title', { n: s.pos + 1, total: s.items.length, code: setLabel(exam) }),
     nodes: [
       h('div', { cls: 'session-bar' },
-        h('p', { cls: 'session-name' }, isExam ? tn('session-name-exam', { code: h('span', { cls: 'code' }, exam.code) }) : tn('session-name-practice', { code: h('span', { cls: 'code' }, exam.code) })),
+        h('p', { cls: 'session-name' }, isExam ? tn('session-name-exam', { code: setName(exam) }) : tn('session-name-practice', { code: setName(exam) })),
         isExam ? h('p', { cls: secondsLeft(s) <= 60 ? 'clock low' : 'clock', role: 'timer', 'aria-label': t('session-time-left-label') },
           tn('session-clock', { time: h('span', { id: 'clock' }, clock(secondsLeft(s))) })) : null,
         h('button', { type: 'button', cls: 'btn', id: 'end', onclick: isExam ? confirmSubmit : confirmFinish }, isExam ? t('session-submit') : t('session-finish'))),
       h('div', { cls: 'q-head' },
         h('h1', H1, t('session-heading', { n: s.pos + 1, total: s.items.length })),
-        h('p', { cls: 'muted' }, domain ? domain.name : q.domain),
+        h('p', { cls: 'muted', ...inBankLang(q) }, questionLabel(exam, q)),
         isPremium(q) ? h('p', null, h('span', { cls: 'tag' }, t('premium-tag'))) : null,
         (isExam ? item.flag : isSaved(item.id)) ? h('p', { cls: 'flagged' }, icon('flag'), isExam ? t('session-flagged') : t('session-saved-for-review')) : null),
       isExam || !item.done
-        ? [q.scenario ? h('p', { cls: 'scenario' }, rich(q.scenario)) : null, optionGroup(q, item)]
+        ? [q.scenario ? h('p', { cls: 'scenario', ...inBankLang(q) }, rich(q.scenario)) : null, optionGroup(q, item)]
         : [questionText(q, 'p'),
            h('div', { cls: 'reveal' },
              h('p', { cls: 'verdict ' + (isRight(item) ? 'good' : 'bad') }, icon(isRight(item) ? 'check' : 'cross'), verdictText(item)),
@@ -1786,12 +1877,15 @@ function viewSession(exam) {
 
 /* ---------- Results ---------- */
 
+// What a question is filed under: its topic in the practical test, its domain in the exams.
+const questionLabel = (exam, q) => q.topic || (exam.domains.find(d => d.id === q.domain) || { name: q.domain }).name;
+
 function summarize(exam, result) {
   const rows = result.items.map((item, i) => ({ item, number: i + 1, q: questionsById.get(item.id), ok: isRight(item) }));
   const tally = list => ({ total: list.length, correct: list.filter(row => row.ok).length });
   return {
     ...tally(rows),
-    domains: exam.domains.map(d => ({ name: d.name, ...tally(rows.filter(row => row.q.domain === d.id)) })).filter(d => d.total),
+    domains: byDomain(exam) ? exam.domains.map(d => ({ name: d.name, ...tally(rows.filter(row => row.q.domain === d.id)) })).filter(d => d.total) : [],
     missed: rows.filter(row => !row.ok),
     mode: result.mode === 'exam' ? t('mode-exam') : t('mode-practice'),
     modeInline: result.mode === 'exam' ? t('mode-exam-inline') : t('mode-practice-inline'),   // inside a sentence
@@ -1803,7 +1897,7 @@ const siteUrl = () => location.origin + location.pathname.replace(/index\.html$/
 
 function resultText(exam, sum) {
   return [
-    t('share-text-title', { code: exam.code, name: exam.name }),
+    t('share-text-title', { code: exam.code, name: examName(exam) }),
     t('share-text-score', { percent: percent(sum), correct: sum.correct, total: sum.total, mode: sum.modeInline, date: sum.date }),
     ...sum.domains.map(d => t('share-text-domain', { name: d.name, correct: d.correct, total: d.total })),
     t('share-text-note'),
@@ -1844,7 +1938,7 @@ function drawCard(canvas, exam, sum) {
   const rule = y => { c.fillStyle = LINE; c.fillRect(P, y, W - 2 * P, 2); };
 
   c.font = font(700, 46);
-  const name = wrap(c, exam.name, W - 2 * P, 2);
+  const name = wrap(c, examName(exam), W - 2 * P, 2);
   const scoreY = 300 + name.length * 56;                       // baseline of the big percentage
   const listY = scoreY + 64;                                   // rule above the domain rows
   const footY = listY + 30 + sum.domains.length * ROW + 20;    // rule above the footer
@@ -1926,7 +2020,7 @@ async function copyText(text, button) {
 }
 
 function shareSection(exam, sum) {
-  const canvas = h('canvas', { role: 'img', 'aria-label': t('share-card-label', { code: exam.code, percent: percent(sum), correct: sum.correct, total: sum.total, date: sum.date }) });
+  const canvas = h('canvas', { role: 'img', 'aria-label': t('share-card-label', { code: setLabel(exam), percent: percent(sum), correct: sum.correct, total: sum.total, date: sum.date }) });
   drawCard(canvas, exam, sum);
   const fileName = `${slug(exam)}-practice-result.png`;
   const text = resultText(exam, sum);
@@ -1945,7 +2039,7 @@ function shareSection(exam, sum) {
 function resultsOffer(exam) {
   if (!premiumOn() || license) return null;
   const free = exam.questions.length, tried = exam.questions.filter(q => saved.history[q.id]).length;
-  const extra = premium.counts && premium.counts[slug(exam)];
+  const extra = premium.counts && premium.counts[exam.code.toLowerCase()];   // the practical test offers the CCAR-F Premium set
   const vars = { code: exam.code, tried, free, extra, full: fullLength(exam), price: PREMIUM.price };
   return h('section', { cls: 'panel premium offer' },
     h('h2', null, t('offer-title', { code: exam.code })),
@@ -1957,9 +2051,8 @@ function viewResults(exam) {
   const result = saved.result, sum = summarize(exam, result);
   const score = { percent: percent(sum), correct: sum.correct, total: sum.total };
   const retry = () => startFresh(t('dialog-start-retry'), () => begin(exam, 'practice', shuffle(sum.missed.map(row => row.q))));
-  const domainName = q => (exam.domains.find(d => d.id === q.domain) || { name: q.domain }).name;
   return {
-    title: t('results-title', { percent: percent(sum), code: exam.code }),
+    title: t('results-title', { percent: percent(sum), code: setLabel(exam) }),
     announce: result.timedOut ? t('announce-result-timeout', score) : t('announce-result', score),
     nodes: [
       h('p', { cls: 'muted' }, examTitle(exam)),
@@ -1970,18 +2063,18 @@ function viewResults(exam) {
       h('div', { cls: 'row' },
         sum.missed.length ? h('button', { type: 'button', cls: 'btn primary', onclick: retry }, t('results-retry', { n: sum.missed.length })) : null,
         h('a', { cls: 'btn', href: '#/' + slug(exam) }, t('results-another'))),
-      h('section', null,
+      sum.domains.length ? h('section', null,
         h('h2', null, t('results-by-domain')),
         h('ul', { cls: 'domain-list' }, sum.domains.map(d => h('li', null,
           h('div', null, h('span', null, d.name), h('span', { cls: 'num' }, domainScore(d))),
-          h('span', { cls: 'bar' }, h('i', { style: `width:${percent(d)}%` })))))),
+          h('span', { cls: 'bar' }, h('i', { style: `width:${percent(d)}%` })))))) : null,
       resultsOffer(exam),
       shareSection(exam, sum),
       h('section', null,
         h('h2', null, sum.missed.length ? t('results-missed-count', { n: sum.missed.length }) : t('results-missed')),
         sum.missed.length ? null : h('p', null, t('results-none-missed')),
         sum.missed.map(row => h('article', { cls: 'missed' },
-          h('h3', null, t('results-question', { n: row.number, domain: domainName(row.q) })),
+          h('h3', null, t('results-question', { n: row.number, domain: questionLabel(exam, row.q) })),
           questionText(row.q, 'p'),
           row.item.pick == null ? h('p', { cls: 'mark bad' }, icon('cross'), t('results-not-answered')) : null,
           answerReview(row.q, row.item)))),
@@ -1997,8 +2090,8 @@ function route() {
   const [name, sub] = location.hash.replace(/^#\/?/, '').split('/');
   const exam = findExam(name);
   if (!exam) return viewHome();
-  if (sub === 'session' && saved.session && saved.session.exam === exam.code) return viewSession(exam);
-  if (sub === 'results' && saved.result && saved.result.exam === exam.code) return viewResults(exam);
+  if (sub === 'session' && saved.session && saved.session.exam === exam.key) return viewSession(exam);
+  if (sub === 'results' && saved.result && saved.result.exam === exam.key) return viewResults(exam);
   if (sub) history.replaceState(null, '', '#/' + slug(exam));   // nothing to resume or show: fall back to the exam page
   return viewExam(exam);
 }

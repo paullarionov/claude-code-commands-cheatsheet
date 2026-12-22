@@ -48,6 +48,17 @@
     "many": "{n} domande da ripassare",
     "other": "{n} domande da ripassare"
   },
+  "practical-title": "Test pratico",
+  "practical-meta": {
+    "one": "{n} domanda in {language}",
+    "many": "{n} domande in {language}",
+    "other": "{n} domande in {language}"
+  },
+  "practical-lede": {
+    "one": "Il test pratico della guida allo studio: {n} domanda basata su uno scenario, in {language}, con il ragionamento dietro ogni risposta corretta.",
+    "many": "Il test pratico della guida allo studio: {n} domande basate su scenari, in {language}, con il ragionamento dietro ogni risposta corretta.",
+    "other": "Il test pratico della guida allo studio: {n} domande basate su scenari, in {language}, con il ragionamento dietro ogni risposta corretta."
+  },
   "resume-exam": "Sessione in modalità esame non completata per {code}: domanda {n} di {total}, {time} rimasti sul timer.",
   "resume-practice": "Sessione di pratica non completata per {code}: domanda {n} di {total}.",
   "resume-button": "Riprendi",
@@ -134,6 +145,7 @@
   "exam-title": "Modalità esame",
   "exam-lede-weighted": "A tempo, al ritmo dell'esame reale ({full} domande in 120 minuti), senza feedback fino alla consegna. Le domande sono estratte in proporzione ai pesi dei domini.",
   "exam-lede-even": "A tempo, al ritmo dell'esame reale ({full} domande in 120 minuti), senza feedback fino alla consegna. Le domande sono distribuite in modo uniforme tra i domini, perché i pesi non sono noti.",
+  "exam-lede-practical": "A tempo, al ritmo dell'esame reale ({full} domande in 120 minuti), senza feedback fino alla consegna. Le domande sono estratte a caso dal set.",
   "exam-length-all": {
     "one": "L'unica domanda",
     "many": "Tutte le {n} domande",
@@ -185,6 +197,11 @@
     "one": "Calcolato dalla tua ultima risposta a {n} domanda provata su {total}. Una regola pratica comune è raggiungere almeno l'80% in ogni dominio prima di prenotare. L'esame reale si supera con 720 su 1.000 su una scala non pubblicata, quindi questo non è un punteggio previsto.",
     "many": "Calcolato dalla tua ultima risposta a ciascuna delle {n} domande provate su {total}. Una regola pratica comune è raggiungere almeno l'80% in ogni dominio prima di prenotare. L'esame reale si supera con 720 su 1.000 su una scala non pubblicata, quindi questo non è un punteggio previsto.",
     "other": "Calcolato dalla tua ultima risposta a ciascuna delle {n} domande provate su {total}. Una regola pratica comune è raggiungere almeno l'80% in ogni dominio prima di prenotare. L'esame reale si supera con 720 su 1.000 su una scala non pubblicata, quindi questo non è un punteggio previsto."
+  },
+  "ready-basis-overall": {
+    "one": "Calcolato dalla tua ultima risposta a {n} domanda provata su {total}. È la quota di risposte corrette, non un punteggio previsto all'esame.",
+    "many": "Calcolato dalla tua ultima risposta a ciascuna delle {n} domande provate su {total}. È la quota di risposte corrette, non un punteggio previsto all'esame.",
+    "other": "Calcolato dalla tua ultima risposta a ciascuna delle {n} domande provate su {total}. È la quota di risposte corrette, non un punteggio previsto all'esame."
   },
   "ready-due": {
     "one": "{n} domanda è da ripassare. {spacing}",

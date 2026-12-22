@@ -48,6 +48,17 @@
     "many": "{n} questions à réviser",
     "other": "{n} questions à réviser"
   },
+  "practical-title": "Test pratique",
+  "practical-meta": {
+    "one": "{n} question en {language}",
+    "many": "{n} questions en {language}",
+    "other": "{n} questions en {language}"
+  },
+  "practical-lede": {
+    "one": "Le test pratique du guide de révision : {n} question de mise en situation en {language}, avec le raisonnement derrière chaque bonne réponse.",
+    "many": "Le test pratique du guide de révision : {n} questions de mise en situation en {language}, avec le raisonnement derrière chaque bonne réponse.",
+    "other": "Le test pratique du guide de révision : {n} questions de mise en situation en {language}, avec le raisonnement derrière chaque bonne réponse."
+  },
   "resume-exam": "Session en mode examen non terminée pour {code} : question {n} sur {total}, encore {time} au chronomètre.",
   "resume-practice": "Session d'entraînement non terminée pour {code} : question {n} sur {total}.",
   "resume-button": "Reprendre",
@@ -134,6 +145,7 @@
   "exam-title": "Mode examen",
   "exam-lede-weighted": "Chronométré au rythme du vrai examen ({full} questions en 120 minutes), sans correction avant la remise. Les questions sont tirées en proportion des pondérations des domaines.",
   "exam-lede-even": "Chronométré au rythme du vrai examen ({full} questions en 120 minutes), sans correction avant la remise. Les questions sont réparties à parts égales entre les domaines, faute de pondérations connues.",
+  "exam-lede-practical": "Chronométré au rythme du vrai examen ({full} questions en 120 minutes), sans correction avant la remise. Les questions sont tirées au hasard dans le test.",
   "exam-length-all": {
     "one": "La seule question",
     "many": "Les {n} questions",
@@ -185,6 +197,11 @@
     "one": "Calculé à partir de votre dernière réponse à {n} question essayée sur {total}. Règle empirique courante : atteindre 80 % ou plus dans chaque domaine avant de réserver. Le vrai examen se réussit à 720 sur 1 000 sur une échelle non publiée : ce n'est donc pas une prédiction de votre score.",
     "many": "Calculé à partir de votre dernière réponse à chacune des {n} questions essayées sur {total}. Règle empirique courante : atteindre 80 % ou plus dans chaque domaine avant de réserver. Le vrai examen se réussit à 720 sur 1 000 sur une échelle non publiée : ce n'est donc pas une prédiction de votre score.",
     "other": "Calculé à partir de votre dernière réponse à chacune des {n} questions essayées sur {total}. Règle empirique courante : atteindre 80 % ou plus dans chaque domaine avant de réserver. Le vrai examen se réussit à 720 sur 1 000 sur une échelle non publiée : ce n'est donc pas une prédiction de votre score."
+  },
+  "ready-basis-overall": {
+    "one": "Calculé à partir de votre dernière réponse à {n} question essayée sur {total}. C'est votre part de bonnes réponses, pas une prédiction de votre score à l'examen.",
+    "many": "Calculé à partir de votre dernière réponse à chacune des {n} questions essayées sur {total}. C'est votre part de bonnes réponses, pas une prédiction de votre score à l'examen.",
+    "other": "Calculé à partir de votre dernière réponse à chacune des {n} questions essayées sur {total}. C'est votre part de bonnes réponses, pas une prédiction de votre score à l'examen."
   },
   "ready-due": {
     "one": "{n} question est à réviser. {spacing}",

@@ -45,6 +45,15 @@
     "one": "{n} Frage zur Wiederholung fällig",
     "other": "{n} Fragen zur Wiederholung fällig"
   },
+  "practical-title": "Praxistest",
+  "practical-meta": {
+    "one": "{n} Frage auf {language}",
+    "other": "{n} Fragen auf {language}"
+  },
+  "practical-lede": {
+    "one": "Der Praxistest aus dem Lernleitfaden: {n} Szenariofrage auf {language}, mit der Begründung zu jeder richtigen Antwort.",
+    "other": "Der Praxistest aus dem Lernleitfaden: {n} Szenariofragen auf {language}, mit der Begründung zu jeder richtigen Antwort."
+  },
   "resume-exam": "Nicht abgeschlossene Prüfung für {code}: Frage {n} von {total}, noch {time} auf der Uhr.",
   "resume-practice": "Nicht abgeschlossene Übung für {code}: Frage {n} von {total}.",
   "resume-button": "Fortsetzen",
@@ -124,6 +133,7 @@
   "exam-title": "Prüfungsmodus",
   "exam-lede-weighted": "Im Tempo der echten Prüfung ({full} Fragen in 120 Minuten), ohne Feedback bis zur Abgabe. Die Fragen werden anteilig nach den Gewichtungen der Themenbereiche ausgewählt.",
   "exam-lede-even": "Im Tempo der echten Prüfung ({full} Fragen in 120 Minuten), ohne Feedback bis zur Abgabe. Die Fragen werden gleichmäßig auf die Themenbereiche verteilt, da keine Gewichtungen bekannt sind.",
+  "exam-lede-practical": "Im Tempo der echten Prüfung ({full} Fragen in 120 Minuten), ohne Feedback bis zur Abgabe. Die Fragen werden zufällig aus dem Set gezogen.",
   "exam-length-all": {
     "one": "Die eine Frage",
     "other": "Alle {n} Fragen"
@@ -171,6 +181,10 @@
   "ready-basis": {
     "one": "Berechnet aus deiner letzten Antwort auf {n} bearbeitete Frage von {total}. Eine gängige Faustregel: Erreiche in jedem Themenbereich 80 % oder mehr, bevor du die Prüfung buchst. Die echte Prüfung gilt ab 720 von 1.000 Punkten auf einer nicht veröffentlichten Skala als bestanden, das hier ist also keine Prognose deines Ergebnisses.",
     "other": "Berechnet aus deiner jeweils letzten Antwort auf {n} bearbeitete Fragen von {total}. Eine gängige Faustregel: Erreiche in jedem Themenbereich 80 % oder mehr, bevor du die Prüfung buchst. Die echte Prüfung gilt ab 720 von 1.000 Punkten auf einer nicht veröffentlichten Skala als bestanden, das hier ist also keine Prognose deines Ergebnisses."
+  },
+  "ready-basis-overall": {
+    "one": "Berechnet aus deiner letzten Antwort auf {n} bearbeitete Frage von {total}. Das ist dein Anteil richtiger Antworten, keine Prognose deines Prüfungsergebnisses.",
+    "other": "Berechnet aus deiner jeweils letzten Antwort auf {n} bearbeitete Fragen von {total}. Das ist dein Anteil richtiger Antworten, keine Prognose deines Prüfungsergebnisses."
   },
   "ready-due": {
     "one": "{n} Frage ist zur Wiederholung fällig. {spacing}",

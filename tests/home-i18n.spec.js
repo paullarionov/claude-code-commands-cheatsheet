@@ -6,7 +6,6 @@ const { ROOT, read } = require('./helpers');
 // The home page exists in every language of the study guide, built from i18n/home/*.json.
 const LANGS = ['en', 'ar', 'de', 'es', 'fr', 'he', 'hi', 'it', 'ja', 'ko', 'pt-br', 'ru', 'tr', 'uk', 'ur', 'vi', 'zh', 'zh-tw'];
 const RTL = new Set(['ar', 'he', 'ur']);
-const PRACTICAL = new Set(['en', 'es', 'fr', 'ja', 'ko', 'pt-br', 'ru', 'uk', 'zh']);
 const homeOf = code => (code === 'en' ? '/' : `/${code}/`);
 
 test('every language page is built from its dictionary, and every dictionary is complete', () => {
@@ -28,7 +27,7 @@ test.describe('home page in every language', () => {
       await expect(page.locator('.hero .btn.primary')).toHaveAttribute('href', practice);
       await expect(page.locator(`a[href="${practice}#/ccar-f"]`)).toHaveCount(1);
       await expect(page.locator('.hero .btn:not(.primary)')).toHaveAttribute('href', new RegExp(`/guide_${code}\\.md$`));
-      await expect(page.locator('.formats a').nth(1)).toHaveAttribute('href', new RegExp(`practical_test_${PRACTICAL.has(code) ? code : 'en'}\\.html$`));
+      await expect(page.locator('.formats a').nth(1)).toHaveAttribute('href', `${practice}#/ccar-f-practical`);
 
       const faq = await page.evaluate(() => [...document.querySelectorAll('script[type="application/ld+json"]')]
         .map(s => JSON.parse(s.textContent)).find(d => d['@type'] === 'FAQPage'));
