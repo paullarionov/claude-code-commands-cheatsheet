@@ -88,6 +88,8 @@ test.describe('practice page', () => {
     const panel = page.locator('.premium');
     await expect(panel).toContainText('$29 once');
     await expect(panel).toContainText('500 more scenario questions');
+    await expect(panel.locator('.guarantee')).toContainText('10-day money-back guarantee');
+    await expect(panel.locator('.guarantee a')).toHaveAttribute('href', /^mailto:support@claude-guides\.com/);
     const href = await page.locator('#buy').getAttribute('href');
     const url = new URL(href);
     expect(url.origin + url.pathname).toBe(CHECKOUT);

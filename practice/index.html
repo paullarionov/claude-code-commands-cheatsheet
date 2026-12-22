@@ -223,6 +223,7 @@ th + th, td { padding-left: 1rem; text-align: right; white-space: nowrap; font-v
 
 /* Results */
 .score { font-size: 2.25rem; }
+.panel.premium .guarantee { margin: .75rem 0 0; font-size: .875rem; }
 .readiness { margin-top: 1.5rem; }
 .readiness .btn { white-space: normal; text-align: left; }   /* the domain name can be long on a phone */
 .ready-score { margin: .25rem 0; font-size: 2rem; font-weight: 700; }
@@ -281,7 +282,7 @@ dialog .row { justify-content: flex-end; }
 <footer class="site-foot">
   <div class="wrap">
     <p>Questions are written from public documentation. None come from real exams. This is an independent community project and is not affiliated with Anthropic.</p>
-    <p>Premium is a one-time purchase. Payments, taxes and invoices are handled by Dodo Payments, the merchant of record.</p>
+    <p>Premium is a one-time purchase with a 10-day money-back guarantee: write to <a href="mailto:support@claude-guides.com">support@claude-guides.com</a>. Payments, taxes and invoices are handled by Dodo Payments, the merchant of record.</p>
     <div class="row">
       <a class="tap" href="https://github.com/paullarionov/claude-certified-architect" rel="noopener">Free questions on GitHub</a>
       <button type="button" class="linkish" id="reset">Reset my progress</button>
@@ -297,6 +298,7 @@ dialog .row { justify-content: flex-end; }
 
 const REPO = 'https://github.com/paullarionov/claude-certified-architect';
 const SITE = 'Claude certification practice';
+const SUPPORT = 'support@claude-guides.com';
 // The free banks are the source of truth in the public repository, served by GitHub Pages (CORS: *).
 const FREE_BANKS = 'https://paullarionov.github.io/claude-certified-architect/exams';
 // With api or checkout empty the page is the free trainer only.
@@ -912,6 +914,9 @@ function premiumPanel() {
       h('li', null, 'Every answer explained and linked to the official documentation, like the free questions.'),
       h('li', null, `One purchase covers all five exams, about ${perExam()} each. Lifetime access, including new questions and new exams. No subscription, no account.`)),
     h('div', { cls: 'row' }, h('a', { cls: 'btn primary', href: checkoutUrl(), id: 'buy' }, `Get Premium for ${PREMIUM.price}`)),
+    h('p', { cls: 'guarantee' }, h('strong', null, '10-day money-back guarantee. '),
+      'Not useful to you? Write to ', h('a', { href: `mailto:${SUPPORT}?subject=Premium%20refund` }, SUPPORT),
+      ' within 10 days of purchase for a full refund. No questions asked.'),
     h('details', null,
       h('summary', null, 'I already have a license key'),
       h('form', { onsubmit: unlock },
