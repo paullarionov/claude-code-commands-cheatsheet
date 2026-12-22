@@ -17,7 +17,7 @@ module.exports = defineConfig({
     serviceWorkers: 'block',
   },
   projects: [
-    { name: 'desktop', use: { ...devices['Desktop Chrome'] }, testIgnore: /responsive\.spec\.js/ },
+    { name: 'desktop', use: { ...devices['Desktop Chrome'] }, testIgnore: [/responsive\.spec\.js/, /[\\/]live[\\/]/] },   // live/: the deployed site, npm run test:live
     // iPhone 13 defaults to WebKit, but CI only installs Chromium: keep the viewport/UA, swap the engine.
     { name: 'mobile', use: { ...devices['iPhone 13'], defaultBrowserType: 'chromium' }, testMatch: /responsive\.spec\.js/ },
   ],
