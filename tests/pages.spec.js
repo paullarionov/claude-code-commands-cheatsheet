@@ -31,7 +31,12 @@ test.describe('every page', () => {
       await expect(page.locator('nav.navbar')).toHaveCount(1);
       await expect(page.locator('body > link')).toHaveCount(0);
       await expect(page.locator('nav.navbar a[href="/blog/"], nav.navbar a[href$="/blog/"]')).toHaveCount(1);
-      await expect(page.locator('nav.navbar a[href="/practice/"]')).toHaveText('Practice');
+      // Home pages in other languages link the trainer in their own language: /practice/?lang=xx.
+      const lang = /^\/([a-z]{2}(?:-[a-z]{2})?)\/index\.html$/.exec(url);
+      const practice = page.locator('nav.navbar a[href^="/practice/"]');
+      await expect(practice).toHaveCount(1);
+      if (lang) await expect(practice).toHaveAttribute('href', `/practice/?lang=${lang[1]}`);
+      else await expect(practice).toHaveText('Practice');
     });
   }
 });

@@ -75,7 +75,7 @@ h1:focus, main:focus { outline: none; }
 
 .wrap { max-width: 46rem; margin: 0 auto; padding-inline: 1.25rem; }
 .vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.skip { position: absolute; left: 1rem; top: -4rem; z-index: 5; padding: .625rem 1rem; background: var(--surface); border: 1px solid var(--line-strong); border-radius: .5rem; }
+.skip { position: absolute; inset-inline-start: 1rem; top: -4rem; z-index: 5; padding: .625rem 1rem; background: var(--surface); border: 1px solid var(--line-strong); border-radius: .5rem; }
 .skip:focus { top: .5rem; }
 
 h1, h2, h3 { line-height: 1.2; letter-spacing: -.012em; text-wrap: balance; margin: 0; }
@@ -101,7 +101,7 @@ pre code { padding: 0; background: none; }
 .panel.premium { margin-top: 1.5rem; border-color: var(--accent); }
 .premium h2 { display: flex; align-items: baseline; gap: .5rem; }
 .premium .price { font-size: 1rem; font-weight: 600; color: var(--muted); }
-.premium ul { margin: .75rem 0 0; padding-left: 1.25rem; }
+.premium ul { margin: .75rem 0 0; padding-inline-start: 1.25rem; }
 .panel.premium form .btn { width: auto; margin-top: 0; }
 .premium details { margin-top: .75rem; }
 .premium summary { min-height: 2.75rem; padding-block: .625rem; color: var(--accent); cursor: pointer; }
@@ -155,14 +155,14 @@ section { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--l
 .panel .btn { width: 100%; margin-top: 1rem; }
 .check { display: flex; align-items: center; gap: .75rem; min-height: 2.75rem; padding-block: .375rem; line-height: 1.35; cursor: pointer; }
 .check input { width: 1.25rem; height: 1.25rem; margin: 0; flex: none; accent-color: var(--accent); }
-.check .num { margin-left: auto; color: var(--muted); }
+.check .num { margin-inline-start: auto; color: var(--muted); }
 .check.own { margin-top: .5rem; border-top: 1px solid var(--line); padding-top: .5rem; }
 
 pre { margin: .75rem 0 0; padding: .75rem 1rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--surface); overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
-th, td { padding: .625rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-weight: 400; }
+th, td { padding: .625rem 0; border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; font-weight: 400; }
 thead th { color: var(--muted); font-size: .875rem; }
-th + th, td { padding-left: 1rem; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+th + th, td { padding-inline-start: 1rem; text-align: end; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .plain { list-style: none; margin: .25rem 0 0; padding: 0; }
 
 /* Session */
@@ -194,7 +194,7 @@ th + th, td { padding-left: 1rem; text-align: right; white-space: nowrap; font-v
 
 .actions { position: sticky; bottom: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-top: 2rem; padding: .75rem 0; background: var(--bg); border-top: 1px solid var(--line); }
 .actions .hint { flex: 1; margin: 0; font-size: .875rem; font-weight: 600; }
-.actions .btn.primary { min-width: 7rem; margin-left: auto; }
+.actions .btn.primary { min-width: 7rem; margin-inline-start: auto; }
 
 .q-map { margin-top: 2rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--surface); }
 .q-map summary { min-height: 2.75rem; padding: .625rem 1rem; font-weight: 600; cursor: pointer; }
@@ -204,7 +204,7 @@ th + th, td { padding-left: 1rem; text-align: right; white-space: nowrap; font-v
 .q-grid button { position: relative; width: 2.75rem; height: 2.75rem; border: 1px dashed var(--line-strong); border-radius: .5rem; background: var(--surface); color: var(--ink); font: inherit; font-variant-numeric: tabular-nums; cursor: pointer; }
 .q-grid button.answered { border: 1px solid var(--accent); background: var(--accent-soft); font-weight: 700; }
 .q-grid button[aria-current] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--ink); }
-.q-grid button .icon { position: absolute; top: .2rem; right: .2rem; width: .7rem; height: .7rem; fill: currentColor; }
+.q-grid button .icon { position: absolute; top: .2rem; inset-inline-end: .2rem; width: .7rem; height: .7rem; fill: currentColor; }
 
 /* Feedback and review */
 .verdict { display: flex; align-items: center; gap: .5rem; margin-top: 1rem; font-size: 1.125rem; font-weight: 700; }
@@ -235,7 +235,7 @@ th + th, td { padding-left: 1rem; text-align: right; white-space: nowrap; font-v
 .panel.premium.offer { margin: 2rem 0 0; }
 .check.locked { color: var(--muted); }
 .readiness { margin-top: 1.5rem; }
-.readiness .btn { white-space: normal; text-align: left; }   /* the domain name can be long on a phone */
+.readiness .btn { white-space: normal; text-align: start; }   /* the domain name can be long on a phone */
 .ready-score { margin: .25rem 0; font-size: 2rem; font-weight: 700; }
 .ready-score .muted { font-size: 1rem; font-weight: 400; }
 .domain-list { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 1rem; }
@@ -255,6 +255,7 @@ dialog .row { justify-content: flex-end; }
 .site-foot { border-top: 1px solid var(--line); padding: 1.25rem 0 2rem; font-size: .875rem; color: var(--muted); }
 .site-foot p { max-width: 40rem; }
 .site-foot .row { align-items: center; column-gap: 1.5rem; margin-top: .5rem; }
+.site-foot select { min-height: 2.75rem; padding: .375rem .5rem; border: 1px solid var(--line-strong); border-radius: .5rem; background: var(--surface); color: var(--ink); font: inherit; }
 
 @media (min-width: 46rem) {
   body { font-size: 1.0625rem; }
@@ -272,16 +273,16 @@ dialog .row { justify-content: flex-end; }
 <script src="/js/analytics.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#main" id="skip">Skip to content</a>
+<a class="skip" href="#main" id="skip" data-i18n="skip-link">Skip to content</a>
 
 <nav class="navbar">
   <div class="nav-container">
-    <a href="/" class="logo"><img src="/favicon.svg" alt="Claude Code logo" class="logo-img" width="24" height="24">Claude Guides</a>
+    <a href="/" class="logo"><img src="/favicon.svg" alt="Claude Code logo" data-i18n-alt="nav-logo-alt" class="logo-img" width="24" height="24">Claude Guides</a>
     <ul class="nav-menu">
-      <li><a href="/">Certification</a></li>
-      <li><a href="/practice/" aria-current="page">Practice</a></li>
-      <li><a href="/cheatsheet.html">Cheatsheet</a></li>
-      <li><a href="/blog/">Blog</a></li>
+      <li><a href="/" data-i18n="nav-certification">Certification</a></li>
+      <li><a href="/practice/" aria-current="page" data-i18n="nav-practice">Practice</a></li>
+      <li><a href="/cheatsheet.html" data-i18n="nav-cheatsheet">Cheatsheet</a></li>
+      <li><a href="/blog/" data-i18n="nav-blog">Blog</a></li>
     </ul>
   </div>
 </nav>
@@ -292,16 +293,17 @@ dialog .row { justify-content: flex-end; }
 
 <footer class="site-foot">
   <div class="wrap">
-    <p>Questions are written from public documentation. None come from real exams. This is an independent community project and is not affiliated with Anthropic.</p>
-    <p>Premium is a one-time purchase with a 10-day money-back guarantee: write to <a href="mailto:support@claude-guides.com">support@claude-guides.com</a>. Payments, taxes and invoices are handled by Dodo Payments, the merchant of record. <a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a> · <a href="/refund.html">Refund policy</a></p>
-    <p>Your progress stays in this browser. To move it to another device, save it to a file here and load that file there.</p>
+    <p data-i18n="footer-independent">Questions are written from public documentation. None come from real exams. This is an independent community project and is not affiliated with Anthropic.</p>
+    <p data-i18n="footer-premium">Premium is a one-time purchase with a 10-day money-back guarantee: write to <a href="mailto:support@claude-guides.com" data-i18n-slot="email">support@claude-guides.com</a>. Payments, taxes and invoices are handled by Dodo Payments, the merchant of record. <a href="/terms.html" data-i18n-slot="terms" data-i18n="link-terms">Terms</a> · <a href="/privacy.html" data-i18n-slot="privacy" data-i18n="link-privacy">Privacy</a> · <a href="/refund.html" data-i18n-slot="refund" data-i18n="link-refund">Refund policy</a></p>
+    <p data-i18n="footer-progress">Your progress stays in this browser. To move it to another device, save it to a file here and load that file there.</p>
     <div class="row">
-      <a class="tap" href="https://github.com/paullarionov/claude-certified-architect" rel="noopener">Free questions on GitHub</a>
-      <button type="button" class="linkish" id="have-key">Have a license key? Unlock Premium</button>
-      <button type="button" class="linkish" id="export">Save progress to a file</button>
-      <button type="button" class="linkish" id="import">Load progress from a file</button>
+      <a class="tap" href="https://github.com/paullarionov/claude-certified-architect" rel="noopener" data-i18n="footer-github">Free questions on GitHub</a>
+      <button type="button" class="linkish" id="have-key" data-i18n="footer-have-key">Have a license key? Unlock Premium</button>
+      <button type="button" class="linkish" id="export" data-i18n="footer-export">Save progress to a file</button>
+      <button type="button" class="linkish" id="import" data-i18n="footer-import">Load progress from a file</button>
       <input type="file" id="import-file" accept=".json,application/json" hidden>
-      <button type="button" class="linkish" id="reset">Reset my progress</button>
+      <button type="button" class="linkish" id="reset" data-i18n="footer-reset">Reset my progress</button>
+      <select id="lang-select" aria-label="Language" data-i18n-aria-label="footer-language"></select>
     </div>
   </div>
 </footer>
@@ -309,11 +311,288 @@ dialog .row { justify-content: flex-end; }
 <div id="live" class="vh" aria-live="polite"></div>
 <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
 
+<!-- English, inline so it needs no request. Same text as /practice/i18n/en.json, the file translators start from;
+     scripts/check-practice-i18n.mjs and tests/practice.spec.js fail if the two differ. -->
+<script type="application/json" id="i18n-en">
+{
+  "site-title": "Claude certification practice",
+  "skip-link": "Skip to content",
+  "nav-logo-alt": "Claude Code logo",
+  "nav-certification": "Certification",
+  "nav-practice": "Practice",
+  "nav-cheatsheet": "Cheatsheet",
+  "nav-blog": "Blog",
+
+  "footer-independent": "Questions are written from public documentation. None come from real exams. This is an independent community project and is not affiliated with Anthropic.",
+  "footer-premium": "Premium is a one-time purchase with a 10-day money-back guarantee: write to {email}. Payments, taxes and invoices are handled by Dodo Payments, the merchant of record. {terms} · {privacy} · {refund}",
+  "footer-progress": "Your progress stays in this browser. To move it to another device, save it to a file here and load that file there.",
+  "footer-github": "Free questions on GitHub",
+  "footer-have-key": "Have a license key? Unlock Premium",
+  "footer-export": "Save progress to a file",
+  "footer-import": "Load progress from a file",
+  "footer-reset": "Reset my progress",
+  "footer-language": "Language",
+  "link-terms": "Terms",
+  "link-privacy": "Privacy",
+  "link-refund": "Refund policy",
+  "link-new-tab": " (opens in a new tab)",
+
+  "loading-title": "Loading the question banks",
+  "loading-body": "This can take a moment on a slow connection.",
+  "unavailable-title": "The question banks could not be loaded",
+  "unavailable-body": "Check your connection and reload the page. The questions come from GitHub Pages, so a network that blocks github.io also blocks this page.",
+  "error-bank-failed": "This question bank could not be loaded. Check your connection and reload the page.",
+  "date-unknown": "an unknown date",
+  "percent": "{n}%",
+  "n-questions": { "one": "{n} question", "other": "{n} questions" },
+
+  "home-title": "Practice questions for the Claude certification exams",
+  "home-lede": "Scenario questions written from public documentation. Every answer links to the official source and shows the date it was checked. Works offline after your first visit.",
+  "home-questions-english": "The questions and explanations are in English for now.",
+  "home-practical-test": "60 CCAR-F questions in {language}: practical test",
+  "home-n-questions": { "one": "{n} practice question", "other": "{n} practice questions" },
+  "home-no-questions": "No questions written yet",
+  "home-exam-meta": "{questions} · exam guide dated {date}",
+  "home-exam-meta-premium": "{questions} ({premium} Premium) · exam guide dated {date}",
+  "home-due": { "one": "{n} question due for review", "other": "{n} questions due for review" },
+
+  "resume-exam": "Unfinished exam-mode session for {code}: question {n} of {total}, {time} left on the clock.",
+  "resume-practice": "Unfinished practice session for {code}: question {n} of {total}.",
+  "resume-button": "Resume",
+  "resume-discard": "Discard",
+
+  "premium-tag": "Premium",
+  "premium-title": "Premium",
+  "premium-price-once": "{price} once",
+  "premium-price-note": "Price in US dollars, tax included. Checkout may show it in your local currency.",
+  "premium-format": "70 questions in 120 minutes (60 for CCAR-F), like the real exams",
+  "premium-li-questions-count": { "one": "{n} more scenario question across all five exams, harder than the free set, each explained and linked to the official documentation.", "other": "{n} more scenario questions across all five exams, harder than the free set, each explained and linked to the official documentation." },
+  "premium-li-questions": "Hundreds more scenario questions across all five exams, harder than the free set, each explained and linked to the official documentation.",
+  "premium-li-mock": "Full-length mock exams: {format}, sampled by the official domain weights. Each one is a new draw.",
+  "premium-li-coverage-count": { "one": "Your readiness score, spaced repetition and weakest-domain drills then cover all {n} question.", "other": "Your readiness score, spaced repetition and weakest-domain drills then cover all {n} questions." },
+  "premium-li-coverage": "Your readiness score, spaced repetition and weakest-domain drills then cover the Premium questions too.",
+  "premium-li-value": "One purchase covers all five exams, about {per} each: less than a quarter of a single $125 exam fee. Lifetime access, including new questions and new exams. No subscription, no account.",
+  "premium-li-devices": "Use your license key on up to 3 browsers or devices at a time; you can move it from one to another.",
+  "premium-buy": "Get Premium for {price}",
+  "premium-proof": "From the open study guide with 5,600+ stars and 27 contributors on GitHub. “…it's the most complete resource I've found for the Claude Certified Architect - Foundations exam.” {source}",
+  "premium-proof-source": "{name} on GitHub",
+  "premium-guarantee-title": "10-day money-back guarantee.",
+  "premium-guarantee": "{title} Not useful to you? Write to {email} within 10 days of purchase for a full refund. No questions asked. {refund} · {terms}",
+  "premium-have-key": "I already have a license key",
+  "premium-have-key-button": "I have a license key",
+  "premium-key-label": "License key from your purchase email",
+  "premium-unlock": "Unlock",
+  "premium-checking": "Checking…",
+  "premium-active": { "one": "{tag} is active on this device: {n} extra question and full-length mock exams.", "other": "{tag} is active on this device: {n} extra questions and full-length mock exams." },
+  "premium-active-failed": "{tag} is active, but its questions could not be loaded right now. Reload the page in a minute.",
+  "premium-remove": "Remove from this device",
+  "premium-strip-count": { "one": "{tag} {n} harder question and full-length mock exams like the real ones. {price} once for all five exams, 10-day money-back guarantee. {more}", "other": "{tag} {n} harder questions and full-length mock exams like the real ones. {price} once for all five exams, 10-day money-back guarantee. {more}" },
+  "premium-strip": "{tag} Hundreds of harder questions and full-length mock exams like the real ones. {price} once for all five exams, 10-day money-back guarantee. {more}",
+  "premium-strip-more": "See what’s included",
+  "premium-adds-count": { "one": "Premium adds {n} harder question to this exam", "other": "Premium adds {n} harder questions to this exam" },
+  "premium-adds": "Premium adds harder questions to this exam",
+  "premium-exam-notice-short": "{adds}, enough for a full-length mock exam of {full} questions in 120 minutes. {buy} · {key}",
+  "premium-exam-notice-full": "{adds}, so every {full}-question mock exam is a new draw. {buy} · {key}",
+  "premium-revoked": "Your Premium license is no longer active on this device, so only the free questions are shown. If you think this is wrong, enter your license key again.",
+  "premium-unlocked": "Premium is unlocked on this device. Thank you! Your license key is also in the email from Dodo Payments: use it to unlock Premium on up to 2 more browsers or devices. Pick an exam below to start.",
+  "premium-paid-no-key": "Thank you! Your payment went through. Your license key is in the email from Dodo Payments: enter it under “{have}” below.",
+  "premium-payment-failed": "The payment was not completed, so Premium was not unlocked. You can try again below. If you were charged anyway, write to {email}.",
+  "premium-removed": "Premium was removed from this device.",
+
+  "error-invalid-key": "That license key was not found. Copy it again from the purchase email from Dodo Payments.",
+  "error-limit-reached": "This key is already in use on the maximum number of devices. Open Premium on one of them, choose “{remove}”, then try again here.",
+  "error-inactive-key": "This license key is not active, for example after a refund.",
+  "error-wrong-product": "This license key belongs to a different product.",
+  "error-bad-request": "That does not look like a license key. Copy it again from the purchase email.",
+  "error-server-no-answer": "The license server did not answer. Try again in a minute.",
+  "error-server-unreachable": "The license server could not be reached. Check your connection and try again.",
+  "error-remove-failed": "The license server could not be reached, so Premium was not removed. Try again in a minute.",
+
+  "exam-page-title": "{code} · {site}",
+  "exam-all-exams": "All exams",
+  "exam-lede": { "one": "{n} practice question written from public documentation, each linked to its source.", "other": "{n} practice questions written from public documentation, each linked to its source." },
+  "exam-lede-premium": { "one": "{n} practice question, {premium} of them Premium, written from public documentation, each linked to its source.", "other": "{n} practice questions, {premium} of them Premium, written from public documentation, each linked to its source." },
+  "exam-none": "No questions have been written for this exam yet.",
+  "exam-replaces": "Starting a new session replaces the unfinished one.",
+  "exam-title": "Exam mode",
+  "exam-lede-weighted": "Timed at the real exam's pace ({full} questions in 120 minutes), with no feedback until you submit. Questions are sampled in proportion to the domain weights.",
+  "exam-lede-even": "Timed at the real exam's pace ({full} questions in 120 minutes), with no feedback until you submit. Questions are spread evenly across the domains, because no weights are known.",
+  "exam-length-all": { "one": "All {n} question", "other": "All {n} questions" },
+  "exam-full-length": "{count}, full length",
+  "exam-minutes": { "one": "{n} min", "other": "{n} min" },
+  "exam-locked": "{count}, full length · {buy}",
+  "exam-locked-buy": "with Premium",
+  "exam-start": "Start exam",
+
+  "practice-title": "Practice",
+  "practice-lede": "See the answer, the reasoning and the sources after every question.",
+  "practice-so-far": "So far you answered {seen} of {total}; {missed} missed on the last try.",
+  "practice-start": { "one": "Start practice ({n} question)", "other": "Start practice ({n} questions)" },
+  "practice-empty-set": "No questions in this set",
+  "practice-no-domain": "Pick at least one domain",
+  "form-domains": "Domains",
+  "form-questions": "Questions",
+  "form-length": "Length",
+  "form-count-label": ", questions: ",
+  "form-select-all": "Select all",
+  "form-clear-all": "Clear all",
+  "set-smart": "All, due reviews and unseen first",
+  "set-due": "Only due for review (spaced repetition)",
+  "set-missed": "Only missed on the last try",
+  "set-saved": "Only saved for review",
+  "set-random": "All, in random order",
+
+  "blueprint-title": "Exam blueprint",
+  "blueprint-lede": "Domains and weights come from the official exam guide dated {date}.",
+  "blueprint-domain": "Domain",
+  "blueprint-weight": "Weight",
+  "blueprint-count": "Questions here",
+  "blueprint-weight-unknown": "not known",
+  "blueprint-guide": "Official exam guide (PDF)",
+  "blueprint-format": "Exam format and objectives",
+
+  "ready-title": "Your readiness",
+  "ready-min": "Answer at least {min} questions to see a readiness figure. So far: {n}.",
+  "ready-score": "{percent}% {note}",
+  "ready-weighted": "weighted by domain",
+  "ready-basis": { "one": "From your last answer to each of the {n} question you have tried, out of {total}. A common rule of thumb is to reach 80% or more in every domain before you book. The real exam passes at 720 of 1,000 on a scale that is not published, so this is not a predicted score.", "other": "From your last answer to each of the {n} questions you have tried, out of {total}. A common rule of thumb is to reach 80% or more in every domain before you book. The real exam passes at 720 of 1,000 on a scale that is not published, so this is not a predicted score." },
+  "ready-due": { "one": "{n} question is due for review. {spacing}", "other": "{n} questions are due for review. {spacing}" },
+  "ready-none-due": "Nothing is due for review right now. {spacing}",
+  "ready-spacing": "A missed question comes back at once; each right answer in a row brings it back later: after 1, 3, 7, 16 and then 35 days.",
+  "ready-review": { "one": "Review {n} due question", "other": "Review {n} due questions" },
+  "ready-drill": "Drill your weakest domain: {domain}",
+  "domain-score": "{correct} of {total} · {percent}%",
+  "domain-not-tried": "not tried yet",
+
+  "session-title": "Question {n} of {total} · {code}",
+  "session-heading": "Question {n} of {total}",
+  "session-name-exam": "{code} Exam mode",
+  "session-name-practice": "{code} Practice",
+  "session-time-left-label": "Time left",
+  "session-clock": "{time} left",
+  "session-submit": "Submit",
+  "session-finish": "Finish",
+  "session-flagged": "Flagged for review",
+  "session-saved-for-review": "Saved for review",
+  "session-keys": "Keys: 1 to {n} choose an answer, Enter continues.",
+  "session-previous": "Previous",
+  "session-next": "Next",
+  "session-flag": "Flag",
+  "session-flag-label": "Flag for review",
+  "session-flag-title": "Also saved for review after the exam",
+  "session-saved": "Saved",
+  "session-save": "Save for review",
+  "session-check": "Check answer",
+  "session-next-question": "Next question",
+  "session-see-results": "See results",
+  "hint-choose": "Choose an answer first.",
+  "verdict-correct": "Correct.",
+  "verdict-incorrect": "Incorrect. The correct answer is {answer}.",
+  "qmap-summary": "All questions: {answered} of {total} answered",
+  "qmap-summary-flagged": "All questions: {answered} of {total} answered, {flagged} flagged",
+  "qmap-legend": "Filled: answered. Dashed: not answered. Flag: marked for review.",
+  "qmap-answered": "Question {n}, answered",
+  "qmap-answered-flagged": "Question {n}, answered, flagged",
+  "qmap-unanswered": "Question {n}, not answered",
+  "qmap-unanswered-flagged": "Question {n}, not answered, flagged",
+  "announce-minutes-left": { "one": "{n} minute left.", "other": "{n} minutes left." },
+
+  "review-yours-correct": "Your answer, correct",
+  "review-correct": "Correct answer",
+  "review-yours-wrong": "Your answer, incorrect",
+  "review-sources": "Sources",
+  "review-checked-person": "Checked by a person on {date}.",
+  "review-checked-ai": "AI-checked against the source on {date}.",
+  "review-ask-claude": "Ask Claude about this question",
+  "review-volatile": "This answer depends on details that change often; re-check the source.",
+  "review-report": "Report a wrong answer",
+  "ask-claude-prompt": "I am preparing for the {exam} Claude certification exam. Explain this practice question: why the correct answer is right and why each other option is wrong. Cite the Claude documentation.",
+  "ask-claude-correct": "Correct answer: {answer}",
+
+  "mode-exam": "Exam mode",
+  "mode-practice": "Practice",
+  "mode-exam-inline": "exam mode",
+  "mode-practice-inline": "practice",
+  "results-title": "Result {percent}% · {code}",
+  "results-score": "{percent}% correct",
+  "results-line": { "one": "{correct} of {n} question · {mode} · {date}", "other": "{correct} of {n} questions · {mode} · {date}" },
+  "results-timed-out": "Time ran out, so the exam was submitted for you. Unanswered questions count as incorrect.",
+  "results-scale-note": "This is the share of practice questions you answered correctly. The real exams report a scaled score and pass at 720 of 1,000; how answers convert to that scale is not published, so no scaled score is shown here.",
+  "results-retry": "Retry missed questions ({n})",
+  "results-another": "Start another session",
+  "results-by-domain": "By domain",
+  "results-missed": "Missed questions",
+  "results-missed-count": "Missed questions ({n})",
+  "results-none-missed": "None. Every question in this session was answered correctly.",
+  "results-question": "Question {n} · {domain}",
+  "results-not-answered": "Not answered",
+  "announce-result": "Result: {percent}% correct, {correct} of {total}.",
+  "announce-result-timeout": "Time ran out. Result: {percent}% correct, {correct} of {total}.",
+  "offer-title": "Ready for a harder {code} set?",
+  "offer-body-count": "You have tried {tried} of the {free} free {code} questions. Premium adds {extra} harder ones and full-length mock exams: {full} questions in 120 minutes, drawn fresh each time. {price} once covers all five exams, with a 10-day money-back guarantee.",
+  "offer-body": "You have tried {tried} of the {free} free {code} questions. Premium adds harder ones and full-length mock exams: {full} questions in 120 minutes, drawn fresh each time. {price} once covers all five exams, with a 10-day money-back guarantee.",
+
+  "share-title": "Share this result",
+  "share-save": "Save image",
+  "share-share": "Share",
+  "share-copy": "Copy result as text",
+  "share-copied": "Copied",
+  "share-copy-unavailable": "Copying is not available here",
+  "share-card-label": "Result card: {code}, {percent}% correct, {correct} of {total}, {date}.",
+  "share-text-title": "{code} {name}: practice result",
+  "share-text-score": "{percent}% correct ({correct} of {total}), {mode}, {date}",
+  "share-text-domain": "{name}: {correct} of {total}",
+  "share-text-note": "Practice questions written from public documentation, not from real exams. Not an official score.",
+  "card-correct": "{correct} of {total} correct",
+  "card-note": "Practice questions written from public documentation. Not an official exam score.",
+  "announce-copied": "Result copied as text.",
+  "announce-copy-unavailable": "Copying is not available in this browser.",
+
+  "dialog-ok": "OK",
+  "dialog-cancel": "Cancel",
+  "dialog-replace-title": "Replace the unfinished session?",
+  "dialog-replace-body": "Starting this removes the session you have not finished. Your question history stays.",
+  "dialog-start-review": "Start review",
+  "dialog-start-drill": "Start drill",
+  "dialog-start-retry": "Start retry",
+  "dialog-submit-title": "Submit the exam?",
+  "dialog-submit-all": { "one": "You answered {answered} of {n} question.", "other": "You answered {answered} of {n} questions." },
+  "dialog-submit-open": { "one": "You answered {answered} of {n} question. Unanswered questions count as incorrect.", "other": "You answered {answered} of {n} questions. Unanswered questions count as incorrect." },
+  "dialog-not-answered": "Not answered:",
+  "dialog-flagged": "Flagged for review:",
+  "dialog-go-to": "Go to question {n}",
+  "dialog-submit-ok": "Submit exam",
+  "dialog-keep-working": "Keep working",
+  "dialog-finish-title": "Finish this practice session?",
+  "dialog-finish-body": { "one": "Your result will cover the {n} question you answered.", "other": "Your result will cover the {n} questions you answered." },
+  "dialog-finish-empty": "You have not answered anything yet, so there will be no result.",
+  "dialog-finish-ok": "Finish",
+  "dialog-keep-practising": "Keep practising",
+  "dialog-discard-title": "Discard the unfinished session?",
+  "dialog-discard-body": "Your answers in it are removed. Your question history stays.",
+  "dialog-discard-ok": "Discard",
+  "dialog-remove-title": "Remove Premium from this device?",
+  "dialog-remove-body": "This frees one of the devices your license key can be used on. You can unlock Premium here again later with the same key.",
+  "dialog-remove-ok": "Remove",
+  "dialog-reset-title": "Reset your progress?",
+  "dialog-reset-body": "This removes your question history, your saved questions, any unfinished session and your last result from this browser. It cannot be undone.",
+  "dialog-reset-ok": "Reset progress",
+  "dialog-import-bad-title": "This is not a progress file",
+  "dialog-import-bad-body": "Choose the file made with “{button}” on this page.",
+  "dialog-import-title": "Progress loaded",
+  "dialog-import-added": "Added {answers} and {stars}. Where both devices answered a question, the later answer was kept.",
+  "dialog-import-nothing": "Everything in the file was already here, so nothing changed.",
+  "n-answers": { "one": "{n} answer", "other": "{n} answers" },
+  "n-saved-questions": { "one": "{n} saved question", "other": "{n} saved questions" },
+  "announce-premium-active": "Premium is already active on this device.",
+  "announce-reset": "Your progress was reset.",
+  "announce-exported": "Your progress was saved to a file."
+}
+</script>
 <script>
 'use strict';
 
 const REPO = 'https://github.com/paullarionov/claude-certified-architect';
-const SITE = 'Claude certification practice';
 const SUPPORT = 'support@claude-guides.com';
 // The free banks are the source of truth in the public repository, served by GitHub Pages (CORS: *).
 const FREE_BANKS = 'https://paullarionov.github.io/claude-certified-architect/exams';
@@ -328,7 +607,6 @@ const EXAM_ITEMS = { 'ccar-f': 60 };
 const fullLength = exam => EXAM_ITEMS[exam.code.toLowerCase()] || 70;
 const EXAM_SECONDS = 120 * 60;
 const examSeconds = (exam, n) => Math.round(n * EXAM_SECONDS / fullLength(exam));   // the real pace, for any length
-const FORMAT_TEXT = '70 questions in 120 minutes (60 for CCAR-F), like the real exams';
 const CODES = ['ccao-f', 'ccdv-f', 'ccdv-p', 'ccar-f', 'ccar-p'];
 // The banks cite the raw markdown of these docs sites; readers get the normal page.
 const DOC_HOSTS = ['platform.claude.com', 'docs.claude.com', 'code.claude.com', 'modelcontextprotocol.io'];
@@ -337,6 +615,138 @@ const STORE = 'claude-cert-practice:';
 const main = document.getElementById('main');
 const live = document.getElementById('live');
 const dialog = document.getElementById('dialog');
+const langSelect = document.getElementById('lang-select');
+
+/* ---------- Language: every visible string comes from a dictionary ---------- */
+
+const LANGS = ['en', 'ar', 'de', 'es', 'fr', 'he', 'hi', 'it', 'ja', 'ko', 'pt-br', 'ru', 'tr', 'uk', 'ur', 'vi', 'zh', 'zh-tw'];
+const RTL = ['ar', 'he', 'ur'];
+// Each language by its own name, so a reader finds theirs without reading the current one.
+const LANG_NAMES = {
+  en: 'English', ar: 'العربية', de: 'Deutsch', es: 'Español', fr: 'Français', he: 'עברית', hi: 'हिन्दी', it: 'Italiano',
+  ja: '日本語', ko: '한국어', 'pt-br': 'Português (Brasil)', ru: 'Русский', tr: 'Türkçe', uk: 'Українська', ur: 'اردو',
+  vi: 'Tiếng Việt', zh: '简体中文', 'zh-tw': '繁體中文',
+};
+const LANG_STORE = 'claude-guides:lang';   // shared with the rest of the site, and outside STORE so a progress reset keeps it
+// The study guide has the 60-question CCAR-F practical test translated into these.
+const PRACTICAL_TESTS = ['es', 'fr', 'ja', 'ko', 'pt-br', 'ru', 'uk', 'zh'];
+const PRACTICAL_TEST_URL = code => `https://paullarionov.github.io/claude-certified-architect/practical_test_${code}.html`;
+// English is inline, so it needs no request and is the per-key fallback for every other language.
+const EN = JSON.parse(document.getElementById('i18n-en').textContent);
+
+let lang = 'en';            // the language whose dictionary is in use
+let dict = EN;
+let pluralRules = new Intl.PluralRules('en');
+
+// A language tag from the address, storage or the browser, as one of LANGS; null if there is no match.
+function normalizeLang(tag) {
+  const code = String(tag || '').trim().toLowerCase().replace(/_/g, '-');
+  if (!code) return null;
+  if (LANGS.includes(code)) return code;
+  if (code === 'pt' || code.startsWith('pt-')) return 'pt-br';
+  if (code === 'zh' || code.startsWith('zh-')) return /^zh-(tw|hk|mo|hant)\b/.test(code) ? 'zh-tw' : 'zh';   // Traditional script or a region that writes it
+  const base = code.split('-')[0];
+  return LANGS.includes(base) ? base : null;
+}
+
+function rememberLang(code) {
+  try { localStorage.setItem(LANG_STORE, code); } catch (err) { /* blocked storage: the choice lasts for this visit */ }
+}
+
+// ?lang= wins and is remembered, then a saved choice, then the browser's languages, then English.
+function chooseLang() {
+  const params = new URLSearchParams(location.search);
+  if (params.has('lang')) {
+    const fromUrl = normalizeLang(params.get('lang'));
+    params.delete('lang');   // only this parameter: claimFromUrl still reads the checkout ones
+    history.replaceState(null, '', location.pathname + (params.toString() ? '?' + params : '') + location.hash);
+    if (fromUrl) { rememberLang(fromUrl); return fromUrl; }
+  }
+  let stored = null;
+  try { stored = normalizeLang(localStorage.getItem(LANG_STORE)); } catch (err) { /* no storage */ }
+  if (stored) return stored;
+  for (const tag of navigator.languages || [navigator.language]) {
+    const code = normalizeLang(tag);
+    if (code) return code;
+  }
+  return 'en';
+}
+
+async function fetchDict(code) {
+  if (code === 'en') return EN;
+  try {
+    const response = await fetch(`/practice/i18n/${code}.json`);
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    const body = await response.json();
+    return isMap(body) ? body : null;
+  } catch (err) { return null; }   // offline or not translated yet: English, without a word about it
+}
+
+let wantedLang = 'en';
+
+// Loads a language and redraws the page in it. save: the reader picked it, so it is remembered.
+async function setLanguage(code, save) {
+  wantedLang = code;
+  if (save) rememberLang(code);
+  langSelect.value = code;
+  const loaded = await fetchDict(code);
+  if (wantedLang !== code) return;   // a later choice won the race
+  lang = loaded ? code : 'en';
+  dict = loaded || EN;
+  pluralRules = new Intl.PluralRules(lang);
+  document.documentElement.lang = lang;
+  document.documentElement.dir = RTL.includes(lang) ? 'rtl' : 'ltr';
+  translateStatic();
+  // Every language has its own home page: the logo and Certification lead back to it.
+  for (const link of document.querySelectorAll('.navbar .logo, .navbar a[data-i18n="nav-certification"]')) link.href = lang === 'en' ? '/' : `/${lang}/`;
+  render();
+}
+
+function fillLangSelect() {
+  langSelect.replaceChildren(...LANGS.map(code => h('option', { value: code, lang: code, dir: RTL.includes(code) ? 'rtl' : 'ltr' }, LANG_NAMES[code])));
+  langSelect.addEventListener('change', () => setLanguage(langSelect.value, true));
+}
+
+// The raw text for a key: the active language first, English for anything it lacks, the key itself as a last resort.
+// n picks the plural form; a form the language lacks falls back to its "other", then to English.
+function pattern(key, n) {
+  const own = has(dict, key) ? dict[key] : undefined, en = has(EN, key) ? EN[key] : undefined;
+  if (n == null) return typeof own === 'string' ? own : typeof en === 'string' ? en : key;
+  if (isMap(own)) {
+    const form = own[pluralRules.select(n)] || own.other;
+    if (typeof form === 'string') return form;
+  }
+  if (isMap(en)) return en[new Intl.PluralRules('en').select(n)] || en.other;
+  return typeof en === 'string' ? en : key;
+}
+
+// Splits a pattern on {name} markers. Text stays text: a dictionary string is never parsed as HTML.
+function fill(text, vars) {
+  return text.split(/(\{[A-Za-z0-9_]+\})/).filter(part => part !== '')
+    .map(part => {
+      const name = /^\{([A-Za-z0-9_]+)\}$/.exec(part);
+      return name && vars && has(vars, name[1]) && vars[name[1]] != null ? vars[name[1]] : part;
+    });
+}
+
+// t: plain text. tp: plain text in the plural form for n ({n} is filled in). tn: a list of strings and nodes for h().
+const t = (key, vars) => fill(pattern(key), vars).join('');
+const tp = (key, n, vars) => fill(pattern(key, n), { n, ...vars }).join('');
+const tn = (key, vars, n) => fill(pattern(key, n), n == null ? vars : { n, ...vars });
+
+// The static markup: data-i18n sets the text (children marked data-i18n-slot keep their place in it), data-i18n-<attr> an attribute.
+function translateStatic() {
+  for (const node of document.querySelectorAll('[data-i18n-alt], [data-i18n-aria-label]')) {
+    if (node.dataset.i18nAlt) node.setAttribute('alt', t(node.dataset.i18nAlt));
+    if (node.dataset.i18nAriaLabel) node.setAttribute('aria-label', t(node.dataset.i18nAriaLabel));
+  }
+  const nodes = Array.from(document.querySelectorAll('[data-i18n]'));
+  for (const node of nodes.reverse()) {   // innermost first, so a slot is translated before its parent places it
+    const slots = {};
+    for (const slot of node.querySelectorAll(':scope > [data-i18n-slot]')) slots[slot.dataset.i18nSlot] = slot;
+    node.replaceChildren(...tn(node.dataset.i18n, slots));
+  }
+}
 
 /* ---------- Data ---------- */
 
@@ -375,6 +785,7 @@ async function loadAll() {
   exams = await Promise.all(CODES.map(loadBank));
   for (const exam of exams) for (const q of exam.questions) questionsById.set(q.id, q);
   loadSaved();
+  await langReady;
   loading = false;
   render();
   tick();
@@ -448,7 +859,7 @@ async function premiumBank(code) {
     });
     if (response.status === 401 || response.status === 403) {
       setLicense(null);
-      premium.notice = { bad: true, text: 'Your Premium license is no longer active on this device, so only the free questions are shown. If you think this is wrong, enter your license key again.' };
+      premium.notice = { bad: true, text: () => t('premium-revoked') };
       return null;
     }
     if (!response.ok) throw new Error('HTTP ' + response.status);
@@ -469,12 +880,13 @@ async function loadCatalog() {
   } catch (err) { /* the offer shows without numbers */ }
 }
 
+// Notices hold a function, not text, so they follow a language change and a dictionary that arrives late.
 const ACTIVATE_ERRORS = {
-  invalid_key: 'That license key was not found. Copy it again from the purchase email from Dodo Payments.',
-  limit_reached: 'This key is already in use on the maximum number of devices. Open Premium on one of them, choose “Remove from this device”, then try again here.',
-  inactive_key: 'This license key is not active, for example after a refund.',
-  wrong_product: 'This license key belongs to a different product.',
-  bad_request: 'That does not look like a license key. Copy it again from the purchase email.',
+  invalid_key: () => t('error-invalid-key'),
+  limit_reached: () => t('error-limit-reached', { remove: t('premium-remove') }),
+  inactive_key: () => t('error-inactive-key'),
+  wrong_product: () => t('error-wrong-product'),
+  bad_request: () => t('error-bad-request'),
 };
 
 async function activateKey(key) {
@@ -488,13 +900,14 @@ async function activateKey(key) {
     if (response.ok && body.instance_id && body.sig) {
       setLicense({ key, instance: body.instance_id, sig: body.sig });
       track('license_activated');
-      premium.notice = { text: 'Premium is unlocked on this device. Thank you! Your license key is also in the email from Dodo Payments: use it to unlock Premium on up to 2 more browsers or devices. Pick an exam below to start.' };
+      premium.notice = { text: () => t('premium-unlocked') };
       return true;
     }
-    premium.notice = { bad: true, text: ACTIVATE_ERRORS[body.error] || 'The license server did not answer. Try again in a minute.' };
-    track('license_activation_failed', { reason: ACTIVATE_ERRORS[body.error] ? body.error : 'server' });
+    const known = has(ACTIVATE_ERRORS, body.error);
+    premium.notice = { bad: true, text: known ? ACTIVATE_ERRORS[body.error] : () => t('error-server-no-answer') };
+    track('license_activation_failed', { reason: known ? body.error : 'server' });
   } catch (err) {
-    premium.notice = { bad: true, text: 'The license server could not be reached. Check your connection and try again.' };
+    premium.notice = { bad: true, text: () => t('error-server-unreachable') };
   }
   return false;
 }
@@ -509,16 +922,16 @@ async function claimFromUrl() {
   track('checkout_returned', { status: status || 'unknown', with_key: !!raw });
   if (raw) await activateKey(raw.split(',')[0].trim());
   else if (status === 'succeeded') {
-    premium.notice = { text: 'Thank you! Your payment went through. Your license key is in the email from Dodo Payments: enter it under “I already have a license key” below.' };
+    premium.notice = { text: () => t('premium-paid-no-key', { have: t('premium-have-key') }) };
   } else {
-    premium.notice = { bad: true, text: `The payment was not completed, so Premium was not unlocked. You can try again below. If you were charged anyway, write to ${SUPPORT}.` };
+    premium.notice = { bad: true, text: () => t('premium-payment-failed', { email: SUPPORT }) };
   }
 }
 
 function removeLicense() {
-  ask('Remove Premium from this device?', [
-    h('p', null, 'This frees one of the devices your license key can be used on. You can unlock Premium here again later with the same key.'),
-  ], 'Remove', async () => {
+  ask(t('dialog-remove-title'), [
+    h('p', null, t('dialog-remove-body')),
+  ], t('dialog-remove-ok'), async () => {
     const lic = license;
     try {
       const response = await fetch(`${PREMIUM.api}/v1/deactivate`, {
@@ -528,11 +941,11 @@ function removeLicense() {
       });
       if (!response.ok) throw new Error('HTTP ' + response.status);
     } catch (err) {
-      premium.notice = { bad: true, text: 'The license server could not be reached, so Premium was not removed. Try again in a minute.' };
+      premium.notice = { bad: true, text: () => t('error-remove-failed') };
       return render({ focusId: 'premium-status' });
     }
     setLicense(null);
-    premium.notice = { text: 'Premium was removed from this device.' };
+    premium.notice = { text: () => t('premium-removed') };
     await reload();
   });
 }
@@ -621,13 +1034,13 @@ function shuffle(list) {
   return out;
 }
 
-const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 const percent = tally => Math.round(100 * tally.correct / tally.total);
-const longDate = date => date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+// English keeps the British day-month order the page always had; other languages use their own.
+const longDate = date => new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : lang, { day: 'numeric', month: 'long', year: 'numeric' }).format(date);
 
 function isoDate(text) {
   const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(text || '');
-  return m ? longDate(new Date(+m[1], m[2] - 1, +m[3])) : (text || 'an unknown date');
+  return m ? longDate(new Date(+m[1], m[2] - 1, +m[3])) : (text || t('date-unknown'));
 }
 
 function clock(seconds) {
@@ -640,7 +1053,7 @@ function clock(seconds) {
 function outLink(title, url, cls) {
   if (!/^https?:\/\//i.test(url || '')) return h('span', { cls }, title || url || '');
   return h('a', { href: url, target: '_blank', rel: 'noopener noreferrer', cls },
-    title || url, '\u00a0', icon('out'), h('span', { cls: 'vh' }, ' (opens in a new tab)'));   // no-break space keeps the icon with the last word
+    title || url, '\u00a0', icon('out'), h('span', { cls: 'vh' }, t('link-new-tab')));   // no-break space keeps the icon with the last word
 }
 
 function humanUrl(url) {
@@ -674,7 +1087,7 @@ function ask(title, body, okLabel, onOk, cancelLabel) {
     h('h2', { id: 'dialog-title' }, title),
     ...[].concat(body).filter(Boolean),
     h('div', { cls: 'row' },
-      h('button', { type: 'button', cls: 'btn', onclick: () => dialog.close() }, cancelLabel || 'Cancel'),
+      h('button', { type: 'button', cls: 'btn', onclick: () => dialog.close() }, cancelLabel || t('dialog-cancel')),
       h('button', { type: 'button', cls: 'btn primary', onclick: () => { dialog.close(); onOk(); } }, okLabel)));
   dialog.showModal();
 }
@@ -682,7 +1095,7 @@ function ask(title, body, okLabel, onOk, cancelLabel) {
 function tell(title, text) {
   if (!dialog.showModal) { window.alert(`${title}\n\n${text}`); return; }
   dialog.replaceChildren(h('h2', { id: 'dialog-title' }, title), h('p', null, text),
-    h('div', { cls: 'row' }, h('button', { type: 'button', cls: 'btn primary', onclick: () => dialog.close() }, 'OK')));
+    h('div', { cls: 'row' }, h('button', { type: 'button', cls: 'btn primary', onclick: () => dialog.close() }, t('dialog-ok'))));
   dialog.showModal();
 }
 
@@ -732,7 +1145,7 @@ function dueAndUnseenFirst(questions) {
 }
 
 function startReview(exam) {
-  startFresh('Start review', () => begin(exam, 'practice', shuffle(exam.questions.filter(isDue))));
+  startFresh(t('dialog-start-review'), () => begin(exam, 'practice', shuffle(exam.questions.filter(isDue))));
 }
 
 function begin(exam, mode, questions) {
@@ -780,14 +1193,14 @@ function record(item) {
 }
 
 function verdictText(item) {
-  return isRight(item) ? 'Correct.' : `Incorrect. The correct answer is ${answerOf(item)}.`;
+  return isRight(item) ? t('verdict-correct') : t('verdict-incorrect', { answer: answerOf(item) });
 }
 
 function checkAnswer() {
   const item = current();
   if (item.pick == null) {
-    document.getElementById('hint').textContent = 'Choose an answer first.';
-    announce('Choose an answer first.');
+    document.getElementById('hint').textContent = t('hint-choose');
+    announce(t('hint-choose'));
     return;
   }
   item.done = true;
@@ -827,7 +1240,7 @@ function toggleFlag() {
 // Starting something new replaces an unfinished session, so ask first when there is one.
 function startFresh(label, start) {
   if (!saved.session) return start();
-  ask('Replace the unfinished session?', [h('p', null, 'Starting this removes the session you have not finished. Your question history stays.')], label, start);
+  ask(t('dialog-replace-title'), [h('p', null, t('dialog-replace-body'))], label, start);
 }
 
 function finish(timedOut) {
@@ -856,26 +1269,24 @@ function confirmSubmit() {
   const jumpList = (label, list) => list.length && h('div', null,
     h('p', null, label),
     h('ul', { cls: 'q-grid' }, list.map(i => h('li', null,
-      h('button', { type: 'button', 'aria-label': `Go to question ${i + 1}`, onclick: () => { dialog.close(); jump(i); } }, String(i + 1))))));
-  ask('Submit the exam?', [
-    h('p', null, `You answered ${items.length - open.length} of ${plural(items.length, 'question')}.`,
-      open.length ? ' Unanswered questions count as incorrect.' : ''),
-    jumpList('Not answered:', open),
-    jumpList('Flagged for review:', where(item => item.flag)),
-  ], 'Submit exam', () => finish(), 'Keep working');
+      h('button', { type: 'button', 'aria-label': t('dialog-go-to', { n: i + 1 }), onclick: () => { dialog.close(); jump(i); } }, String(i + 1))))));
+  const answered = items.length - open.length;
+  ask(t('dialog-submit-title'), [
+    h('p', null, open.length ? tp('dialog-submit-open', items.length, { answered }) : tp('dialog-submit-all', items.length, { answered })),
+    jumpList(t('dialog-not-answered'), open),
+    jumpList(t('dialog-flagged'), where(item => item.flag)),
+  ], t('dialog-submit-ok'), () => finish(), t('dialog-keep-working'));
 }
 
 function confirmFinish() {
   const done = saved.session.items.filter(item => item.done).length;
-  ask('Finish this practice session?', [
-    h('p', null, done
-      ? `Your result will cover the ${plural(done, 'question')} you answered.`
-      : 'You have not answered anything yet, so there will be no result.'),
-  ], 'Finish', () => finish(), 'Keep practising');
+  ask(t('dialog-finish-title'), [
+    h('p', null, done ? tp('dialog-finish-body', done) : t('dialog-finish-empty')),
+  ], t('dialog-finish-ok'), () => finish(), t('dialog-keep-practising'));
 }
 
 function discardSession() {
-  ask('Discard the unfinished session?', [h('p', null, 'Your answers in it are removed. Your question history stays.')], 'Discard', () => {
+  ask(t('dialog-discard-title'), [h('p', null, t('dialog-discard-body'))], t('dialog-discard-ok'), () => {
     saved.session = null;
     persist('session');
     render({ top: true });
@@ -902,7 +1313,7 @@ function tick() {
     node.parentNode.classList.toggle('low', left <= 60);
   }
   for (const mark of [300, 60]) {
-    if (lastLeft > mark && left <= mark && left > 0) announce(`${mark / 60} ${mark === 60 ? 'minute' : 'minutes'} left.`);
+    if (lastLeft > mark && left <= mark && left > 0) announce(tp('announce-minutes-left', mark / 60));
   }
   lastLeft = left;
   if (left === 0) {
@@ -917,22 +1328,20 @@ const H1 = { tabindex: '-1' };
 
 function viewLoading() {
   return {
-    title: SITE,
-    nodes: [h('h1', H1, 'Loading the question banks'), h('p', { cls: 'muted' }, 'This can take a moment on a slow connection.')],
+    title: t('site-title'),
+    nodes: [h('h1', H1, t('loading-title')), h('p', { cls: 'muted' }, t('loading-body'))],
   };
 }
 
 function viewUnavailable() {
   return {
-    title: SITE,
+    title: t('site-title'),
     nodes: [
-      h('h1', H1, 'The question banks could not be loaded'),
-      h('p', null, 'Check your connection and reload the page. The questions come from GitHub Pages, so a network that blocks github.io also blocks this page.'),
+      h('h1', H1, t('unavailable-title')),
+      h('p', null, t('unavailable-body')),
     ],
   };
 }
-
-const LOAD_FAILED = 'This question bank could not be loaded. Check your connection and reload the page.';
 
 function examTitle(exam) {
   return [h('span', { cls: 'code' }, exam.code), exam.name ? ' ' + exam.name : null];
@@ -942,12 +1351,12 @@ function resumeNotice() {
   const s = saved.session;
   if (!s) return null;
   const exam = findExam(s.exam);
+  const vars = { code: h('span', { cls: 'code' }, exam.code), n: s.pos + 1, total: s.items.length };
   return h('div', { cls: 'notice' },
-    h('p', null, `Unfinished ${s.mode === 'exam' ? 'exam-mode' : 'practice'} session for `, h('span', { cls: 'code' }, exam.code), `: question ${s.pos + 1} of ${s.items.length}`,
-      s.mode === 'exam' ? `, ${clock(secondsLeft(s))} left on the clock.` : '.'),
+    h('p', null, s.mode === 'exam' ? tn('resume-exam', { ...vars, time: clock(secondsLeft(s)) }) : tn('resume-practice', vars)),
     h('div', { cls: 'row' },
-      h('a', { cls: 'btn primary', href: `#/${slug(exam)}/session` }, 'Resume'),
-      h('button', { type: 'button', cls: 'btn', onclick: discardSession }, 'Discard')));
+      h('a', { cls: 'btn primary', href: `#/${slug(exam)}/session` }, t('resume-button')),
+      h('button', { type: 'button', cls: 'btn', onclick: discardSession }, t('resume-discard'))));
 }
 
 const premiumCount = exam => exam.questions.filter(isPremium).length;
@@ -955,7 +1364,7 @@ const dueCount = exam => exam.questions.filter(isDue).length;
 
 function premiumNotice() {
   if (!premium.notice) return null;
-  return h('p', { cls: 'status-line ' + (premium.notice.bad ? 'bad' : 'good'), id: 'premium-status', role: 'status', tabindex: '-1' }, premium.notice.text);
+  return h('p', { cls: 'status-line ' + (premium.notice.bad ? 'bad' : 'good'), id: 'premium-status', role: 'status', tabindex: '-1' }, premium.notice.text());
 }
 
 // "$29" over five exams: "$6". Falls back to the plain price if it is not a dollar amount.
@@ -968,11 +1377,10 @@ function premiumPanel() {
   if (!premiumOn()) return null;
   if (license) {
     const n = exams.reduce((sum, exam) => sum + premiumCount(exam), 0);
+    const tag = h('span', { cls: 'tag' }, t('premium-tag'));
     return h('div', { cls: 'notice' },
-      h('p', null, h('span', { cls: 'tag' }, 'Premium'), ' ',
-        premium.failed ? 'is active, but its questions could not be loaded right now. Reload the page in a minute.'
-          : `is active on this device: ${plural(n, 'extra question')} and full-length mock exams.`),
-      h('div', { cls: 'row' }, h('button', { type: 'button', cls: 'linkish', onclick: removeLicense }, 'Remove from this device')));
+      h('p', null, premium.failed ? tn('premium-active-failed', { tag }) : tn('premium-active', { tag }, n)),
+      h('div', { cls: 'row' }, h('button', { type: 'button', cls: 'linkish', onclick: removeLicense }, t('premium-remove'))));
   }
   const total = premium.counts ? Object.values(premium.counts).reduce((sum, n) => sum + (n | 0), 0) : 0;
   const input = h('input', { type: 'text', name: 'key', id: 'license-key', autocomplete: 'off', spellcheck: 'false', required: true });
@@ -980,33 +1388,34 @@ function premiumPanel() {
     event.preventDefault();
     const button = event.currentTarget.querySelector('button');
     button.disabled = true;
-    button.textContent = 'Checking…';
+    button.textContent = t('premium-checking');
     if (await activateKey(input.value.trim())) return reload();
     render({ focusId: 'premium-status' });
   };
   return h('section', { cls: 'panel premium', 'aria-labelledby': 'premium-title' },
-    h('h2', { id: 'premium-title', tabindex: '-1' }, 'Premium', h('span', { cls: 'price' }, `${PREMIUM.price} once`)),
-    h('p', { cls: 'muted small' }, 'Price in US dollars, tax included. Checkout may show it in your local currency.'),
+    h('h2', { id: 'premium-title', tabindex: '-1' }, t('premium-title'), h('span', { cls: 'price' }, t('premium-price-once', { price: PREMIUM.price }))),
+    h('p', { cls: 'muted small' }, t('premium-price-note')),
     h('ul', null,
-      h('li', null, total ? `${total} more scenario questions across all five exams, harder than the free set` : 'Hundreds more scenario questions across all five exams, harder than the free set',
-        ', each explained and linked to the official documentation.'),
-      h('li', null, `Full-length mock exams: ${FORMAT_TEXT}, sampled by the official domain weights. Each one is a new draw.`),
-      h('li', null, `Your readiness score, spaced repetition and weakest-domain drills then cover ${total ? `all ${freeCount() + total} questions` : 'the Premium questions too'}.`),
-      h('li', null, `One purchase covers all five exams, about ${perExam()} each: less than a quarter of a single $125 exam fee. Lifetime access, including new questions and new exams. No subscription, no account.`),
-      h('li', null, 'Use your license key on up to 3 browsers or devices at a time; you can move it from one to another.')),
-    h('div', { cls: 'row' }, buyLink('offer', `Get Premium for ${PREMIUM.price}`, { cls: 'btn primary', id: 'buy' })),
-    h('p', { cls: 'proof small' }, 'From the open study guide with 5,600+ stars and 27 contributors on GitHub. ',
-      '“…it\'s the most complete resource I\'ve found for the Claude Certified Architect - Foundations exam.” ',
-      h('a', { href: 'https://github.com/paullarionov/claude-certified-architect/issues/51' }, 'michaeljune0 on GitHub')),
-    h('p', { cls: 'guarantee' }, h('strong', null, '10-day money-back guarantee. '),
-      'Not useful to you? Write to ', h('a', { href: `mailto:${SUPPORT}?subject=Premium%20refund` }, SUPPORT),
-      ' within 10 days of purchase for a full refund. No questions asked. ',
-      h('a', { href: '/refund.html' }, 'Refund policy'), ' · ', h('a', { href: '/terms.html' }, 'Terms')),
+      h('li', null, total ? tp('premium-li-questions-count', total) : t('premium-li-questions')),
+      h('li', null, t('premium-li-mock', { format: t('premium-format') })),
+      h('li', null, total ? tp('premium-li-coverage-count', freeCount() + total) : t('premium-li-coverage')),
+      h('li', null, t('premium-li-value', { per: perExam() })),
+      h('li', null, t('premium-li-devices'))),
+    h('div', { cls: 'row' }, buyLink('offer', t('premium-buy', { price: PREMIUM.price }), { cls: 'btn primary', id: 'buy' })),
+    h('p', { cls: 'proof small' }, tn('premium-proof', {
+      source: h('a', { href: 'https://github.com/paullarionov/claude-certified-architect/issues/51' }, t('premium-proof-source', { name: 'michaeljune0' })),
+    })),
+    h('p', { cls: 'guarantee' }, tn('premium-guarantee', {
+      title: h('strong', null, t('premium-guarantee-title')),
+      email: h('a', { href: `mailto:${SUPPORT}?subject=Premium%20refund` }, SUPPORT),
+      refund: h('a', { href: '/refund.html' }, t('link-refund')),
+      terms: h('a', { href: '/terms.html' }, t('link-terms')),
+    })),
     h('details', { id: 'license-details' },
-      h('summary', null, 'I already have a license key'),
+      h('summary', null, t('premium-have-key')),
       h('form', { onsubmit: unlock },
-        h('label', { for: 'license-key' }, 'License key from your purchase email'),
-        h('div', { cls: 'row' }, input, h('button', { type: 'submit', cls: 'btn' }, 'Unlock')))));
+        h('label', { for: 'license-key' }, t('premium-key-label')),
+        h('div', { cls: 'row' }, input, h('button', { type: 'submit', cls: 'btn' }, t('premium-unlock'))))));
 }
 
 const freeCount = () => exams.reduce((sum, exam) => sum + exam.questions.filter(q => !isPremium(q)).length, 0);
@@ -1016,7 +1425,7 @@ function showPremium(openKey) {
   if (!premiumOn()) return;
   if (location.hash.replace(/^#\/?/, '')) { history.replaceState(null, '', '#/'); render(); }
   const title = document.getElementById('premium-title'), details = document.getElementById('license-details');
-  if (!title) { announce('Premium is already active on this device.'); return; }
+  if (!title) { announce(t('announce-premium-active')); return; }
   if (openKey && details) details.open = true;
   title.scrollIntoView({ block: 'start' });
   (openKey && details ? document.getElementById('license-key') : title).focus({ preventScroll: true });
@@ -1026,26 +1435,27 @@ function showPremium(openKey) {
 function premiumStrip() {
   if (!premiumOn() || license) return null;
   const total = premium.counts ? Object.values(premium.counts).reduce((sum, n) => sum + (n | 0), 0) : 0;
-  return h('p', { cls: 'notice premium-strip' }, h('span', { cls: 'tag' }, 'Premium'), ' ',
-    total ? `${total} harder questions` : 'Hundreds of harder questions', ` and full-length mock exams like the real ones. ${PREMIUM.price} once for all five exams, 10-day money-back guarantee. `,
-    h('button', { type: 'button', cls: 'linkish', onclick: () => showPremium(false) }, 'See what’s included'));
+  const vars = {
+    tag: h('span', { cls: 'tag' }, t('premium-tag')),
+    price: PREMIUM.price,
+    more: h('button', { type: 'button', cls: 'linkish', onclick: () => showPremium(false) }, t('premium-strip-more')),
+  };
+  return h('p', { cls: 'notice premium-strip' }, total ? tn('premium-strip-count', vars, total) : tn('premium-strip', vars));
 }
 
 function viewHome() {
   const row = exam => (exam.failed
-    ? h('li', { cls: 'exam-row' }, h('h2', null, examTitle(exam)), h('p', { cls: 'muted' }, LOAD_FAILED))
+    ? h('li', { cls: 'exam-row' }, h('h2', null, examTitle(exam)), h('p', { cls: 'muted' }, t('error-bank-failed')))
     : h('li', { cls: 'exam-row' },
         h('h2', null, h('a', { href: '#/' + slug(exam) }, examTitle(exam))),
-        h('p', { cls: 'muted' },
-          exam.questions.length ? plural(exam.questions.length, 'practice question') : 'No questions written yet',
-          premiumCount(exam) ? ` (${premiumCount(exam)} Premium)` : '',
-          ' · exam guide dated ', isoDate(exam.blueprint.version)),
-        dueCount(exam) ? h('p', { cls: 'due' }, h('a', { href: '#/' + slug(exam) }, `${plural(dueCount(exam), 'question')} due for review`)) : null));
+        h('p', { cls: 'muted' }, examMeta(exam)),
+        dueCount(exam) ? h('p', { cls: 'due' }, h('a', { href: '#/' + slug(exam) }, tp('home-due', dueCount(exam)))) : null));
   return {
-    title: SITE,
+    title: t('site-title'),
     nodes: [
-      h('h1', H1, 'Practice questions for the Claude certification exams'),
-      h('p', { cls: 'lede' }, 'Scenario questions written from public documentation. Every answer links to the official source and shows the date it was checked. Works offline after your first visit.'),
+      h('h1', H1, t('home-title')),
+      h('p', { cls: 'lede' }, t('home-lede')),
+      languageNote(),
       premiumNotice(),
       resumeNotice(),
       license ? premiumPanel() : premiumStrip(),
@@ -1053,6 +1463,22 @@ function viewHome() {
       license ? null : premiumPanel(),
     ],
   };
+}
+
+function examMeta(exam) {
+  const vars = {
+    questions: exam.questions.length ? tp('home-n-questions', exam.questions.length) : t('home-no-questions'),
+    premium: premiumCount(exam),
+    date: isoDate(exam.blueprint.version),
+  };
+  return premiumCount(exam) ? t('home-exam-meta-premium', vars) : t('home-exam-meta', vars);
+}
+
+// The questions are English only for now; say so, and point to the practical test where the study guide has it translated.
+function languageNote() {
+  if (lang === 'en') return null;
+  return h('p', { cls: 'muted' }, t('home-questions-english'),
+    PRACTICAL_TESTS.includes(lang) ? [' ', h('a', { href: PRACTICAL_TEST_URL(lang), hreflang: lang }, t('home-practical-test', { language: LANG_NAMES[lang] }))] : null);
 }
 
 function practiceForm(exam) {
@@ -1063,31 +1489,31 @@ function practiceForm(exam) {
   const missed = seen.filter(wasMissed);
   const savedQs = exam.questions.filter(q => isSaved(q.id));
   const SETS = [
-    { value: 'smart', label: 'All, due reviews and unseen first', size: exam.questions.length },
-    { value: 'due', label: 'Only due for review (spaced repetition)', size: exam.questions.filter(isDue).length, test: isDue },
-    { value: 'missed', label: 'Only missed on the last try', size: missed.length, test: wasMissed },
-    { value: 'saved', label: 'Only saved for review', size: savedQs.length, test: q => isSaved(q.id) },
-    { value: 'random', label: 'All, in random order', size: exam.questions.length },
+    { value: 'smart', label: t('set-smart'), size: exam.questions.length },
+    { value: 'due', label: t('set-due'), size: exam.questions.filter(isDue).length, test: isDue },
+    { value: 'missed', label: t('set-missed'), size: missed.length, test: wasMissed },
+    { value: 'saved', label: t('set-saved'), size: savedQs.length, test: q => isSaved(q.id) },
+    { value: 'random', label: t('set-random'), size: exam.questions.length },
   ];
   const start = h('button', { type: 'submit', cls: 'btn primary' });
   const toggle = h('button', { type: 'button', cls: 'linkish', onclick: () => { setAll(picked().length < domains.length); sync(); } });
   const form = h('form', { cls: 'panel', onchange: sync, onsubmit: submit },
-    h('h3', null, 'Practice'),
-    h('p', null, 'See the answer, the reasoning and the sources after every question.'),
+    h('h3', null, t('practice-title')),
+    h('p', null, t('practice-lede')),
     h('fieldset', null,
-      h('legend', null, 'Domains'),
+      h('legend', null, t('form-domains')),
       domains.map(d => h('label', { cls: 'check' },
         h('input', { type: 'checkbox', name: 'domain', value: d.id, checked: true }),
         h('span', null, d.name),
-        h('span', { cls: 'num' }, h('span', { cls: 'vh' }, ', questions: '), String(count(d.id))))),
+        h('span', { cls: 'num' }, h('span', { cls: 'vh' }, t('form-count-label')), String(count(d.id))))),
       domains.length > 1 && toggle),
     h('fieldset', null,
-      h('legend', null, 'Questions'),
+      h('legend', null, t('form-questions')),
       SETS.map(set => h('label', { cls: 'check' },
         h('input', { type: 'radio', name: 'set', value: set.value, checked: set.value === 'smart', disabled: !set.size }),
         h('span', null, set.label),
-        set.test ? h('span', { cls: 'num' }, h('span', { cls: 'vh' }, ', questions: '), String(set.size)) : null))),
-    seen.length ? h('p', { cls: 'muted small' }, `So far you answered ${seen.length} of ${exam.questions.length}; ${missed.length} missed on the last try.`) : null,
+        set.test ? h('span', { cls: 'num' }, h('span', { cls: 'vh' }, t('form-count-label')), String(set.size)) : null))),
+    seen.length ? h('p', { cls: 'muted small' }, t('practice-so-far', { seen: seen.length, total: exam.questions.length, missed: missed.length })) : null,
     start);
 
   function boxes() { return Array.from(form.querySelectorAll('[name=domain]')); }
@@ -1099,9 +1525,9 @@ function practiceForm(exam) {
   }
   function sync() {
     const n = pool().length;
-    start.textContent = n ? `Start practice (${plural(n, 'question')})` : picked().length ? 'No questions in this set' : 'Pick at least one domain';
+    start.textContent = n ? tp('practice-start', n) : picked().length ? t('practice-empty-set') : t('practice-no-domain');
     start.disabled = !n;
-    toggle.textContent = picked().length < domains.length ? 'Select all' : 'Clear all';
+    toggle.textContent = picked().length < domains.length ? t('form-select-all') : t('form-clear-all');
   }
   function submit(event) {
     event.preventDefault();
@@ -1123,37 +1549,39 @@ function examForm(exam) {
     begin(exam, 'exam', shuffle(sampleByWeight(exam, +event.currentTarget.elements.size.value)));
   }
   return h('form', { cls: 'panel', onsubmit: submit },
-    h('h3', null, 'Exam mode'),
-    h('p', null, `Timed at the real exam's pace (${full} questions in 120 minutes), with no feedback until you submit. Questions are `,
-      weighted ? 'sampled in proportion to the domain weights.' : 'spread evenly across the domains, because no weights are known.'),
+    h('h3', null, t('exam-title')),
+    h('p', null, weighted ? t('exam-lede-weighted', { full }) : t('exam-lede-even', { full })),
     h('fieldset', null,
-      h('legend', null, 'Length'),
-      lengths.map(n => h('label', { cls: 'check' },
-        h('input', { type: 'radio', name: 'size', value: n, checked: n === preset }),
-        h('span', null, n === available ? `All ${plural(n, 'question')}` : plural(n, 'question'), n === full ? ', full length' : ''),
-        h('span', { cls: 'num' }, `${Math.round(examSeconds(exam, n) / 60)} min`))),
+      h('legend', null, t('form-length')),
+      lengths.map(n => {
+        const count = n === available ? tp('exam-length-all', n) : tp('n-questions', n);
+        return h('label', { cls: 'check' },
+          h('input', { type: 'radio', name: 'size', value: n, checked: n === preset }),
+          h('span', null, n === full ? t('exam-full-length', { count }) : count),
+          h('span', { cls: 'num' }, tp('exam-minutes', Math.round(examSeconds(exam, n) / 60))));
+      }),
       premiumOn() && !license && available < full ? h('label', { cls: 'check locked' },
         h('input', { type: 'radio', name: 'size', value: full, disabled: true }),
-        h('span', null, `${plural(full, 'question')}, full length · `, buyLink('locked_exam', 'with Premium')),
-        h('span', { cls: 'num' }, '120 min')) : null),
-    h('button', { type: 'submit', cls: 'btn primary' }, 'Start exam'));
+        h('span', null, tn('exam-locked', { count: tp('n-questions', full), buy: buyLink('locked_exam', t('exam-locked-buy')) })),
+        h('span', { cls: 'num' }, tp('exam-minutes', 120))) : null),
+    h('button', { type: 'submit', cls: 'btn primary' }, t('exam-start')));
 }
 
 function blueprintSection(exam) {
   const count = id => exam.questions.filter(q => q.domain === id).length;
   return h('section', null,
-    h('h2', null, 'Exam blueprint'),
-    h('p', null, 'Domains and weights come from the official exam guide dated ', isoDate(exam.blueprint.version), '.'),
+    h('h2', null, t('blueprint-title')),
+    h('p', null, t('blueprint-lede', { date: isoDate(exam.blueprint.version) })),
     h('table', null,
       h('thead', null, h('tr', null,
-        h('th', { scope: 'col' }, 'Domain'), h('th', { scope: 'col' }, 'Weight'), h('th', { scope: 'col' }, 'Questions here'))),
+        h('th', { scope: 'col' }, t('blueprint-domain')), h('th', { scope: 'col' }, t('blueprint-weight')), h('th', { scope: 'col' }, t('blueprint-count')))),
       h('tbody', null, exam.domains.map(d => h('tr', null,
         h('th', { scope: 'row' }, d.name),
-        h('td', null, d.weight == null ? 'not known' : d.weight + '%'),
+        h('td', null, d.weight == null ? t('blueprint-weight-unknown') : t('percent', { n: d.weight })),
         h('td', null, String(count(d.id))))))),
     h('ul', { cls: 'plain' },
-      h('li', null, outLink('Official exam guide (PDF)', exam.blueprint.source, 'tap')),
-      h('li', null, outLink('Exam format and objectives', `${REPO}/tree/main/exams/${slug(exam)}`, 'tap'))));
+      h('li', null, outLink(t('blueprint-guide'), exam.blueprint.source, 'tap')),
+      h('li', null, outLink(t('blueprint-format'), `${REPO}/tree/main/exams/${slug(exam)}`, 'tap'))));
 }
 
 const READY_MIN = 10;   // fewer answers than this say too little to show a readiness figure
@@ -1175,53 +1603,58 @@ function readiness(exam) {
   return { domains, score, answered, weakest };
 }
 
+const domainScore = d => t('domain-score', { correct: d.correct, total: d.total, percent: percent(d) });
+
 function readinessSection(exam) {
   const r = readiness(exam);
   if (!r.answered) return null;
   const due = dueCount(exam);
-  const drill = () => startFresh('Start drill', () => begin(exam, 'practice',
+  const drill = () => startFresh(t('dialog-start-drill'), () => begin(exam, 'practice',
     dueAndUnseenFirst(shuffle(exam.questions.filter(q => q.domain === r.weakest.id)))));
   return h('section', { cls: 'readiness', 'aria-labelledby': 'ready-title' },
-    h('h2', { id: 'ready-title' }, 'Your readiness'),
+    h('h2', { id: 'ready-title' }, t('ready-title')),
     r.answered < READY_MIN
-      ? h('p', null, `Answer at least ${READY_MIN} questions to see a readiness figure. So far: ${r.answered}.`)
-      : [h('p', { cls: 'ready-score' }, `${r.score}%`, h('span', { cls: 'muted' }, ' weighted by domain')),
-         h('p', { cls: 'muted small' }, `From your last answer to each of the ${plural(r.answered, 'question')} you have tried, out of ${exam.questions.length}. `,
-           'A common rule of thumb is to reach 80% or more in every domain before you book. The real exam passes at 720 of 1,000 on a scale that is not published, so this is not a predicted score.')],
+      ? h('p', null, t('ready-min', { min: READY_MIN, n: r.answered }))
+      : [h('p', { cls: 'ready-score' }, tn('ready-score', { percent: r.score, note: h('span', { cls: 'muted' }, t('ready-weighted')) })),
+         h('p', { cls: 'muted small' }, tp('ready-basis', r.answered, { total: exam.questions.length }))],
     h('ul', { cls: 'domain-list' }, r.domains.map(d => h('li', null,
-      h('div', null, h('span', null, d.name), h('span', { cls: 'num' }, d.total ? `${d.correct} of ${d.total} · ${percent(d)}%` : 'not tried yet')),
+      h('div', null, h('span', null, d.name), h('span', { cls: 'num' }, d.total ? domainScore(d) : t('domain-not-tried'))),
       h('span', { cls: 'bar' }, h('i', { style: `width:${d.total ? percent(d) : 0}%` }))))),
-    h('p', { cls: 'muted small' }, due
-      ? `${plural(due, 'question')} ${due === 1 ? 'is' : 'are'} due for review. `
-      : 'Nothing is due for review right now. ',
-      'A missed question comes back at once; each right answer in a row brings it back later: after 1, 3, 7, 16 and then 35 days.'),
+    h('p', { cls: 'muted small' }, due ? tp('ready-due', due, { spacing: t('ready-spacing') }) : t('ready-none-due', { spacing: t('ready-spacing') })),
     h('div', { cls: 'row' },
-      due ? h('button', { type: 'button', cls: 'btn primary', id: 'review-due', onclick: () => startReview(exam) }, `Review ${plural(due, 'due question')}`) : null,
-      h('button', { type: 'button', cls: 'btn', onclick: drill }, `Drill your weakest domain: ${r.weakest.name}`)));
+      due ? h('button', { type: 'button', cls: 'btn primary', id: 'review-due', onclick: () => startReview(exam) }, tp('ready-review', due)) : null,
+      h('button', { type: 'button', cls: 'btn', onclick: drill }, t('ready-drill', { domain: r.weakest.name }))));
+}
+
+// What Premium adds to this exam, with the way to buy it and the way in for a key already bought.
+function premiumExamNotice(exam, n) {
+  const extra = premium.counts && premium.counts[slug(exam)];
+  const vars = {
+    adds: extra ? tp('premium-adds-count', extra) : t('premium-adds'),
+    full: fullLength(exam),
+    buy: buyLink('exam_page', t('premium-buy', { price: PREMIUM.price })),
+    key: h('button', { type: 'button', cls: 'linkish', onclick: () => showPremium(true) }, t('premium-have-key-button')),
+  };
+  return h('p', { cls: 'notice' }, n < fullLength(exam) ? tn('premium-exam-notice-short', vars) : tn('premium-exam-notice-full', vars));
 }
 
 function viewExam(exam) {
-  const title = `${exam.code} · ${SITE}`;
+  const title = t('exam-page-title', { code: exam.code, site: t('site-title') });
   if (exam.failed) {
-    return { title, nodes: [h('h1', H1, examTitle(exam)), h('p', null, LOAD_FAILED), h('p', null, h('a', { cls: 'tap', href: '#/' }, 'All exams'))] };
+    return { title, nodes: [h('h1', H1, examTitle(exam)), h('p', null, t('error-bank-failed')), h('p', null, h('a', { cls: 'tap', href: '#/' }, t('exam-all-exams')))] };
   }
   const n = exam.questions.length;
   return {
     title,
     nodes: [
       h('h1', H1, examTitle(exam)),
-      n ? h('p', { cls: 'lede' }, `${plural(n, 'practice question')}`, premiumCount(exam) ? `, ${premiumCount(exam)} of them Premium,` : '',
-        ' written from public documentation, each linked to its source.') : null,
-      premiumOn() && !license && n ? h('p', { cls: 'notice' },
-        premium.counts && premium.counts[slug(exam)] ? `Premium adds ${premium.counts[slug(exam)]} harder questions to this exam` : 'Premium adds harder questions to this exam',
-        n < fullLength(exam) ? `, enough for a full-length mock exam of ${fullLength(exam)} questions in 120 minutes. ` : `, so every ${fullLength(exam)}-question mock exam is a new draw. `,
-        buyLink('exam_page', `Get Premium for ${PREMIUM.price}`), ' · ',
-        h('button', { type: 'button', cls: 'linkish', onclick: () => showPremium(true) }, 'I have a license key')) : null,
+      n ? h('p', { cls: 'lede' }, premiumCount(exam) ? tp('exam-lede-premium', n, { premium: premiumCount(exam) }) : tp('exam-lede', n)) : null,
+      premiumOn() && !license && n ? premiumExamNotice(exam, n) : null,
       resumeNotice(),
       n ? readinessSection(exam) : null,
       n ? h('div', { cls: 'start' }, practiceForm(exam), examForm(exam))
-        : h('div', { cls: 'notice' }, h('p', null, 'No questions have been written for this exam yet.')),
-      saved.session && n ? h('p', { cls: 'muted small' }, 'Starting a new session replaces the unfinished one.') : null,
+        : h('div', { cls: 'notice' }, h('p', null, t('exam-none'))),
+      saved.session && n ? h('p', { cls: 'muted small' }, t('exam-replaces')) : null,
       blueprintSection(exam),
     ],
   };
@@ -1241,17 +1674,17 @@ function optionGroup(q, item) {
       h('input', { type: 'radio', name: 'answer', id: 'opt-' + letter, checked: item.pick === letter, onchange: () => choose(letter) }),
       h('span', { cls: 'letter' }, letter + '.'),
       h('span', null, rich(q.options[letter])))),
-    h('p', { cls: 'keys' }, `Keys: 1 to ${lettersOf(q).length} choose an answer, Enter continues.`));
+    h('p', { cls: 'keys' }, t('session-keys', { n: lettersOf(q).length })));
 }
 
 // Opens Claude with the question filled in; the person sends it from their own account.
 function askClaudeUrl(q) {
   const exam = q.id.split('-').slice(0, 2).join('-').toUpperCase();
   const prompt = [
-    `I am preparing for the ${exam} Claude certification exam. Explain this practice question: why the correct answer is right and why each other option is wrong. Cite the Claude documentation.`,
+    t('ask-claude-prompt', { exam }),
     q.scenario, q.question,
     lettersOf(q).map(letter => `${letter}. ${q.options[letter]}`).join('\n'),
-    `Correct answer: ${q.answer}`,
+    t('ask-claude-correct', { answer: q.answer }),
   ].filter(Boolean).join('\n\n');
   return 'https://claude.ai/new?q=' + encodeURIComponent(prompt);
 }
@@ -1259,13 +1692,13 @@ function askClaudeUrl(q) {
 // The explanation shown after a practice answer and for every missed question in the results.
 function answerReview(q, item) {
   const mark = letter => {
-    if (letter === q.answer) return h('p', { cls: 'mark good' }, icon('check'), item.pick === letter ? 'Your answer, correct' : 'Correct answer');
-    if (letter === item.pick) return h('p', { cls: 'mark bad' }, icon('cross'), 'Your answer, incorrect');
+    if (letter === q.answer) return h('p', { cls: 'mark good' }, icon('check'), item.pick === letter ? t('review-yours-correct') : t('review-correct'));
+    if (letter === item.pick) return h('p', { cls: 'mark bad' }, icon('cross'), t('review-yours-wrong'));
     return null;
   };
   const reportUrl = `${REPO}/issues/new?template=wrong-answer.yml&title=` + encodeURIComponent('Wrong answer: ' + q.id)
     + '&question=' + encodeURIComponent(q.id);
-  const checked = (q.status === 'verified' ? 'Checked by a person on ' : 'AI-checked against the source on ') + isoDate(q.verified_on) + '.';
+  const checked = q.status === 'verified' ? t('review-checked-person', { date: isoDate(q.verified_on) }) : t('review-checked-ai', { date: isoDate(q.verified_on) });
   return h('div', { cls: 'review' },
     h('ol', { cls: 'review-opts' }, lettersOf(q).map(letter =>
       h('li', { cls: letter === q.answer ? 'is-correct' : letter === item.pick ? 'is-wrong' : null },
@@ -1273,48 +1706,53 @@ function answerReview(q, item) {
         mark(letter),
         q.explanations[letter] ? h('p', { cls: 'why' }, rich(q.explanations[letter])) : null))),
     h('div', { cls: 'refs' },
-      h('p', { cls: 'label' }, 'Sources'),
+      h('p', { cls: 'label' }, t('review-sources')),
       h('ul', { cls: 'plain' }, q.sources.map(src => h('li', null, sourceLink(src)))),
       h('p', null, checked),
-      h('p', null, outLink('Ask Claude about this question', askClaudeUrl(q), 'tap')),
-      q.volatile ? h('p', { cls: 'volatile' }, 'This answer depends on details that change often; re-check the source.') : null,
+      h('p', null, outLink(t('review-ask-claude'), askClaudeUrl(q), 'tap')),
+      q.volatile ? h('p', { cls: 'volatile' }, t('review-volatile')) : null,
       isPremium(q) ? h('p', null, h('span', { cls: 'muted small code' }, q.id))
-        : h('p', null, h('span', { cls: 'muted small code' }, q.id), ' · ', outLink('Report a wrong answer', reportUrl, 'tap'))));
+        : h('p', null, h('span', { cls: 'muted small code' }, q.id), ' · ', outLink(t('review-report'), reportUrl, 'tap'))));
 }
 
 function questionMap(s) {
   const answered = s.items.filter(item => item.pick != null).length;
   const flagged = s.items.filter(item => item.flag).length;
   return h('details', { cls: 'q-map', open: mapOpen, ontoggle: event => { mapOpen = event.currentTarget.open; } },
-    h('summary', null, `All questions: ${answered} of ${s.items.length} answered`, flagged ? `, ${flagged} flagged` : ''),
+    h('summary', null, flagged ? t('qmap-summary-flagged', { answered, total: s.items.length, flagged }) : t('qmap-summary', { answered, total: s.items.length })),
     h('div', null,
-      h('p', { cls: 'muted small' }, 'Filled: answered. Dashed: not answered. Flag: marked for review.'),
+      h('p', { cls: 'muted small' }, t('qmap-legend')),
       h('ol', { cls: 'q-grid' }, s.items.map((item, i) => h('li', null, h('button', {
         type: 'button',
         id: 'q-' + i,
         cls: item.pick != null ? 'answered' : null,
-        'aria-label': `Question ${i + 1}, ${item.pick != null ? 'answered' : 'not answered'}${item.flag ? ', flagged' : ''}`,
+        'aria-label': mapLabel(item, i + 1),
         'aria-current': i === s.pos ? 'true' : null,
         onclick: () => jump(i),
       }, String(i + 1), item.flag ? icon('flag') : null))))));
 }
 let mapOpen = false;
 
+function mapLabel(item, n) {
+  if (item.pick != null) return item.flag ? t('qmap-answered-flagged', { n }) : t('qmap-answered', { n });
+  return item.flag ? t('qmap-unanswered-flagged', { n }) : t('qmap-unanswered', { n });
+}
+
 function sessionActions(s, item) {
   const last = s.pos === s.items.length - 1;
   if (s.mode === 'exam') {
     return h('div', { cls: 'actions' },
-      h('button', { type: 'button', cls: 'btn', id: 'prev', disabled: s.pos === 0, onclick: () => jump(s.pos - 1) }, 'Previous'),
-      h('button', { type: 'button', cls: 'btn', id: 'flag', 'aria-pressed': String(!!item.flag), 'aria-label': 'Flag for review', title: 'Also saved for review after the exam', onclick: toggleFlag }, icon('flag'), 'Flag'),
-      h('button', { type: 'button', cls: 'btn primary', id: 'primary', onclick: nextQuestion }, last ? 'Submit' : 'Next'));
+      h('button', { type: 'button', cls: 'btn', id: 'prev', disabled: s.pos === 0, onclick: () => jump(s.pos - 1) }, t('session-previous')),
+      h('button', { type: 'button', cls: 'btn', id: 'flag', 'aria-pressed': String(!!item.flag), 'aria-label': t('session-flag-label'), title: t('session-flag-title'), onclick: toggleFlag }, icon('flag'), t('session-flag')),
+      h('button', { type: 'button', cls: 'btn primary', id: 'primary', onclick: nextQuestion }, last ? t('session-submit') : t('session-next')));
   }
   const on = isSaved(item.id);
   return h('div', { cls: 'actions' },
     h('p', { cls: 'hint bad', id: 'hint' }),
-    h('button', { type: 'button', cls: 'btn', id: 'flag', 'aria-pressed': String(on), onclick: toggleFlag }, icon('flag'), on ? 'Saved' : 'Save for review'),
+    h('button', { type: 'button', cls: 'btn', id: 'flag', 'aria-pressed': String(on), onclick: toggleFlag }, icon('flag'), on ? t('session-saved') : t('session-save')),
     item.done
-      ? h('button', { type: 'button', cls: 'btn primary', id: 'primary', onclick: nextQuestion }, last ? 'See results' : 'Next question')
-      : h('button', { type: 'button', cls: 'btn primary', id: 'primary', onclick: checkAnswer }, 'Check answer'));
+      ? h('button', { type: 'button', cls: 'btn primary', id: 'primary', onclick: nextQuestion }, last ? t('session-see-results') : t('session-next-question'))
+      : h('button', { type: 'button', cls: 'btn primary', id: 'primary', onclick: checkAnswer }, t('session-check')));
 }
 
 function viewSession(exam) {
@@ -1322,17 +1760,18 @@ function viewSession(exam) {
   const isExam = s.mode === 'exam';
   const domain = exam.domains.find(d => d.id === q.domain);
   return {
-    title: `Question ${s.pos + 1} of ${s.items.length} · ${exam.code}`,
+    title: t('session-title', { n: s.pos + 1, total: s.items.length, code: exam.code }),
     nodes: [
       h('div', { cls: 'session-bar' },
-        h('p', { cls: 'session-name' }, h('span', { cls: 'code' }, exam.code), isExam ? ' Exam mode' : ' Practice'),
-        isExam ? h('p', { cls: secondsLeft(s) <= 60 ? 'clock low' : 'clock', role: 'timer', 'aria-label': 'Time left' }, h('span', { id: 'clock' }, clock(secondsLeft(s))), ' left') : null,
-        h('button', { type: 'button', cls: 'btn', id: 'end', onclick: isExam ? confirmSubmit : confirmFinish }, isExam ? 'Submit' : 'Finish')),
+        h('p', { cls: 'session-name' }, isExam ? tn('session-name-exam', { code: h('span', { cls: 'code' }, exam.code) }) : tn('session-name-practice', { code: h('span', { cls: 'code' }, exam.code) })),
+        isExam ? h('p', { cls: secondsLeft(s) <= 60 ? 'clock low' : 'clock', role: 'timer', 'aria-label': t('session-time-left-label') },
+          tn('session-clock', { time: h('span', { id: 'clock' }, clock(secondsLeft(s))) })) : null,
+        h('button', { type: 'button', cls: 'btn', id: 'end', onclick: isExam ? confirmSubmit : confirmFinish }, isExam ? t('session-submit') : t('session-finish'))),
       h('div', { cls: 'q-head' },
-        h('h1', H1, `Question ${s.pos + 1} of ${s.items.length}`),
+        h('h1', H1, t('session-heading', { n: s.pos + 1, total: s.items.length })),
         h('p', { cls: 'muted' }, domain ? domain.name : q.domain),
-        isPremium(q) ? h('p', null, h('span', { cls: 'tag' }, 'Premium')) : null,
-        (isExam ? item.flag : isSaved(item.id)) ? h('p', { cls: 'flagged' }, icon('flag'), isExam ? 'Flagged for review' : 'Saved for review') : null),
+        isPremium(q) ? h('p', null, h('span', { cls: 'tag' }, t('premium-tag'))) : null,
+        (isExam ? item.flag : isSaved(item.id)) ? h('p', { cls: 'flagged' }, icon('flag'), isExam ? t('session-flagged') : t('session-saved-for-review')) : null),
       isExam || !item.done
         ? [q.scenario ? h('p', { cls: 'scenario' }, rich(q.scenario)) : null, optionGroup(q, item)]
         : [questionText(q, 'p'),
@@ -1354,7 +1793,8 @@ function summarize(exam, result) {
     ...tally(rows),
     domains: exam.domains.map(d => ({ name: d.name, ...tally(rows.filter(row => row.q.domain === d.id)) })).filter(d => d.total),
     missed: rows.filter(row => !row.ok),
-    mode: result.mode === 'exam' ? 'Exam mode' : 'Practice',
+    mode: result.mode === 'exam' ? t('mode-exam') : t('mode-practice'),
+    modeInline: result.mode === 'exam' ? t('mode-exam-inline') : t('mode-practice-inline'),   // inside a sentence
     date: longDate(new Date(result.at)),
   };
 }
@@ -1363,10 +1803,10 @@ const siteUrl = () => location.origin + location.pathname.replace(/index\.html$/
 
 function resultText(exam, sum) {
   return [
-    `${exam.code} ${exam.name}: practice result`,
-    `${percent(sum)}% correct (${sum.correct} of ${sum.total}), ${sum.mode.toLowerCase()}, ${sum.date}`,
-    ...sum.domains.map(d => `${d.name}: ${d.correct} of ${d.total}`),
-    'Practice questions written from public documentation, not from real exams. Not an official score.',
+    t('share-text-title', { code: exam.code, name: exam.name }),
+    t('share-text-score', { percent: percent(sum), correct: sum.correct, total: sum.total, mode: sum.modeInline, date: sum.date }),
+    ...sum.domains.map(d => t('share-text-domain', { name: d.name, correct: d.correct, total: d.total })),
+    t('share-text-note'),
     siteUrl(),
   ].join('\n');
 }
@@ -1419,7 +1859,7 @@ function drawCard(canvas, exam, sum) {
   const score = percent(sum) + '%';
   put(score, P - 6, scoreY, font(700, 170), INK);
   const x = P + c.measureText(score).width + 36;
-  put(`${sum.correct} of ${sum.total} correct`, x, scoreY - 70, font(600, 40), INK);
+  put(t('card-correct', { correct: sum.correct, total: sum.total }), x, scoreY - 70, font(600, 40), INK);
   put(`${sum.mode} · ${sum.date}`, x, scoreY - 18, font(400, 28), MUTED);
 
   rule(listY);
@@ -1427,7 +1867,7 @@ function drawCard(canvas, exam, sum) {
     const y = listY + 30 + i * ROW;
     c.font = font(500, 26);
     put(fit(c, d.name, W - 2 * P - 260), P, y + 28, font(500, 26), INK);
-    put(`${d.correct} of ${d.total} · ${percent(d)}%`, W - P, y + 28, font(500, 26), MUTED, 'right');
+    put(domainScore(d), W - P, y + 28, font(500, 26), MUTED, 'right');
     c.fillStyle = LINE;
     c.fillRect(P, y + 42, W - 2 * P, 10);
     c.fillStyle = ACCENT;
@@ -1437,7 +1877,7 @@ function drawCard(canvas, exam, sum) {
   rule(footY);
   c.font = font(600, 26);
   put(fit(c, siteUrl().replace(/^https?:\/\//, '').replace(/\/$/, ''), W - 2 * P), P, footY + 56, font(600, 26), INK);
-  put('Practice questions written from public documentation. Not an official exam score.', P, footY + 98, font(400, 23), MUTED);
+  put(t('card-note'), P, footY + 98, font(400, 23), MUTED);
 }
 
 function canShareFiles() {
@@ -1480,13 +1920,13 @@ async function copyText(text, button) {
     box.remove();
     button.focus();
   }
-  button.textContent = done ? 'Copied' : 'Copying is not available here';
-  announce(done ? 'Result copied as text.' : 'Copying is not available in this browser.');
-  setTimeout(() => { button.textContent = 'Copy result as text'; }, 2500);
+  button.textContent = done ? t('share-copied') : t('share-copy-unavailable');
+  announce(done ? t('announce-copied') : t('announce-copy-unavailable'));
+  setTimeout(() => { button.textContent = t('share-copy'); }, 2500);
 }
 
 function shareSection(exam, sum) {
-  const canvas = h('canvas', { role: 'img', 'aria-label': `Result card: ${exam.code}, ${percent(sum)}% correct, ${sum.correct} of ${sum.total}, ${sum.date}.` });
+  const canvas = h('canvas', { role: 'img', 'aria-label': t('share-card-label', { code: exam.code, percent: percent(sum), correct: sum.correct, total: sum.total, date: sum.date }) });
   drawCard(canvas, exam, sum);
   const fileName = `${slug(exam)}-practice-result.png`;
   const text = resultText(exam, sum);
@@ -1494,56 +1934,56 @@ function shareSection(exam, sum) {
   let file = null;
   if (canShare) canvas.toBlob(blob => { if (blob) file = new File([blob], fileName, { type: 'image/png' }); }, 'image/png');
   return h('section', null,
-    h('h2', null, 'Share this result'),
+    h('h2', null, t('share-title')),
     canvas,
     h('div', { cls: 'row' },
-      h('button', { type: 'button', cls: 'btn', onclick: () => saveImage(canvas, fileName) }, 'Save image'),
-      canShare ? h('button', { type: 'button', cls: 'btn', onclick: () => shareImage(canvas, file, fileName, text) }, 'Share') : null,
-      h('button', { type: 'button', cls: 'btn', onclick: event => copyText(text, event.currentTarget) }, 'Copy result as text')));
+      h('button', { type: 'button', cls: 'btn', onclick: () => saveImage(canvas, fileName) }, t('share-save')),
+      canShare ? h('button', { type: 'button', cls: 'btn', onclick: () => shareImage(canvas, file, fileName, text) }, t('share-share')) : null,
+      h('button', { type: 'button', cls: 'btn', onclick: event => copyText(text, event.currentTarget) }, t('share-copy'))));
 }
 
 function resultsOffer(exam) {
   if (!premiumOn() || license) return null;
   const free = exam.questions.length, tried = exam.questions.filter(q => saved.history[q.id]).length;
   const extra = premium.counts && premium.counts[slug(exam)];
+  const vars = { code: exam.code, tried, free, extra, full: fullLength(exam), price: PREMIUM.price };
   return h('section', { cls: 'panel premium offer' },
-    h('h2', null, `Ready for a harder ${exam.code} set?`),
-    h('p', null, `You have tried ${tried} of the ${free} free ${exam.code} questions. Premium adds `,
-      extra ? `${extra} harder ones` : 'harder ones', ` and full-length mock exams: ${fullLength(exam)} questions in 120 minutes, drawn fresh each time. `,
-      `${PREMIUM.price} once covers all five exams, with a 10-day money-back guarantee.`),
-    h('div', { cls: 'row' }, buyLink('results', `Get Premium for ${PREMIUM.price}`, { cls: 'btn primary' })));
+    h('h2', null, t('offer-title', { code: exam.code })),
+    h('p', null, extra ? t('offer-body-count', vars) : t('offer-body', vars)),
+    h('div', { cls: 'row' }, buyLink('results', t('premium-buy', { price: PREMIUM.price }), { cls: 'btn primary' })));
 }
 
 function viewResults(exam) {
   const result = saved.result, sum = summarize(exam, result);
-  const retry = () => startFresh('Start retry', () => begin(exam, 'practice', shuffle(sum.missed.map(row => row.q))));
+  const score = { percent: percent(sum), correct: sum.correct, total: sum.total };
+  const retry = () => startFresh(t('dialog-start-retry'), () => begin(exam, 'practice', shuffle(sum.missed.map(row => row.q))));
   const domainName = q => (exam.domains.find(d => d.id === q.domain) || { name: q.domain }).name;
   return {
-    title: `Result ${percent(sum)}% · ${exam.code}`,
-    announce: `${result.timedOut ? 'Time ran out. ' : ''}Result: ${percent(sum)}% correct, ${sum.correct} of ${sum.total}.`,
+    title: t('results-title', { percent: percent(sum), code: exam.code }),
+    announce: result.timedOut ? t('announce-result-timeout', score) : t('announce-result', score),
     nodes: [
       h('p', { cls: 'muted' }, examTitle(exam)),
-      h('h1', { ...H1, cls: 'score' }, `${percent(sum)}% correct`),
-      h('p', null, `${sum.correct} of ${plural(sum.total, 'question')} · ${sum.mode} · ${sum.date}`),
-      result.timedOut ? h('p', null, 'Time ran out, so the exam was submitted for you. Unanswered questions count as incorrect.') : null,
-      h('p', { cls: 'muted' }, 'This is the share of practice questions you answered correctly. The real exams report a scaled score and pass at 720 of 1,000; how answers convert to that scale is not published, so no scaled score is shown here.'),
+      h('h1', { ...H1, cls: 'score' }, t('results-score', { percent: percent(sum) })),
+      h('p', null, tp('results-line', sum.total, { correct: sum.correct, mode: sum.mode, date: sum.date })),
+      result.timedOut ? h('p', null, t('results-timed-out')) : null,
+      h('p', { cls: 'muted' }, t('results-scale-note')),
       h('div', { cls: 'row' },
-        sum.missed.length ? h('button', { type: 'button', cls: 'btn primary', onclick: retry }, `Retry missed questions (${sum.missed.length})`) : null,
-        h('a', { cls: 'btn', href: '#/' + slug(exam) }, 'Start another session')),
+        sum.missed.length ? h('button', { type: 'button', cls: 'btn primary', onclick: retry }, t('results-retry', { n: sum.missed.length })) : null,
+        h('a', { cls: 'btn', href: '#/' + slug(exam) }, t('results-another'))),
       h('section', null,
-        h('h2', null, 'By domain'),
+        h('h2', null, t('results-by-domain')),
         h('ul', { cls: 'domain-list' }, sum.domains.map(d => h('li', null,
-          h('div', null, h('span', null, d.name), h('span', { cls: 'num' }, `${d.correct} of ${d.total} · ${percent(d)}%`)),
+          h('div', null, h('span', null, d.name), h('span', { cls: 'num' }, domainScore(d))),
           h('span', { cls: 'bar' }, h('i', { style: `width:${percent(d)}%` })))))),
       resultsOffer(exam),
       shareSection(exam, sum),
       h('section', null,
-        h('h2', null, sum.missed.length ? `Missed questions (${sum.missed.length})` : 'Missed questions'),
-        sum.missed.length ? null : h('p', null, 'None. Every question in this session was answered correctly.'),
+        h('h2', null, sum.missed.length ? t('results-missed-count', { n: sum.missed.length }) : t('results-missed')),
+        sum.missed.length ? null : h('p', null, t('results-none-missed')),
         sum.missed.map(row => h('article', { cls: 'missed' },
-          h('h3', null, `Question ${row.number} · ${domainName(row.q)}`),
+          h('h3', null, t('results-question', { n: row.number, domain: domainName(row.q) })),
           questionText(row.q, 'p'),
-          row.item.pick == null ? h('p', { cls: 'mark bad' }, icon('cross'), 'Not answered') : null,
+          row.item.pick == null ? h('p', { cls: 'mark bad' }, icon('cross'), t('results-not-answered')) : null,
           answerReview(row.q, row.item)))),
     ],
   };
@@ -1602,15 +2042,15 @@ function onKey(event) {
 }
 
 function resetProgress() {
-  ask('Reset your progress?', [
-    h('p', null, 'This removes your question history, your saved questions, any unfinished session and your last result from this browser. It cannot be undone.'),
-  ], 'Reset progress', () => {
+  ask(t('dialog-reset-title'), [
+    h('p', null, t('dialog-reset-body')),
+  ], t('dialog-reset-ok'), () => {
     saved.session = saved.result = null;
     saved.history = {};
     saved.stars = {};
     ['session', 'result', 'history', 'stars'].forEach(persist);
     go('#/');
-    announce('Your progress was reset.');
+    announce(t('announce-reset'));
   });
 }
 
@@ -1622,7 +2062,7 @@ const QUESTION_ID = /^[a-z0-9][a-z0-9-]*$/i;   // also keeps names such as __pro
 function exportProgress() {
   const data = { app: PROGRESS_APP, version: 1, exported: new Date().toISOString(), history: saved.history, stars: saved.stars };
   download(new Blob([JSON.stringify(data)], { type: 'application/json' }), `claude-cert-progress-${data.exported.slice(0, 10)}.json`);
-  announce('Your progress was saved to a file.');
+  announce(t('announce-exported'));
 }
 
 // Merges, never replaces: for each question the later answer wins, and saved questions add up.
@@ -1651,13 +2091,13 @@ async function importProgress(event) {
   let data = null;
   try { data = JSON.parse(await file.text()); } catch (err) { /* reported below */ }
   if (!isMap(data) || data.app !== PROGRESS_APP) {
-    return tell('This is not a progress file', 'Choose the file made with “Save progress to a file” on this page.');
+    return tell(t('dialog-import-bad-title'), t('dialog-import-bad-body', { button: t('footer-export') }));
   }
   const { answers, stars } = mergeProgress(data);
   render();
-  tell('Progress loaded', answers || stars
-    ? `Added ${plural(answers, 'answer')} and ${plural(stars, 'saved question')}. Where both devices answered a question, the later answer was kept.`
-    : 'Everything in the file was already here, so nothing changed.');
+  tell(t('dialog-import-title'), answers || stars
+    ? t('dialog-import-added', { answers: tp('n-answers', answers), stars: tp('n-saved-questions', stars) })
+    : t('dialog-import-nothing'));
 }
 
 document.getElementById('export').addEventListener('click', exportProgress);
@@ -1683,6 +2123,9 @@ window.addEventListener('storage', event => {
   render();
 });
 setInterval(tick, 1000);
+fillLangSelect();
+// Before claimFromUrl reads the address, so ?lang= leaves it first; loadAll waits for the dictionary before the first real view.
+const langReady = setLanguage(chooseLang(), false);
 render();
 loadAll();
 // Keeps a copy of the page and the banks, so practice works offline after the first visit.

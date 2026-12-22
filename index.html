@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,6 +10,25 @@
 <meta name="robots" content="index, follow">
 <meta name="author" content="Paul Larionov">
 <link rel="canonical" href="https://claude-guides.com/">
+<link rel="alternate" hreflang="en" href="https://claude-guides.com/">
+<link rel="alternate" hreflang="ar" href="https://claude-guides.com/ar/">
+<link rel="alternate" hreflang="de" href="https://claude-guides.com/de/">
+<link rel="alternate" hreflang="es" href="https://claude-guides.com/es/">
+<link rel="alternate" hreflang="fr" href="https://claude-guides.com/fr/">
+<link rel="alternate" hreflang="he" href="https://claude-guides.com/he/">
+<link rel="alternate" hreflang="hi" href="https://claude-guides.com/hi/">
+<link rel="alternate" hreflang="it" href="https://claude-guides.com/it/">
+<link rel="alternate" hreflang="ja" href="https://claude-guides.com/ja/">
+<link rel="alternate" hreflang="ko" href="https://claude-guides.com/ko/">
+<link rel="alternate" hreflang="pt-BR" href="https://claude-guides.com/pt-br/">
+<link rel="alternate" hreflang="ru" href="https://claude-guides.com/ru/">
+<link rel="alternate" hreflang="tr" href="https://claude-guides.com/tr/">
+<link rel="alternate" hreflang="uk" href="https://claude-guides.com/uk/">
+<link rel="alternate" hreflang="ur" href="https://claude-guides.com/ur/">
+<link rel="alternate" hreflang="vi" href="https://claude-guides.com/vi/">
+<link rel="alternate" hreflang="zh-Hans" href="https://claude-guides.com/zh/">
+<link rel="alternate" hreflang="zh-Hant" href="https://claude-guides.com/zh-tw/">
+<link rel="alternate" hreflang="x-default" href="https://claude-guides.com/">
 
 <!-- Open Graph / Social -->
 <meta property="og:type" content="website">
@@ -30,10 +49,10 @@
 
 <link rel="alternate" type="application/rss+xml" title="Claude Guides Blog RSS" href="https://claude-guides.com/blog/feed.xml">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#C96442">
 
@@ -227,14 +246,22 @@
 
   .stats { display: flex; flex-wrap: wrap; gap: 8px 22px; color: var(--text-2); font-size: 15px; }
   .hero-shot img { width: 100%; aspect-ratio: 1400 / 1060; object-fit: cover; object-position: top; }
-  .stats b { color: var(--text); font-size: 20px; margin-right: 4px; }
+  .stats b { color: var(--text); font-size: 20px; margin-inline-end: 4px; }
+
+  /* ── Languages ──────────────────────────────── */
+  .lang-switch { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; font-size: 13px; }
+  .lang-switch a { text-decoration: none; }
+  .lang-switch a[aria-current="page"] { font-weight: 700; text-decoration: underline; }
+  .lang-suggest { margin-bottom: 24px; border-radius: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 12px; padding: 10px 16px; background: var(--chip); color: var(--text); font-size: 15px; }
+  .lang-suggest a { color: var(--accent-ink); font-weight: 600; }
+  .lang-suggest button { font: inherit; font-size: 14px; background: none; border: 0; color: var(--text-2); text-decoration: underline; cursor: pointer; }
 
   /* ── Social proof ───────────────────────────── */
   .proof-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 8px 0 24px; }
   .proof-stat { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 16px 18px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text-2); text-decoration: none; font-size: 14px; }
   a.proof-stat:hover { border-color: var(--accent); }
   .proof-stat b { color: var(--text); font-size: 26px; letter-spacing: -0.5px; }
-  .quote { margin: 0 0 8px; padding-left: 18px; border-left: 3px solid var(--accent); max-width: 62ch; }
+  .quote { margin: 0 0 8px; padding-inline-start: 18px; border-inline-start: 3px solid var(--accent); max-width: 62ch; }
   .quote blockquote { margin: 0; }
   .quote blockquote p { font-size: 19px; color: var(--text); margin: 0 0 6px; }
   .quote figcaption { color: var(--text-2); font-size: 14px; }
@@ -263,7 +290,7 @@
   .tracks { border-radius: 14px; overflow: hidden; margin-bottom: 24px; }
   .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
   table { width: 100%; border-collapse: collapse; font-size: 15px; }
-  th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--border-faint); vertical-align: top; }
+  th, td { text-align: start; padding: 12px 16px; border-bottom: 1px solid var(--border-faint); vertical-align: top; }
   th { font-size: 13px; color: var(--text-2); font-weight: 600; background: var(--bg); }
   tr:last-child td { border-bottom: 0; }
   td code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; color: var(--accent-ink); }
@@ -282,7 +309,7 @@
 
   /* ── Tips ───────────────────────────────────── */
   .tips { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; list-style: none; }
-  .tips li { border-left: 3px solid var(--accent); padding: 4px 0 4px 16px; }
+  .tips li { border-inline-start: 3px solid var(--accent); padding-block: 4px; padding-inline-start: 16px; }
   .tips b { display: block; }
   .tips span { color: var(--text-2); font-size: 15px; }
 
@@ -495,6 +522,37 @@
   <span><a href="/">Certification</a> · <a href="/practice/">Practice tests</a> · <a href="/cheatsheet.html">Cheatsheet</a> · <a href="/blog/">Blog</a> · <a href="https://github.com/paullarionov/claude-certified-architect">GitHub</a> · <a href="https://www.linkedin.com/in/paullarionov/">LinkedIn</a> · <a href="https://x.com/paullarionov">X</a></span>
   <span>© 2026 Claude Guides by Paul Larionov. Independent community project, not affiliated with or endorsed by Anthropic.</span>
   <span><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/refund.html">Refunds</a></span>
+  <nav class="lang-switch" aria-label="Language"><a href="/" lang="en" aria-current="page" data-lang="en">English</a> <a href="/ar/" lang="ar" dir="rtl" data-lang="ar">العربية</a> <a href="/de/" lang="de" data-lang="de">Deutsch</a> <a href="/es/" lang="es" data-lang="es">Español</a> <a href="/fr/" lang="fr" data-lang="fr">Français</a> <a href="/he/" lang="he" dir="rtl" data-lang="he">עברית</a> <a href="/hi/" lang="hi" data-lang="hi">हिन्दी</a> <a href="/it/" lang="it" data-lang="it">Italiano</a> <a href="/ja/" lang="ja" data-lang="ja">日本語</a> <a href="/ko/" lang="ko" data-lang="ko">한국어</a> <a href="/pt-br/" lang="pt-BR" data-lang="pt-br">Português (Brasil)</a> <a href="/ru/" lang="ru" data-lang="ru">Русский</a> <a href="/tr/" lang="tr" data-lang="tr">Türkçe</a> <a href="/uk/" lang="uk" data-lang="uk">Українська</a> <a href="/ur/" lang="ur" dir="rtl" data-lang="ur">اردو</a> <a href="/vi/" lang="vi" data-lang="vi">Tiếng Việt</a> <a href="/zh/" lang="zh-Hans" data-lang="zh">简体中文</a> <a href="/zh-tw/" lang="zh-Hant" data-lang="zh-tw">繁體中文</a></nav>
 </footer>
+<script>
+(function () {
+  var page = "en", offers = {"en":{"url":"/","name":"English","dir":"ltr","lang":"en","text":"This page is available in English.","go":"Open it","close":"No, thanks"},"ar":{"url":"/ar/","name":"العربية","dir":"rtl","lang":"ar","text":"هذه الصفحة متاحة بالعربية.","go":"افتحها","close":"لا، شكرًا"},"de":{"url":"/de/","name":"Deutsch","dir":"ltr","lang":"de","text":"Diese Seite gibt es auch auf Deutsch.","go":"Öffnen","close":"Nein, danke"},"es":{"url":"/es/","name":"Español","dir":"ltr","lang":"es","text":"Esta página está disponible en español.","go":"Abrir","close":"No, gracias"},"fr":{"url":"/fr/","name":"Français","dir":"ltr","lang":"fr","text":"Cette page existe aussi en français.","go":"Y aller","close":"Non merci"},"he":{"url":"/he/","name":"עברית","dir":"rtl","lang":"he","text":"הדף הזה זמין גם בעברית.","go":"למעבר","close":"לא, תודה"},"hi":{"url":"/hi/","name":"हिन्दी","dir":"ltr","lang":"hi","text":"यह पेज हिन्दी में भी उपलब्ध है।","go":"खोलें","close":"नहीं, धन्यवाद"},"it":{"url":"/it/","name":"Italiano","dir":"ltr","lang":"it","text":"Questa pagina è disponibile anche in italiano.","go":"Apri","close":"No, grazie"},"ja":{"url":"/ja/","name":"日本語","dir":"ltr","lang":"ja","text":"このページは日本語でもご覧いただけます。","go":"日本語で表示","close":"いいえ、結構です"},"ko":{"url":"/ko/","name":"한국어","dir":"ltr","lang":"ko","text":"이 페이지는 한국어로도 볼 수 있습니다.","go":"한국어로 보기","close":"아니요, 괜찮습니다"},"pt-br":{"url":"/pt-br/","name":"Português (Brasil)","dir":"ltr","lang":"pt-BR","text":"Esta página está disponível em português.","go":"Abrir","close":"Não, obrigado"},"ru":{"url":"/ru/","name":"Русский","dir":"ltr","lang":"ru","text":"Эта страница есть на русском.","go":"Открыть","close":"Нет, спасибо"},"tr":{"url":"/tr/","name":"Türkçe","dir":"ltr","lang":"tr","text":"Bu sayfanın Türkçesi de var.","go":"Türkçeye geç","close":"Hayır, teşekkürler"},"uk":{"url":"/uk/","name":"Українська","dir":"ltr","lang":"uk","text":"Ця сторінка доступна українською.","go":"Відкрити","close":"Ні, дякую"},"ur":{"url":"/ur/","name":"اردو","dir":"rtl","lang":"ur","text":"یہ صفحہ اردو میں بھی دستیاب ہے۔","go":"کھولیں","close":"نہیں، شکریہ"},"vi":{"url":"/vi/","name":"Tiếng Việt","dir":"ltr","lang":"vi","text":"Trang này có bản tiếng Việt.","go":"Mở","close":"Không, cảm ơn"},"zh":{"url":"/zh/","name":"简体中文","dir":"ltr","lang":"zh-Hans","text":"此页面提供简体中文版。","go":"切换","close":"不用了，谢谢"},"zh-tw":{"url":"/zh-tw/","name":"繁體中文","dir":"ltr","lang":"zh-Hant","text":"此頁面提供繁體中文版。","go":"切換","close":"不用了，謝謝"}}, KEY = 'claude-guides:lang';
+  function pick(tag) {
+    tag = String(tag || '').toLowerCase();
+    if (/^zh-(tw|hk|mo)|^zh-hant/.test(tag)) return 'zh-tw';
+    if (/^zh/.test(tag)) return 'zh';
+    if (/^pt/.test(tag)) return 'pt-br';
+    var base = tag.split('-')[0];
+    return offers[base] ? base : null;
+  }
+  document.querySelectorAll('.lang-switch a[data-lang]').forEach(function (a) {
+    a.addEventListener('click', function () { try { localStorage.setItem(KEY, a.dataset.lang); } catch (e) {} });
+  });
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  var want = offers[saved] ? saved : null;
+  if (!want) for (var i = 0; i < (navigator.languages || []).length && !want; i++) want = pick(navigator.languages[i]);
+  if (!want || want === page) return;
+  var o = offers[want], bar = document.createElement('div');
+  bar.className = 'lang-suggest'; bar.lang = o.lang; bar.dir = o.dir; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', o.name);
+  var text = document.createElement('span'); text.textContent = o.text.replace('{language}', o.name);
+  var go = document.createElement('a'); go.href = o.url; go.textContent = o.go;
+  go.addEventListener('click', function () { try { localStorage.setItem(KEY, want); } catch (e) {} });
+  var close = document.createElement('button'); close.type = 'button'; close.textContent = o.close;
+  close.addEventListener('click', function () { try { localStorage.setItem(KEY, page); } catch (e) {} bar.remove(); });
+  bar.append(text, ' ', go, ' ', close);
+  (document.querySelector('main') || document.body).prepend(bar);
+})();
+</script>
 </body>
 </html>

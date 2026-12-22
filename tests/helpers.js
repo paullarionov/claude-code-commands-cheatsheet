@@ -10,7 +10,9 @@ const PARTIALS = new Set(['navbar.html']);
 function htmlFiles() {
   const root = fs.readdirSync(ROOT).filter((f) => f.endsWith('.html') && !PARTIALS.has(f));
   const blog = fs.readdirSync(path.join(ROOT, 'blog')).filter((f) => f.endsWith('.html'));
-  return [...root, ...blog.map((f) => `blog/${f}`)];
+  // The home page in the other languages of the study guide: <lang>/index.html, built by scripts/build-home.mjs.
+  const langs = fs.readdirSync(ROOT).filter((d) => /^[a-z]{2}(-[a-z]{2})?$/.test(d) && fs.existsSync(path.join(ROOT, d, 'index.html')));
+  return [...root, ...blog.map((f) => `blog/${f}`), ...langs.map((d) => `${d}/index.html`)];
 }
 
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');

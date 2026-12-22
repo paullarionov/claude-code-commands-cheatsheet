@@ -16,7 +16,9 @@
     "test": "playwright test",
     "test:ui": "playwright test --ui",
     "feeds": "node scripts/generate-feeds.mjs",
-    "og": "node scripts/generate-og-image.mjs"
+    "og": "node scripts/generate-og-image.mjs",
+    "build:home": "node scripts/build-home.mjs",
+    "i18n:check": "node scripts/check-practice-i18n.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.62.1",

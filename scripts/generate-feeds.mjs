@@ -10,6 +10,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
+import { LANGS, homePath } from '../i18n/langs.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://claude-guides.com';
@@ -23,6 +24,7 @@ const STATIC_PAGES = [
   { path: '/privacy.html', priority: '0.2', changefreq: 'yearly' },
   { path: '/terms.html', priority: '0.2', changefreq: 'yearly' },
   { path: '/refund.html', priority: '0.3', changefreq: 'yearly' },
+  ...LANGS.filter((lang) => lang.code !== 'en').map((lang) => ({ path: homePath(lang), priority: '0.8', changefreq: 'weekly' })),
 ];
 
 const escape = (s) =>

@@ -451,3 +451,157 @@ test.describe('cookieless analytics', () => {
     expect(posthog).toEqual([]);
   });
 });
+
+test.describe('practice page languages', () => {
+  const LANGS = ['en', 'ar', 'de', 'es', 'fr', 'he', 'hi', 'it', 'ja', 'ko', 'pt-br', 'ru', 'tr', 'uk', 'ur', 'vi', 'zh', 'zh-tw'];
+  // A test-only dictionary: a few keys, so the rest show how a missing key falls back to English.
+  const FAKE_RU = {
+    'home-title': 'Вопросы для подготовки',
+    'home-n-questions': { one: '{n} вопрос', few: '{n} вопроса', many: '{n} вопросов', other: '{n} вопроса' },
+    'footer-export': 'Сохранить прогресс в файл',
+  };
+  async function fakeDict(page, code, json) {
+    const asked = [];
+    await page.route(`**/practice/i18n/${code}.json`, route => { asked.push(route.request().url()); return route.fulfill({ json }); });
+    return asked;
+  }
+
+  test('?lang=ru switches the page, keeps the other parameters and the hash, and falls back to English per key', async ({ page }) => {
+    await mockNetwork(page);
+    await withoutPremium(page);
+    await fakeDict(page, 'ru', FAKE_RU);
+    await page.goto('/practice/?utm_source=x&lang=ru#/');
+    await expect(page.locator('h1')).toHaveText('Вопросы для подготовки');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
+    await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
+    await expect(page.locator('.exam-row').first()).toContainText('50 вопросов');   // Intl.PluralRules('ru') picks "many" for 50
+    await expect(page.locator('.lede')).toContainText('Scenario questions written from public documentation');   // not in the fake: English
+    await expect(page.locator('#export')).toHaveText('Сохранить прогресс в файл');
+    await expect(page.locator('#lang-select')).toHaveValue('ru');
+    await expect(page.locator('.navbar .logo')).toHaveAttribute('href', '/ru/');
+    await expect(page.locator('.navbar a[data-i18n="nav-certification"]')).toHaveAttribute('href', '/ru/');
+    const link = page.getByRole('link', { name: /60 CCAR-F questions in Русский/ });
+    await expect(link).toHaveAttribute('href', 'https://paullarionov.github.io/claude-certified-architect/practical_test_ru.html');
+    await expect(page.getByText('The questions and explanations are in English for now.')).toBeVisible();
+    const url = new URL(page.url());
+    expect(url.searchParams.has('lang')).toBe(false);
+    expect(url.searchParams.get('utm_source')).toBe('x');
+    expect(url.hash).toBe('#/');
+    expect(await page.evaluate(() => localStorage.getItem('claude-guides:lang'))).toBe('ru');
+  });
+
+  test('?lang= and the checkout return in one address both work', async ({ page }) => {
+    await withPremium(page);
+    await mockNetwork(page);
+    await fakeDict(page, 'ru', FAKE_RU);
+    await page.goto('/practice/?lang=ru&payment_id=pay_1&status=succeeded&license_key=KEY-GOOD');
+    await expect(page.locator('#premium-status')).toContainText('Premium is unlocked');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
+    expect(page.url()).not.toContain('lang=');
+    expect(page.url()).not.toContain('license_key');
+  });
+
+  test('right-to-left languages set dir=rtl, and English sets it back', async ({ page }) => {
+    await mockNetwork(page);
+    await withoutPremium(page);
+    await fakeDict(page, 'ar', { 'home-title': 'أسئلة تدريبية' });
+    await page.goto('/practice/?lang=ar');
+    await expect(page.locator('h1')).toHaveText('أسئلة تدريبية');
+    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
+    await page.selectOption('#lang-select', 'en');
+    await expect(page.locator('h1')).toHaveText('Practice questions for the Claude certification exams');
+    await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  });
+
+  test('the picker lists every language by its own name, saves the choice and redraws without a reload', async ({ page }) => {
+    await mockNetwork(page);
+    await withoutPremium(page);
+    await fakeDict(page, 'ru', FAKE_RU);
+    await page.goto('/practice/');
+    await expect(page.locator('h1')).toHaveText('Practice questions for the Claude certification exams');
+    expect(await page.locator('#lang-select option').evaluateAll(opts => opts.map(o => o.value))).toEqual(LANGS);
+    await expect(page.locator('#lang-select option[value="ru"]')).toHaveText('Русский');
+    await expect(page.locator('#lang-select option[value="zh-tw"]')).toHaveText('繁體中文');
+    await expect(page.locator('#lang-select')).toHaveAccessibleName('Language');
+
+    await page.evaluate(() => { window.stillHere = true; });
+    await page.selectOption('#lang-select', 'ru');
+    await expect(page.locator('h1')).toHaveText('Вопросы для подготовки');
+    expect(await page.evaluate(() => window.stillHere)).toBe(true);   // no reload
+    expect(await page.evaluate(() => localStorage.getItem('claude-guides:lang'))).toBe('ru');
+
+    await page.reload();
+    await expect(page.locator('h1')).toHaveText('Вопросы для подготовки');
+    await expect(page.locator('#lang-select')).toHaveValue('ru');
+  });
+
+  test('a language whose dictionary cannot be loaded shows English, silently', async ({ page }) => {
+    await mockNetwork(page);
+    await withoutPremium(page);
+    await page.route('**/practice/i18n/de.json', route => route.abort('internetdisconnected'));
+    await page.goto('/practice/?lang=de');
+    await expect(page.locator('.exam-row')).toHaveCount(5);
+    await expect(page.locator('h1')).toHaveText('Practice questions for the Claude certification exams');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.getByText('The questions and explanations are in English for now.')).toHaveCount(0);
+  });
+
+  test('dictionary text is never parsed as HTML', async ({ page }) => {
+    await mockNetwork(page);
+    await withoutPremium(page);
+    await fakeDict(page, 'ru', { 'home-title': '<img src=x onerror="window.pwned=1">{n}' });
+    await page.goto('/practice/?lang=ru');
+    await expect(page.locator('h1')).toHaveText('<img src=x onerror="window.pwned=1">{n}');
+    await expect(page.locator('h1 img')).toHaveCount(0);
+    expect(await page.evaluate(() => window.pwned)).toBeUndefined();
+  });
+
+  test('language tags map onto the supported languages', async ({ page }) => {
+    await mockNetwork(page);
+    await withoutPremium(page);
+    await page.goto('/practice/');
+    const mapped = await page.evaluate(tags => tags.map(tag => normalizeLang(tag)),
+      ['ru-RU', 'pt', 'pt-PT', 'pt-BR', 'zh-TW', 'zh-Hant', 'zh-Hant-HK', 'zh-HK', 'zh-CN', 'zh-Hans', 'zh', 'he-IL', 'en-GB', 'nl', '', 'UK']);
+    expect(mapped).toEqual(['ru', 'pt-br', 'pt-br', 'pt-br', 'zh-tw', 'zh-tw', 'zh-tw', 'zh-tw', 'zh', 'zh', 'zh', 'he', 'en', null, null, 'uk']);
+  });
+
+  test('every key the page uses is in en.json, en.json has no unused keys, and the inline copy matches it', () => {
+    const fs = require('node:fs');
+    const path = require('node:path');
+    const root = path.resolve(__dirname, '..');
+    const html = fs.readFileSync(path.join(root, 'practice/index.html'), 'utf8');
+    const en = JSON.parse(fs.readFileSync(path.join(root, 'practice/i18n/en.json'), 'utf8'));
+    const script = html.replace(/<script type="application\/json" id="i18n-en">[\s\S]*?<\/script>/, '');
+    const calls = [...script.matchAll(/\b(t|tp|tn)\(\s*'([^']+)'/g)];   // keys are always literal, so this finds them all
+    const used = new Set(calls.map(m => m[2]));
+    for (const m of script.matchAll(/data-i18n(?:-alt|-aria-label)?="([^"]+)"/g)) used.add(m[1]);
+    expect([...used].filter(key => !(key in en)), 'used in the page but missing from en.json').toEqual([]);
+    expect(Object.keys(en).filter(key => !used.has(key)), 'in en.json but never used').toEqual([]);
+    // t() gives plain strings; plurals go through tp() (or tn() with a count).
+    expect(calls.filter(m => m[1] === 't' && typeof en[m[2]] !== 'string').map(m => m[2]), 't() on a plural key').toEqual([]);
+    expect(calls.filter(m => m[1] === 'tp' && typeof en[m[2]] === 'string').map(m => m[2]), 'tp() on a plain key').toEqual([]);
+    for (const value of Object.values(en)) if (typeof value !== 'string') expect(typeof value.other).toBe('string');
+    const inline = /<script type="application\/json" id="i18n-en">([\s\S]*?)<\/script>/.exec(html)[1];
+    expect(JSON.parse(inline)).toEqual(en);
+    // The translation checker passes on what is in the repository.
+    require('node:child_process').execFileSync('node', [path.join(root, 'scripts/check-practice-i18n.mjs')], { stdio: 'pipe' });
+  });
+});
+
+test.describe('practice page language from the browser', () => {
+  test.use({ locale: 'pt-PT' });
+
+  test('a Portuguese browser gets Brazilian Portuguese when nothing was chosen', async ({ page }) => {
+    await mockNetwork(page);
+    await withoutPremium(page);
+    let asked = 0;
+    await page.route('**/practice/i18n/pt-br.json', route => { asked++; return route.fulfill({ json: { 'home-title': 'Questões de prática' } }); });
+    await page.goto('/practice/');
+    await expect(page.locator('h1')).toHaveText('Questões de prática');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'pt-br');
+    expect(asked).toBe(1);
+    expect(await page.evaluate(() => localStorage.getItem('claude-guides:lang'))).toBeNull();   // a guess is not a choice
+  });
+});
