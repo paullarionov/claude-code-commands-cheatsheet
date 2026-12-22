@@ -105,9 +105,11 @@ test.describe('practice page', () => {
     const bankCall = seen.find(s => s.path === '/v1/bank/ccao-f' && s.headers['x-license-key']);
     expect(bankCall.headers['x-license-sig']).toBe(GOOD.sig);
 
-    // The bigger bank brings a full-length mock exam.
+    // The bigger bank brings a full-length mock exam in the real format: 70 questions in 120 minutes.
     await page.locator('.exam-row a').first().click();
-    await expect(page.getByText('60 questions, full length')).toBeVisible();
+    const full = page.locator('label.check', { hasText: '70 questions, full length' });
+    await expect(full).toBeVisible();
+    await expect(full).toContainText('120 min');
     // A reload keeps Premium: the license is stored on this device.
     await page.goto('/practice/');
     await expect(page.locator('.notice')).toContainText('is active on this device: 500 extra questions');
@@ -144,5 +146,52 @@ test.describe('practice page', () => {
     await expect(page.locator('#buy')).toBeVisible();
     const call = seen.find(s => s.path === '/v1/deactivate');
     expect(JSON.parse(call.body)).toEqual({ license_key: GOOD.key, instance_id: GOOD.instance, sig: GOOD.sig });
+  });
+
+  test('exam mode keeps the real pace: 20 questions of a 70-question exam get 34 minutes', async ({ page }) => {
+    await mockNetwork(page);
+    await withoutPremium(page);
+    await page.goto('/practice/#/ccao-f');
+    await expect(page.locator('label.check', { hasText: /^20 questions/ })).toContainText('34 min');
+  });
+
+  test('save for review, practice only saved, readiness and the weakest-domain drill', async ({ page }) => {
+    await mockNetwork(page);
+    await withoutPremium(page);
+    await page.goto('/practice/#/ccao-f');
+    await expect(page.locator('.readiness')).toHaveCount(0);
+    await expect(page.getByRole('radio', { name: /Only saved for review/ })).toBeDisabled();
+    await page.getByRole('button', { name: /Start practice/ }).click();
+
+    for (let i = 0; i < 10; i++) {
+      // Right answers (A) in the first half, wrong ones after: the readiness then has something to rank.
+      await page.locator('label.opt').nth(i < 5 ? 0 : 1).click();
+      await page.getByRole('button', { name: 'Check answer' }).click();
+      if (i === 0) {
+        const ask = page.getByRole('link', { name: /Ask Claude about this question/ });
+        const href = await ask.getAttribute('href');
+        expect(href.startsWith('https://claude.ai/new?q=')).toBe(true);
+        expect(decodeURIComponent(href)).toContain('Correct answer: A');
+        await page.getByRole('button', { name: 'Save for review' }).click();
+        await expect(page.locator('#flag')).toHaveAttribute('aria-pressed', 'true');
+        await expect(page.locator('.flagged')).toContainText('Saved for review');
+      }
+      await page.getByRole('button', { name: i === 9 ? /Next question|See results/ : 'Next question' }).click();
+    }
+
+    await page.goto('/practice/#/ccao-f');
+    const ready = page.locator('.readiness');
+    await expect(ready).toContainText('Your readiness');
+    await expect(ready).toContainText('weighted by domain');
+    await expect(ready.locator('.domain-list li')).toHaveCount(2);
+
+    await page.getByRole('radio', { name: /Only saved for review/ }).check();
+    await expect(page.getByRole('button', { name: /Start practice/ })).toHaveText('Start practice (1 question)');
+    await page.getByRole('radio', { name: /Only missed on the last try/ }).check();
+    await expect(page.getByRole('button', { name: /Start practice/ })).toHaveText('Start practice (5 questions)');
+
+    await ready.getByRole('button', { name: /Drill your weakest domain/ }).click();
+    await page.getByRole('button', { name: 'Start drill' }).click();   // replaces the unfinished session
+    await expect(page.locator('.session-name')).toContainText('Practice');
   });
 });

@@ -223,6 +223,10 @@ th + th, td { padding-left: 1rem; text-align: right; white-space: nowrap; font-v
 
 /* Results */
 .score { font-size: 2.25rem; }
+.readiness { margin-top: 1.5rem; }
+.readiness .btn { white-space: normal; text-align: left; }   /* the domain name can be long on a phone */
+.ready-score { margin: .25rem 0; font-size: 2rem; font-weight: 700; }
+.ready-score .muted { font-size: 1rem; font-weight: 400; }
 .domain-list { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 1rem; }
 .domain-list div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
 .bar { display: block; height: .5rem; margin-top: .375rem; background: var(--line); }
@@ -301,8 +305,12 @@ const PREMIUM = Object.assign({
   checkout: 'https://checkout.dodopayments.com/buy/pdt_0NuaaizSeUgB44q6Y2zzl',  // Dodo product "Claude Cert Prep Premium"
   price: '$29',
 }, window.PREMIUM_CONFIG || {});
-const FULL_LENGTH = 60;   // scored items on the real exams
-const SECONDS_PER_QUESTION = 120;
+// Real exam format from the official guides: 70 items (60 scored, 10 unscored) in 120 minutes; CCAR-F has 60 items.
+const EXAM_ITEMS = { 'ccar-f': 60 };
+const fullLength = exam => EXAM_ITEMS[exam.code.toLowerCase()] || 70;
+const EXAM_SECONDS = 120 * 60;
+const examSeconds = (exam, n) => Math.round(n * EXAM_SECONDS / fullLength(exam));   // the real pace, for any length
+const FORMAT_TEXT = '70 questions in 120 minutes (60 for CCAR-F), like the real exams';
 const CODES = ['ccao-f', 'ccdv-f', 'ccdv-p', 'ccar-f', 'ccar-p'];
 // The banks cite the raw markdown of these docs sites; readers get the normal page.
 const DOC_HOSTS = ['platform.claude.com', 'docs.claude.com', 'code.claude.com', 'modelcontextprotocol.io'];
@@ -478,10 +486,12 @@ const has = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
 
 // Runs at start and again whenever another tab writes, so this tab never saves on top of stale data.
 function loadSaved() {
-  const history = read('history');
+  const history = read('history'), stars = read('stars');
+  const isMap = value => value && typeof value === 'object' && !Array.isArray(value);
   saved.session = stillValid(read('session'), true);
   saved.result = stillValid(read('result'));
-  saved.history = history && typeof history === 'object' && !Array.isArray(history) ? history : {};
+  saved.history = isMap(history) ? history : {};
+  saved.stars = isMap(stars) ? stars : {};
   lastLeft = Infinity;
 }
 
@@ -510,7 +520,7 @@ function stillValid(run, isSession) {
   return run;
 }
 
-const saved = { session: null, result: null, history: {}, license: null };   // filled by loadAll once the banks are in
+const saved = { session: null, result: null, history: {}, stars: {}, license: null };   // filled by loadAll once the banks are in
 
 /* ---------- Small helpers ---------- */
 
@@ -664,7 +674,10 @@ function begin(exam, mode, questions) {
     pos: 0,
     items: questions.map(q => ({ id: q.id, pick: null })),   // pick is the option letter
   };
-  if (mode === 'exam') saved.session.endsAt = Date.now() + questions.length * SECONDS_PER_QUESTION * 1000;
+  if (mode === 'exam') {
+    saved.session.seconds = examSeconds(exam, questions.length);
+    saved.session.endsAt = Date.now() + saved.session.seconds * 1000;
+  }
   lastLeft = Infinity;
   persist('session');
   go(`#/${slug(exam)}/session`);
@@ -675,7 +688,7 @@ function begin(exam, mode, questions) {
 const current = () => saved.session.items[saved.session.pos];
 const answerOf = item => questionsById.get(item.id).answer;
 const isRight = item => item.pick === answerOf(item);
-const allowedSeconds = session => session.items.length * SECONDS_PER_QUESTION;
+const allowedSeconds = session => session.seconds || session.items.length * 120;   // sessions saved before seconds existed ran at 2 min a question
 const secondsLeft = session => Math.max(0, Math.min(allowedSeconds(session), Math.ceil((session.endsAt - Date.now()) / 1000)));
 
 function choose(letter) {
@@ -720,10 +733,23 @@ function nextQuestion() {
   else finish();
 }
 
+const isSaved = id => has(saved.stars, id);
+
+// Exam mode flags a question for this sitting; both modes also keep it in the "saved for review" set.
 function toggleFlag() {
-  current().flag = !current().flag;
+  const item = current(), on = saved.session.mode === 'exam' ? !item.flag : !isSaved(item.id);
+  if (saved.session.mode === 'exam') item.flag = on;
+  if (on) saved.stars[item.id] = true;
+  else delete saved.stars[item.id];
   persist('session');
+  persist('stars');
   render({ focusId: 'flag' });
+}
+
+// Starting something new replaces an unfinished session, so ask first when there is one.
+function startFresh(label, start) {
+  if (!saved.session) return start();
+  ask('Replace the unfinished session?', [h('p', null, 'Starting this removes the session you have not finished. Your question history stays.')], label, start);
 }
 
 function finish(timedOut) {
@@ -851,6 +877,12 @@ function premiumNotice() {
   return h('p', { cls: 'status-line ' + (premium.notice.bad ? 'bad' : 'good'), id: 'premium-status', role: 'status', tabindex: '-1' }, premium.notice.text);
 }
 
+// "$29" over five exams: "$6". Falls back to the plain price if it is not a dollar amount.
+function perExam() {
+  const amount = parseFloat(PREMIUM.price.replace(/[^0-9.]/g, ''));
+  return amount ? '$' + Math.round(amount / CODES.length) : PREMIUM.price;
+}
+
 function premiumPanel() {
   if (!premiumOn()) return null;
   if (license) {
@@ -858,7 +890,7 @@ function premiumPanel() {
     return h('div', { cls: 'notice' },
       h('p', null, h('span', { cls: 'tag' }, 'Premium'), ' ',
         premium.failed ? 'is active, but its questions could not be loaded right now. Reload the page in a minute.'
-          : `is active on this device: ${plural(n, 'extra question')} and full-length ${FULL_LENGTH}-question mock exams.`),
+          : `is active on this device: ${plural(n, 'extra question')} and full-length mock exams.`),
       h('div', { cls: 'row' }, h('button', { type: 'button', cls: 'linkish', onclick: removeLicense }, 'Remove from this device')));
   }
   const total = premium.counts ? Object.values(premium.counts).reduce((sum, n) => sum + (n | 0), 0) : 0;
@@ -875,9 +907,10 @@ function premiumPanel() {
     h('h2', { id: 'premium-title' }, 'Premium', h('span', { cls: 'price' }, `${PREMIUM.price} once`)),
     h('ul', null,
       h('li', null, total ? `${total} more scenario questions across all five exams, harder than the free set.` : 'Hundreds more scenario questions across all five exams, harder than the free set.'),
-      h('li', null, `Full-length mock exams: ${FULL_LENGTH} questions in 120 minutes, sampled by the official domain weights.`),
+      h('li', null, `Full-length mock exams: ${FORMAT_TEXT}, sampled by the official domain weights.`),
+      h('li', null, 'Readiness by domain, review of missed and saved questions, and drills on your weakest domain, across the whole bank.'),
       h('li', null, 'Every answer explained and linked to the official documentation, like the free questions.'),
-      h('li', null, 'Lifetime access, including new questions and new exams. No subscription, no account.')),
+      h('li', null, `One purchase covers all five exams, about ${perExam()} each. Lifetime access, including new questions and new exams. No subscription, no account.`)),
     h('div', { cls: 'row' }, h('a', { cls: 'btn primary', href: checkoutUrl(), id: 'buy' }, `Get Premium for ${PREMIUM.price}`)),
     h('details', null,
       h('summary', null, 'I already have a license key'),
@@ -912,7 +945,15 @@ function practiceForm(exam) {
   const count = id => exam.questions.filter(q => q.domain === id).length;
   const domains = exam.domains.filter(d => count(d.id));
   const seen = exam.questions.filter(q => saved.history[q.id]);
-  const missed = seen.filter(q => !saved.history[q.id].ok);
+  const wasMissed = q => saved.history[q.id] && !saved.history[q.id].ok;
+  const missed = seen.filter(wasMissed);
+  const savedQs = exam.questions.filter(q => isSaved(q.id));
+  const SETS = [
+    { value: 'smart', label: 'All, unseen and missed first', size: exam.questions.length },
+    { value: 'missed', label: 'Only missed on the last try', size: missed.length, test: wasMissed },
+    { value: 'saved', label: 'Only saved for review', size: savedQs.length, test: q => isSaved(q.id) },
+    { value: 'random', label: 'All, in random order', size: exam.questions.length },
+  ];
   const start = h('button', { type: 'submit', cls: 'btn primary' });
   const toggle = h('button', { type: 'button', cls: 'linkish', onclick: () => { setAll(picked().length < domains.length); sync(); } });
   const form = h('form', { cls: 'panel', onchange: sync, onsubmit: submit },
@@ -925,26 +966,32 @@ function practiceForm(exam) {
         h('span', null, d.name),
         h('span', { cls: 'num' }, h('span', { cls: 'vh' }, ', questions: '), String(count(d.id))))),
       domains.length > 1 && toggle),
-    h('label', { cls: 'check own' },
-      h('input', { type: 'checkbox', name: 'smart', checked: true }),
-      h('span', null, 'Unseen and missed questions first')),
+    h('fieldset', null,
+      h('legend', null, 'Questions'),
+      SETS.map(set => h('label', { cls: 'check' },
+        h('input', { type: 'radio', name: 'set', value: set.value, checked: set.value === 'smart', disabled: !set.size }),
+        h('span', null, set.label),
+        set.test ? h('span', { cls: 'num' }, h('span', { cls: 'vh' }, ', questions: '), String(set.size)) : null))),
     seen.length ? h('p', { cls: 'muted small' }, `So far you answered ${seen.length} of ${exam.questions.length}; ${missed.length} missed on the last try.`) : null,
     start);
 
   function boxes() { return Array.from(form.querySelectorAll('[name=domain]')); }
   function picked() { return boxes().filter(box => box.checked).map(box => box.value); }
   function setAll(on) { boxes().forEach(box => { box.checked = on; }); }
+  function pool() {
+    const ids = picked(), set = SETS.find(x => x.value === form.elements.set.value);
+    return exam.questions.filter(q => ids.includes(q.domain) && (!set.test || set.test(q)));
+  }
   function sync() {
-    const n = picked().reduce((sum, id) => sum + count(id), 0);
-    start.textContent = n ? `Start practice (${plural(n, 'question')})` : 'Pick at least one domain';
+    const n = pool().length;
+    start.textContent = n ? `Start practice (${plural(n, 'question')})` : picked().length ? 'No questions in this set' : 'Pick at least one domain';
     start.disabled = !n;
     toggle.textContent = picked().length < domains.length ? 'Select all' : 'Clear all';
   }
   function submit(event) {
     event.preventDefault();
-    const ids = picked();
-    const questions = shuffle(exam.questions.filter(q => ids.includes(q.domain)));
-    begin(exam, 'practice', form.elements.smart.checked ? unseenAndMissedFirst(questions) : questions);
+    const questions = shuffle(pool());
+    begin(exam, 'practice', form.elements.set.value === 'smart' ? unseenAndMissedFirst(questions) : questions);
   }
   sync();
   return form;
@@ -952,7 +999,8 @@ function practiceForm(exam) {
 
 function examForm(exam) {
   const available = exam.domains.reduce((sum, d) => sum + exam.questions.filter(q => q.domain === d.id).length, 0);
-  const lengths = [10, 20, FULL_LENGTH].filter(n => n < available).concat(available);
+  const full = fullLength(exam);
+  const lengths = [10, 20, full].filter(n => n < available).concat(available);
   const preset = lengths.includes(20) ? 20 : available;
   const weighted = exam.domains.every(d => d.weight > 0);
   function submit(event) {
@@ -961,14 +1009,14 @@ function examForm(exam) {
   }
   return h('form', { cls: 'panel', onsubmit: submit },
     h('h3', null, 'Exam mode'),
-    h('p', null, 'Timed at 2 minutes per question, with no feedback until you submit. Questions are ',
+    h('p', null, `Timed at the real exam's pace (${full} questions in 120 minutes), with no feedback until you submit. Questions are `,
       weighted ? 'sampled in proportion to the domain weights.' : 'spread evenly across the domains, because no weights are known.'),
     h('fieldset', null,
       h('legend', null, 'Length'),
       lengths.map(n => h('label', { cls: 'check' },
         h('input', { type: 'radio', name: 'size', value: n, checked: n === preset }),
-        h('span', null, n === available ? `All ${plural(n, 'question')}` : plural(n, 'question'), n === FULL_LENGTH ? ', full length' : ''),
-        h('span', { cls: 'num' }, `${n * SECONDS_PER_QUESTION / 60} min`)))),
+        h('span', null, n === available ? `All ${plural(n, 'question')}` : plural(n, 'question'), n === full ? ', full length' : ''),
+        h('span', { cls: 'num' }, `${Math.round(examSeconds(exam, n) / 60)} min`)))),
     h('button', { type: 'submit', cls: 'btn primary' }, 'Start exam'));
 }
 
@@ -989,6 +1037,43 @@ function blueprintSection(exam) {
       h('li', null, outLink('Exam format and objectives', `${REPO}/tree/main/exams/${slug(exam)}`, 'tap'))));
 }
 
+const READY_MIN = 10;   // fewer answers than this say too little to show a readiness figure
+
+// Readiness from the last answer to each question tried, weighted like the real exam.
+function readiness(exam) {
+  const domains = exam.domains.map(d => {
+    const tried = exam.questions.filter(q => q.domain === d.id && saved.history[q.id]);
+    return { ...d, total: tried.length, correct: tried.filter(q => saved.history[q.id].ok).length };
+  });
+  const tried = domains.filter(d => d.total);
+  const even = exam.domains.some(d => !(d.weight > 0));
+  const weight = d => (even ? 1 : d.weight);
+  const totalWeight = tried.reduce((sum, d) => sum + weight(d), 0);
+  const score = totalWeight ? Math.round(100 * tried.reduce((sum, d) => sum + weight(d) * d.correct / d.total, 0) / totalWeight) : 0;
+  const answered = tried.reduce((sum, d) => sum + d.total, 0);
+  // Weakest: a domain never tried, else the lowest share right (ties go to the heavier domain).
+  const weakest = domains.slice().sort((a, b) => (a.total ? a.correct / a.total : -1) - (b.total ? b.correct / b.total : -1) || weight(b) - weight(a))[0];
+  return { domains, score, answered, weakest };
+}
+
+function readinessSection(exam) {
+  const r = readiness(exam);
+  if (!r.answered) return null;
+  const drill = () => startFresh('Start drill', () => begin(exam, 'practice',
+    unseenAndMissedFirst(shuffle(exam.questions.filter(q => q.domain === r.weakest.id)))));
+  return h('section', { cls: 'readiness', 'aria-labelledby': 'ready-title' },
+    h('h2', { id: 'ready-title' }, 'Your readiness'),
+    r.answered < READY_MIN
+      ? h('p', null, `Answer at least ${READY_MIN} questions to see a readiness figure. So far: ${r.answered}.`)
+      : [h('p', { cls: 'ready-score' }, `${r.score}%`, h('span', { cls: 'muted' }, ' weighted by domain')),
+         h('p', { cls: 'muted small' }, `From your last answer to each of the ${plural(r.answered, 'question')} you have tried, out of ${exam.questions.length}. `,
+           'A common rule of thumb is to reach 80% or more in every domain before you book. The real exam passes at 720 of 1,000 on a scale that is not published, so this is not a predicted score.')],
+    h('ul', { cls: 'domain-list' }, r.domains.map(d => h('li', null,
+      h('div', null, h('span', null, d.name), h('span', { cls: 'num' }, d.total ? `${d.correct} of ${d.total} · ${percent(d)}%` : 'not tried yet')),
+      h('span', { cls: 'bar' }, h('i', { style: `width:${d.total ? percent(d) : 0}%` }))))),
+    h('div', { cls: 'row' }, h('button', { type: 'button', cls: 'btn', onclick: drill }, `Drill your weakest domain: ${r.weakest.name}`)));
+}
+
 function viewExam(exam) {
   const title = `${exam.code} · ${SITE}`;
   if (exam.failed) {
@@ -1003,8 +1088,9 @@ function viewExam(exam) {
         ' written from public documentation, each linked to its source.') : null,
       premiumOn() && !license && n ? h('p', { cls: 'notice' },
         premium.counts && premium.counts[slug(exam)] ? `Premium adds ${premium.counts[slug(exam)]} questions to this exam` : 'Premium adds more questions to this exam',
-        ` and a full-length ${FULL_LENGTH}-question mock exam. `, h('a', { href: checkoutUrl() }, `Get Premium for ${PREMIUM.price}`)) : null,
+        ` and a full-length mock exam of ${fullLength(exam)} questions in 120 minutes. `, h('a', { href: checkoutUrl() }, `Get Premium for ${PREMIUM.price}`)) : null,
       resumeNotice(),
+      n ? readinessSection(exam) : null,
       n ? h('div', { cls: 'start' }, practiceForm(exam), examForm(exam))
         : h('div', { cls: 'notice' }, h('p', null, 'No questions have been written for this exam yet.')),
       saved.session && n ? h('p', { cls: 'muted small' }, 'Starting a new session replaces the unfinished one.') : null,
@@ -1030,6 +1116,18 @@ function optionGroup(q, item) {
     h('p', { cls: 'keys' }, `Keys: 1 to ${lettersOf(q).length} choose an answer, Enter continues.`));
 }
 
+// Opens Claude with the question filled in; the person sends it from their own account.
+function askClaudeUrl(q) {
+  const exam = q.id.split('-').slice(0, 2).join('-').toUpperCase();
+  const prompt = [
+    `I am preparing for the ${exam} Claude certification exam. Explain this practice question: why the correct answer is right and why each other option is wrong. Cite the Claude documentation.`,
+    q.scenario, q.question,
+    lettersOf(q).map(letter => `${letter}. ${q.options[letter]}`).join('\n'),
+    `Correct answer: ${q.answer}`,
+  ].filter(Boolean).join('\n\n');
+  return 'https://claude.ai/new?q=' + encodeURIComponent(prompt);
+}
+
 // The explanation shown after a practice answer and for every missed question in the results.
 function answerReview(q, item) {
   const mark = letter => {
@@ -1050,6 +1148,7 @@ function answerReview(q, item) {
       h('p', { cls: 'label' }, 'Sources'),
       h('ul', { cls: 'plain' }, q.sources.map(src => h('li', null, sourceLink(src)))),
       h('p', null, checked),
+      h('p', null, outLink('Ask Claude about this question', askClaudeUrl(q), 'tap')),
       q.volatile ? h('p', { cls: 'volatile' }, 'This answer depends on details that change often; re-check the source.') : null,
       isPremium(q) ? h('p', null, h('span', { cls: 'muted small code' }, q.id))
         : h('p', null, h('span', { cls: 'muted small code' }, q.id), ' · ', outLink('Report a wrong answer', reportUrl, 'tap'))));
@@ -1078,11 +1177,13 @@ function sessionActions(s, item) {
   if (s.mode === 'exam') {
     return h('div', { cls: 'actions' },
       h('button', { type: 'button', cls: 'btn', id: 'prev', disabled: s.pos === 0, onclick: () => jump(s.pos - 1) }, 'Previous'),
-      h('button', { type: 'button', cls: 'btn', id: 'flag', 'aria-pressed': String(!!item.flag), 'aria-label': 'Flag for review', onclick: toggleFlag }, icon('flag'), 'Flag'),
+      h('button', { type: 'button', cls: 'btn', id: 'flag', 'aria-pressed': String(!!item.flag), 'aria-label': 'Flag for review', title: 'Also saved for review after the exam', onclick: toggleFlag }, icon('flag'), 'Flag'),
       h('button', { type: 'button', cls: 'btn primary', id: 'primary', onclick: nextQuestion }, last ? 'Submit' : 'Next'));
   }
+  const on = isSaved(item.id);
   return h('div', { cls: 'actions' },
     h('p', { cls: 'hint bad', id: 'hint' }),
+    h('button', { type: 'button', cls: 'btn', id: 'flag', 'aria-pressed': String(on), onclick: toggleFlag }, icon('flag'), on ? 'Saved' : 'Save for review'),
     item.done
       ? h('button', { type: 'button', cls: 'btn primary', id: 'primary', onclick: nextQuestion }, last ? 'See results' : 'Next question')
       : h('button', { type: 'button', cls: 'btn primary', id: 'primary', onclick: checkAnswer }, 'Check answer'));
@@ -1103,7 +1204,7 @@ function viewSession(exam) {
         h('h1', H1, `Question ${s.pos + 1} of ${s.items.length}`),
         h('p', { cls: 'muted' }, domain ? domain.name : q.domain),
         isPremium(q) ? h('p', null, h('span', { cls: 'tag' }, 'Premium')) : null,
-        item.flag ? h('p', { cls: 'flagged' }, icon('flag'), 'Flagged for review') : null),
+        (isExam ? item.flag : isSaved(item.id)) ? h('p', { cls: 'flagged' }, icon('flag'), isExam ? 'Flagged for review' : 'Saved for review') : null),
       isExam || !item.done
         ? [q.scenario ? h('p', { cls: 'scenario' }, rich(q.scenario)) : null, optionGroup(q, item)]
         : [questionText(q, 'p'),
@@ -1273,11 +1374,7 @@ function shareSection(exam, sum) {
 
 function viewResults(exam) {
   const result = saved.result, sum = summarize(exam, result);
-  const startRetry = () => begin(exam, 'practice', shuffle(sum.missed.map(row => row.q)));
-  const retry = () => {
-    if (!saved.session) return startRetry();
-    ask('Replace the unfinished session?', [h('p', null, 'Starting this retry removes the session you have not finished. Your question history stays.')], 'Start retry', startRetry);
-  };
+  const retry = () => startFresh('Start retry', () => begin(exam, 'practice', shuffle(sum.missed.map(row => row.q))));
   const domainName = q => (exam.domains.find(d => d.id === q.domain) || { name: q.domain }).name;
   return {
     title: `Result ${percent(sum)}% · ${exam.code}`,
@@ -1363,11 +1460,12 @@ function onKey(event) {
 
 function resetProgress() {
   ask('Reset your progress?', [
-    h('p', null, 'This removes your question history, any unfinished session and your last result from this browser. It cannot be undone.'),
+    h('p', null, 'This removes your question history, your saved questions, any unfinished session and your last result from this browser. It cannot be undone.'),
   ], 'Reset progress', () => {
     saved.session = saved.result = null;
     saved.history = {};
-    ['session', 'result', 'history'].forEach(persist);
+    saved.stars = {};
+    ['session', 'result', 'history', 'stars'].forEach(persist);
     go('#/');
     announce('Your progress was reset.');
   });
