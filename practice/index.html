@@ -230,6 +230,9 @@ th + th, td { padding-left: 1rem; text-align: right; white-space: nowrap; font-v
 /* Results */
 .score { font-size: 2.25rem; }
 .panel.premium .guarantee { margin: .75rem 0 0; font-size: .875rem; }
+.premium-strip .linkish { font-weight: 600; }
+.panel.premium.offer { margin: 2rem 0 0; }
+.check.locked { color: var(--muted); }
 .readiness { margin-top: 1.5rem; }
 .readiness .btn { white-space: normal; text-align: left; }   /* the domain name can be long on a phone */
 .ready-score { margin: .25rem 0; font-size: 2rem; font-weight: 700; }
@@ -292,6 +295,7 @@ dialog .row { justify-content: flex-end; }
     <p>Your progress stays in this browser. To move it to another device, save it to a file here and load that file there.</p>
     <div class="row">
       <a class="tap" href="https://github.com/paullarionov/claude-certified-architect" rel="noopener">Free questions on GitHub</a>
+      <button type="button" class="linkish" id="have-key">Have a license key? Unlock Premium</button>
       <button type="button" class="linkish" id="export">Save progress to a file</button>
       <button type="button" class="linkish" id="import">Load progress from a file</button>
       <input type="file" id="import-file" accept=".json,application/json" hidden>
@@ -372,6 +376,7 @@ async function loadAll() {
   loading = false;
   render();
   tick();
+  if (location.hash === '#premium') showPremium(false);   // links from the rest of the site land on the offer
 }
 
 async function reload() {
@@ -461,7 +466,7 @@ async function activateKey(key) {
     const body = await response.json().catch(() => ({}));
     if (response.ok && body.instance_id && body.sig) {
       setLicense({ key, instance: body.instance_id, sig: body.sig });
-      premium.notice = { text: 'Premium is unlocked on this device. Thank you!' };
+      premium.notice = { text: 'Premium is unlocked on this device. Thank you! Your license key is also in the email from Dodo Payments: use it to unlock Premium on up to 2 more browsers or devices. Pick an exam below to start.' };
       return true;
     }
     premium.notice = { bad: true, text: ACTIVATE_ERRORS[body.error] || 'The license server did not answer. Try again in a minute.' };
@@ -474,11 +479,16 @@ async function activateKey(key) {
 // Dodo appends license_key (and payment_id, status, email) to the redirect after checkout.
 async function claimFromUrl() {
   const params = new URLSearchParams(location.search);
-  const raw = params.get('license_key');
-  if (!raw || !premiumOn()) return;
+  const raw = params.get('license_key'), status = params.get('status');
+  if ((!raw && !status) || !premiumOn()) return;
   ['license_key', 'payment_id', 'status', 'email'].forEach(name => params.delete(name));
   history.replaceState(null, '', location.pathname + (params.toString() ? '?' + params : '') + location.hash);   // the key leaves the address bar at once
-  await activateKey(raw.split(',')[0].trim());
+  if (raw) await activateKey(raw.split(',')[0].trim());
+  else if (status === 'succeeded') {
+    premium.notice = { text: 'Thank you! Your payment went through. Your license key is in the email from Dodo Payments: enter it under “I already have a license key” below.' };
+  } else {
+    premium.notice = { bad: true, text: `The payment was not completed, so Premium was not unlocked. You can try again below. If you were charged anyway, write to ${SUPPORT}.` };
+  }
 }
 
 function removeLicense() {
@@ -948,24 +958,47 @@ function premiumPanel() {
     render({ focusId: 'premium-status' });
   };
   return h('section', { cls: 'panel premium', 'aria-labelledby': 'premium-title' },
-    h('h2', { id: 'premium-title' }, 'Premium', h('span', { cls: 'price' }, `${PREMIUM.price} once`)),
+    h('h2', { id: 'premium-title', tabindex: '-1' }, 'Premium', h('span', { cls: 'price' }, `${PREMIUM.price} once`)),
+    h('p', { cls: 'muted small' }, 'Price in US dollars, tax included. Checkout may show it in your local currency.'),
     h('ul', null,
-      h('li', null, total ? `${total} more scenario questions across all five exams, harder than the free set.` : 'Hundreds more scenario questions across all five exams, harder than the free set.'),
-      h('li', null, `Full-length mock exams: ${FORMAT_TEXT}, sampled by the official domain weights.`),
-      h('li', null, 'Readiness by domain, spaced-repetition review, missed and saved questions, and drills on your weakest domain, across the whole bank.'),
-      h('li', null, 'Every answer explained and linked to the official documentation, like the free questions.'),
-      h('li', null, `One purchase covers all five exams, about ${perExam()} each. Lifetime access, including new questions and new exams. No subscription, no account.`),
+      h('li', null, total ? `${total} more scenario questions across all five exams, harder than the free set` : 'Hundreds more scenario questions across all five exams, harder than the free set',
+        ', each explained and linked to the official documentation.'),
+      h('li', null, `Full-length mock exams: ${FORMAT_TEXT}, sampled by the official domain weights. Each one is a new draw.`),
+      h('li', null, `Your readiness score, spaced repetition and weakest-domain drills then cover ${total ? `all ${freeCount() + total} questions` : 'the Premium questions too'}.`),
+      h('li', null, `One purchase covers all five exams, about ${perExam()} each: less than a quarter of a single $125 exam fee. Lifetime access, including new questions and new exams. No subscription, no account.`),
       h('li', null, 'Use your license key on up to 3 browsers or devices at a time; you can move it from one to another.')),
     h('div', { cls: 'row' }, h('a', { cls: 'btn primary', href: checkoutUrl(), id: 'buy' }, `Get Premium for ${PREMIUM.price}`)),
     h('p', { cls: 'guarantee' }, h('strong', null, '10-day money-back guarantee. '),
       'Not useful to you? Write to ', h('a', { href: `mailto:${SUPPORT}?subject=Premium%20refund` }, SUPPORT),
       ' within 10 days of purchase for a full refund. No questions asked. ',
       h('a', { href: '/refund.html' }, 'Refund policy'), ' · ', h('a', { href: '/terms.html' }, 'Terms')),
-    h('details', null,
+    h('details', { id: 'license-details' },
       h('summary', null, 'I already have a license key'),
       h('form', { onsubmit: unlock },
         h('label', { for: 'license-key' }, 'License key from your purchase email'),
         h('div', { cls: 'row' }, input, h('button', { type: 'submit', cls: 'btn' }, 'Unlock')))));
+}
+
+const freeCount = () => exams.reduce((sum, exam) => sum + exam.questions.filter(q => !isPremium(q)).length, 0);
+
+// Scrolls to the Premium panel on the practice home and, for a returning buyer, opens the key form.
+function showPremium(openKey) {
+  if (!premiumOn()) return;
+  if (location.hash.replace(/^#\/?/, '')) { history.replaceState(null, '', '#/'); render(); }
+  const title = document.getElementById('premium-title'), details = document.getElementById('license-details');
+  if (!title) { announce('Premium is already active on this device.'); return; }
+  if (openKey && details) details.open = true;
+  title.scrollIntoView({ block: 'start' });
+  (openKey && details ? document.getElementById('license-key') : title).focus({ preventScroll: true });
+}
+
+// One line at the top of the practice home; the full offer sits below the exam list.
+function premiumStrip() {
+  if (!premiumOn() || license) return null;
+  const total = premium.counts ? Object.values(premium.counts).reduce((sum, n) => sum + (n | 0), 0) : 0;
+  return h('p', { cls: 'notice premium-strip' }, h('span', { cls: 'tag' }, 'Premium'), ' ',
+    total ? `${total} harder questions` : 'Hundreds of harder questions', ` and full-length mock exams like the real ones. ${PREMIUM.price} once for all five exams, 10-day money-back guarantee. `,
+    h('button', { type: 'button', cls: 'linkish', onclick: () => showPremium(false) }, 'See what’s included'));
 }
 
 function viewHome() {
@@ -985,8 +1018,9 @@ function viewHome() {
       h('p', { cls: 'lede' }, 'Scenario questions written from public documentation. Every answer links to the official source and shows the date it was checked. Works offline after your first visit.'),
       premiumNotice(),
       resumeNotice(),
-      premiumPanel(),
+      license ? premiumPanel() : premiumStrip(),
       h('ul', { cls: 'exam-list' }, exams.map(row)),
+      license ? null : premiumPanel(),
     ],
   };
 }
@@ -1067,7 +1101,11 @@ function examForm(exam) {
       lengths.map(n => h('label', { cls: 'check' },
         h('input', { type: 'radio', name: 'size', value: n, checked: n === preset }),
         h('span', null, n === available ? `All ${plural(n, 'question')}` : plural(n, 'question'), n === full ? ', full length' : ''),
-        h('span', { cls: 'num' }, `${Math.round(examSeconds(exam, n) / 60)} min`)))),
+        h('span', { cls: 'num' }, `${Math.round(examSeconds(exam, n) / 60)} min`))),
+      premiumOn() && !license && available < full ? h('label', { cls: 'check locked' },
+        h('input', { type: 'radio', name: 'size', value: full, disabled: true }),
+        h('span', null, `${plural(full, 'question')}, full length · `, h('a', { href: checkoutUrl() }, 'with Premium')),
+        h('span', { cls: 'num' }, '120 min')) : null),
     h('button', { type: 'submit', cls: 'btn primary' }, 'Start exam'));
 }
 
@@ -1145,8 +1183,10 @@ function viewExam(exam) {
       n ? h('p', { cls: 'lede' }, `${plural(n, 'practice question')}`, premiumCount(exam) ? `, ${premiumCount(exam)} of them Premium,` : '',
         ' written from public documentation, each linked to its source.') : null,
       premiumOn() && !license && n ? h('p', { cls: 'notice' },
-        premium.counts && premium.counts[slug(exam)] ? `Premium adds ${premium.counts[slug(exam)]} questions to this exam` : 'Premium adds more questions to this exam',
-        ` and a full-length mock exam of ${fullLength(exam)} questions in 120 minutes. `, h('a', { href: checkoutUrl() }, `Get Premium for ${PREMIUM.price}`)) : null,
+        premium.counts && premium.counts[slug(exam)] ? `Premium adds ${premium.counts[slug(exam)]} harder questions to this exam` : 'Premium adds harder questions to this exam',
+        n < fullLength(exam) ? `, enough for a full-length mock exam of ${fullLength(exam)} questions in 120 minutes. ` : `, so every ${fullLength(exam)}-question mock exam is a new draw. `,
+        h('a', { href: checkoutUrl() }, `Get Premium for ${PREMIUM.price}`), ' · ',
+        h('button', { type: 'button', cls: 'linkish', onclick: () => showPremium(true) }, 'I have a license key')) : null,
       resumeNotice(),
       n ? readinessSection(exam) : null,
       n ? h('div', { cls: 'start' }, practiceForm(exam), examForm(exam))
@@ -1432,6 +1472,18 @@ function shareSection(exam, sum) {
       h('button', { type: 'button', cls: 'btn', onclick: event => copyText(text, event.currentTarget) }, 'Copy result as text')));
 }
 
+function resultsOffer(exam) {
+  if (!premiumOn() || license) return null;
+  const free = exam.questions.length, tried = exam.questions.filter(q => saved.history[q.id]).length;
+  const extra = premium.counts && premium.counts[slug(exam)];
+  return h('section', { cls: 'panel premium offer' },
+    h('h2', null, `Ready for a harder ${exam.code} set?`),
+    h('p', null, `You have tried ${tried} of the ${free} free ${exam.code} questions. Premium adds `,
+      extra ? `${extra} harder ones` : 'harder ones', ` and full-length mock exams: ${fullLength(exam)} questions in 120 minutes, drawn fresh each time. `,
+      `${PREMIUM.price} once covers all five exams, with a 10-day money-back guarantee.`),
+    h('div', { cls: 'row' }, h('a', { cls: 'btn primary', href: checkoutUrl() }, `Get Premium for ${PREMIUM.price}`)));
+}
+
 function viewResults(exam) {
   const result = saved.result, sum = summarize(exam, result);
   const retry = () => startFresh('Start retry', () => begin(exam, 'practice', shuffle(sum.missed.map(row => row.q))));
@@ -1453,6 +1505,7 @@ function viewResults(exam) {
         h('ul', { cls: 'domain-list' }, sum.domains.map(d => h('li', null,
           h('div', null, h('span', null, d.name), h('span', { cls: 'num' }, `${d.correct} of ${d.total} · ${percent(d)}%`)),
           h('span', { cls: 'bar' }, h('i', { style: `width:${percent(d)}%` })))))),
+      resultsOffer(exam),
       shareSection(exam, sum),
       h('section', null,
         h('h2', null, sum.missed.length ? `Missed questions (${sum.missed.length})` : 'Missed questions'),
@@ -1578,6 +1631,8 @@ async function importProgress(event) {
 }
 
 document.getElementById('export').addEventListener('click', exportProgress);
+document.getElementById('have-key').hidden = !premiumOn();
+document.getElementById('have-key').addEventListener('click', () => showPremium(true));
 document.getElementById('import').addEventListener('click', () => document.getElementById('import-file').click());
 document.getElementById('import-file').addEventListener('change', importProgress);
 document.getElementById('reset').addEventListener('click', resetProgress);
@@ -1586,7 +1641,11 @@ document.getElementById('skip').addEventListener('click', event => {
   main.focus();
 });
 document.addEventListener('keydown', onKey);
-window.addEventListener('hashchange', () => { premium.notice = null; render({ top: true }); });
+window.addEventListener('hashchange', () => {
+  premium.notice = null;
+  if (location.hash === '#premium' && !loading) return showPremium(false);
+  render({ top: true });
+});
 window.addEventListener('storage', event => {
   if (loading || (event.key && !event.key.startsWith(STORE))) return;   // key is null when storage was cleared
   if (dialog.open) dialog.close();   // it was asking about a session that may be gone

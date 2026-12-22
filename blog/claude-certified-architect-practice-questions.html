@@ -338,6 +338,12 @@
 
   .cta a:hover { text-decoration: underline; }
 
+  details.answer { margin: 4px 0 24px; }
+  details.answer summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+  details.answer[open] summary { margin-bottom: 8px; }
+  .cta p { margin: 0 0 8px; }
+  .cta p:last-child { margin-bottom: 0; }
+
   .related {
     margin-top: 32px;
     padding-top: 20px;
@@ -437,9 +443,9 @@
     <a href="/" class="logo"><img src="/favicon.svg" alt="Claude Code logo" class="logo-img" width="24" height="24">Claude Guides</a>
     <ul class="nav-menu">
       <li><a href="/">Certification</a></li>
+      <li><a href="/practice/">Practice</a></li>
       <li><a href="/cheatsheet.html">Cheatsheet</a></li>
       <li><a href="/blog/" aria-current="page">Blog</a></li>
-      <li><a href="https://www.linkedin.com/in/paullarionov/" target="_blank" aria-label="Contact on LinkedIn (opens in new window)">Contact</a></li>
     </ul>
   </div>
 </nav>
@@ -472,7 +478,7 @@
 
 <h2>How to use these questions</h2>
 
-<p>Answer each one before reading the explanation. If you miss one, read the linked doc section rather than memorizing the letter; real scenarios will be worded differently.</p>
+<p>Pick your answer, then open <em>Show the answer</em> to check it. If you miss one, read the linked doc section rather than memorizing the letter; real scenarios will be worded differently.</p>
 
 <h2>Question 1: the tool use loop</h2>
 
@@ -485,7 +491,9 @@
 <li>Wait; Anthropic runs client tools automatically</li>
 </ol>
 
+<details class="answer"><summary>Show the answer</summary>
 <p><strong>Answer: B.</strong> Client tools run in your application. Claude returns a <code>tool_use</code> block; you execute it and return a <code>tool_result</code> with the same id so Claude can finish the answer. Only server tools such as web search run on Anthropic's side. Source: <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview" target="_blank" rel="noopener">Tool use with Claude</a>.</p>
+</details>
 
 <h2>Question 2: guaranteed schema</h2>
 
@@ -498,7 +506,9 @@
 <li>Retry until the output parses</li>
 </ol>
 
+<details class="answer"><summary>Show the answer</summary>
 <p><strong>Answer: C.</strong> Strict tool use makes Claude's tool calls match the schema exactly. Prompting helps but does not guarantee it, and retry loops waste tokens. Keep validation in your service anyway. Source: <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview" target="_blank" rel="noopener">Tool use with Claude</a>.</p>
+</details>
 
 <h2>Question 3: what breaks the cache</h2>
 
@@ -511,7 +521,9 @@
 <li>Caching needs a 1-hour TTL to work at all</li>
 </ol>
 
+<details class="answer"><summary>Show the answer</summary>
 <p><strong>Answer: B.</strong> Changing tool names, descriptions or parameters invalidates the tools, system and messages caches. Keep stable content first and move changing values to the end of the prompt. The default cache lifetime is 5 minutes, with a 1-hour option at a higher write price. Source: <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching" target="_blank" rel="noopener">Prompt caching</a>.</p>
+</details>
 
 <h2>Question 4: a large job with no deadline</h2>
 
@@ -524,7 +536,9 @@
 <li>Streaming responses</li>
 </ol>
 
+<details class="answer"><summary>Show the answer</summary>
 <p><strong>Answer: B.</strong> Batches cost 50 percent less, most finish within an hour, and anything not done in 24 hours expires. One batch holds up to 100,000 requests or 256 MB, so split the job across several batches. Source: <a href="https://platform.claude.com/docs/en/build-with-claude/batch-processing" target="_blank" rel="noopener">Batch processing</a>.</p>
+</details>
 
 <h2>Question 5: a rule that must hold</h2>
 
@@ -537,7 +551,9 @@
 <li>Plan mode for every session</li>
 </ol>
 
+<details class="answer"><summary>Show the answer</summary>
 <p><strong>Answer: B.</strong> CLAUDE.md shapes what Claude tries to do; permission rules are enforced by Claude Code itself. Deny rules are checked first and an allow rule cannot override them. For hard OS-level limits, add the sandbox. Source: <a href="https://code.claude.com/docs/en/permissions" target="_blank" rel="noopener">Configure permissions</a>.</p>
+</details>
 
 <h2>Question 6: deterministic automation</h2>
 
@@ -550,7 +566,9 @@
 <li>Raising the effort level</li>
 </ol>
 
+<details class="answer"><summary>Show the answer</summary>
 <p><strong>Answer: A.</strong> Hooks are commands Claude Code runs at fixed lifecycle points, so they do not depend on the model remembering. Source: <a href="https://code.claude.com/docs/en/hooks" target="_blank" rel="noopener">Hooks reference</a>.</p>
+</details>
 
 <h2>Question 7: keeping the main context clean</h2>
 
@@ -563,7 +581,9 @@
 <li>Put the whole codebase in CLAUDE.md</li>
 </ol>
 
+<details class="answer"><summary>Show the answer</summary>
 <p><strong>Answer: B.</strong> Subagents run in a separate context window; only the summary returns. Note that their requests still count toward usage limits. Source: <a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener">Create custom subagents</a>.</p>
+</details>
 
 <h2>Question 8: surviving compaction</h2>
 
@@ -576,7 +596,9 @@
 <li>Nowhere; compaction keeps every message</li>
 </ol>
 
+<details class="answer"><summary>Show the answer</summary>
 <p><strong>Answer: B.</strong> The root CLAUDE.md, unscoped rules, auto memory and the plan are re-injected after compaction. Path-scoped rules are summarized away and reload only when a matching file is touched. Source: <a href="https://code.claude.com/docs/en/context-window" target="_blank" rel="noopener">Explore the context window</a>.</p>
+</details>
 
 <h2>Question 9: shared know-how, loaded on demand</h2>
 
@@ -589,7 +611,9 @@
 <li>An MCP server</li>
 </ol>
 
+<details class="answer"><summary>Show the answer</summary>
 <p><strong>Answer: A.</strong> Only a skill's description loads at startup; the body loads when the skill is used. Committing it shares it with the team. Sources: <a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener">Skills</a> and <a href="https://code.claude.com/docs/en/costs" target="_blank" rel="noopener">Manage costs</a>.</p>
+</details>
 
 <h2>Question 10: grounding a long-document answer</h2>
 
@@ -602,7 +626,9 @@
 <li>Remove the document and rely on general knowledge</li>
 </ol>
 
+<details class="answer"><summary>Show the answer</summary>
 <p><strong>Answer: A.</strong> Anthropic's guidance for long documents is to extract quotes first, allow "I don't know", and drop claims without a supporting quote. It also notes these techniques reduce errors without eliminating them. Source: <a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations" target="_blank" rel="noopener">Reduce hallucinations</a>.</p>
+</details>
 
 <h2>What pattern runs through these answers?</h2>
 
@@ -612,6 +638,11 @@
 <li><strong>Match the API feature to the workload:</strong> caching for repeated prefixes, batches for large jobs without a deadline.</li>
 <li><strong>Ground and verify</strong> anything a business will act on.</li>
 </ul>
+
+<div class="cta">
+<p><strong>Ready for the full CCAR-F set?</strong> Practice all 60 free questions in the browser, by domain or as a full-length timed exam (60 questions in 120 minutes), with an explanation and a documentation link for every option.</p>
+<p><a href="/practice/#/ccar-f">Start the free CCAR-F practice test →</a></p>
+</div>
 
 <h2>FAQ</h2>
 
@@ -654,7 +685,7 @@
 </main>
 
 <footer class="site-footer">
-  <span><a href="/">Certification</a> · <a href="/cheatsheet.html">Cheatsheet</a> · <a href="/blog/">Blog</a> · <a href="https://github.com/paullarionov/claude-certified-architect">GitHub</a> · <a href="https://www.linkedin.com/in/paullarionov/">LinkedIn</a> · <a href="https://x.com/paullarionov">X</a></span>
+  <span><a href="/">Certification</a> · <a href="/practice/">Practice tests</a> · <a href="/cheatsheet.html">Cheatsheet</a> · <a href="/blog/">Blog</a> · <a href="https://github.com/paullarionov/claude-certified-architect">GitHub</a> · <a href="https://www.linkedin.com/in/paullarionov/">LinkedIn</a> · <a href="https://x.com/paullarionov">X</a></span>
   <span>© 2026 Claude Guides by Paul Larionov. Independent community project, not affiliated with or endorsed by Anthropic.</span>
   <span><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/refund.html">Refunds</a></span>
 </footer>

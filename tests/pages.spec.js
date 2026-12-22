@@ -31,6 +31,7 @@ test.describe('every page', () => {
       await expect(page.locator('nav.navbar')).toHaveCount(1);
       await expect(page.locator('body > link')).toHaveCount(0);
       await expect(page.locator('nav.navbar a[href="/blog/"], nav.navbar a[href$="/blog/"]')).toHaveCount(1);
+      await expect(page.locator('nav.navbar a[href="/practice/"]')).toHaveText('Practice');
     });
   }
 });

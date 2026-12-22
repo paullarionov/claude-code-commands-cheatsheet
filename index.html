@@ -212,6 +212,8 @@
   .hero p { font-size: 19px; color: var(--text-2); max-width: 34ch; margin-bottom: 28px; }
 
   .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+  .hero p.premium-note { font-size: 15px; max-width: 46ch; margin: -12px 0 24px; }
+  .premium-note a { color: var(--accent-ink); font-weight: 600; }
   .btn {
     display: inline-flex; align-items: center; gap: 8px;
     padding: 13px 22px; border-radius: 10px; font-weight: 600; font-size: 16px;
@@ -313,9 +315,9 @@
     <a href="/" class="logo"><img src="/favicon.svg" alt="Claude Code logo" class="logo-img" width="24" height="24">Claude Guides</a>
     <ul class="nav-menu">
       <li><a href="/" aria-current="page">Certification</a></li>
+      <li><a href="/practice/">Practice</a></li>
       <li><a href="/cheatsheet.html">Cheatsheet</a></li>
       <li><a href="/blog/">Blog</a></li>
-      <li><a href="https://www.linkedin.com/in/paullarionov/" target="_blank" aria-label="Contact on LinkedIn (opens in new window)">Contact</a></li>
     </ul>
   </div>
 </nav>
@@ -330,6 +332,7 @@
         <a class="btn primary" href="/practice/">Practice in the browser →</a>
         <a class="btn" href="https://github.com/paullarionov/claude-certified-architect/blob/main/guide_en.md">Read the study guide</a>
       </div>
+      <p class="premium-note">Want more? <a href="/practice/#premium">Premium</a> adds 500 harder questions and full-length mock exams for all five exams: $29 once, 10-day money-back guarantee.</p>
       <div class="stats" aria-label="At a glance">
         <span><b>5</b>exams</span>
         <span><b>260</b>questions</span>
@@ -384,11 +387,11 @@
       <table>
         <thead><tr><th>Exam</th><th>Level</th><th class="hide-sm">For</th><th>Fee</th><th>Practice</th></tr></thead>
         <tbody>
-          <tr><td><code>CCAO-F</code> Associate</td><td>Foundations</td><td class="hide-sm">People who use Claude for writing, analysis and operations</td><td class="num">$99</td><td><a href="https://github.com/paullarionov/claude-certified-architect/blob/main/exams/ccao-f/practice.en.md">50 questions</a></td></tr>
-          <tr><td><code>CCDV-F</code> Developer</td><td>Foundations</td><td class="hide-sm">Developers building on the Claude API, Agent SDK and Claude Code</td><td class="num">$125</td><td><a href="https://github.com/paullarionov/claude-certified-architect/blob/main/exams/ccdv-f/practice.en.md">50 questions</a></td></tr>
-          <tr><td><code>CCDV-P</code> Developer</td><td>Professional</td><td class="hide-sm">Engineers running Claude systems in production</td><td class="num">$175</td><td><a href="https://github.com/paullarionov/claude-certified-architect/blob/main/exams/ccdv-p/practice.en.md">50 questions</a></td></tr>
-          <tr><td><code>CCAR-F</code> Architect</td><td>Foundations</td><td class="hide-sm">Solution architects designing Claude applications</td><td class="num">$125</td><td><a href="https://github.com/paullarionov/claude-certified-architect/blob/main/exams/ccar-f/practice.en.md">60 questions</a> + guide</td></tr>
-          <tr><td><code>CCAR-P</code> Architect</td><td>Professional</td><td class="hide-sm">Technical leads who own Claude solutions end to end</td><td class="num">$175</td><td><a href="https://github.com/paullarionov/claude-certified-architect/blob/main/exams/ccar-p/practice.en.md">50 questions</a></td></tr>
+          <tr><td><code>CCAO-F</code> Associate</td><td>Foundations</td><td class="hide-sm">People who use Claude for writing, analysis and operations</td><td class="num">$99</td><td><a href="/practice/#/ccao-f">50 questions</a></td></tr>
+          <tr><td><code>CCDV-F</code> Developer</td><td>Foundations</td><td class="hide-sm">Developers building on the Claude API, Agent SDK and Claude Code</td><td class="num">$125</td><td><a href="/practice/#/ccdv-f">50 questions</a></td></tr>
+          <tr><td><code>CCDV-P</code> Developer</td><td>Professional</td><td class="hide-sm">Engineers running Claude systems in production</td><td class="num">$175</td><td><a href="/practice/#/ccdv-p">50 questions</a></td></tr>
+          <tr><td><code>CCAR-F</code> Architect</td><td>Foundations</td><td class="hide-sm">Solution architects designing Claude applications</td><td class="num">$125</td><td><a href="/practice/#/ccar-f">60 questions</a> + guide</td></tr>
+          <tr><td><code>CCAR-P</code> Architect</td><td>Professional</td><td class="hide-sm">Technical leads who own Claude solutions end to end</td><td class="num">$175</td><td><a href="/practice/#/ccar-p">50 questions</a></td></tr>
         </tbody>
       </table>
     </div>
@@ -462,7 +465,7 @@
 
 <script src="/js/navbar-loader.js" defer></script>
 <footer class="site-footer">
-  <span><a href="/">Certification</a> · <a href="/cheatsheet.html">Cheatsheet</a> · <a href="/blog/">Blog</a> · <a href="https://github.com/paullarionov/claude-certified-architect">GitHub</a> · <a href="https://www.linkedin.com/in/paullarionov/">LinkedIn</a> · <a href="https://x.com/paullarionov">X</a></span>
+  <span><a href="/">Certification</a> · <a href="/practice/">Practice tests</a> · <a href="/cheatsheet.html">Cheatsheet</a> · <a href="/blog/">Blog</a> · <a href="https://github.com/paullarionov/claude-certified-architect">GitHub</a> · <a href="https://www.linkedin.com/in/paullarionov/">LinkedIn</a> · <a href="https://x.com/paullarionov">X</a></span>
   <span>© 2026 Claude Guides by Paul Larionov. Independent community project, not affiliated with or endorsed by Anthropic.</span>
   <span><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/refund.html">Refunds</a></span>
 </footer>

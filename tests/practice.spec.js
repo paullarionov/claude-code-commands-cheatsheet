@@ -125,9 +125,75 @@ test.describe('practice page', () => {
     await page.goto('/practice/');
     await page.getByText('I already have a license key').click();
     await page.getByLabel('License key from your purchase email').fill('KEY-FULL');
-    await page.getByRole('button', { name: 'Unlock' }).click();
+    await page.getByRole('button', { name: 'Unlock', exact: true }).click();
     await expect(page.locator('#premium-status')).toContainText('maximum number of devices');
     await expect(page.locator('#buy')).toBeVisible();
+  });
+
+  test('funnel: a short strip above the exams, the full offer below them, the key form one click away', async ({ page }) => {
+    await withPremium(page);
+    await mockNetwork(page);
+    await page.goto('/practice/');
+    await expect(page.locator('.premium-strip')).toContainText('500 harder questions and full-length mock exams');
+    const order = await page.evaluate(() => [...document.querySelectorAll('.premium-strip, .exam-row, section.premium')]
+      .map(el => el.matches('.premium-strip') ? 'strip' : el.matches('.exam-row') ? 'exam' : 'offer'));
+    expect(order).toEqual(['strip', 'exam', 'exam', 'exam', 'exam', 'exam', 'offer']);
+
+    await page.locator('.premium-strip').getByRole('button', { name: /See what.s included/ }).click();
+    await expect(page.locator('#premium-title')).toBeFocused();
+    await page.locator('#have-key').click();   // the footer link, for buyers coming back
+    await expect(page.locator('#license-key')).toBeFocused();
+  });
+
+  test('links from the rest of the site land on the offer', async ({ page }) => {
+    await withPremium(page);
+    await mockNetwork(page);
+    await page.goto('/practice/#premium');
+    await expect(page.locator('#premium-title')).toBeFocused();
+    expect(new URL(page.url()).hash).toBe('#/');
+  });
+
+  test('exam page: what Premium adds, a locked full-length exam, and the key button', async ({ page }) => {
+    await withPremium(page);
+    await mockNetwork(page);
+    await page.goto('/practice/#/ccao-f');
+    await expect(page.locator('.notice', { hasText: 'Premium adds 100 harder questions to this exam' }))
+      .toContainText('enough for a full-length mock exam of 70 questions in 120 minutes');
+    const locked = page.locator('label.check.locked');
+    await expect(locked).toContainText('70 questions, full length · with Premium');
+    await expect(locked.locator('input')).toBeDisabled();
+    await expect(locked.getByRole('link', { name: 'with Premium' })).toHaveAttribute('href', /^https:\/\/checkout\.dodopayments\.com\//);
+    await page.getByRole('button', { name: 'I have a license key' }).click();
+    await expect(page.locator('#license-key')).toBeFocused();
+  });
+
+  test('results offer free users a harder set', async ({ page }) => {
+    await withPremium(page);
+    await mockNetwork(page);
+    await page.goto('/practice/#/ccao-f');
+    await page.getByRole('button', { name: /Start practice/ }).click();
+    for (let i = 0; i < 3; i++) {
+      await page.locator('label.opt').first().click();
+      await page.getByRole('button', { name: 'Check answer' }).click();
+      await page.getByRole('button', { name: 'Next question' }).click();
+    }
+    await page.getByRole('button', { name: 'Finish' }).click();
+    await page.locator('dialog').getByRole('button', { name: 'Finish' }).click();
+    const offer = page.locator('.premium.offer');
+    await expect(offer).toContainText('Ready for a harder CCAO-F set?');
+    await expect(offer).toContainText('You have tried 3 of the 50 free CCAO-F questions. Premium adds 100 harder ones');
+    await expect(offer.getByRole('link', { name: 'Get Premium for $29' })).toBeVisible();
+  });
+
+  test('back from checkout without a key: thanks on success, a clear message otherwise', async ({ page }) => {
+    await withPremium(page);
+    await mockNetwork(page);
+    await page.goto('/practice/?payment_id=pay_1&status=succeeded&email=a%40b.c');
+    await expect(page.locator('#premium-status')).toContainText('Your payment went through');
+    expect(page.url()).not.toContain('email');
+    await page.goto('/practice/?payment_id=pay_2&status=failed');
+    await expect(page.locator('#premium-status')).toContainText('The payment was not completed');
+    expect(page.url()).not.toContain('status');
   });
 
   test('a revoked license falls back to the free questions and is forgotten', async ({ page }) => {
@@ -291,5 +357,24 @@ test.describe('practice page offline', () => {
     await page.reload();
     await expect(page.locator('.exam-row')).toHaveCount(5);
     await expect(page.locator('.exam-row').first()).toContainText('50 practice questions');
+  });
+});
+
+test.describe('the site leads into the practice page', () => {
+  test('home: Premium in the hero, every exam links to its practice test', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('.hero .premium-note a')).toHaveAttribute('href', '/practice/#premium');
+    await expect(page.locator('.hero .premium-note')).toContainText('$29 once, 10-day money-back guarantee');
+    for (const code of CODES) await expect(page.locator(`a[href="/practice/#/${code}"]`)).toHaveCount(1);
+  });
+
+  test('the practice-questions post hides answers and ends with a way into the practice test', async ({ page }) => {
+    await page.goto('/blog/claude-certified-architect-practice-questions.html');
+    const answers = page.locator('details.answer');
+    await expect(answers).toHaveCount(10);
+    await expect(answers.first().locator('p')).toBeHidden();
+    await answers.first().locator('summary').click();
+    await expect(answers.first()).toContainText('Answer: B.');
+    await expect(page.locator('.cta a')).toHaveAttribute('href', '/practice/#/ccar-f');
   });
 });
