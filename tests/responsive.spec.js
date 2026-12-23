@@ -32,7 +32,7 @@ test.describe('mobile layout', () => {
     test(`${url} keeps the navbar usable`, async ({ page }) => {
       await page.goto(url, { waitUntil: 'networkidle' });
 
-      const nav = page.locator('nav.navbar');
+      const nav = page.locator('nav.navbar, header.nav');
       await expect(nav).toBeVisible();
       const box = await nav.boundingBox();
       expect(box.width).toBeLessThanOrEqual(await page.evaluate(() => window.innerWidth) + 1);

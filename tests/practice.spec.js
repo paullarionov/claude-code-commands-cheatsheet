@@ -306,19 +306,19 @@ test.describe('practice page offline', () => {
 });
 
 test.describe('the site leads into the practice page', () => {
-  test('home: Premium in the hero, every exam links to its practice test', async ({ page }) => {
+  test('home: the Premium plan leads to the offer, every exam links to its practice test', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('.hero .premium-note a')).toHaveAttribute('href', '/practice/#premium');
-    await expect(page.locator('.hero .premium-note')).toContainText('$29 once, 10-day money-back guarantee');
+    const premium = page.locator('#premium a[href="/practice/#premium"]');
+    await expect(premium).toHaveText(/Get Premium for \$29/);
+    await expect(page.locator('#premium a[href="/refund.html"]')).toBeVisible();
     for (const code of CODES) await expect(page.locator(`a[href="/practice/#/${code}"]`)).toHaveCount(1);
   });
 
   test('social proof: real numbers and a quote anyone can check', async ({ page }) => {
     await page.goto('/');
-    const proof = page.locator('section.proof');
-    await expect(proof.locator('.proof-stat')).toHaveCount(4);
-    await expect(proof.locator('a[href$="/stargazers"]')).toContainText('stars on GitHub');
-    await expect(proof.locator('figcaption a')).toHaveAttribute('href', 'https://github.com/paullarionov/claude-certified-architect/issues/51');
+    const pill = page.locator('.hero a.pill');
+    await expect(pill).toHaveAttribute('href', 'https://github.com/paullarionov/claude-certified-architect');
+    await expect(pill).toContainText(/[\d,]+ stars on GitHub/);
     await withPremium(page);
     await mockNetwork(page);
     await page.goto('/practice/');

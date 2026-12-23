@@ -8,6 +8,7 @@ const { CHECKOUT, mockNetwork, withPremium, withoutPremium, practicalFixture, FR
 
 const ru = require('../practice/i18n/ru.json');
 const ar = require('../practice/i18n/ar.json');
+const home = { ru: require('../i18n/home/ru.json'), ar: require('../i18n/home/ar.json') };
 
 /** Console errors, page errors and failed same-origin requests along the way; `allow` lists the expected ones. */
 function watch(page, baseURL, allow = []) {
@@ -38,8 +39,8 @@ test.describe('journeys', () => {
 
     await test.step('home page: the hero leads to the trainer', async () => {
       await page.goto('/');
-      await expect(page.getByRole('heading', { level: 1 })).toContainText('certification exams');
-      await page.getByRole('link', { name: 'Practice in the browser →' }).click();
+      await expect(page.getByRole('heading', { level: 1 })).toContainText('practice tests');
+      await page.locator('.hero').getByRole('link', { name: 'Start practicing' }).click();
       await expect(page).toHaveURL(/\/practice\/$/);
     });
 
@@ -334,7 +335,7 @@ test.describe('journeys: a Russian visitor', () => {
     });
 
     await test.step('Russian home page: the hero leads to the trainer in Russian', async () => {
-      await page.getByRole('link', { name: 'Тренироваться в браузере →' }).click();
+      await page.locator('.hero').getByRole('link', { name: home.ru['cta-start'] }).click();
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(ru['home-title']);
       await expect(page).toHaveURL(/\/practice\/$/);   // ?lang=ru has done its job and left the address
       expect(await page.evaluate(() => localStorage.getItem('claude-guides:lang'))).toBe('ru');
@@ -389,7 +390,7 @@ test.describe('journeys: an Arabic visitor on a phone', () => {
     await test.step('Arabic home page is right to left', async () => {
       await page.goto('/ar/');
       await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
-      await page.locator('.hero').getByRole('link', { name: /→|←/ }).first().click();
+      await page.locator('.hero').getByRole('link', { name: home.ar['cta-start'] }).click();
       await expect(page).toHaveURL(/\/practice\/$/);
     });
 

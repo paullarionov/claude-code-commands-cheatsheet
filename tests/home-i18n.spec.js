@@ -21,22 +21,22 @@ test.describe('home page in every language', () => {
       await expect(html).toHaveAttribute('dir', RTL.has(code) ? 'rtl' : 'ltr');
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://claude-guides.com${homeOf(code)}`);
       await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(LANGS.length + 1);
-      await expect(page.locator('.lang-switch a[aria-current="page"]')).toHaveAttribute('href', homeOf(code));
+      await expect(page.locator('#nav-lang-menu a[aria-current]')).toHaveAttribute('href', homeOf(code));
 
       const practice = code === 'en' ? '/practice/' : `/practice/?lang=${code}`;
-      await expect(page.locator('.hero .btn.primary')).toHaveAttribute('href', practice);
+      await expect(page.locator('.hero .btn--primary')).toHaveAttribute('href', practice);
       await expect(page.locator(`a[href="${practice}#/ccar-f"]`)).toHaveCount(1);
-      await expect(page.locator('.hero .btn:not(.primary)')).toHaveAttribute('href', new RegExp(`/guide_${code}\\.md$`));
-      await expect(page.locator('.formats a').nth(1)).toHaveAttribute('href', `${practice}#/ccar-f-practical`);
+      await expect(page.locator('.hero .btn--secondary')).toHaveAttribute('href', new RegExp(`/guide_${code}\\.md$`));
+      await expect(page.locator(`a[href="${practice}#/ccar-f-practical"]`)).toHaveCount(2);   // the guide row and the footer
 
       const faq = await page.evaluate(() => [...document.querySelectorAll('script[type="application/ld+json"]')]
         .map(s => JSON.parse(s.textContent)).find(d => d['@type'] === 'FAQPage'));
-      expect(faq.mainEntity).toHaveLength(7);
+      expect(faq.mainEntity).toHaveLength(5);
       expect(await page.content()).not.toContain('{{');
       if (code !== 'en') {
         // Translated: the visible headings differ from the English page.
         expect(english).not.toContain(`<h1>${await page.locator('h1').innerHTML()}</h1>`);
-        await expect(page.locator('h2#faq')).not.toHaveText('Frequently asked questions');
+        await expect(page.locator('h2#faq-h')).not.toHaveText('Questions before you start');
       }
     });
   }
@@ -61,9 +61,10 @@ test.describe('language suggestion', () => {
     await expect(page.locator('.lang-suggest')).toHaveCount(0);
   });
 
-  test('a language picked in the switcher wins over the browser language', async ({ page }) => {
+  test('a language picked in the header menu wins over the browser language', async ({ page }) => {
     await page.goto('/ru/');
-    await page.locator('.lang-switch a[data-lang="de"]').click();
+    await page.locator('.nav-lang').click();
+    await page.locator('#nav-lang-menu a[data-lang="de"]').click();
     await expect(page).toHaveURL(/\/de\/$/);
     await page.goto('/');
     await expect(page.locator('.lang-suggest a')).toHaveAttribute('href', '/de/');

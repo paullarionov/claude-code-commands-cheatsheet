@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <!-- License keys are typed here: the page may only talk to itself, the free banks and the license server. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://us-assets.i.posthog.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://paullarionov.github.io https://cert-prep-api.paul-larionov.workers.dev https://us.i.posthog.com https://us-assets.i.posthog.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://us-assets.i.posthog.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://paullarionov.github.io https://cert-prep-api.paul-larionov.workers.dev https://us.i.posthog.com https://us-assets.i.posthog.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Claude Certification Practice Tests: Free and Premium Mock Exams</title>
 <meta name="description" content="Practice tests for all five Claude certification exams: 260 free questions with explained answers, plus Premium with 500 more scenario questions and full-length 70-question mock exams. Works offline.">
@@ -22,15 +22,18 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/practice/manifest.webmanifest">
 <meta name="theme-color" content="#C96442">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap">
 <style>
 :root {
   color-scheme: light dark;
-  --bg: #f7f8fa;
+  --bg: #faf9f5;
   --surface: #ffffff;
-  --ink: #171a21;
-  --muted: #566072;
-  --line: #d5dae3;
-  --line-strong: #7f899b;
+  --ink: #1c1917;
+  --muted: #57534e;
+  --line: #e2ded6;
+  --line-strong: #8a847b;
   --accent: #a8492a;
   --accent-ink: #ffffff;
   --accent-soft: #f8ece6;
@@ -38,8 +41,8 @@
   --good-soft: #e6f4ec;
   --bad: #a32a1c;
   --bad-soft: #fbeae7;
-  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --sans: "Epilogue", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 }
 @media (prefers-color-scheme: dark) {
   :root {

@@ -28,15 +28,17 @@ test.describe('every page', () => {
 
       // navbar-loader used to inject navbar.html's first *element* — a <link> tag —
       // instead of the <nav>, and would duplicate the header once that was fixed.
-      await expect(page.locator('nav.navbar')).toHaveCount(1);
+      // The home pages carry the site's header (header.nav), every other page the navbar.
+      const header = page.locator('nav.navbar, header.nav');
+      await expect(header).toHaveCount(1);
       await expect(page.locator('body > link')).toHaveCount(0);
-      await expect(page.locator('nav.navbar a[href="/blog/"], nav.navbar a[href$="/blog/"]')).toHaveCount(1);
+      await expect(header.locator('a[href="/blog/"], a[href$="/blog/"]')).toHaveCount(1);
       // Home pages in other languages link the trainer in their own language: /practice/?lang=xx.
       const lang = /^\/([a-z]{2}(?:-[a-z]{2})?)\/index\.html$/.exec(url);
-      const practice = page.locator('nav.navbar a[href^="/practice/"]');
+      const practice = header.locator('a[href^="/practice/"]');
       await expect(practice).toHaveCount(1);
       if (lang) await expect(practice).toHaveAttribute('href', `/practice/?lang=${lang[1]}`);
-      else await expect(practice).toHaveText('Practice');
+      else await expect(practice).toHaveText(url === '/index.html' ? 'Start practicing' : 'Practice');
     });
   }
 });

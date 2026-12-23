@@ -22,3 +22,7 @@ yarn-error.log*
 .DS_Store
 .DS_Store
 .DS_Store
+
+# design skill working files
+.taste-skill/
+shots/

@@ -20,7 +20,6 @@ const REPO = 'https://github.com/paullarionov/claude-certified-architect';
 
 const file = lang => (lang.code === 'en' ? 'index.html' : `${lang.code}/index.html`);
 const read = rel => readFileSync(join(ROOT, rel), 'utf8');
-const escapeAttr = text => text.replace(/&(?!amp;|lt;|gt;|quot;|#\d+;)/g, '&amp;').replace(/"/g, '&quot;');
 const plain = html => html.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
 
 // What a translation must keep from the English entry: every link target and the tags around the text.
@@ -56,11 +55,6 @@ function hreflang() {
     .concat(`<link rel="alternate" hreflang="x-default" href="${SITE}/">`).join('\n');
 }
 
-function langSwitch(lang, dict) {
-  const links = LANGS.map(l => `<a href="${home(l)}" lang="${l.hreflang}"${l.dir ? ' dir="rtl"' : ''}${l === lang ? ' aria-current="page"' : ''} data-lang="${l.code}">${l.name}</a>`);
-  return `  <nav class="lang-switch" aria-label="${escapeAttr(plain(dict['lang-switch-label']))}">${links.join(' ')}</nav>`;
-}
-
 // A one-line offer to switch, in the visitor's language, when their browser or an earlier choice prefers
 // another language than this page. Nothing changes until they click; closing it remembers this page's language.
 function langSuggest(lang, dicts) {
@@ -79,9 +73,6 @@ function langSuggest(lang, dicts) {
     var base = tag.split('-')[0];
     return offers[base] ? base : null;
   }
-  document.querySelectorAll('.lang-switch a[data-lang]').forEach(function (a) {
-    a.addEventListener('click', function () { try { localStorage.setItem(KEY, a.dataset.lang); } catch (e) {} });
-  });
   var saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) {}
   var want = offers[saved] ? saved : null;
@@ -95,7 +86,7 @@ function langSuggest(lang, dicts) {
   var close = document.createElement('button'); close.type = 'button'; close.textContent = o.close;
   close.addEventListener('click', function () { try { localStorage.setItem(KEY, page); } catch (e) {} bar.remove(); });
   bar.append(text, ' ', go, ' ', close);
-  (document.querySelector('main') || document.body).prepend(bar);
+  document.body.append(bar);
 })();
 </script>`;
 }
@@ -110,7 +101,7 @@ function build(lang, template, dict, dicts) {
     guide: `${REPO}/blob/main/guide_${lang.code}.md`,
     // The practical test runs in the trainer, in this language where a translation exists, else in English.
     practical: `${lang.code === 'en' ? '/practice/' : `/practice/?lang=${lang.code}`}#/ccar-f-practical`,
-    hreflang: hreflang(), 'faq-jsonld': faqJsonLd(dict), 'lang-switch': langSwitch(lang, dict), 'nav-lang': navLang({ current: lang.code, href: home, label: plain(dict['lang-switch-label']) }), 'lang-suggest': langSuggest(lang, dicts),
+    hreflang: hreflang(), 'faq-jsonld': faqJsonLd(dict), 'nav-lang': navLang({ current: lang.code, href: home, label: plain(dict['lang-switch-label']) }), 'lang-suggest': langSuggest(lang, dicts),
   };
   // Meta tags and JSON-LD descriptions are attribute or JSON text: the dictionary keeps them plain.
   let html = template.replace(/\{\{([a-z0-9-]+)\}\}/g, (_, key) => {
