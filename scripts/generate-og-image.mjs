@@ -32,7 +32,7 @@ const html = `<!doctype html>
 </style>
 <div class="brand"><img src="data:image/svg+xml;base64,${logo}" alt=""><span>Claude Guides</span></div>
 <h1>Claude &amp; AI <em>Certification Prep</em></h1>
-<p>Free study guide, 260 practice questions and timed exams. Plus the Claude Code cheatsheet.</p>
+<p>Free study guide, 260 practice questions and timed exams. Plus hands-on Claude Code guides.</p>
 <div class="url">claude-guides.com</div>`;
 
 const browser = await chromium.launch();

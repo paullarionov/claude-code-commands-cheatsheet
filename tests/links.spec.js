@@ -1,7 +1,7 @@
 const { test, expect } = require('@playwright/test');
 const { htmlFiles, PARTIALS, read, refsIn, resolveRef, exists } = require('./helpers');
 
-// Regression guard: index.html and cheatsheet-landing-page.html used to link to
+// Regression guard: index.html and the old cheatsheet landing page used to link to
 // best-practices.html etc. as if they sat in the repo root, but every guide lives
 // under blog/. Those were 404s in production.
 test.describe('local references', () => {

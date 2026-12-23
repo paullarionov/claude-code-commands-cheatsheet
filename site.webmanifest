@@ -1,7 +1,7 @@
 {
   "name": "Claude Guides",
   "short_name": "Claude Guides",
-  "description": "Claude certification prep, practice exams, the Claude Code cheatsheet and guides.",
+  "description": "Claude certification prep, practice exams and Claude Code guides.",
   "id": "/",
   "start_url": "/",
   "icons": [

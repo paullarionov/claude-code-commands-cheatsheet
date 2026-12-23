@@ -75,7 +75,7 @@
   "name": "Claude Guides",
   "url": "https://claude-guides.com/",
   "logo": "https://claude-guides.com/favicon.svg",
-  "description": "Free preparation for Claude and AI certification exams, plus a Claude Code cheatsheet and hands-on guides.",
+  "description": "Free preparation for Claude and AI certification exams, plus hands-on guides on Claude Code.",
   "founder": {
     "@type": "Person",
     "name": "Paul Larionov",
@@ -265,7 +265,7 @@
 </head>
 <body>
 <script>
-  // Same preference key as the cheatsheet's night-theme toggle.
+  // Same preference key as the night-theme toggle on the other pages.
   try { if (localStorage.getItem('nightTheme') === 'enabled') document.body.classList.add('night-theme'); } catch (e) {}
 </script>
 
@@ -275,7 +275,6 @@
     <ul class="nav-menu">
       <li><a href="{{@home}}" aria-current="page">{{nav-certification}}</a></li>
       <li><a href="{{@practice}}">{{nav-practice}}</a></li>
-      <li><a href="/cheatsheet.html">{{nav-cheatsheet}}</a></li>
       <li><a href="/blog/">{{nav-blog}}</a></li>
     </ul>
   </div>
@@ -429,9 +428,8 @@
     <h2 id="more">{{more-title}}</h2>
     <p class="lede">{{more-lede}}</p>
     <div class="more">
-      <a class="card" href="/cheatsheet.html">{{more-1}}</a>
-      <a class="card" href="/blog/claude-certified-architect-practice-questions.html">{{more-2}}</a>
-      <a class="card" href="/blog/">{{more-3}}</a>
+      <a class="card" href="/blog/claude-certified-architect-practice-questions.html">{{more-1}}</a>
+      <a class="card" href="/blog/">{{more-2}}</a>
     </div>
   </section>
 </main>

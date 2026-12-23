@@ -496,19 +496,6 @@
       ]
     },
     {
-      "url": "/cheatsheet-landing-page.html",
-      "title": "Claude Code Cheat Sheet: Commands, Shortcuts and Flags",
-      "excerpt": "The Claude Code cheat sheet on one page: slash commands, keyboard shortcuts, input prefixes and CLI flags, checked against the official docs.",
-      "date": "2026-04-08",
-      "readTime": 3,
-      "category": "Reference",
-      "tags": [
-        "Claude Code",
-        "Features",
-        "Reference"
-      ]
-    },
-    {
       "url": "/blog/llm-knowledge-base-obsidian.html",
       "title": "Build a Karpathy-Style LLM Knowledge Base in Obsidian",
       "excerpt": "A step-by-step guide to building a Karpathy-inspired LLM knowledge base in Obsidian — structure, automation, and feeding it to Claude.",

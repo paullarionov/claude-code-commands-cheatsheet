@@ -199,9 +199,9 @@ test.describe('the live site', () => {
     expect(bad).toEqual([]);
   });
 
-  test('pages that link into the trainer: cheatsheet, blog post, footer, legal pages', async ({ page }) => {
+  test('pages that link into the trainer: blog guide, blog post, footer, legal pages', async ({ page }) => {
     const { errors, failed } = await guard(page);
-    await page.goto('/cheatsheet.html');
+    await page.goto('/blog/best-practices.html');
     await page.locator('nav.navbar a[href^="/practice/"]').click();
     await expect(page).toHaveURL(/\/practice\//);
     await page.goto('/blog/claude-certified-architect-practice-questions.html');

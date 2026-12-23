@@ -19,7 +19,6 @@ const SITE = 'https://claude-guides.com';
 const STATIC_PAGES = [
   { path: '/', priority: '1.0', changefreq: 'weekly' },
   { path: '/practice/', priority: '0.9', changefreq: 'weekly' },
-  { path: '/cheatsheet.html', priority: '0.9', changefreq: 'weekly' },
   { path: '/blog/', priority: '0.9', changefreq: 'weekly' },
   { path: '/privacy.html', priority: '0.2', changefreq: 'yearly' },
   { path: '/terms.html', priority: '0.2', changefreq: 'yearly' },

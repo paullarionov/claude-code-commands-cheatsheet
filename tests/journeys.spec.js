@@ -231,11 +231,11 @@ test.describe('journeys', () => {
     expect(problems).toEqual([]);
   });
 
-  test('a reader comes from the cheatsheet and the blog, and finds the legal pages', async ({ page, baseURL }) => {
+  test('a reader comes from the blog and finds the legal pages', async ({ page, baseURL }) => {
     const { problems } = await visitor(page, baseURL, { premium: false });
 
-    await test.step('cheatsheet: the navbar leads to the trainer', async () => {
-      await page.goto('/cheatsheet.html');
+    await test.step('blog guide: the navbar leads to the trainer', async () => {
+      await page.goto('/blog/best-practices.html');
       await page.locator('nav.navbar').getByRole('link', { name: 'Practice' }).click();
       await expect(page).toHaveURL(/\/practice\/$/);
       await expect(page.locator('.exam-row')).toHaveCount(6);
