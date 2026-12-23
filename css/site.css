@@ -102,6 +102,7 @@ footer.site-footer {
 .site-footer a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .site-footer a:hover { color: #C96442; }
 .site-footer a:focus-visible { outline: 2px solid #C96442; outline-offset: 2px; }
+.site-footer > span a + a { margin-inline-start: 14px; }
 
 /* Page-specific lines that used to live in a page's footer: update dates, sources, credits. */
 .page-notes {

@@ -51,11 +51,11 @@
     <text x="662" y="338" class="code mono">CCAR-P</text>
   </g>
   <g font-size="15" class="soft">
-    <text x="272" y="148">$99 · 50 practice questions</text>
-    <text x="272" y="256">$125 · 50 practice questions</text>
-    <text x="662" y="256">$175 · 50 practice questions</text>
-    <text x="272" y="364">$125 · 60 questions + full guide</text>
-    <text x="662" y="364">$175 · 50 practice questions</text>
+    <text x="272" y="148">$99, 50 practice questions</text>
+    <text x="272" y="256">$125, 50 practice questions</text>
+    <text x="662" y="256">$175, 50 practice questions</text>
+    <text x="272" y="364">$125, 60 questions + full guide</text>
+    <text x="662" y="364">$175, 50 practice questions</text>
   </g>
 
   <!-- progression arrows -->

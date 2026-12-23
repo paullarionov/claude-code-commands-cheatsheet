@@ -113,7 +113,7 @@ test.describe('journeys', () => {
 
     await test.step('before buying: the full-length exam is locked', async () => {
       await page.goto('/practice/#/ccao-f');
-      await expect(page.locator('label.check.locked')).toContainText('70 questions, full length · with Premium');
+      await expect(page.locator('label.check.locked')).toContainText('70 questions, full length, with Premium');
     });
 
     await test.step('a failed payment says so and unlocks nothing', async () => {

@@ -214,7 +214,7 @@
     margin-top: 8px;
   }
 
-  .post-meta span + span::before { content: " · "; }
+  .post-meta span + span { margin-inline-start: 10px; }
 
   .back-link {
     display: inline-block;
@@ -489,7 +489,7 @@
 
 <h2 id="matt-pocock-skills">1. Matt Pocock Skills: an engineering process in a folder</h2>
 
-<p><strong>Repo:</strong> <a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">github.com/mattpocock/skills</a> · <strong>October:</strong> +35.3K stars</p>
+<p><strong>Repo:</strong> <a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">github.com/mattpocock/skills</a>, <strong>October:</strong> +35.3K stars</p>
 
 <p>Matt Pocock, known for his TypeScript teaching, published the skills he uses every day as "Skills for Real Engineers". It is a set rather than a single skill: <code>tdd</code> for red-green-refactor with tests worth keeping, <code>grilling</code> that interviews you about a plan until every decision is settled, <code>to-spec</code> and <code>to-tickets</code> to turn a conversation into a spec and issues, <code>triage</code>, <code>diagnosing-bugs</code>, and modelling skills such as <code>domain-modeling</code> and <code>codebase-design</code>. A one-time <code>setup-matt-pocock-skills</code> run configures your issue tracker and docs layout.</p>
 
@@ -499,7 +499,7 @@
 
 <h2 id="ponytail">2. Ponytail: the laziest senior dev in the room</h2>
 
-<p><strong>Repo:</strong> <a href="https://github.com/DietrichGebert/ponytail" target="_blank" rel="noopener">github.com/DietrichGebert/ponytail</a> · <strong>October:</strong> +32.6K stars</p>
+<p><strong>Repo:</strong> <a href="https://github.com/DietrichGebert/ponytail" target="_blank" rel="noopener">github.com/DietrichGebert/ponytail</a>, <strong>October:</strong> +32.6K stars</p>
 
 <p>Ponytail tackles the most common complaint about coding agents: they write too much. It switches Claude into "lazy senior dev" mode, where the goal is the smallest change that fully solves the task and a reply a busy person can read once. It has three levels (lite, full, ultra) and companion skills for reviews, audits and tracking technical debt. Saying "be lazy", "simplest solution" or "yagni" triggers it.</p>
 
@@ -510,7 +510,7 @@
 
 <h2 id="security-audit">3. Security Audit: Cloudflare's verified review workflow</h2>
 
-<p><strong>Repo:</strong> <a href="https://github.com/cloudflare/security-audit-skill" target="_blank" rel="noopener">github.com/cloudflare/security-audit-skill</a> · <strong>October:</strong> +31.4K stars</p>
+<p><strong>Repo:</strong> <a href="https://github.com/cloudflare/security-audit-skill" target="_blank" rel="noopener">github.com/cloudflare/security-audit-skill</a>, <strong>October:</strong> +31.4K stars</p>
 
 <p>Cloudflare's skill runs multi-phase security audits of codebases, APIs, services, CLI tools and libraries. Its rule is strict: a finding counts only if it crosses a real trust boundary, with a concrete affected principal, resource or outcome. Each finding is independently verified and comes with source evidence, a safe reproduction, a priority and the smallest effective fix. That cuts the long lists of speculative warnings that make AI security reviews hard to act on.</p>
 
@@ -520,7 +520,7 @@
 
 <h2 id="impeccable">4. Impeccable: a design vocabulary for your agent</h2>
 
-<p><strong>Repo:</strong> <a href="https://github.com/pbakaus/impeccable" target="_blank" rel="noopener">github.com/pbakaus/impeccable</a> · <strong>October:</strong> +24.9K stars</p>
+<p><strong>Repo:</strong> <a href="https://github.com/pbakaus/impeccable" target="_blank" rel="noopener">github.com/pbakaus/impeccable</a>, <strong>October:</strong> +24.9K stars</p>
 
 <p>Paul Bakaus's skill gives Claude a set of design commands you can steer with: <code>critique</code> and <code>audit</code> to review, <code>bolder</code>, <code>quieter</code>, <code>colorize</code>, <code>typeset</code> and <code>layout</code> to change direction, <code>polish</code> and <code>harden</code> to finish. It covers websites, dashboards, app UI, native mobile screens and design systems. A companion CLI, <code>npx impeccable detect</code>, scans a folder or a live URL for design problems.</p>
 
@@ -530,7 +530,7 @@
 
 <h2 id="anatomy">5. Anatomy: explain a system as a physical machine</h2>
 
-<p><strong>Repo:</strong> <a href="https://github.com/wheresryan22/anatomy" target="_blank" rel="noopener">github.com/wheresryan22/anatomy</a> · <strong>October:</strong> +23.1K stars</p>
+<p><strong>Repo:</strong> <a href="https://github.com/wheresryan22/anatomy" target="_blank" rel="noopener">github.com/wheresryan22/anatomy</a>, <strong>October:</strong> +23.1K stars</p>
 
 <p>Anatomy draws detailed, interactive isometric SVG figures that show a technical idea as a real object: a test rig, a dial gauge, a cabinet of drawers, a lock. Figures have many small shaded parts, a title card with a live readout and calm motion, and can include WebGL effects such as fire, water or lamp light in the same perspective. It works in plain TypeScript or React and can print a figure as an A4 PDF. It had the highest growth relative to its size in the top 10: it gained most of its stars in a single month.</p>
 
@@ -540,7 +540,7 @@
 
 <h2 id="diagram-design">6. Diagram Design: editorial diagrams from a prompt</h2>
 
-<p><strong>Repo:</strong> <a href="https://github.com/cathrynlavery/diagram-design" target="_blank" rel="noopener">github.com/cathrynlavery/diagram-design</a> · <strong>October:</strong> +20.5K stars</p>
+<p><strong>Repo:</strong> <a href="https://github.com/cathrynlavery/diagram-design" target="_blank" rel="noopener">github.com/cathrynlavery/diagram-design</a>, <strong>October:</strong> +20.5K stars</p>
 
 <p>Cathryn Lavery's skill produces branded diagrams as HTML, SVG or PNG: architecture and data-flow diagrams, sequence and state machines, ER models, swimlanes, Gantt charts, Sankey, Wardley maps, user journeys and dozens more. It imports existing <code>.drawio</code>, Mermaid, Excalidraw and PlantUML files, so you can restyle what you already have.</p>
 
@@ -550,7 +550,7 @@
 
 <h2 id="graphify">7. Graphify: a queryable map of your codebase</h2>
 
-<p><strong>Repo:</strong> <a href="https://github.com/Graphify-Labs/graphify" target="_blank" rel="noopener">github.com/Graphify-Labs/graphify</a> · <strong>October:</strong> +17.1K stars</p>
+<p><strong>Repo:</strong> <a href="https://github.com/Graphify-Labs/graphify" target="_blank" rel="noopener">github.com/Graphify-Labs/graphify</a>, <strong>October:</strong> +17.1K stars</p>
 
 <p>Graphify turns a folder of code, docs, SQL schemas, configs and PDFs into a persistent knowledge graph with community detection. You get an interactive HTML view, GraphRAG-ready JSON and a plain-language <code>GRAPH_REPORT.md</code>. Claude can then answer "what depends on this?" with graph queries instead of reading dozens of files, which saves context on large repositories.</p>
 
@@ -560,7 +560,7 @@
 
 <h2 id="superpowers">8. Superpowers: brainstorm, plan, then build</h2>
 
-<p><strong>Repo:</strong> <a href="https://github.com/obra/superpowers" target="_blank" rel="noopener">github.com/obra/superpowers</a> · <strong>October:</strong> +16.5K stars</p>
+<p><strong>Repo:</strong> <a href="https://github.com/obra/superpowers" target="_blank" rel="noopener">github.com/obra/superpowers</a>, <strong>October:</strong> +16.5K stars</p>
 
 <p>Jesse Vincent's Superpowers is an agentic skills framework and a development method. Before writing code Claude brainstorms the design with you, writes a plan, then carries it out with test-driven development, systematic debugging, subagent-driven execution and a verification step before it calls anything done. It is one of the two largest skill repos on GitHub; it ranks lower here only because its growth is now steady rather than new.</p>
 
@@ -570,7 +570,7 @@
 
 <h2 id="taste-skill">9. Taste Skill: art direction for landing pages</h2>
 
-<p><strong>Repo:</strong> <a href="https://github.com/Leonxlnx/taste-skill" target="_blank" rel="noopener">github.com/Leonxlnx/taste-skill</a> · <strong>October:</strong> +15.2K stars</p>
+<p><strong>Repo:</strong> <a href="https://github.com/Leonxlnx/taste-skill" target="_blank" rel="noopener">github.com/Leonxlnx/taste-skill</a>, <strong>October:</strong> +15.2K stars</p>
 
 <p>Taste Skill is aimed at public web pages: landing pages, portfolios, product pages. Its main skill, <code>design-taste-frontend</code>, draws on a study of curated gallery sites and deals a full direction (concept, composition, type, palette, imagery, section blueprints), then checks the result in a real browser and fixes what looks off. It works across HTML, React, Next.js, Vue, Svelte and Astro. It is not meant for dashboards or app screens.</p>
 
@@ -580,7 +580,7 @@
 
 <h2 id="hallmark">10. Hallmark: an anti-slop floor for new pages</h2>
 
-<p><strong>Repo:</strong> <a href="https://github.com/Nutlope/hallmark" target="_blank" rel="noopener">github.com/Nutlope/hallmark</a> · <strong>October:</strong> +14.1K stars</p>
+<p><strong>Repo:</strong> <a href="https://github.com/Nutlope/hallmark" target="_blank" rel="noopener">github.com/Nutlope/hallmark</a>, <strong>October:</strong> +14.1K stars</p>
 
 <p>Hallmark, from Hassan El Mghari (Nutlope), sets a hard floor against the visual defaults every model was trained into, and deals a different direction each time so two builds in a row do not converge on the same look. It has three modes: build from a prompt, <code>redesign &lt;path&gt;</code> and <code>audit &lt;path&gt;</code>. It only touches an existing design when you name it, which keeps it from rewriting pages you are happy with.</p>
 
@@ -645,9 +645,9 @@
 </main>
 
 <footer class="site-footer">
-  <span><a href="/">Certification</a> · <a href="/practice/">Practice tests</a> · <a href="/blog/">Blog</a> · <a href="https://github.com/paullarionov/claude-certified-architect">GitHub</a> · <a href="https://www.linkedin.com/in/paullarionov/">LinkedIn</a> · <a href="https://x.com/paullarionov">X</a></span>
+  <span><a href="/">Certification</a> <a href="/practice/">Practice tests</a> <a href="/blog/">Blog</a> <a href="https://github.com/paullarionov/claude-certified-architect">GitHub</a> <a href="https://www.linkedin.com/in/paullarionov/">LinkedIn</a> <a href="https://x.com/paullarionov">X</a></span>
   <span>© 2026 Claude Guides by Paul Larionov. Independent community project, not affiliated with or endorsed by Anthropic.</span>
-  <span><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/refund.html">Refunds</a></span>
+  <span><a href="/privacy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="/refund.html">Refunds</a></span>
 </footer>
 </body>
 </html>

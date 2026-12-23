@@ -106,7 +106,7 @@ test.describe('practice page', () => {
     await expect(page.locator('.notice', { hasText: 'Premium adds 100 harder questions to this exam' }))
       .toContainText('enough for a full-length mock exam of 70 questions in 120 minutes');
     const locked = page.locator('label.check.locked');
-    await expect(locked).toContainText('70 questions, full length · with Premium');
+    await expect(locked).toContainText('70 questions, full length, with Premium');
     await expect(locked.locator('input')).toBeDisabled();
     await expect(locked.getByRole('link', { name: 'with Premium' })).toHaveAttribute('href', /^https:\/\/checkout\.dodopayments\.com\//);
     await page.getByRole('button', { name: 'I have a license key' }).click();
@@ -663,7 +663,7 @@ test.describe('CCAR-F practical test', () => {
     await page.goto('/practice/#/ccar-f-practical');
     await expect(practiceForm(page)).toContainText('See the answer and the reasoning after every question.');   // no sources to promise
     await practiceForm(page).locator('button[type=submit]').click();
-    await expect(page.locator('.session-name')).toHaveText('CCAR-F Practical test · Practice');
+    await expect(page.locator('.session-name')).toHaveText('CCAR-F Practical test: Practice');
     const { id, answer } = await shown(page);
     const wrong = ['A', 'B', 'C', 'D'].find(letter => letter !== answer);
     await page.locator('label.opt', { has: page.locator(`#opt-${wrong}`) }).click();
@@ -691,7 +691,7 @@ test.describe('CCAR-F practical test', () => {
     await expect(examForm(page)).toContainText('Questions are drawn at random from the set.');
     await full.locator('input').check();
     await examForm(page).locator('button[type=submit]').click();
-    await expect(page.locator('.session-name')).toHaveText('CCAR-F Practical test · Exam mode');
+    await expect(page.locator('.session-name')).toHaveText('CCAR-F Practical test: Exam mode');
     await expect(page.locator('.q-head h1')).toHaveText('Question 1 of 60');
 
     // One right answer, nine wrong, fifty left open.
