@@ -606,7 +606,7 @@ test.describe('CCAR-F practical test', () => {
     await practiceForm(page).locator('button[type=submit]').click();
     const { id } = await shown(page);
     await expect(page.locator('.q-head .muted')).toHaveText(byId(ru, id).topic);
-    await expect(page.locator('.scenario')).toContainText(byId(ru, id).scenario.slice(0, 40));
+    await expect(page.locator('.scenario')).toContainText(byId(ru, id).scenario.replace(/`/g, '').slice(0, 40));   // `code` is shown as code
     await expect(page.locator('.scenario')).toHaveAttribute('lang', 'ru');   // the question text is marked with its own language
   });
 
