@@ -11,7 +11,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { LANGS, homePath as home } from '../i18n/langs.mjs';
+import { LANGS, homePath as home, navLang } from '../i18n/langs.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://claude-guides.com';
@@ -110,7 +110,7 @@ function build(lang, template, dict, dicts) {
     guide: `${REPO}/blob/main/guide_${lang.code}.md`,
     // The practical test runs in the trainer, in this language where a translation exists, else in English.
     practical: `${lang.code === 'en' ? '/practice/' : `/practice/?lang=${lang.code}`}#/ccar-f-practical`,
-    hreflang: hreflang(), 'faq-jsonld': faqJsonLd(dict), 'lang-switch': langSwitch(lang, dict), 'lang-suggest': langSuggest(lang, dicts),
+    hreflang: hreflang(), 'faq-jsonld': faqJsonLd(dict), 'lang-switch': langSwitch(lang, dict), 'nav-lang': navLang({ current: lang.code, href: home, label: plain(dict['lang-switch-label']) }), 'lang-suggest': langSuggest(lang, dicts),
   };
   // Meta tags and JSON-LD descriptions are attribute or JSON text: the dictionary keeps them plain.
   let html = template.replace(/\{\{([a-z0-9-]+)\}\}/g, (_, key) => {

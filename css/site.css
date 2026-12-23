@@ -62,6 +62,56 @@
 .navbar .nav-menu a[aria-current="page"] { color: var(--accent, #C96442); }
 .navbar .nav-menu a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--accent, #C96442); }
 
+/* Language menu: a button at the end of the header and a popover listing every language. */
+.navbar .nav-menu { margin-inline-start: auto; }
+
+.navbar .nav-lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-inline-start: 28px;
+  padding: 5px 10px;
+  border: 1px solid var(--border, #E5DED4);
+  border-radius: 8px;
+  background: transparent;
+  font: 500 14px/1.2 Inter, -apple-system, system-ui, sans-serif;
+  color: var(--text, #1C1917);
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+.navbar .nav-lang:hover { border-color: var(--accent, #C96442); color: var(--accent, #C96442); }
+.navbar .nav-lang:focus-visible { outline: 2px solid var(--accent, #C96442); outline-offset: 2px; }
+.navbar .nav-lang svg { flex: none; }
+
+/* The header is fixed, so the open popover sits under it at the reading end; no anchor positioning needed. */
+.nav-lang-menu {
+  position: fixed;
+  inset: 58px auto auto auto;
+  inset-inline-end: max(16px, calc((100vw - 1200px) / 2 + 20px));
+  margin: 0;
+  padding: 8px;
+  width: min(380px, calc(100vw - 32px));
+  max-height: calc(100vh - 80px);
+  overflow: auto;
+  border: 1px solid var(--border, #E5DED4);
+  border-radius: 12px;
+  background: var(--surface, #FFFFFF);
+  color: var(--text, #1C1917);
+  box-shadow: 0 12px 32px rgba(28, 25, 23, 0.14);
+  font: 400 14px/1.3 Inter, -apple-system, system-ui, sans-serif;
+}
+.nav-lang-menu ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+.nav-lang-menu li { margin: 0; padding: 0; }
+.nav-lang-menu a { display: block; padding: 8px 10px; border-radius: 8px; color: inherit; text-decoration: none; }
+.nav-lang-menu a:hover { background: var(--key-bg, #F5F0E8); }
+.nav-lang-menu a:focus-visible { outline: 2px solid var(--accent, #C96442); outline-offset: -2px; }
+.nav-lang-menu a[aria-current] { font-weight: 600; color: var(--accent, #C96442); }
+
+body.night-theme .navbar .nav-lang,
+body.night-theme .nav-lang-menu { border-color: #3A3A3A; color: #E8E8E8; }
+body.night-theme .nav-lang-menu { background: #1F1F1F; }
+body.night-theme .nav-lang-menu a:hover { background: #2A2A2A; }
+
 .navbar a:focus-visible {
   outline: 2px solid var(--accent, #C96442);
   outline-offset: 2px;
@@ -72,10 +122,14 @@
   .navbar .logo { margin-right: 20px; font-size: 14px; }
   .navbar .nav-menu { gap: 15px; }
   .navbar .nav-menu a { font-size: 14px; }
+  .navbar .nav-lang { margin-inline-start: 16px; font-size: 13px; }
+  .nav-lang-menu { inset-block-start: 52px; }
 }
 
 @media (max-width: 480px) {
   .navbar .logo { font-size: 0; margin-right: 12px; }
+  .navbar .nav-lang { margin-inline-start: 12px; padding: 5px 7px; }
+  .navbar .nav-lang-name { display: none; }
   .navbar .nav-menu { gap: 12px; }
   .navbar .nav-menu a { font-size: 13px; }
 }

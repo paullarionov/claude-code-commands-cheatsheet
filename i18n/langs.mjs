@@ -23,3 +23,20 @@ export const LANGS = [
 
 /** Where the home page in this language lives. */
 export const homePath = lang => (lang.code === 'en' ? '/' : `/${lang.code}/`);
+
+const escapeHtml = text => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+/**
+ * The header's language menu: a button naming the current language and a popover with every language.
+ * current: the page's language code; href: where a language leads (lang => url); label: "Language" in the page's language.
+ * The popover closes on an outside click or Escape without any script.
+ */
+export function navLang({ current, href, label }) {
+  const now = LANGS.find(l => l.code === current) || LANGS[0];
+  const items = LANGS.map(l => `<li><a href="${href(l)}" lang="${l.hreflang}" data-lang="${l.code}"${l === now ? ' aria-current="true"' : ''}>${l.dir ? `<span dir="rtl">${l.name}</span>` : l.name}</a></li>`);
+  return `<!-- nav-lang: written by scripts/build-nav-lang.mjs and scripts/build-home.mjs -->
+    <button type="button" class="nav-lang" popovertarget="nav-lang-menu" aria-label="${escapeHtml(label)}: ${now.name}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="6.3"/><path d="M1.7 8h12.6M8 1.7c1.8 1.9 2.6 4 2.6 6.3S9.8 12.4 8 14.3C6.2 12.4 5.4 10.3 5.4 8S6.2 3.6 8 1.7z"/></svg><span class="nav-lang-name">${now.name}</span></button>
+    <div id="nav-lang-menu" class="nav-lang-menu" popover aria-label="${escapeHtml(label)}"><ul>${items.join('')}</ul></div>
+    <script>document.getElementById('nav-lang-menu').addEventListener('click', function (e) { var a = e.target.closest('a[data-lang]'); if (a) try { localStorage.setItem('claude-guides:lang', a.dataset.lang); } catch (err) {} });</script>
+    <!-- /nav-lang -->`;
+}

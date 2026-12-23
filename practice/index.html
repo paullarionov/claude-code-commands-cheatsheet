@@ -284,6 +284,11 @@ dialog .row { justify-content: flex-end; }
       <li><a href="/practice/" aria-current="page" data-i18n="nav-practice">Practice</a></li>
       <li><a href="/blog/" data-i18n="nav-blog">Blog</a></li>
     </ul>
+    <!-- nav-lang: written by scripts/build-nav-lang.mjs and scripts/build-home.mjs -->
+    <button type="button" class="nav-lang" popovertarget="nav-lang-menu" aria-label="Language: English"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="6.3"/><path d="M1.7 8h12.6M8 1.7c1.8 1.9 2.6 4 2.6 6.3S9.8 12.4 8 14.3C6.2 12.4 5.4 10.3 5.4 8S6.2 3.6 8 1.7z"/></svg><span class="nav-lang-name">English</span></button>
+    <div id="nav-lang-menu" class="nav-lang-menu" popover aria-label="Language"><ul><li><a href="/practice/?lang=en" lang="en" data-lang="en" aria-current="true">English</a></li><li><a href="/practice/?lang=ar" lang="ar" data-lang="ar"><span dir="rtl">العربية</span></a></li><li><a href="/practice/?lang=de" lang="de" data-lang="de">Deutsch</a></li><li><a href="/practice/?lang=es" lang="es" data-lang="es">Español</a></li><li><a href="/practice/?lang=fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/practice/?lang=he" lang="he" data-lang="he"><span dir="rtl">עברית</span></a></li><li><a href="/practice/?lang=hi" lang="hi" data-lang="hi">हिन्दी</a></li><li><a href="/practice/?lang=it" lang="it" data-lang="it">Italiano</a></li><li><a href="/practice/?lang=ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="/practice/?lang=ko" lang="ko" data-lang="ko">한국어</a></li><li><a href="/practice/?lang=pt-br" lang="pt-BR" data-lang="pt-br">Português (Brasil)</a></li><li><a href="/practice/?lang=ru" lang="ru" data-lang="ru">Русский</a></li><li><a href="/practice/?lang=tr" lang="tr" data-lang="tr">Türkçe</a></li><li><a href="/practice/?lang=uk" lang="uk" data-lang="uk">Українська</a></li><li><a href="/practice/?lang=ur" lang="ur" data-lang="ur"><span dir="rtl">اردو</span></a></li><li><a href="/practice/?lang=vi" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="/practice/?lang=zh" lang="zh-Hans" data-lang="zh">简体中文</a></li><li><a href="/practice/?lang=zh-tw" lang="zh-Hant" data-lang="zh-tw">繁體中文</a></li></ul></div>
+    <script>document.getElementById('nav-lang-menu').addEventListener('click', function (e) { var a = e.target.closest('a[data-lang]'); if (a) try { localStorage.setItem('claude-guides:lang', a.dataset.lang); } catch (err) {} });</script>
+    <!-- /nav-lang -->
   </div>
 </nav>
 
@@ -623,6 +628,8 @@ const main = document.getElementById('main');
 const live = document.getElementById('live');
 const dialog = document.getElementById('dialog');
 const langSelect = document.getElementById('lang-select');
+const navLangButton = document.querySelector('.navbar .nav-lang');
+const navLangMenu = document.getElementById('nav-lang-menu');
 
 /* ---------- Language: every visible string comes from a dictionary ---------- */
 
@@ -704,6 +711,7 @@ async function setLanguage(code, save) {
   document.documentElement.lang = lang;
   document.documentElement.dir = RTL.includes(lang) ? 'rtl' : 'ltr';
   translateStatic();
+  showNavLang();
   // Every language has its own home page: the logo and Certification lead back to it.
   for (const link of document.querySelectorAll('.navbar .logo, .navbar a[data-i18n="nav-certification"]')) link.href = lang === 'en' ? '/' : `/${lang}/`;
   // The practical test follows the language; on the first load loadAll fetches it once the language is known.
@@ -718,6 +726,23 @@ async function setLanguage(code, save) {
 function fillLangSelect() {
   langSelect.replaceChildren(...LANGS.map(code => h('option', { value: code, lang: code, dir: RTL.includes(code) ? 'rtl' : 'ltr' }, LANG_NAMES[code])));
   langSelect.addEventListener('change', () => setLanguage(langSelect.value, true));
+  // The header menu's links reload with ?lang=; with the script running, switch in place instead.
+  navLangMenu.addEventListener('click', e => {
+    const link = e.target.closest('a[data-lang]');
+    if (!link) return;
+    e.preventDefault();
+    navLangMenu.hidePopover();
+    setLanguage(link.dataset.lang, true);
+  });
+}
+
+// The header button names the language in use, and the menu marks it.
+function showNavLang() {
+  navLangButton.setAttribute('aria-label', `${t('footer-language')}: ${LANG_NAMES[lang]}`);
+  navLangButton.querySelector('.nav-lang-name').textContent = LANG_NAMES[lang];
+  for (const link of navLangMenu.querySelectorAll('a[data-lang]')) {
+    if (link.dataset.lang === lang) link.setAttribute('aria-current', 'true'); else link.removeAttribute('aria-current');
+  }
 }
 
 // The raw text for a key: the active language first, English for anything it lacks, the key itself as a last resort.

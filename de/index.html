@@ -358,6 +358,11 @@
       <li><a href="/practice/?lang=de">Üben</a></li>
       <li><a href="/blog/">Blog</a></li>
     </ul>
+    <!-- nav-lang: written by scripts/build-nav-lang.mjs and scripts/build-home.mjs -->
+    <button type="button" class="nav-lang" popovertarget="nav-lang-menu" aria-label="Sprache: Deutsch"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="6.3"/><path d="M1.7 8h12.6M8 1.7c1.8 1.9 2.6 4 2.6 6.3S9.8 12.4 8 14.3C6.2 12.4 5.4 10.3 5.4 8S6.2 3.6 8 1.7z"/></svg><span class="nav-lang-name">Deutsch</span></button>
+    <div id="nav-lang-menu" class="nav-lang-menu" popover aria-label="Sprache"><ul><li><a href="/" lang="en" data-lang="en">English</a></li><li><a href="/ar/" lang="ar" data-lang="ar"><span dir="rtl">العربية</span></a></li><li><a href="/de/" lang="de" data-lang="de" aria-current="true">Deutsch</a></li><li><a href="/es/" lang="es" data-lang="es">Español</a></li><li><a href="/fr/" lang="fr" data-lang="fr">Français</a></li><li><a href="/he/" lang="he" data-lang="he"><span dir="rtl">עברית</span></a></li><li><a href="/hi/" lang="hi" data-lang="hi">हिन्दी</a></li><li><a href="/it/" lang="it" data-lang="it">Italiano</a></li><li><a href="/ja/" lang="ja" data-lang="ja">日本語</a></li><li><a href="/ko/" lang="ko" data-lang="ko">한국어</a></li><li><a href="/pt-br/" lang="pt-BR" data-lang="pt-br">Português (Brasil)</a></li><li><a href="/ru/" lang="ru" data-lang="ru">Русский</a></li><li><a href="/tr/" lang="tr" data-lang="tr">Türkçe</a></li><li><a href="/uk/" lang="uk" data-lang="uk">Українська</a></li><li><a href="/ur/" lang="ur" data-lang="ur"><span dir="rtl">اردو</span></a></li><li><a href="/vi/" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="/zh/" lang="zh-Hans" data-lang="zh">简体中文</a></li><li><a href="/zh-tw/" lang="zh-Hant" data-lang="zh-tw">繁體中文</a></li></ul></div>
+    <script>document.getElementById('nav-lang-menu').addEventListener('click', function (e) { var a = e.target.closest('a[data-lang]'); if (a) try { localStorage.setItem('claude-guides:lang', a.dataset.lang); } catch (err) {} });</script>
+    <!-- /nav-lang -->
   </div>
 </nav>
 
