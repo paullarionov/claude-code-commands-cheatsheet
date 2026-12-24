@@ -286,6 +286,8 @@ a.xw__name:hover { color: var(--accent); }
   #faq .faq { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
 }
 @media (max-width: 639px) { .xw__rows li { gap: 6px 12px; padding: 14px 16px; } }
+/* on a phone the track diagram's labels shrink to a few pixels; the exam list under it says the same */
+@media (max-width: 639px) { #exams .tracks { display: none; } }
 /* a narrow phone keeps the logo's mark and drops its name, so the bar holds the main button and the menu */
 @media (max-width: 399px) { .nav__logo { font-size: 0; gap: 0; } }
 /* the link to the project's issues, with GitHub's mark */
@@ -493,7 +495,7 @@ a.xw__name:hover { color: var(--accent); }
     </div>
   </section>
 
-  <section class="section" id="guide" style="--hm: 2" aria-labelledby="guide-h">
+  <section class="section" id="guide" aria-labelledby="guide-h">
     <div class="wrap">
       <div class="grid">
         <div class="span-5 stack-5">
@@ -532,7 +534,7 @@ a.xw__name:hover { color: var(--accent); }
     </div>
   </section>
 
-  <section class="section ground-inverse" id="premium" style="--hm: 2" data-moment="iris-opens" data-moment-opts='{"from": "base"}' aria-labelledby="premium-h">
+  <section class="section ground-inverse" id="premium" data-moment="iris-opens" data-moment-opts='{"from": "base"}' aria-labelledby="premium-h">
     <div class="wrap">
       <div class="grid fill">
         <div class="span-4 stack-4">
@@ -572,7 +574,7 @@ a.xw__name:hover { color: var(--accent); }
     </div>
   </section>
 
-  <section class="section" id="faq" style="--hm: 2" aria-labelledby="faq-h">
+  <section class="section" id="faq" aria-labelledby="faq-h">
     <div class="wrap">
       <div class="grid">
         <div class="span-5 stack-4">

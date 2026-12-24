@@ -143,6 +143,8 @@ section { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--l
   background: var(--surface); color: var(--ink);
   font: inherit; font-weight: 600; text-decoration: none; white-space: nowrap; cursor: pointer;
 }
+/* a narrow phone (320px) cannot fit a long label such as "Eine Premium-Frage ausprobieren" on one line */
+@media (max-width: 400px) { .btn { white-space: normal; text-align: center; max-width: 100%; } }
 .btn:hover { border-color: var(--ink); }
 .btn:active { transform: translateY(1px); }
 .btn.primary { background: var(--action); border-color: var(--action); color: var(--action-ink); }
@@ -1731,9 +1733,11 @@ function showPremium(openKey) {
   if (from) { history[from === 'premium' ? 'replaceState' : 'pushState'](null, '', '#/'); render(); }
   const title = document.getElementById('premium-title'), details = document.getElementById('license-details');
   if (!title) { announce(t('announce-premium-active')); return; }
-  if (openKey && details) details.open = true;
-  title.scrollIntoView({ block: 'start' });
-  (openKey && details ? document.getElementById('license-key') : title).focus({ preventScroll: true });
+  const key = openKey && details ? document.getElementById('license-key') : null;
+  if (key) details.open = true;
+  // The key field sits at the end of the panel: on a phone the panel's top would leave it a screen below.
+  (key || title).scrollIntoView({ block: key ? 'center' : 'start' });
+  (key || title).focus({ preventScroll: true });
 }
 
 // One line at the top of the practice home; the full offer sits below the exam list.

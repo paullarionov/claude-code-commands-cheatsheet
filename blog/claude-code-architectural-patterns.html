@@ -293,6 +293,8 @@
   }
 
     article { padding-top: 50px; }
+        /* the header above already clears the fixed navbar; on a phone 50px more left a blank band */
+        @media (max-width: 640px) { article { padding-top: 8px; } }
 
     /* ── Mobile Responsive ─────────────────────── */
     @media (max-width: 768px) {
