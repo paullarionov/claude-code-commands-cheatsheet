@@ -907,9 +907,14 @@ async function loadAll() {
   premium.ids.clear();
   premium.samples = {};
   questionsById.clear();
+  const hadLicense = !!license;
   if (premiumOn() && !license) loadCatalog();   // counts for the offer; the page does not wait for them
   let samples;
   [exams, samples] = await Promise.all([Promise.all(CODES.map(loadBank)), loadSamples(), langReady]);   // the first real view is drawn in the reader's language
+  if (hadLicense && !license && premiumOn()) {   // the worker refused the key while the banks loaded: this reader sees the offer after all
+    loadCatalog();
+    samples = await loadSamples();
+  }
   for (const exam of exams) for (const q of exam.questions) questionsById.set(q.id, q);
   for (const exam of exams) {
     const q = samples && samples[slug(exam)];
@@ -983,7 +988,8 @@ function buyLink(placement, text, attrs, props) {
 // An offer counts as seen once per page load and place, so clicks can be read against views.
 const offersSeen = new Set();
 function offerSeen(placement, kind) {
-  const key = `${placement}:${kind || ''}:${location.hash}`;
+  const view = location.hash.replace(/^#\/?/, '');   // '', '#/' and '#premium' all show the home page
+  const key = `${placement}:${kind || ''}:${view === 'premium' ? '' : view}`;
   if (offersSeen.has(key)) return;
   offersSeen.add(key);
   track('premium_offer_viewed', kind ? { placement, kind } : { placement });
@@ -1252,7 +1258,8 @@ function loadSaved() {
   saved.result = stillValid(read('result'));
   saved.history = isMap(history) ? history : {};
   saved.stars = isMap(stars) ? stars : {};
-  saved.dates = isMap(dates) ? dates : {};
+  // A date that has passed is dropped: the field would hold a value below its minimum and say nothing.
+  saved.dates = isMap(dates) ? Object.fromEntries(Object.entries(dates).filter(([, d]) => typeof d === 'string' && d >= todayIso())) : {};
   lastLeft = Infinity;
 }
 
@@ -1719,7 +1726,9 @@ function premiumPanel() {
 // Scrolls to the Premium panel on the practice home and, for a returning buyer, opens the key form.
 function showPremium(openKey) {
   if (!premiumOn()) return;
-  if (location.hash.replace(/^#\/?/, '')) { history.pushState(null, '', '#/'); render(); }
+  // From an exam or results page Back should return there; a #premium link is replaced, or Back would land on it again.
+  const from = location.hash.replace(/^#\/?/, '');
+  if (from) { history[from === 'premium' ? 'replaceState' : 'pushState'](null, '', '#/'); render(); }
   const title = document.getElementById('premium-title'), details = document.getElementById('license-details');
   if (!title) { announce(t('announce-premium-active')); return; }
   if (openKey && details) details.open = true;
@@ -1943,7 +1952,7 @@ function daysToExam(exam) {
 function examDateField(exam) {
   const status = h('p', { cls: 'muted small', id: 'exam-date-status', 'aria-live': 'polite' });
   const fill = () => {
-    const days = daysToExam(exam), left = exam.questions.filter(q => !saved.history[q.id]).length;
+    const days = daysToExam(exam), left = exam.questions.filter(q => !isPremium(q) && !saved.history[q.id]).length;   // the line speaks of free questions
     status.replaceChildren(...(days == null ? [] : days === 0 ? [t('date-today')]
       : [tp('date-days', days), left ? ' ' + tp('date-pace', Math.ceil(left / days)) : '']));
   };
@@ -2455,8 +2464,7 @@ function resetProgress() {
     saved.session = saved.result = null;
     saved.history = {};
     saved.stars = {};
-    saved.dates = {};
-    ['session', 'result', 'history', 'stars', 'dates'].forEach(persist);
+    ['session', 'result', 'history', 'stars'].forEach(persist);   // the exam date is a plan, not progress, so it stays
     go('#/');
     announce(t('announce-reset'));
   });

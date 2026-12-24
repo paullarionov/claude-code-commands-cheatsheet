@@ -97,6 +97,16 @@ test.describe('practice page', () => {
     expect(new URL(page.url()).hash).toBe('#/');
   });
 
+  test('Back from a #premium link leaves the trainer instead of landing on the offer again', async ({ page }) => {
+    await withPremium(page);
+    await mockNetwork(page);
+    await page.goto('/about.html');
+    await page.goto('/practice/#premium');
+    await expect(page.locator('#premium-title')).toBeFocused();
+    await page.goBack();
+    await expect(page).toHaveURL(/\/about\.html$/);
+  });
+
   test('exam page: what Premium adds, a locked full-length exam, and the key button', async ({ page }) => {
     await withPremium(page);
     await mockNetwork(page);
@@ -147,6 +157,38 @@ test.describe('practice page', () => {
     await page.reload();
     await expect(page.getByLabel('Your exam date (optional)')).toHaveValue(iso);
     await expect(page.locator('#exam-date-status')).toContainText('14 days to go.');
+  });
+
+  test('exam page: with Premium the pace still counts the free questions it names', async ({ page }) => {
+    await withPremium(page);
+    await storeLicense(page);
+    await mockNetwork(page);
+    await page.goto('/practice/#/ccao-f');
+    const date = new Date(Date.now() + 10 * 864e5);
+    const iso = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+    await page.getByLabel('Your exam date (optional)').fill(iso);
+    await expect(page.locator('#exam-date-status')).toHaveText('10 days to go. About 5 questions a day covers every free question you have not tried yet.');
+  });
+
+  test('exam page: an exam date that has passed is dropped', async ({ page }) => {
+    await withPremium(page);
+    await mockNetwork(page);
+    await page.addInitScript(() => {
+      if (!sessionStorage.getItem('seeded')) localStorage.setItem('claude-cert-practice:dates', JSON.stringify({ 'CCAO-F': '2020-01-01' }));
+      sessionStorage.setItem('seeded', '1');
+    });
+    await page.goto('/practice/#/ccao-f');
+    await expect(page.getByLabel('Your exam date (optional)')).toHaveValue('');
+    await expect(page.locator('#exam-date-status')).toHaveText('');
+  });
+
+  test('exam page: a key refused while the banks load still gets the Premium question to try', async ({ page }) => {
+    await withPremium(page);
+    await storeLicense(page);
+    await mockNetwork(page, { bankStatus: 403 });
+    await page.goto('/practice/#/ccao-f');
+    await expect(page.locator('.notice.premium-pitch')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Try a Premium question' })).toBeVisible();
   });
 
   test('exam page: the updates form is there too, and says where it was used', async ({ page }) => {
@@ -480,6 +522,17 @@ test.describe('cookieless analytics', () => {
     // Each offer on the page counts one view, however often the page redraws.
     const views = seen.filter(call => call[1] === 'premium_offer_viewed').map(call => call[2].placement).sort();
     expect(views).toEqual(['offer', 'strip']);
+  });
+
+  test('landing on #premium counts each offer once, like any other view of the home page', async ({ page, baseURL }) => {
+    await asLiveSite(page, baseURL);
+    await withPremium(page);
+    await mockNetwork(page);
+    await page.goto('https://claude-guides.com/practice/#premium');
+    await expect(page).toHaveURL(/#\/$/);
+    await expect(page.locator('#buy')).toBeVisible();
+    const views = async () => (await calls(page)).filter(call => call[1] === 'premium_offer_viewed').map(call => call[2].placement).sort();
+    await expect.poll(views).toEqual(['offer', 'strip']);
   });
 
   test('sessions name the set and the interface language, not its text', async ({ page, baseURL }) => {
