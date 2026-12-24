@@ -47,7 +47,7 @@ function serveFree(route) {
 }
 
 /** Mocks GitHub Pages and the worker; returns the requests the worker saw. */
-async function mockNetwork(page, { keys = { 'KEY-GOOD': 'ok' }, bankStatus = 200 } = {}) {
+async function mockNetwork(page, { keys = { 'KEY-GOOD': 'ok' }, bankStatus = 200, mail = {} } = {}) {
   const seen = [];
   await page.route(`${FREE}/**`, serveFree);
   await page.route(`${API}/**`, async route => {
@@ -62,6 +62,11 @@ async function mockNetwork(page, { keys = { 'KEY-GOOD': 'ok' }, bankStatus = 200
       return route.fulfill({ status: 404, json: { error: result || 'invalid_key' }, headers: cors });
     }
     if (path === '/v1/deactivate') return route.fulfill({ json: { ok: true }, headers: cors });
+    // Email routes: mail[path] is a status to answer with (200 by default).
+    if (['/v1/recover', '/v1/subscribe', '/v1/subscribe/confirm', '/v1/unsubscribe'].includes(path)) {
+      const status = mail[path] || 200;
+      return route.fulfill({ status, json: status === 200 ? { ok: true } : { error: 'x' }, headers: cors });
+    }
     const m = /^\/v1\/bank\/([a-z]{4}-[fp])$/.exec(path);
     if (m) {
       if (bankStatus !== 200) return route.fulfill({ status: bankStatus, json: { error: 'inactive_key' }, headers: cors });

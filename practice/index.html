@@ -115,6 +115,15 @@ pre code { padding: 0; background: none; }
 .premium summary { min-height: 2.75rem; padding-block: .625rem; color: var(--accent); cursor: pointer; }
 .premium input[type=text] { flex: 1 1 16rem; min-height: 2.75rem; padding: .5rem .75rem; border: 1px solid var(--line-strong); border-radius: .5rem; background: var(--bg); color: var(--ink); font: inherit; font-family: var(--mono); }
 .premium form .row { margin-top: .5rem; }
+.premium input[type=email], .updates input[type=email] { flex: 1 1 16rem; min-height: 2.75rem; padding: .5rem .75rem; border: 1px solid var(--line-strong); border-radius: .5rem; background: var(--bg); color: var(--ink); font: inherit; }
+.premium form.recover { margin-top: 1.25rem; }
+.updates { max-width: 38rem; }
+.updates form { margin-top: .75rem; }
+.updates form .row { margin-top: .5rem; }
+.updates form .btn { width: auto; margin-top: 0; }
+.updates .status-line { margin-top: .75rem; }
+/* The updates form's honeypot: off-screen for people, still filled in by naive bots. */
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .tag { display: inline-block; padding: .05rem .5rem; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); font-size: .8125rem; font-weight: 700; }
 .status-line { margin-top: 1rem; font-weight: 600; }
 
@@ -432,6 +441,21 @@ dialog .row { justify-content: flex-end; }
   "premium-paid-no-key": "Thank you! Your payment went through. Your license key is in the email from Dodo Payments: enter it under “{have}” below.",
   "premium-payment-failed": "The payment was not completed, so Premium was not unlocked. You can try again below. If you were charged anyway, write to {email}.",
   "premium-removed": "Premium was removed from this device.",
+  "premium-already-active": "Premium is already active on this device. Pick an exam below to start.",
+  "recover-label": "Lost your key? Enter the email you paid with and we will send it again.",
+  "recover-button": "Email my key",
+  "recover-sent": "If this address bought Premium, the license key is on its way. It can take a minute; check your spam folder too.",
+  "mail-sending": "Sending…",
+  "mail-slow-down": "Please wait a few minutes before trying again.",
+  "mail-bad-email": "That does not look like an email address.",
+  "updates-title": "Get an email when the exams change",
+  "updates-lede": "New exams, new practice questions and exam guide updates. About two emails a month, and every one has an unsubscribe link.",
+  "updates-label": "Your email",
+  "updates-button": "Subscribe",
+  "updates-sent": "Almost done: open the email we just sent and confirm your address.",
+  "updates-confirmed": "You are subscribed. We will email you when the exams change.",
+  "updates-unsubscribed": "You are unsubscribed and will get no more update emails.",
+  "updates-link-failed": "That link did not work, maybe it is old. Subscribe again below, or write to {email}.",
 
   "error-invalid-key": "That license key was not found. Copy it again from the purchase email from Dodo Payments.",
   "error-limit-reached": "This key is already in use on the maximum number of devices. Open Premium on one of them, choose “{remove}”, then try again here.",
@@ -969,15 +993,21 @@ async function activateKey(key) {
   return false;
 }
 
-// Dodo appends license_key (and payment_id, status, email) to the redirect after checkout.
+// Dodo appends license_key (and payment_id, status, email) to the redirect after checkout. Our own emails link here
+// with license_key (one-click unlock), confirm (updates list) or unsubscribe.
 async function claimFromUrl() {
   const params = new URLSearchParams(location.search);
   const raw = params.get('license_key'), status = params.get('status');
-  if ((!raw && !status) || !premiumOn()) return;
-  ['license_key', 'payment_id', 'status', 'email'].forEach(name => params.delete(name));
+  const confirmToken = params.get('confirm'), unsubToken = params.get('unsubscribe');
+  if ((!raw && !status && !confirmToken && !unsubToken) || !premiumOn()) return;
+  ['license_key', 'payment_id', 'status', 'email', 'confirm', 'unsubscribe'].forEach(name => params.delete(name));
   history.replaceState(null, '', location.pathname + (params.toString() ? '?' + params : '') + location.hash);   // the key leaves the address bar at once
-  track('checkout_returned', { status: status || 'unknown', with_key: !!raw });
-  if (raw) await activateKey(raw.split(',')[0].trim());
+  if (confirmToken || unsubToken) return followMailLink(confirmToken ? 'confirm' : 'unsubscribe', confirmToken || unsubToken);
+  if (raw && !status) track('license_link_opened');   // the unlock button in our welcome or lost-key email
+  else track('checkout_returned', { status: status || 'unknown', with_key: !!raw });
+  const key = raw && raw.split(',')[0].trim();
+  if (key && license && license.key === key) premium.notice = { text: () => t('premium-already-active') };   // no second activation slot
+  else if (key) await activateKey(key);
   else if (status === 'succeeded') {
     premium.notice = { text: () => t('premium-paid-no-key', { have: t('premium-have-key') }) };
   } else {
@@ -1005,6 +1035,82 @@ function removeLicense() {
     premium.notice = { text: () => t('premium-removed') };
     await reload();
   });
+}
+
+/* ---------- Email: a lost license key and the updates list (double opt-in), sent by the cert-prep-api worker ---------- */
+
+const mail = { recover: null, updates: null, recoverEmail: '', updatesEmail: '' };
+const MAIL_ERRORS = { 400: () => t('mail-bad-email'), 429: () => t('mail-slow-down') };
+
+// Posts a form to the worker and returns the line to show under it (ok: the text for a success).
+async function sendMailForm(path, body, ok) {
+  try {
+    const response = await fetch(`${PREMIUM.api}${path}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    if (response.ok) return { text: ok };
+    return { bad: true, text: MAIL_ERRORS[response.status] || (() => t('error-server-no-answer')) };
+  } catch (err) {
+    return { bad: true, text: () => t('error-server-unreachable') };
+  }
+}
+
+async function followMailLink(kind, token) {
+  let ok = false;
+  try {
+    const response = await fetch(`${PREMIUM.api}${kind === 'confirm' ? '/v1/subscribe/confirm' : '/v1/unsubscribe'}`, {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token }),
+    });
+    ok = response.ok;
+  } catch (err) { /* shown below */ }
+  track(kind === 'confirm' ? 'updates_confirmed' : 'updates_unsubscribed', { ok });
+  premium.notice = ok
+    ? { text: kind === 'confirm' ? () => t('updates-confirmed') : () => t('updates-unsubscribed') }
+    : { bad: true, text: () => t('updates-link-failed', { email: SUPPORT }) };
+}
+
+const emailField = (id, value) => h('input', { type: 'email', name: 'email', id, autocomplete: 'email', required: true, maxlength: '254', value: value || null });
+const mailStatus = (state, id) => state && h('p', { cls: 'status-line ' + (state.bad ? 'bad' : 'good'), id, role: 'status', tabindex: '-1' }, state.text());
+
+// Inside "I already have a license key": sends the keys bought with an address back to that address.
+function recoverForm() {
+  const input = emailField('recover-email', mail.recoverEmail);
+  const submit = async event => {
+    event.preventDefault();
+    const button = event.currentTarget.querySelector('button');
+    button.disabled = true;
+    button.textContent = t('mail-sending');
+    mail.recoverEmail = input.value.trim();
+    mail.recover = await sendMailForm('/v1/recover', { email: mail.recoverEmail }, () => t('recover-sent'));
+    track('key_recovery_requested', { ok: !mail.recover.bad });
+    render({ focusId: 'recover-status' });
+  };
+  return h('form', { cls: 'recover', onsubmit: submit },
+    h('label', { for: 'recover-email' }, t('recover-label')),
+    h('div', { cls: 'row' }, input, h('button', { type: 'submit', cls: 'btn' }, t('recover-button'))),
+    mailStatus(mail.recover, 'recover-status'));
+}
+
+// On the practice home, below the exams: the updates list. The worker sends a confirmation email first.
+function updatesPanel() {
+  if (!premiumOn()) return null;
+  const input = emailField('updates-email', mail.updatesEmail);
+  const trap = h('input', { type: 'text', name: 'website', cls: 'hp', tabindex: '-1', autocomplete: 'off', 'aria-hidden': 'true' });
+  const submit = async event => {
+    event.preventDefault();
+    const button = event.currentTarget.querySelector('button[type=submit]');
+    button.disabled = true;
+    button.textContent = t('mail-sending');
+    mail.updatesEmail = input.value.trim();
+    mail.updates = await sendMailForm('/v1/subscribe', { email: mail.updatesEmail, website: trap.value }, () => t('updates-sent'));
+    track('updates_subscribe_started', { ok: !mail.updates.bad });
+    render({ focusId: 'updates-status' });
+  };
+  return h('section', { cls: 'updates', 'aria-labelledby': 'updates-title' },
+    h('h2', { id: 'updates-title' }, t('updates-title')),
+    h('p', { cls: 'muted' }, t('updates-lede')),
+    h('form', { onsubmit: submit },
+      h('label', { for: 'updates-email' }, t('updates-label')),
+      h('div', { cls: 'row' }, input, trap, h('button', { type: 'submit', cls: 'btn' }, t('updates-button')))),
+    mailStatus(mail.updates, 'updates-status'));
 }
 
 /* ---------- Machine translations of the free questions, behind a toggle on the question ---------- */
@@ -1534,11 +1640,12 @@ function premiumPanel() {
       refund: h('a', { href: '/refund.html' }, t('link-refund')),
       terms: h('a', { href: '/terms.html' }, t('link-terms')),
     })),
-    h('details', { id: 'license-details' },
+    h('details', { id: 'license-details', open: !!mail.recover },
       h('summary', null, t('premium-have-key')),
       h('form', { onsubmit: unlock },
         h('label', { for: 'license-key' }, t('premium-key-label')),
-        h('div', { cls: 'row' }, input, h('button', { type: 'submit', cls: 'btn' }, t('premium-unlock'))))));
+        h('div', { cls: 'row' }, input, h('button', { type: 'submit', cls: 'btn' }, t('premium-unlock')))),
+      recoverForm()));
 }
 
 const freeCount = () => exams.reduce((sum, exam) => sum + exam.questions.filter(q => !isPremium(q)).length, 0);
@@ -1587,6 +1694,7 @@ function viewHome() {
       license ? premiumPanel() : premiumStrip(),
       h('ul', { cls: 'exam-list' }, exams.map(row)),
       license ? null : premiumPanel(),
+      updatesPanel(),
     ],
   };
 }
