@@ -30,12 +30,13 @@
 <meta name="twitter:image:alt" content="Claude Code Performance Optimization">
 
 <!-- Article Meta -->
-<meta property="article:published_time" content="2025-04-04T00:00:00Z">
-<meta property="article:modified_time" content="2026-11-17T00:00:00Z">
+<meta property="article:published_time" content="2026-04-03T00:00:00Z">
+<meta property="article:modified_time" content="2026-12-24T00:00:00Z">
 <meta property="article:section" content="Guide">
 <meta property="article:tag" content="Claude Code">
 <meta property="article:tag" content="Performance">
 <meta property="article:tag" content="Optimization">
+<meta property="article:tag" content="Tokens">
 
 <title>Claude Code Performance: How to Make It Faster and Cheaper</title>
 
@@ -47,7 +48,7 @@
   "description": "Make Claude Code faster and cheaper: the right model and effort, fast mode, small context with /clear and /compact, and subagents for verbose work.",
   "image": "https://claude-guides.com/og-image.png",
   "datePublished": "2026-04-03",
-  "dateModified": "2026-11-17",
+  "dateModified": "2026-12-24",
   "author": {
     "@type": "Organization",
     "name": "Claude Guides"
@@ -421,7 +422,7 @@
 <main>
 <article>
 
-<div class="tip quick-answer"><strong>Quick answer:</strong> To make Claude Code faster and cheaper, match the model and effort to the task (Sonnet or a lower <code>/effort</code> for routine work), turn on fast mode with <code>/fast</code> only when latency matters more than cost, keep context small with <code>/clear</code> between unrelated tasks and <code>/compact</code> with focus instructions, send verbose work such as test runs to subagents, and check <code>/usage</code> and <code>/context</code> to see where tokens go. Prompt caching is automatic, but it expires after a few minutes of inactivity, so long idle sessions do not stay cheap.</div>
+<div class="tip quick-answer"><strong>Quick answer:</strong> To make Claude Code faster and cheaper, match the model and effort to the task (Sonnet or a lower <code>/effort</code> for routine work), turn on fast mode with <code>/fast</code> only when latency matters more than cost, keep context small with <code>/clear</code> between unrelated tasks and <code>/compact</code> with focus instructions, send verbose work such as test runs to subagents, lower <code>/effort</code> instead of trying to switch thinking off, and check <code>/usage</code> and <code>/context</code> to see where tokens go. Prompt caching is automatic, but it expires after a few minutes of inactivity, so long idle sessions do not stay cheap.</div>
 
 <h2>1. Leverage Prompt Caching for Repeated Tasks</h2>
 <p>Prompt caching is one of the most effective ways to reduce costs and latency. When you send the same context repeatedly, Claude caches it and processes only the new parts, significantly reducing token usage.</p>
@@ -456,7 +457,7 @@
 </ul>
 <div class="tip"><strong>💡 Pro Tip:</strong> Switch models with <code>/model</code> and adjust thinking depth with <code>/effort</code>. A lower effort level answers faster with less thinking; fast mode keeps quality and costs more. You can combine both for quick, simple tasks.</div>
 
-<h2>3. Optimize Token Usage</h2>
+<h2>3. Optimize Token Usage and Cost</h2>
 <p>Tokens directly affect both speed and cost. Minimizing unnecessary tokens improves performance across the board:</p>
 <ul>
   <li><strong>Clear context strategically:</strong> Use <code>/clear</code> when you're starting a new task to avoid processing irrelevant conversation history</li>
@@ -464,10 +465,50 @@
   <li><strong>Provide precise instructions:</strong> Clear, concise prompts require fewer tokens to process than vague or rambling requests</li>
   <li><strong>Avoid unnecessary file includes:</strong> Only mention files you actually need in your conversation</li>
   <li><strong>Use file mentions efficiently:</strong> Reference files with <code>@file</code> syntax instead of pasting entire contents when possible</li>
+  <li><strong>Search before reading:</strong> Ask Claude to grep for the pattern first, so it opens five relevant files instead of fifty</li>
+  <li><strong>Ask for less output:</strong> "Code only, no explanation" or "summarize the key changes" cuts output tokens, which cost more than input tokens</li>
+  <li><strong>Batch similar changes:</strong> Fix related bugs or apply one transformation to many files in a single session instead of separate ones, so the shared context is loaded once</li>
 </ul>
-<div class="tip"><strong>💡 Pro Tip:</strong> Check token usage with verbose output (<code>⌃O</code>) to identify where tokens are being consumed. This helps you refine your workflow for efficiency.</div>
+<div class="tip"><strong>💡 Pro Tip:</strong> Check token usage in the transcript view (<code>Ctrl+O</code>) and with <code>/context</code> to see where tokens are being consumed. This helps you refine your workflow for efficiency.</div>
 
-<h2>4. Parallel Execution and Background Tasks</h2>
+<h2>4. Know What You Pay For</h2>
+<p>Every request sends the whole conversation, so cost grows with context, not only with your latest prompt:</p>
+<ul>
+  <li><strong>Input tokens:</strong> your prompt plus the conversation history, CLAUDE.md, loaded rules, tool definitions and every file Claude has read</li>
+  <li><strong>Output tokens:</strong> everything Claude writes, including thinking; output is priced several times higher than input</li>
+  <li><strong>Model price:</strong> Opus costs more per token than Sonnet, and Sonnet more than Haiku. Current rates are on the <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">pricing page</a></li>
+  <li><strong>Measure a task:</strong> run <code>/context</code> to see what is loaded and <code>/usage</code> to see session cost before and after the task</li>
+</ul>
+
+<h2>5. Spend Thinking Only Where It Helps</h2>
+<p>Thinking tokens are billed as output tokens, so deep reasoning on a simple edit is the most expensive kind of waste:</p>
+<ul>
+  <li>Set the effort per session with <code>/effort low</code> to <code>/effort max</code>, or start with <code>claude --effort low</code> for quick tasks</li>
+  <li>Make a default with the <code>effortLevel</code> setting or the <code>CLAUDE_CODE_EFFORT_LEVEL</code> environment variable</li>
+  <li>Recent models (Opus 5.5 and later, Sonnet 5.5 and later, Haiku 5.5) reason adaptively and do not let you turn thinking off; lower the effort instead</li>
+  <li><code>MAX_THINKING_TOKENS</code> only sets a fixed budget on models that are not using adaptive reasoning; <code>MAX_THINKING_TOKENS=0</code> turns thinking off where the model allows it</li>
+</ul>
+
+<h2>6. Start Cheap, Upgrade on Failure</h2>
+<p>The most reliable cost strategy is progressive: try the cheaper setup first and escalate only when it fails.</p>
+<ol>
+  <li><strong>Start low:</strong> Sonnet or Haiku at a low effort for formatting, renames, simple edits and lookups</li>
+  <li><strong>Check the result:</strong> if tests pass, you are done</li>
+  <li><strong>Escalate:</strong> retry with a higher effort, then with Opus, only for the tasks that need it</li>
+  <li><strong>Delegate the reading:</strong> let subagents (for example the built-in <code>Explore</code> agent) do broad searches, so only their summary enters your main context</li>
+</ol>
+<p><strong>Illustrative example:</strong> refactoring a pattern across a 50-file codebase. The expensive way is to paste every file into an Opus session and iterate ten times. The cheap way is to grep for the five files that actually contain the pattern, apply the change in one batched request at a lower effort, and keep the session for that task only. The second approach typically uses a small fraction of the tokens because each request carries far less context.</p>
+
+<h2>7. Use --bare and Budgets for Scripted Runs</h2>
+<p>In scripts and CI, startup discovery and runaway loops are pure cost:</p>
+<ul>
+  <li><code>claude -p --bare</code> skips auto-discovery of hooks, skills, custom commands, subagents, MCP servers, auto memory and CLAUDE.md, so scripted calls start faster. It needs an API key and still reads settings and permission rules</li>
+  <li><code>--max-turns</code> limits the number of agentic turns in print mode</li>
+  <li><code>--max-budget-usd</code> stops a print-mode run once its estimated API spend reaches the amount you set</li>
+  <li>For a full guide, see <a href="/blog/claude-code-headless-mode-ci-guide.html">Claude Code headless mode in scripts and CI</a></li>
+</ul>
+
+<h2>8. Parallel Execution and Background Tasks</h2>
 <p>Don't let lengthy operations block your workflow. Claude Code supports parallel execution to maximize efficiency:</p>
 <ul>
   <li><strong>Background tasks:</strong> Use <code>⌃B</code> to run time-consuming operations in the background while you continue working</li>
@@ -477,7 +518,7 @@
 </ul>
 <div class="tip"><strong>💡 Pro Tip:</strong> Launch tests, builds, and analysis in the background while you continue coding. This keeps your workflow flowing without waiting for long-running processes.</div>
 
-<h2>5. Optimize for Network Latency</h2>
+<h2>9. Optimize for Network Latency</h2>
 <p>While you can't control network speed, you can optimize how you interact with Claude Code:</p>
 <ul>
   <li><strong>Batch requests:</strong> Group multiple questions into single prompts to reduce API calls</li>
@@ -485,16 +526,17 @@
   <li><strong>Keep context lean:</strong> Smaller requests return faster; clear or compact before large new tasks</li>
 </ul>
 
-<h2>6. Monitor and Debug Performance</h2>
+<h2>10. Monitor Performance and Spending</h2>
 <p>Understanding where time is spent helps you optimize effectively:</p>
 <ul>
   <li><strong>Transcript viewer:</strong> Press <code>Ctrl+O</code> to see detailed tool usage, with a timestamp and model on each message</li>
   <li><strong>Check usage and context:</strong> <code>/usage</code> shows session cost, plan limits and a breakdown of what uses them; <code>/context</code> shows what fills the context window; <code>/status</code> shows version, model and account</li>
   <li><strong>Monitor agent performance:</strong> Track background agent timing to identify bottlenecks</li>
   <li><strong>Review cache metrics:</strong> <code>/usage</code> reports the share of input tokens served from cache and recent cache misses</li>
+  <li><strong>Watch spending over time:</strong> on the API, check usage in the Claude Console and set workspace spend limits; on a subscription plan, <code>/usage</code> shows what counts against your plan limits</li>
 </ul>
 
-<h2>7. Best Practices Checklist</h2>
+<h2>11. Best Practices Checklist</h2>
 <ul>
   <li>✅ Clear sessions between unrelated tasks; long idle sessions lose their cache</li>
   <li>✅ Use fast mode (<code>/fast</code>) when latency matters more than cost</li>
@@ -503,7 +545,8 @@
   <li>✅ Run tests and builds in background with <code>⌃B</code></li>
   <li>✅ Clear conversation history when switching contexts with <code>/clear</code></li>
   <li>✅ Check <code>/usage</code> and <code>/context</code> to see where tokens go</li>
-  <li>✅ Choose the right effort level for each task</li>
+  <li>✅ Choose the right effort level for each task, and escalate only on failure</li>
+  <li>✅ Use <code>--bare</code>, <code>--max-turns</code> and <code>--max-budget-usd</code> in scripts</li>
 </ul>
 
 <p class="exam-link">Preparing for a Claude certification? See the <a href="/exams/ccdv-f/">CCDV-F exam page</a> for the format, domains and a study plan.</p>
@@ -512,7 +555,7 @@
 </main>
 
 <div class="page-notes">
-<p class="sources">Updated November 17, 2026 against the official docs: <a href="https://code.claude.com/docs/en/costs" target="_blank" rel="noopener">Manage costs effectively</a>, <a href="https://code.claude.com/docs/en/fast-mode" target="_blank" rel="noopener">Fast mode</a>, <a href="https://code.claude.com/docs/en/interactive-mode" target="_blank" rel="noopener">Interactive mode</a>.</p>
+<p class="sources">Updated December 24, 2026 against the official docs: <a href="https://code.claude.com/docs/en/costs" target="_blank" rel="noopener">Manage costs effectively</a>, <a href="https://code.claude.com/docs/en/fast-mode" target="_blank" rel="noopener">Fast mode</a>, <a href="https://code.claude.com/docs/en/model-config" target="_blank" rel="noopener">Model configuration</a>, <a href="https://code.claude.com/docs/en/env-vars" target="_blank" rel="noopener">Environment variables</a>, <a href="https://code.claude.com/docs/en/cli-reference" target="_blank" rel="noopener">CLI reference</a>, <a href="https://code.claude.com/docs/en/interactive-mode" target="_blank" rel="noopener">Interactive mode</a>. This page now includes the token-usage guide that used to live at /blog/token-usage.html.</p>
 </div>
 <script>
   // Load night theme preference on page load

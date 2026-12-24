@@ -3,16 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Complete debugging guide for Claude Code. Learn techniques to debug code, fix errors, resolve issues, and troubleshoot problems with AI-assisted development.">
+<meta name="description" content="How to debug with Claude Code: give it the error and a reproduction, diagnose before fixing, prove the fix with a failing test, undo with /rewind, read console errors with --chrome, and troubleshoot Claude Code with /doctor and --debug.">
 <meta name="author" content="Claude Guides">
 <meta name="robots" content="index, follow">
+<link rel="alternate" type="application/rss+xml" title="Claude Guides Blog RSS" href="https://claude-guides.com/blog/feed.xml">
 <link rel="canonical" href="https://claude-guides.com/blog/debugging-guide.html">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
 <!-- Open Graph / Social -->
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://claude-guides.com/blog/debugging-guide.html">
-<meta property="og:title" content="Debugging and Troubleshooting Guide for Claude Code">
-<meta property="og:description" content="Master debugging techniques in Claude Code. Learn how to identify, diagnose, and fix issues efficiently with AI-assisted development and troubleshooting.">
+<meta property="og:title" content="Debugging With Claude Code: A Practical Guide">
+<meta property="og:description" content="How to debug with Claude Code: give it the error and a reproduction, diagnose before fixing, prove the fix with a failing test, undo with /rewind, read console errors with --chrome, and troubleshoot Claude Code with /doctor and --debug.">
 <meta property="og:image" content="https://claude-guides.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -22,28 +24,127 @@
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@paullarionov">
 <meta name="twitter:url" content="https://claude-guides.com/blog/debugging-guide.html">
-<meta name="twitter:title" content="Debugging and Troubleshooting Guide for Claude Code">
-<meta name="twitter:description" content="Master debugging techniques to identify, diagnose, and fix issues efficiently with AI-assisted development.">
+<meta name="twitter:title" content="Debugging With Claude Code: A Practical Guide">
+<meta name="twitter:description" content="How to debug with Claude Code: give it the error and a reproduction, diagnose before fixing, prove the fix with a failing test, undo with /rewind, read console errors with --chrome, and troubleshoot Claude Code with /doctor and --debug.">
 <meta name="twitter:image" content="https://claude-guides.com/og-image.png">
-<meta name="twitter:image:alt" content="Debugging Guide for Claude Code">
+<meta name="twitter:image:alt" content="Debugging With Claude Code: A Practical Guide">
 
 <!-- Article Meta -->
-<meta property="article:published_time" content="2025-03-15T00:00:00Z">
+<meta property="article:published_time" content="2026-04-03T00:00:00Z">
 <meta property="article:modified_time" content="2026-12-24T00:00:00Z">
 <meta property="article:section" content="Guide">
 <meta property="article:tag" content="Claude Code">
 <meta property="article:tag" content="Debugging">
 <meta property="article:tag" content="Troubleshooting">
+<meta property="article:tag" content="Guide">
 
-<title>Debugging and Troubleshooting Guide for Claude Code</title>
+<title>Debugging With Claude Code: A Practical Guide</title>
 
-<!-- Favicon -->
-<link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Debugging With Claude Code: A Practical Guide",
+  "description": "How to debug with Claude Code: give it the error and a reproduction, diagnose before fixing, prove the fix with a failing test, undo with /rewind, read console errors with --chrome, and troubleshoot Claude Code with /doctor and --debug.",
+  "image": "https://claude-guides.com/og-image.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Claude Guides",
+    "url": "https://claude-guides.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Claude Guides",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://claude-guides.com/favicon.svg"
+    }
+  },
+  "datePublished": "2026-04-03T00:00:00Z",
+  "dateModified": "2026-12-24T00:00:00Z",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://claude-guides.com/blog/debugging-guide.html"
+  },
+  "wordCount": 1068,
+  "keywords": [
+    "Claude Code",
+    "Debugging",
+    "Troubleshooting",
+    "Guide"
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://claude-guides.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://claude-guides.com/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Debugging Guide",
+      "item": "https://claude-guides.com/blog/debugging-guide.html"
+    }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the fastest way to start debugging with Claude Code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paste the full error with its stack trace, the command that produced it and what you expected instead. Then ask Claude to explain the cause before it edits anything."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between /debug and --debug?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Both turn on debug logging for Claude Code itself. claude --debug starts a session with logging on and accepts a category filter such as --debug=mcp. /debug [issue] turns logging on in the current session and asks Claude to diagnose the problem from the log. Neither one debugs your application code."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can /rewind undo a bad fix?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes for edits Claude made with its file tools: press Esc twice on an empty prompt or run /rewind and restore the code. Changes made by shell commands, by you outside Claude Code, and most subagent edits are not tracked, so keep using git."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does Claude keep proposing the same wrong fix?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The failed attempts are still in context and pull Claude back to them. Rewind to before the first attempt, or run /clear and start with a summary of what you ruled out."
+      }
+    }
+  ]
+}
+</script>
 
 <link rel="preload" href="/fonts/epilogue-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/fonts.css">
@@ -73,7 +174,6 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  /* ── Header ─────────────────────────────────── */
   header {
     text-align: center;
     padding: 28px 24px 18px;
@@ -86,20 +186,31 @@
     font-weight: 700;
     letter-spacing: -0.6px;
     color: var(--text);
-    line-height: 1.1;
-    margin-bottom: 8px;
+    line-height: 1.15;
+    margin-bottom: 10px;
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
   }
 
-  header p {
+  header p.lede {
     font-size: 17px;
     color: var(--text-2);
     max-width: 640px;
-    margin: 0 auto;
+    margin: 0 auto 10px;
   }
+
+  .post-meta {
+    font-size: 15px;
+    color: var(--text-3);
+    margin-top: 8px;
+  }
+
+  .post-meta span + span { margin-inline-start: 10px; }
 
   .back-link {
     display: inline-block;
-    margin-bottom: 24px;
+    margin: 16px 0 0 24px;
     color: var(--accent);
     text-decoration: none;
     font-weight: 500;
@@ -107,11 +218,8 @@
     transition: color 0.18s;
   }
 
-  .back-link:hover {
-    color: var(--text);
-  }
+  .back-link:hover { color: var(--text); }
 
-  /* ── Main Content ────────────────────────────── */
   main {
     max-width: 800px;
     margin: 0 auto;
@@ -125,6 +233,17 @@
     padding: 32px;
   }
 
+  .tldr {
+    background: rgba(201, 100, 66, 0.06);
+    border: 1px solid var(--key-border);
+    border-radius: 6px;
+    padding: 14px 16px;
+    margin-bottom: 28px;
+  }
+
+  .tldr strong { color: var(--accent); display: block; margin-bottom: 6px; font-size: 15px; letter-spacing: 0.5px; text-transform: uppercase; }
+  .tldr p { margin: 0; font-size: 16px; color: var(--text); }
+
   h2 {
     font-size: 24px;
     font-weight: 700;
@@ -135,9 +254,7 @@
     border-bottom: 2px solid var(--border-faint);
   }
 
-  h2:first-child {
-    margin-top: 0;
-  }
+  h2:first-child { margin-top: 0; }
 
   h3 {
     font-size: 20px;
@@ -174,6 +291,23 @@
     color: var(--text);
   }
 
+  pre {
+    background: var(--key-bg);
+    border: 1px solid var(--key-border);
+    border-radius: 6px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    margin: 16px 0;
+  }
+
+  pre code {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
   .tip {
     background: rgba(201, 100, 66, 0.08);
     border-left: 4px solid var(--accent);
@@ -182,13 +316,37 @@
     border-radius: 4px;
   }
 
-  .tip strong {
-    color: var(--accent);
+  .tip strong { color: var(--accent); }
+
+  .cta {
+    margin-top: 32px;
+    padding: 20px;
+    background: var(--key-bg);
+    border: 1px solid var(--key-border);
+    border-radius: 6px;
+    text-align: center;
   }
 
-  /* ── Footer ──────────────────────────────────── */
+  .cta a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .cta a:hover { text-decoration: underline; }
+
+  .related {
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-faint);
+  }
+
+  .related h3 { margin-top: 0; }
+  .related ul { margin-left: 18px; }
+  .related a { color: var(--accent); text-decoration: none; }
+  .related a:hover { text-decoration: underline; }
+
   footer {
-    text-align: center;
     padding: 24px;
     border-top: 1px solid var(--border);
     margin-top: 40px;
@@ -196,14 +354,8 @@
     color: var(--text-2);
   }
 
-  footer a {
-    color: var(--accent);
-    text-decoration: none;
-  }
-
-  footer a:hover {
-    text-decoration: underline;
-  }
+  footer a { color: var(--accent); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
 
   @media (max-width: 640px) {
     article { padding: 20px; }
@@ -212,210 +364,71 @@
     header h1 { font-size: 24px; line-height: 1.3; }
   }
 
-  /* ── Navigation ──────────────────────────────── */
+  /* Navbar */
   .navbar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
+    position: fixed; top: 0; left: 0; right: 0;
     background: var(--surface);
     border-bottom: 1px solid var(--accent);
     z-index: 1000;
     padding: 0;
   }
-
   .nav-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
     padding: 12px 20px;
   }
-
   .logo {
-    font-weight: 600;
-    color: var(--text);
-    text-decoration: none;
-    margin-right: 40px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
+    font-weight: 600; color: var(--text); text-decoration: none;
+    margin-right: 40px; display: flex; align-items: center; gap: 8px;
   }
-
-  .logo-img {
-    height: 24px;
-    width: 24px;
-  }
-
+  .logo-img { height: 24px; width: 24px; }
   .nav-menu {
-    list-style: none;
-    display: flex;
-    gap: 30px;
-    margin: 0;
-    padding: 0;
-    align-items: center;
+    list-style: none; display: flex; gap: 30px;
+    margin: 0; padding: 0; align-items: center;
   }
-
-  .nav-menu a {
-    color: var(--text);
-    text-decoration: none;
-    font-weight: 500;
-    transition: color 0.2s;
-  }
-
-  .nav-menu a:hover {
-    color: var(--accent);
-  }
+  .nav-menu a { color: var(--text); text-decoration: none; font-weight: 500; transition: color 0.2s; }
+  .nav-menu a:hover { color: var(--accent); }
   .nav-menu a[aria-current="page"] {
     color: var(--accent);
     box-shadow: inset 0 -2px 0 var(--accent);
   }
-
-  .dropdown {
-    position: relative;
-  }
-
-  .dropdown-toggle {
-    cursor: pointer;
-  }
-
+  .dropdown { position: relative; }
+  .dropdown-toggle { cursor: pointer; }
   .dropdown-menu {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    background: var(--surface);
-    border: 1px solid var(--accent);
-    border-radius: 4px;
-    list-style: none;
-    margin: 8px 0 0 0;
-    padding: 8px 0;
-    min-width: 200px;
+    display: none; position: absolute; top: 100%; left: 0;
+    background: var(--surface); border: 1px solid var(--accent);
+    border-radius: 4px; list-style: none; margin: 8px 0 0 0;
+    padding: 8px 0; min-width: 200px;
   }
+  .dropdown:hover .dropdown-menu { display: block; }
+  .dropdown-menu li a { display: block; padding: 8px 16px; color: var(--text); }
+  .dropdown-menu li a:hover { background: rgba(201, 100, 66, 0.1); color: var(--accent); }
 
-  .dropdown:hover .dropdown-menu {
-    display: block;
-  }
+  main, [role="main"] { padding-top: 50px; }
+  body > header, body > section { padding-top: 50px; }
 
-  .dropdown-menu li a {
-    display: block;
-    padding: 8px 16px;
-    color: var(--text);
-  }
-
-  .dropdown-menu li a:hover {
-    background: rgba(201, 100, 66, 0.1);
-    color: var(--accent);
-  }
-
-  /* Adjust body padding for fixed navbar */
-  main, [role="main"] {
-    padding-top: 50px;
-  }
-  body > header, body > section {
-    padding-top: 50px;
-  }
-
-  /* Mobile responsive */
   @media (max-width: 768px) {
-    .nav-menu {
-      gap: 15px;
-    }
-
-    .logo {
-      margin-right: 20px;
-      font-size: 19px;
-    }
-
-    .nav-container {
-      padding: 10px 16px;
-    }
-
-    .dropdown-menu {
-      min-width: 150px;
-    }
-
-    .dropdown-menu li a {
-      padding: 6px 12px;
-      font-size: 19px;
-    }
+    .nav-menu { gap: 15px; }
+    .logo { margin-right: 20px; font-size: 19px; }
+    .nav-container { padding: 10px 16px; }
+    .dropdown-menu { min-width: 150px; }
+    .dropdown-menu li a { padding: 6px 12px; font-size: 19px; }
   }
 
-  /* Focus visible styles for accessibility */
-  .nav-menu a:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
+  .nav-menu a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .dropdown-menu li a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-  .dropdown-menu li a:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 15px; }
+  th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--key-bg); font-weight: 600; }
+  .sources { font-size: 15px; color: var(--text-2); }
+  .sources a { color: var(--accent); }
+  article a { color: var(--accent); }
 
   /* Phones: a wide table scrolls inside the column; long inline code and links wrap */
   article table { display: block; max-width: 100%; overflow-x: auto; }
   article :not(pre) > code, article a { overflow-wrap: anywhere; }
 </style>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "Claude Code Debugging Guide",
-  "description": "A no-nonsense debugging playbook for Claude Code — catch the common failure modes and fix them fast.",
-  "image": "https://claude-guides.com/og-image.png",
-  "author": {
-    "@type": "Person",
-    "name": "Paul Larionov",
-    "url": "https://www.linkedin.com/in/paullarionov/"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "Claude Guides",
-    "logo": {
-      "@type": "ImageObject",
-      "url": "https://claude-guides.com/favicon.svg"
-    }
-  },
-  "datePublished": "2026-04-03",
-  "dateModified": "2026-12-24",
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": "https://claude-guides.com/blog/debugging-guide.html"
-  },
-  "keywords": [
-    "Debugging",
-    "Claude Code",
-    "Troubleshooting"
-  ]
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Home",
-      "item": "https://claude-guides.com/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Blog",
-      "item": "https://claude-guides.com/blog/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "name": "Claude Code Debugging Guide",
-      "item": "https://claude-guides.com/blog/debugging-guide.html"
-    }
-  ]
-}
-</script>
 <link rel="stylesheet" href="/css/site.css">
 <script src="/js/analytics.js" defer></script>
 </head>
@@ -437,120 +450,150 @@
   </div>
 </nav>
 
-
-
-
-
-
-
-<a href="/blog/" class="back-link">← Back to Blog</a>
+<a href="/blog/" class="back-link">← All posts</a>
 
 <header>
-  <h1>Debugging and Troubleshooting Guide for Claude Code</h1>
-  <p>Master effective debugging techniques to identify, diagnose, and fix issues quickly with Claude Code's AI assistance.</p>
+  <h1>Debugging With Claude Code: A Practical Guide</h1>
+  <p class="lede">Claude Code fixes bugs fastest when it gets evidence, a reproduction and a way to prove the fix. Here is the workflow, and the commands to use when the problem is Claude Code itself.</p>
+  <div class="post-meta">
+    <span>April 3, 2026, updated December 24, 2026</span>
+    <span>7 min read</span>
+    <span>Guide</span>
+  </div>
 </header>
 
 <main>
 <article>
 
-<h2>1. Share Error Messages and Stack Traces</h2>
-<p>When something breaks, the full error message is your best friend. Always share complete error output with Claude Code.</p>
-<ul>
-  <li>Copy the entire error stack trace, not just the error message</li>
-  <li>Include the context of what you were doing when the error occurred</li>
-  <li>Provide file names, line numbers, and the surrounding code</li>
-  <li>Include the command/input that triggered the error</li>
-</ul>
-<div class="tip"><strong>💡 Pro Tip:</strong> Use <code>Ctrl+G</code> (Mac: <code>⌃G</code>) to open your error in an editor for easier formatting and context.</div>
+<div class="tldr">
+  <strong>Quick answer</strong>
+  <p>Give Claude the evidence (full error, stack trace, command, expected versus actual), make it explain the cause before it edits, and prove the fix with a test that failed first. Use <code>/rewind</code> to back out a bad attempt, <code>claude --chrome</code> to read browser console errors, and <code>/doctor</code>, <code>/debug</code> and <code>claude --debug</code> when the problem is Claude Code itself.</p>
+</div>
 
-<h2>2. Minimize the Problem Space</h2>
-<p>Help Claude Code narrow down the issue by providing minimal reproducible examples:</p>
+<h2>What should I give Claude when something breaks?</h2>
+
+<p>Claude can only reason about what is in its context, so start with evidence, not a summary of it:</p>
+
 <ul>
-  <li>Create the smallest possible test case that reproduces the bug</li>
-  <li>Remove unrelated code and dependencies</li>
-  <li>Focus on the specific function or module causing the issue</li>
-  <li>Provide sample input/output that demonstrates the problem</li>
+<li><strong>The full error and stack trace</strong>, copied as text, plus the exact command that produced it.</li>
+<li><strong>Expected versus actual:</strong> "POST /orders should return 201; it returns 500 when the cart has a discount code."</li>
+<li><strong>What changed:</strong> a recent commit, a dependency bump, a new environment. Ask Claude to read <code>git log</code> or <code>git diff</code> if you are not sure.</li>
+<li><strong>A screenshot</strong> when the bug is visual. Paste it with Ctrl+V (Cmd+V in iTerm2, Alt+V on Windows).</li>
 </ul>
 
-<h2>3. Describe Expected vs. Actual Behavior</h2>
-<p>Be specific about what should happen and what's actually happening:</p>
-<ul>
-  <li><strong>Expected:</strong> "Function should return an array of 10 items"</li>
-  <li><strong>Actual:</strong> "Returns an array of 5 items, missing duplicates"</li>
-  <li><strong>Expected:</strong> "Should execute in under 1 second"</li>
-  <li><strong>Actual:</strong> "Takes 5+ seconds with large datasets"</li>
-</ul>
+<p>Even better, let Claude reproduce it: "Run <code>pnpm test orders</code>, read the failure and explain the cause." An error Claude produced itself comes with the exact output and no transcription mistakes.</p>
 
-<h2>4. Use Logging and Debug Output</h2>
-<p>Before asking Claude Code for help, gather debug information:</p>
-<ul>
-  <li>Add <code>console.log()</code> statements to track variable values</li>
-  <li>Check log files for error patterns or warnings</li>
-  <li>Monitor memory and CPU usage for performance issues</li>
-  <li>Use debuggers built into your IDE for deeper inspection</li>
-</ul>
+<h2>How do I keep Claude from guessing?</h2>
 
-<h2>5. Check Configuration and Environment</h2>
-<p>Many issues stem from configuration problems. Provide context about your setup:</p>
-<ul>
-  <li>Node.js / Python version you're using</li>
-  <li>Operating system (Mac, Windows, Linux)</li>
-  <li>Environment variables and configuration files</li>
-  <li>Dependencies and their versions</li>
-</ul>
+<p>Ask for a diagnosis before a fix. Switch to plan mode with <code>/plan</code>, or say "do not edit files yet", and ask for the likely causes ranked by evidence and the check that would confirm each one. Then run the cheapest check first. This turns "try things until it works" into a short list of hypotheses you can rule out one by one.</p>
 
-<h2>6. Test Hypotheses Systematically</h2>
-<p>When debugging, test one thing at a time:</p>
-<ul>
-  <li>Ask Claude Code "Could this be caused by [specific issue]?"</li>
-  <li>Try the suggested fix and report the result</li>
-  <li>If it doesn't work, ask for the next hypothesis</li>
-  <li>Document what you've already tried to avoid retesting</li>
-</ul>
+<p>Narrow the problem while you go: a failing test name, one input that breaks, one file where the bad value first appears. A minimal reproduction makes the cause obvious more often than any prompt does.</p>
 
-<h2>7. Leverage Agents for Complex Issues</h2>
-<p>For bugs that span multiple files or require investigation:</p>
-<ul>
-  <li>Ask Claude to use a subagent (for example the built-in <code>Explore</code> agent) to explore your codebase</li>
-  <li>Agents can search through related files for the root cause</li>
-  <li>Great for understanding how different components interact</li>
-  <li>Perfect for identifying integration issues</li>
-</ul>
+<h2>How do I prove the fix works?</h2>
 
-<h2>8. Know When to Start Fresh</h2>
-<p>Sometimes the best debugging approach is simplification:</p>
-<ul>
-  <li>Comment out recent changes to identify which broke things</li>
-  <li>Use version control to test previous working versions</li>
-  <li>Ask Claude Code to refactor the problematic section</li>
-  <li>Consider if redesigning the approach would be faster</li>
-</ul>
+<p>Ask Claude to write a test that reproduces the bug and to run it so you both see it fail. Then fix the code and run the test again, plus the suite around it. A fix without a failing test first only shows that the error message went away.</p>
 
-<h2>9. Test Edge Cases</h2>
-<p>Bugs often hide in edge cases. When debugging, ask about:</p>
-<ul>
-  <li>Empty or null inputs</li>
-  <li>Very large data sets</li>
-  <li>Concurrent operations and race conditions</li>
-  <li>Boundary conditions and off-by-one errors</li>
-  <li>Special characters and encoding issues</li>
-</ul>
+<pre><code>Write a test in tests/orders.test.ts that reproduces the 500 with a discount code.
+Run it and show me it fails. Then fix the cause, not the symptom, and run the
+orders tests again.</code></pre>
 
-<h2>10. Document the Solution</h2>
-<p>Once fixed, document the issue for future reference:</p>
-<ul>
-  <li>Note what caused the bug</li>
-  <li>Document the fix and why it works</li>
-  <li>Add test cases to prevent regression</li>
-  <li>Share the solution if it might help others</li>
-</ul>
+<h2>How do I undo a fix that made things worse?</h2>
 
-<p class="exam-link">Preparing for a Claude certification? See the <a href="/exams/ccdv-f/">CCDV-F exam page</a> for the format, domains and a study plan.</p>
+<p>Claude Code checkpoints every edit it makes with its file tools. Press Esc twice on an empty prompt, or run <code>/rewind</code> (also <code>/checkpoint</code> and <code>/undo</code>), pick a point, and choose to restore the code, the conversation or both. You can also summarize the conversation from that point to free context while keeping the files.</p>
+
+<p>Know the limits: changes made by Bash commands are not tracked (except to files Claude had already edited with its tools), nor are edits you make outside Claude Code or most subagent edits. Checkpoints are a session undo, not version control, so commit before a risky change.</p>
+
+<h2>How do I debug a web app's console errors?</h2>
+
+<p>Start Claude Code with <code>claude --chrome</code> (or run <code>/chrome</code> in a session) to connect the Claude in Chrome extension. Claude can then open your local server, click through the flow and read the console:</p>
+
+<pre><code>Open localhost:3000/dashboard and check the console for errors when the page loads.
+Then find the cause in the code.</code></pre>
+
+<p>Tell it which errors or patterns to look for, since console logs get long. The integration needs Chrome or another Chromium browser, the extension, and a direct Anthropic plan (Pro, Max, Ultra, Team or Enterprise); it does not work with API-key login, third-party providers or WSL.</p>
+
+<h2>What if the investigation floods the context?</h2>
+
+<p>Searching logs and reading many files fills the window with text you will not need again. Ask a subagent to do it: "Use a subagent to find where <code>discount_total</code> is computed and report the file and line." Only the answer comes back.</p>
+
+<p>For a quick question that should not become part of the session, use <code>/btw</code>. Press Ctrl+O to open the transcript view when you want to see exactly which commands Claude ran and what they printed.</p>
+
+<p>If Claude keeps returning to an approach that already failed, the old attempts are steering it. Rewind to before them, or run <code>/clear</code> and start again with a short note of what you ruled out.</p>
+
+<h2>How do I debug Claude Code itself?</h2>
+
+<p>When the problem is the tool (a hook that never fires, an MCP server with no tools, a CLAUDE.md that seems ignored), these commands show what actually loaded:</p>
+
+<table>
+<tr><th>Command</th><th>What it does</th></tr>
+<tr><td><code>/context all</code></td><td>Everything in the context window: memory files, skills, MCP tools, subagents</td></tr>
+<tr><td><code>/doctor</code></td><td>Setup checkup: installation health, invalid settings files and more, with proposed fixes it asks before applying</td></tr>
+<tr><td><code>claude doctor</code></td><td>The read-only version, run from your shell without starting a session</td></tr>
+<tr><td><code>/debug [issue]</code></td><td>Turns on debug logging for the session and has Claude diagnose from the log</td></tr>
+<tr><td><code>claude --debug</code></td><td>Starts a session with debug logging; filter by category, for example <code>--debug=mcp</code></td></tr>
+<tr><td><code>/hooks</code>, <code>/mcp</code>, <code>/status</code></td><td>Active hooks, MCP servers and their status, and which settings sources are in effect</td></tr>
+</table>
+
+<p>The debug log is written to <code>~/.claude/debug/&lt;session-id&gt;.txt</code>. If you suspect your own configuration, start with <code>claude --safe-mode</code>, which turns off CLAUDE.md, skills, plugins, hooks, MCP servers and other customizations while keeping login, models and permissions. If the problem disappears, the cause is one of the things it turned off.</p>
+
+<h2>Can I keep a log of the commands Claude runs?</h2>
+
+<p>Yes, with a hook. This one, placed under the <code>"hooks"</code> key in <code>.claude/settings.json</code>, appends every Bash command to a file before it runs:</p>
+
+<pre><code>{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "command": "jq -r '.tool_input.command' &gt;&gt; ~/.claude/bash-command-log.txt" }
+        ]
+      }
+    ]
+  }
+}</code></pre>
+
+<p>Matchers are case-sensitive (<code>Bash</code>, not <code>bash</code>) and must be a string, not a JSON array. The <a href="/blog/claude-code-hooks-guide.html">hooks guide</a> covers the other events.</p>
+
+<h2>FAQ</h2>
+
+<h3>What is the fastest way to start debugging with Claude Code?</h3>
+<p>Paste the full error with its stack trace, the command that produced it and what you expected instead. Then ask Claude to explain the cause before it edits anything.</p>
+
+<h3>What is the difference between /debug and --debug?</h3>
+<p>Both turn on debug logging for Claude Code itself. claude --debug starts a session with logging on and accepts a category filter such as --debug=mcp. /debug [issue] turns logging on in the current session and asks Claude to diagnose the problem from the log. Neither one debugs your application code.</p>
+
+<h3>Can /rewind undo a bad fix?</h3>
+<p>Yes for edits Claude made with its file tools: press Esc twice on an empty prompt or run /rewind and restore the code. Changes made by shell commands, by you outside Claude Code, and most subagent edits are not tracked, so keep using git.</p>
+
+<h3>Why does Claude keep proposing the same wrong fix?</h3>
+<p>The failed attempts are still in context and pull Claude back to them. Rewind to before the first attempt, or run /clear and start with a summary of what you ruled out.</p>
+
+<h2>Sources</h2>
+
+<p class="sources">Checked against the official docs on December 24, 2026:
+<a href="https://code.claude.com/docs/en/debug-your-config" target="_blank" rel="noopener">Debug your configuration</a>,
+<a href="https://code.claude.com/docs/en/checkpointing" target="_blank" rel="noopener">Checkpointing</a>,
+<a href="https://code.claude.com/docs/en/chrome" target="_blank" rel="noopener">Use Claude Code with Chrome</a>,
+<a href="https://code.claude.com/docs/en/commands" target="_blank" rel="noopener">Commands</a> and
+<a href="https://code.claude.com/docs/en/cli-reference" target="_blank" rel="noopener">CLI reference</a>.</p>
+
+
+<p class="exam-link">Preparing for a Claude certification? See the <a href="/exams/ccar-f/">CCAR-F exam page</a> for the format, domains and a study plan.</p>
+
+<div class="related">
+  <h3>Related reading</h3>
+  <ul>
+    <li><a href="/blog/claude-code-hooks-guide.html">Claude Code Hooks: Setup Guide With 5 Working Examples</a></li>
+    <li><a href="/blog/memory-management.html">Claude Code Memory: CLAUDE.md, Rules and Auto Memory</a></li>
+    <li><a href="/blog/best-practices.html">Claude Code Best Practices</a></li>
+  </ul>
+</div>
 
 </article>
+
 </main>
 
-<script src="/js/navbar-loader.js"></script>
 <footer class="site-footer">
   <span><a href="/">Certification</a> <a href="/practice/">Practice tests</a> <a href="/blog/">Blog</a> <a href="https://github.com/paullarionov/claude-certified-architect">GitHub</a> <a href="https://www.linkedin.com/in/paullarionov/">LinkedIn</a> <a href="https://x.com/paullarionov">X</a></span>
   <span>© 2026 Claude Guides by Paul Larionov. Independent community project, not affiliated with or endorsed by Anthropic.</span>

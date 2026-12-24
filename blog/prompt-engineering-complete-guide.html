@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="A complete prompt engineering guide for Claude: anatomy of a prompt, zero-shot, few-shot, CoT, ReAct, RAG, PAL, and the techniques that actually move quality.">
+<meta name="description" content="A complete prompt engineering guide for Claude and Claude Code: anatomy of a prompt, zero-shot, few-shot, CoT, ReAct, RAG, PAL, and how to prompt a coding agent.">
 <meta name="author" content="Claude Guides">
 <meta name="robots" content="index, follow">
 <link rel="alternate" type="application/rss+xml" title="Claude Guides Blog RSS" href="https://claude-guides.com/blog/feed.xml">
@@ -32,7 +32,7 @@
 
 <!-- Article Meta -->
 <meta property="article:published_time" content="2026-04-12T00:00:00Z">
-<meta property="article:modified_time" content="2026-04-19T00:00:00Z">
+<meta property="article:modified_time" content="2026-12-24T00:00:00Z">
 <meta property="article:section" content="Blog">
 <meta property="article:tag" content="Prompt Engineering">
 <meta property="article:tag" content="Claude">
@@ -61,7 +61,7 @@
     "logo": {"@type": "ImageObject", "url": "https://claude-guides.com/favicon.svg"}
   },
   "datePublished": "2026-04-12T00:00:00Z",
-  "dateModified": "2026-04-19T00:00:00Z",
+  "dateModified": "2026-12-24T00:00:00Z",
   "mainEntityOfPage": {"@type": "WebPage", "@id": "https://claude-guides.com/blog/prompt-engineering-complete-guide.html"}
 }
 </script>
@@ -388,8 +388,8 @@
   <h1>The Complete Prompt Engineering Guide for Claude</h1>
   <p class="lede">From prompt anatomy to ReAct, RAG, and PAL — the techniques that move quality, and the ones that only look smart on paper.</p>
   <div class="post-meta">
-    <span>April 12, 2026</span>
-    <span>10 min read</span>
+    <span>April 12, 2026, updated December 24, 2026</span>
+    <span>11 min read</span>
     <span>Guide</span>
   </div>
 </header>
@@ -582,13 +582,27 @@ print(remaining)  # 37</code></pre>
   <strong>Measure, don't guess.</strong> A 2023 study moved F1 from 65.6 to 91.7 by iterating on instructions, not by switching models. Reiterating key points was one of the biggest drivers. Your prompts deserve the same treatment as code — version, test, measure.
 </div>
 
+<h2>Prompting Claude Code</h2>
+
+<p>Everything above applies to Claude Code, but an agent that edits your repository adds a few habits of its own.</p>
+
+<ul>
+  <li><strong>Name the files, the constraint and the done condition.</strong> "Write a function to process data" gets a guess. "Add email validation to <code>src/signup.ts</code> that accepts <code>+</code> in the local part and returns an error message, then run the signup tests" gets a finished change.</li>
+  <li><strong>Match detail to the task.</strong> A rename needs one line. A refactor needs the goal ("split the 900-line module so each export has its own file"), not "make it better". For a review, say what to look at: security, performance or readability.</li>
+  <li><strong>Plan first on anything multi-step.</strong> Run <code>/plan</code> or press <code>Shift+Tab</code> until plan mode is on, read the plan, correct it, and only then let Claude edit.</li>
+  <li><strong>Give measurable criteria.</strong> "Handle 100,000 rows in under a second", "no SQL built from string concatenation", "keep the public API unchanged". Claude can check a number; it cannot check "better".</li>
+  <li><strong>Ask for the reasoning.</strong> Ask why an approach was chosen over the alternatives and which edge cases it misses. The answer often exposes a wrong assumption before it ships.</li>
+  <li><strong>Send research to a subagent.</strong> For "how does auth work in this repo?", ask Claude to use a subagent such as the built-in <code>Explore</code> agent, so the file reads stay out of your main context.</li>
+  <li><strong>Iterate, then save what works.</strong> Narrow the prompt from the result you got, and turn a prompt you reuse into a skill or a line in CLAUDE.md.</li>
+</ul>
+
 <h2>The bottom line</h2>
 
 <p>Prompt engineering isn't magic syntax. It's the same skill as writing clear technical specs: state the goal, give context, show the format, and provide examples when the model might guess wrong.</p>
 
 <p>Reach for advanced techniques only when the simple ones hit a wall. CoT for reasoning. RAG for fresh or private knowledge. ReAct when tools are involved. PAL when math matters. Everything else is usually solved by being more specific.</p>
 
-<p>For quick-reference prompts and Claude-specific shortcuts, check the <a href="/blog/prompt-engineering.html">prompt engineering cheatsheet</a> or the <a href="/blog/claude-tools-complete-guide.html">full tools guide</a>.</p>
+<p>For the features these prompts drive, see the <a href="/blog/claude-tools-complete-guide.html">full tools guide</a> and <a href="/blog/best-practices.html">Claude Code best practices</a>.</p>
 
 
 <p class="exam-link">Preparing for a Claude certification? See the <a href="/exams/ccar-f/">CCAR-F exam page</a> for the format, domains and a study plan.</p>
@@ -596,7 +610,7 @@ print(remaining)  # 37</code></pre>
 <div class="related">
   <h3>Related reading</h3>
   <ul>
-<li><a href="/blog/prompt-engineering.html">Prompt Engineering Cheatsheet</a></li>
+<li><a href="/blog/best-practices.html">Claude Code Best Practices</a></li>
 <li><a href="/blog/claude-tools-complete-guide.html">Claude Tools: The Complete Guide</a></li>
   </ul>
 </div>

@@ -32,7 +32,7 @@
 
 <!-- Article Meta -->
 <meta property="article:published_time" content="2026-04-15T00:00:00Z">
-<meta property="article:modified_time" content="2026-04-19T00:00:00Z">
+<meta property="article:modified_time" content="2026-12-24T00:00:00Z">
 <meta property="article:section" content="Blog">
 <meta property="article:tag" content="Agents">
 <meta property="article:tag" content="Claude Code">
@@ -61,7 +61,7 @@
     "logo": {"@type": "ImageObject", "url": "https://claude-guides.com/favicon.svg"}
   },
   "datePublished": "2026-04-15T00:00:00Z",
-  "dateModified": "2026-04-19T00:00:00Z",
+  "dateModified": "2026-12-24T00:00:00Z",
   "mainEntityOfPage": {"@type": "WebPage", "@id": "https://claude-guides.com/blog/hermes-self-learning-agent.html"}
 }
 </script>
@@ -388,7 +388,7 @@
   <h1>Hermes: Build a Self-Learning Agent with 7 Workflows</h1>
   <p class="lede">An open-source agent that lives on your server, talks to you on Telegram, and writes its own skills as it learns from each task.</p>
   <div class="post-meta">
-    <span>April 15, 2026</span>
+    <span>April 15, 2026, updated December 24, 2026</span>
     <span>7 min read</span>
     <span>Tutorial</span>
   </div>
@@ -399,7 +399,7 @@
 
 <div class="tldr">
   <strong>TL;DR</strong>
-  <p>Hermes hit 50K GitHub stars in two months. It runs 24/7 on a VPS, talks to you through 15+ messaging apps, and — the critical part — writes executable skills from its own experience. Install it, connect Telegram, pick one of the 7 workflows below, evaluate at day 30.</p>
+  <p>Hermes hit 50K GitHub stars in its first months and passed 275K by December 24, 2026. It runs 24/7 on a VPS, talks to you through 15+ messaging apps, and — the critical part — writes executable skills from its own experience. Install it, connect Telegram, pick one of the 7 workflows below, evaluate at day 30.</p>
 </div>
 
 <p>Most agent frameworks hand you a toy that stops being useful the moment you close the laptop. Hermes is different in one specific way: it learns. Every ~15 tool calls, it reviews what happened and writes a skill file that makes the next run better.</p>
@@ -440,7 +440,7 @@ hermes gateway setup</code></pre>
 <ul>
   <li><strong>Claude Code</strong> lives in your repo. Reads code, writes code, runs tests, commits. One of the best code agents. Doesn't live on a server.</li>
   <li><strong>OpenClaw</strong> lives on your server. Messaging, scheduling, tool access. No learning loop.</li>
-  <li><strong>Hermes</strong> is OpenClaw plus the learning loop. Coming from OpenClaw? One command migrates persona, memory, skills, API keys, and gateways: <code>hermes claw migrate</code>.</li>
+  <li><strong>Hermes</strong> is OpenClaw plus the learning loop. Coming from OpenClaw? One command imports persona, memory, skills and messaging settings, plus allowlisted API keys if you add <code>--migrate-secrets</code>: <code>hermes import-agent openclaw</code> (add <code>--dry-run</code> to preview; the older <code>hermes claw migrate</code> spelling still works).</li>
 </ul>
 
 <div class="tip">

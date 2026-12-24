@@ -388,7 +388,7 @@
   <h1>Save Claude Tokens by Integrating NotebookLM</h1>
   <p class="lede">Offload the heavy document crunching to Google's free infrastructure. Keep Claude tokens for orchestration and polish.</p>
   <div class="post-meta">
-    <span>April 16, 2026</span>
+    <span>April 16, 2026, updated December 24, 2026</span>
     <span>7 min read</span>
     <span>Tips</span>
   </div>
@@ -399,7 +399,7 @@
 
 <div class="tldr">
   <strong>TL;DR</strong>
-  <p>Install <code>notebooklm-py</code>, give Claude a skill that knows how to drive it, and let NotebookLM handle the big-document Q&A. Claude spends tokens only on orchestration and final polish. The result: a $20/mo Pro plan does what used to cost $200/mo.</p>
+  <p>Install <code>notebooklm-py</code>, give Claude a skill that knows how to drive it, and let NotebookLM handle the big-document Q&A. Claude spends tokens only on orchestration and final polish. The result: a Pro plan stretches across work that used to need a far bigger plan. See <a href="https://claude.com/pricing" target="_blank" rel="noopener">current plan prices</a>.</p>
 </div>
 
 <p>"Claude usage limit reached. Your limit will reset at 7pm." If that message shows up at 2pm on a research day, you already know the problem. Claude is amnesic — every doc you feed into the context eats tokens, and a 30-document analysis eats a lot of them.</p>
@@ -449,7 +449,7 @@
   <li>Claude polishes locally. Only this final step spends your Claude tokens.</li>
 </ol>
 
-<p>The expensive analytical work runs on Google's infrastructure. Claude tokens are reserved for orchestration and polish. That's how you stretch a $20 plan into what used to be a $200 month.</p>
+<p>The expensive analytical work runs on Google's infrastructure. Claude tokens are reserved for orchestration and polish. That's how an entry-level paid plan covers what used to take a top-tier month.</p>
 
 <h2>Workflow B: build expert agents from web research</h2>
 
@@ -513,7 +513,7 @@ claude</code></pre>
 </ul>
 
 <div class="tip">
-  <strong>Watch your actual usage.</strong> Before and after you install the bridge, check your <a href="/blog/token-usage.html">Claude token usage</a>. The savings are dramatic only if you actually route the heavy work. If you're still pasting 30 PDFs into Claude, the skill isn't firing — fix the description so it matches your requests.
+  <strong>Watch your actual usage.</strong> Before and after you install the bridge, check your usage with <code>/usage</code> (the <a href="/blog/performance-optimization.html">performance and cost guide</a> explains what it shows). The savings are dramatic only if you actually route the heavy work. If you're still pasting 30 PDFs into Claude, the skill isn't firing — fix the description so it matches your requests.
 </div>
 
 <h2>Command quick reference</h2>
@@ -537,7 +537,7 @@ claude</code></pre>
 <div class="related">
   <h3>Related reading</h3>
   <ul>
-    <li><a href="/blog/token-usage.html">Claude Token Usage</a></li>
+    <li><a href="/blog/performance-optimization.html">Claude Code Performance: How to Make It Faster and Cheaper</a></li>
     <li><a href="/blog/llm-knowledge-base-obsidian.html">Build a Karpathy-Style LLM Knowledge Base in Obsidian</a></li>
   </ul>
 </div>

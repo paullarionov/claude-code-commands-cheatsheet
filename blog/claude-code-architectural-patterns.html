@@ -416,7 +416,7 @@
 
       <h2>2. Autonomous Agents & Subagents</h2>
       <p>Agents are the foundation of autonomous AI workflows in Claude Code. A subagent is:</p>
-      <blockquote style="margin: 12px 0; padding: 12px 16px; border-left: 4px solid var(--accent); background: var(--border-faint); font-style: italic; font-size: 12px;">
+      <blockquote style="margin: 12px 0; padding: 12px 16px; border-left: 4px solid var(--accent); background: var(--border-faint); font-style: italic;">
         <strong>"Autonomous actor in fresh isolated context — custom tools, permissions, model, memory, and persistent identity"</strong>
       </blockquote>
 
@@ -430,7 +430,7 @@
       </ul>
 
       <h3>Agent Teams for Parallel Development:</h3>
-      <p>Launch multiple agents simultaneously, each owning its own part of the work. Teammates share one checkout, so split the work by file; for full isolation, run separate sessions in worktrees with <code>claude --worktree</code>:</p>
+      <p>Agent teams are still experimental and off by default: set <code>CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1</code> in your environment (or under <code>env</code> in <code>settings.json</code>) to turn them on, and note that teammates only spawn in interactive sessions. A lead session then launches several agents at once, each owning its own part of the work. Teammates share one checkout, so split the work by file; for full isolation, run separate sessions in worktrees with <code>claude --worktree</code>:</p>
       <pre><code># Agent A works on feature/auth
 # Agent B works on feature/database
 # Agent C works on feature/api
@@ -492,6 +492,15 @@ claude -w feature-api       # .claude/worktrees/feature-api
 
 # All changes merge cleanly back to main</code></pre>
 
+      <h3>Background Tasks</h3>
+      <p>Long operations should not block the conversation:</p>
+      <ul>
+        <li><strong>Launch:</strong> press <code>Ctrl+B</code> to send a running command or subagent to the background and keep working</li>
+        <li><strong>Monitor:</strong> <code>/tasks</code> lists background shells and subagents, including the ones that have finished</li>
+        <li><strong>Stop everything:</strong> press <code>Ctrl+X Ctrl+K</code> twice within 3 seconds to stop all running background subagents</li>
+        <li><strong>Good candidates:</strong> test suites, builds, deployments, large file processing and parallel code generation</li>
+      </ul>
+
       <h3>Remote Control: Continue From Any Device</h3>
       <p>Resume sessions from any device without loss of context:</p>
       <pre><code>/remote-control
@@ -510,8 +519,8 @@ claude -w feature-api       # .claude/worktrees/feature-api
         <li>Style violations and architectural drift</li>
       </ul>
 
-      <h3>Ultraplan: Cloud-Based Planning</h3>
-      <p>Ultraplan, which sent a planning task to a cloud session for review in the browser, has been removed from Claude Code. Use plan mode (<code>/plan</code> or <code>Shift+Tab</code>) instead.</p>
+      <h3>Plan Mode Before Large Changes</h3>
+      <p>Run <code>/plan</code> or press <code>Shift+Tab</code> until plan mode is on, and Claude writes a plan before it edits anything. Ultraplan, the cloud planning command, has been removed; plan mode replaces it.</p>
 
       <h3>Claude Code Web</h3>
       <p>Run tasks on cloud infrastructure with:</p>
@@ -531,11 +540,11 @@ claude -w feature-api       # .claude/worktrees/feature-api
         <li>Event streaming and real-time monitoring</li>
       </ul>
 
-      <h3>Channels: Push Events Into Running Sessions</h3>
-      <p>Integrate Telegram, Discord, and other chat platforms to push events directly into Claude Code sessions. Claude reacts autonomously to incoming messages, making your workflow context-aware and responsive.</p>
+      <h3>Channels: Push Events Into Running Sessions (Research Preview)</h3>
+      <p>Channels push messages from Telegram, Discord or iMessage into a running Claude Code session, and Claude reacts to them. The feature is a research preview: you opt in per session with <code>--channels</code>, it needs a claude.ai login or a Console API key, Team and Enterprise admins must enable it, and it is not available on Bedrock, Google Cloud or Microsoft Foundry.</p>
 
-      <h3>Computer Use (Beta)</h3>
-      <p>Let Claude control your screen on macOS for end-to-end automation of GUI-based workflows. Useful for testing, browser automation, and workflows that require visual feedback.</p>
+      <h3>Computer Use (macOS)</h3>
+      <p>Let Claude control your screen for end-to-end automation of GUI workflows such as testing a native app. In the CLI it runs on macOS 14 or later in interactive sessions: enable the <code>computer-use</code> server from <code>/mcp</code>. It is available on Pro, Max and Ultra; on Team and Enterprise it is a public beta that an Owner has to enable. On Windows, use computer use in the desktop app.</p>
 
       <h2>7. MCP Servers: Extend Claude Code Capabilities</h2>
       <p>MCP (Model Context Protocol) servers connect Claude Code to external tools, databases, and APIs. Configure them in <code>.mcp.json</code>:</p>
@@ -546,6 +555,7 @@ claude -w feature-api       # .claude/worktrees/feature-api
     "postgres": { "command": "mcp-postgres" }
   }
 }</code></pre>
+      <p>The server commands above are placeholders: install each server with the command its own documentation gives, or add it with <code>claude mcp add</code>.</p>
 
       <p><strong>Common integrations:</strong></p>
       <ul>
@@ -563,7 +573,7 @@ claude -w feature-api       # .claude/worktrees/feature-api
       <p>Configure Claude Code behavior globally or per-project:</p>
       <ul>
         <li><strong>Permissions:</strong> Which operations require approval</li>
-        <li><strong>Model Config:</strong> Default model, temperature, max tokens</li>
+        <li><strong>Model Config:</strong> Default model and effort level</li>
         <li><strong>Output Styles:</strong> How Claude formats and explains its responses</li>
         <li><strong>Keyboard Bindings:</strong> Custom shortcuts for frequent actions</li>
         <li><strong>Auto-Behaviors:</strong> Hooks that run before/after operations</li>
@@ -575,13 +585,13 @@ claude -w feature-api       # .claude/worktrees/feature-api
       <p>Review changed code for reuse, quality, and efficiency, then fix issues automatically. Use this after implementing features to ensure clean, maintainable code.</p>
 
       <h3>Tip 2: Batch Operations with /batch</h3>
-      <p>Apply the same transformation across multiple files. Great for refactoring variable names, updating imports, or applying consistent formatting.</p>
+      <p><code>/batch &lt;instruction&gt;</code> researches the codebase, splits the change into 5 to 30 independent units and runs them in parallel background agents, each in its own worktree. Great for migrations, renamed APIs and codebase-wide import changes.</p>
 
       <h3>Tip 3: Checkpointing for Safety</h3>
-      <p>Use <code>/rewind</code> or press <code>Esc Esc</code> to track and rewind file edits automatically. This gives you a safety net for exploratory changes without committing them.</p>
+      <p>Claude Code checkpoints every file edit its own tools make. Run <code>/rewind</code> or press <code>Esc</code> twice on an empty prompt to restore code, conversation or both. Changes made by bash commands are not tracked, so checkpoints complement git rather than replace it.</p>
 
       <h3>Tip 4: Voice Dictation</h3>
-      <p>Enable voice input with <code>/voice</code>. Supports 20+ languages and rebindable keys for hands-free control during complex problem-solving sessions.</p>
+      <p>Toggle voice dictation with <code>/voice</code> (or <code>/voice hold</code>, <code>/voice tap</code>). It requires a Claude.ai account and is handy for long, detailed prompts.</p>
 
       <h3>Tip 5: Strategic Model Selection</h3>
       <p>Different models have different costs and capabilities:</p>
@@ -592,27 +602,59 @@ claude -w feature-api       # .claude/worktrees/feature-api
       </ul>
       <p>Switch models deliberately at the start of sessions to optimize for cost vs. capability.</p>
 
-      <h2>10. Workflow Intelligence Across Teams</h2>
+      <h2>10. Putting It Together: Two Automation Workflows</h2>
 
-      <p>Different teams emphasize distinct approaches to Claude Code workflows:</p>
+      <h3>Example Workflow: Continuous Code Quality</h3>
+      <ol>
+        <li>A git pre-push hook runs linting and tests</li>
+        <li>If tests fail, the hook runs <code>claude -p</code> with the failure output to diagnose and fix it</li>
+        <li>Claude's fix goes back through the same tests before you push again</li>
+        <li>A Claude Code <code>PostToolUse</code> hook formats every file Claude edits</li>
+        <li>Before you merge, run <code>/security-review</code> to check the branch diff for vulnerabilities</li>
+      </ol>
+      <p>See <a href="/blog/claude-code-hooks-guide.html">Claude Code hooks</a> and <a href="/blog/claude-code-headless-mode-ci-guide.html">headless mode in CI</a> for working configurations.</p>
+
+      <h3>Example Workflow: Parallel Development with Agents</h3>
+      <ol>
+        <li>Ask Claude to send the built-in <code>Explore</code> agent to map the code you are about to change</li>
+        <li>In parallel, use plan mode to design the new feature</li>
+        <li>Keep working on something else while background tasks run</li>
+        <li>Review the agents' summaries and correct the plan</li>
+        <li>Implement the plan while the test suite runs in the background</li>
+      </ol>
+
+      <h3>Automation Checklist</h3>
+      <ul>
+        <li>✅ Configure project MCP servers in <code>.mcp.json</code></li>
+        <li>✅ Put validation hooks in <code>.claude/settings.json</code> and keep them fast</li>
+        <li>✅ Use subagents for complex, multi-step or read-heavy tasks</li>
+        <li>✅ Run tests and builds in the background with <code>Ctrl+B</code>, monitor with <code>/tasks</code></li>
+        <li>✅ Schedule routine maintenance with <code>/schedule</code></li>
+        <li>✅ Use worktrees when several agents change code at once</li>
+        <li>✅ Document the automation so the team knows what runs when</li>
+      </ul>
+
+      <h2>11. Workflow Frameworks From the Community</h2>
+
+      <p>Different teams emphasize distinct approaches to Claude Code workflows. GitHub stars as of December 24, 2026:</p>
 
       <div class="feature-box">
-        <h3>Everything Claude Code (148k references)</h3>
+        <h3>Everything Claude Code (about 328k stars)</h3>
         <p>Focus: Instinct scoring, AgentShield safety, multi-language rules. Best for: Large teams with diverse tech stacks.</p>
       </div>
 
       <div class="feature-box">
-        <h3>Superpowers (143k references)</h3>
+        <h3>Superpowers (about 343k stars)</h3>
         <p>Focus: TDD-first, Iron Laws, whole-plan review. Best for: Quality-obsessed teams, large refactors, greenfield projects.</p>
       </div>
 
       <div class="feature-box">
-        <h3>Get Shit Done (50k references)</h3>
-        <p>Focus: Fresh 200K contexts, wave execution, XML plans. Best for: Speed-first teams, MVPs, rapid iteration.</p>
+        <h3>Get Shit Done (about 64k stars, archived)</h3>
+        <p>Focus: Fresh subagent contexts, wave execution, XML plans. Best for: Speed-first teams, MVPs, rapid iteration. The repository was archived in 2026, so expect no new releases.</p>
       </div>
 
       <div class="feature-box">
-        <h3>BMAD-METHOD (44k references)</h3>
+        <h3>BMAD-METHOD (about 57k stars)</h3>
         <p>Focus: Full SDLC, agent personas, 22+ platforms. Best for: Enterprise teams, compliance-heavy projects, complex workflows.</p>
       </div>
 
@@ -634,7 +676,7 @@ claude -w feature-api       # .claude/worktrees/feature-api
   </main>
 
   <div class="page-notes">
-<p><strong>Last updated:</strong> April 12, 2026</p>
+<p class="sources">Updated December 24, 2026 against the official docs: <a href="https://code.claude.com/docs/en/agent-teams" target="_blank" rel="noopener">Agent teams</a>, <a href="https://code.claude.com/docs/en/channels" target="_blank" rel="noopener">Channels</a>, <a href="https://code.claude.com/docs/en/computer-use" target="_blank" rel="noopener">Computer use</a>, <a href="https://code.claude.com/docs/en/checkpointing" target="_blank" rel="noopener">Checkpointing</a>, <a href="https://code.claude.com/docs/en/commands" target="_blank" rel="noopener">Commands</a>. This page now includes the advanced workflows guide that used to live at /blog/advanced-workflows.html.</p>
 </div>
 <script src="/js/navbar-loader.js"></script>
 <footer class="site-footer">

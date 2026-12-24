@@ -32,7 +32,7 @@
 
 <!-- Article Meta -->
 <meta property="article:published_time" content="2026-04-13T00:00:00Z">
-<meta property="article:modified_time" content="2026-04-19T00:00:00Z">
+<meta property="article:modified_time" content="2026-12-24T00:00:00Z">
 <meta property="article:section" content="Blog">
 <meta property="article:tag" content="Claude">
 <meta property="article:tag" content="Tools">
@@ -61,7 +61,7 @@
     "logo": {"@type": "ImageObject", "url": "https://claude-guides.com/favicon.svg"}
   },
   "datePublished": "2026-04-13T00:00:00Z",
-  "dateModified": "2026-04-19T00:00:00Z",
+  "dateModified": "2026-12-24T00:00:00Z",
   "mainEntityOfPage": {"@type": "WebPage", "@id": "https://claude-guides.com/blog/claude-tools-complete-guide.html"}
 }
 </script>
@@ -352,6 +352,10 @@
   .nav-menu a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .dropdown-menu li a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 15px; }
+  th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--key-bg); font-weight: 600; }
+
   /* Phones: a wide table scrolls inside the column; long inline code and links wrap */
   article table { display: block; max-width: 100%; overflow-x: auto; }
   article :not(pre) > code, article a { overflow-wrap: anywhere; }
@@ -388,8 +392,8 @@
   <h1>The Complete Claude Tools Guide: From Basics to Advanced</h1>
   <p class="lede">Most people pay for Claude's tools and never use them. Here is the full stack, level by level, with the ones that actually move the needle.</p>
   <div class="post-meta">
-    <span>April 13, 2026</span>
-    <span>8 min read</span>
+    <span>April 13, 2026, updated December 24, 2026</span>
+    <span>9 min read</span>
     <span>Guide</span>
   </div>
 </header>
@@ -404,7 +408,27 @@
 
 <p>After a year of daily use, the single biggest upgrade in my Claude workflow wasn't a prompting trick. It was finally configuring the tools that ship with every paid account and that almost no one touches.</p>
 
-<p>This guide walks them end to end, grouped by how much leverage they give you. Start at Level 1 and don't skip ahead.</p>
+<p>This guide first compares the three products, then walks the tools end to end, grouped by how much leverage they give you. Start at Level 1 and don't skip ahead.</p>
+
+<h2>Claude app vs Claude Code vs Cowork</h2>
+
+<p>Anthropic ships three surfaces, and most of the tools below live in one of them. Pick the surface by the job, not by habit.</p>
+
+<table>
+  <thead>
+    <tr><th></th><th>Claude app (web, desktop, mobile)</th><th>Claude Code</th><th>Claude Cowork</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>What it is</strong></td><td>A chat assistant for reasoning, writing and research</td><td>A coding agent that reads, edits and runs your codebase from the terminal, IDE, desktop or web</td><td>An agent in the desktop app that works with your files, apps and recurring operational tasks</td></tr>
+    <tr><td><strong>Best for</strong></td><td>Drafts, analysis, summaries of long documents, brainstorming, Artifacts</td><td>Multi-file changes, debugging, tests, refactors, CI scripts</td><td>Bulk document processing, spreadsheets and decks from your files, scheduled briefings</td></tr>
+    <tr><td><strong>Not for</strong></td><td>Editing a repository or running commands</td><td>Non-technical office work</td><td>Working inside a development repository</td></tr>
+    <tr><td><strong>Context it keeps</strong></td><td>Projects and memory</td><td>CLAUDE.md files and auto memory</td><td>The folders you grant it</td></tr>
+    <tr><td><strong>Reaches other tools through</strong></td><td>Connectors</td><td>MCP servers, hooks and the shell</td><td>Connectors, plugins and the desktop</td></tr>
+    <tr><td><strong>Runs while you are away</strong></td><td>No</td><td><code>/schedule</code> cloud tasks, Remote Control from your phone</td><td>Scheduled tasks, Dispatch from your phone</td></tr>
+  </tbody>
+</table>
+
+<p>Claude Code is included from the Pro plan up, not on Free. Plans, prices and usage limits change often, so check <a href="https://claude.com/pricing" target="_blank" rel="noopener">claude.com/pricing</a> before you choose one.</p>
 
 <h2>Level 1: the foundation everyone should set up</h2>
 
@@ -487,15 +511,15 @@
   <li><code>/clear</code> — reset the current session's context.</li>
   <li><code>/compact</code> — compress history to reclaim context.</li>
   <li><code>/init</code> — generate a CLAUDE.md from the project.</li>
-  <li><code>/memory</code> — edit the memory file.</li>
+  <li><code>/memory</code> — edit CLAUDE.md files and turn auto memory on or off.</li>
   <li><code>/model</code> — switch between Opus, Sonnet, Haiku.</li>
-  <li><code>/cost</code> — current token spend for the session.</li>
-  <li><code>/review</code> — review a pull request.</li>
+  <li><code>/usage</code> — session cost, plan usage limits and activity stats (<code>/cost</code> is now an alias of it).</li>
+  <li><code>/review</code> — review the current diff, a PR, a branch or a path for bugs (an alias of <code>/code-review</code>).</li>
   <li><code>/mcp</code> — manage MCP servers.</li>
   <li><code>/resume</code> — continue a previous session.</li>
   <li><code>/doctor</code> — diagnose environment problems.</li>
 </ul>
-<p>You can also define your own. Drop a markdown file in <code>.claude/commands/</code> (project-scoped) or <code>~/.claude/commands/</code> (global). The file's contents are the prompt that runs when you invoke it. Perfect for <code>/deploy</code>, <code>/test-all</code>, <code>/fix-lint</code>.</p>
+<p>You can also define your own. Custom commands have been merged into skills: a skill at <code>.claude/skills/deploy/SKILL.md</code> (project) or <code>~/.claude/skills/deploy/SKILL.md</code> (personal) gives you <code>/deploy</code>, and older files in <code>.claude/commands/</code> keep working. Perfect for <code>/deploy</code>, <code>/test-all</code>, <code>/fix-lint</code>. See <a href="/blog/claude-code-skills-guide.html">how to create a Claude Code skill</a>.</p>
 
 <div class="tip">
   <strong>The cheatsheet.</strong> Type <code>/</code> in Claude Code to see the full slash command list. You will use five commands per hour and the muscle memory is worth a few minutes of browsing.
@@ -521,7 +545,7 @@ Don't modify /config without approval.</code></pre>
 <p>How you trigger them: give <strong>outcome-oriented prompts</strong>, not step-by-step instructions. "Refactor X and add tests" invites parallelism. "First do A, then B, then C" does not.</p>
 
 <h3>Memory in Claude Code</h3>
-<p>Claude Code has its own memory, separate from the web app. Tell it to remember a preference or convention and it persists across sessions. Paired with a good CLAUDE.md, your project gets progressively easier to work in instead of starting from scratch.</p>
+<p>Claude Code has its own memory, separate from the web app. Tell it to remember a preference or convention and auto memory keeps it across sessions in a per-repository memory folder. Paired with a good CLAUDE.md, your project gets progressively easier to work in instead of starting from scratch. The full setup is in the <a href="/blog/memory-management.html">Claude Code memory guide</a>.</p>
 
 <div class="tip">
   <strong>The four-thing upgrade.</strong> Adopt slash commands, a real CLAUDE.md, outcome-oriented prompts for subagents, and memory hygiene. That combination alone moves Claude Code productivity up a tier.
@@ -534,6 +558,8 @@ Don't modify /config without approval.</code></pre>
 <p>For the next step up, see the <a href="/blog/claude-managed-agents-playbook.html">managed agents playbook</a>, or learn how self-learning agents extend this stack in the <a href="/blog/hermes-self-learning-agent.html">Hermes guide</a>.</p>
 
 
+<p class="sources">Updated December 24, 2026 against the official docs: <a href="https://code.claude.com/docs/en/commands" target="_blank" rel="noopener">Claude Code commands</a>, <a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener">Skills</a>, <a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">Memory</a>, <a href="https://claude.com/pricing" target="_blank" rel="noopener">Plans and pricing</a>. This page now includes the product comparison that used to live at /blog/anthropic-product-suite.html.</p>
+
 <p class="exam-link">Preparing for a Claude certification? See the <a href="/exams/ccao-f/">CCAO-F exam page</a> for the format, domains and a study plan.</p>
 
 <div class="related">
@@ -541,8 +567,10 @@ Don't modify /config without approval.</code></pre>
   <ul>
     <li><a href="/blog/claude-managed-agents-playbook.html">Claude Managed Agents playbook</a></li>
     <li><a href="/blog/hermes-self-learning-agent.html">Hermes: build a self-learning agent</a></li>
+    <li><a href="/blog/memory-management.html">Claude Code memory: CLAUDE.md and auto memory</a></li>
   </ul>
 </div>
+
 
 </article>
 </main>

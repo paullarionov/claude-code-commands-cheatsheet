@@ -3,16 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Advanced memory management techniques for Claude Code. Learn to manage context windows, optimize token usage, and maximize productivity in long conversations.">
+<meta name="description" content="How Claude Code memory works: where CLAUDE.md files live and load, @imports, .claude/rules, auto memory in MEMORY.md, the /memory command and what survives /compact.">
 <meta name="author" content="Claude Guides">
 <meta name="robots" content="index, follow">
+<link rel="alternate" type="application/rss+xml" title="Claude Guides Blog RSS" href="https://claude-guides.com/blog/feed.xml">
 <link rel="canonical" href="https://claude-guides.com/blog/memory-management.html">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
 <!-- Open Graph / Social -->
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://claude-guides.com/blog/memory-management.html">
-<meta property="og:title" content="Advanced Memory Management for Claude Code — Optimization Guide">
-<meta property="og:description" content="Master memory management in Claude Code. Learn context optimization, token reduction, and session management strategies for improved productivity.">
+<meta property="og:title" content="Claude Code Memory: CLAUDE.md, Rules and Auto Memory">
+<meta property="og:description" content="How Claude Code memory works: where CLAUDE.md files live and load, @imports, .claude/rules, auto memory in MEMORY.md, the /memory command and what survives /compact.">
 <meta property="og:image" content="https://claude-guides.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -22,28 +24,129 @@
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@paullarionov">
 <meta name="twitter:url" content="https://claude-guides.com/blog/memory-management.html">
-<meta name="twitter:title" content="Advanced Memory Management for Claude Code — Optimization Guide">
-<meta name="twitter:description" content="Master memory management and context optimization in Claude Code. Learn strategies to maximize productivity and efficiency.">
+<meta name="twitter:title" content="Claude Code Memory: CLAUDE.md, Rules and Auto Memory">
+<meta name="twitter:description" content="How Claude Code memory works: where CLAUDE.md files live and load, @imports, .claude/rules, auto memory in MEMORY.md, the /memory command and what survives /compact.">
 <meta name="twitter:image" content="https://claude-guides.com/og-image.png">
-<meta name="twitter:image:alt" content="Memory Management Guide for Claude Code">
+<meta name="twitter:image:alt" content="Claude Code Memory: CLAUDE.md, Rules and Auto Memory">
 
 <!-- Article Meta -->
-<meta property="article:published_time" content="2025-03-20T00:00:00Z">
+<meta property="article:published_time" content="2026-04-03T00:00:00Z">
 <meta property="article:modified_time" content="2026-12-24T00:00:00Z">
 <meta property="article:section" content="Guide">
 <meta property="article:tag" content="Claude Code">
-<meta property="article:tag" content="Memory Management">
-<meta property="article:tag" content="Optimization">
+<meta property="article:tag" content="Memory">
+<meta property="article:tag" content="CLAUDE.md">
+<meta property="article:tag" content="Auto Memory">
+<meta property="article:tag" content="Guide">
 
-<title>Advanced Memory Management for Claude Code — Optimization Guide</title>
+<title>Claude Code Memory: CLAUDE.md, Rules and Auto Memory</title>
 
-<!-- Favicon -->
-<link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Claude Code Memory: CLAUDE.md, Rules and Auto Memory",
+  "description": "How Claude Code memory works: where CLAUDE.md files live and load, @imports, .claude/rules, auto memory in MEMORY.md, the /memory command and what survives /compact.",
+  "image": "https://claude-guides.com/og-image.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Claude Guides",
+    "url": "https://claude-guides.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Claude Guides",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://claude-guides.com/favicon.svg"
+    }
+  },
+  "datePublished": "2026-04-03T00:00:00Z",
+  "dateModified": "2026-12-24T00:00:00Z",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://claude-guides.com/blog/memory-management.html"
+  },
+  "wordCount": 1246,
+  "keywords": [
+    "Claude Code",
+    "Memory",
+    "CLAUDE.md",
+    "Auto Memory",
+    "Guide"
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://claude-guides.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://claude-guides.com/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Claude Code Memory",
+      "item": "https://claude-guides.com/blog/memory-management.html"
+    }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why is Claude ignoring my CLAUDE.md?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Run /context all and check that the file is listed under Memory files. If it is, make the instruction more specific and look for a conflicting line in another CLAUDE.md. CLAUDE.md is guidance, not enforcement; anything that must always happen belongs in a hook."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I commit CLAUDE.md?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Commit ./CLAUDE.md or ./.claude/CLAUDE.md so the team shares one set of instructions. Keep personal, project-specific notes in CLAUDE.local.md and add it to .gitignore."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I make Claude forget something it remembered?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Open /memory, open the auto memory folder and edit or delete the entry in MEMORY.md or the topic file. The files are plain Markdown."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does auto memory replace CLAUDE.md?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. CLAUDE.md holds instructions you write and loads in full every session. Auto memory holds notes Claude writes from your corrections, and only the first 200 lines or 25KB of MEMORY.md load at start."
+      }
+    }
+  ]
+}
+</script>
 
 <link rel="preload" href="/fonts/epilogue-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/fonts.css">
@@ -73,7 +176,6 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  /* ── Header ─────────────────────────────────── */
   header {
     text-align: center;
     padding: 28px 24px 18px;
@@ -86,20 +188,31 @@
     font-weight: 700;
     letter-spacing: -0.6px;
     color: var(--text);
-    line-height: 1.1;
-    margin-bottom: 8px;
+    line-height: 1.15;
+    margin-bottom: 10px;
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
   }
 
-  header p {
+  header p.lede {
     font-size: 17px;
     color: var(--text-2);
     max-width: 640px;
-    margin: 0 auto;
+    margin: 0 auto 10px;
   }
+
+  .post-meta {
+    font-size: 15px;
+    color: var(--text-3);
+    margin-top: 8px;
+  }
+
+  .post-meta span + span { margin-inline-start: 10px; }
 
   .back-link {
     display: inline-block;
-    margin-bottom: 24px;
+    margin: 16px 0 0 24px;
     color: var(--accent);
     text-decoration: none;
     font-weight: 500;
@@ -107,11 +220,8 @@
     transition: color 0.18s;
   }
 
-  .back-link:hover {
-    color: var(--text);
-  }
+  .back-link:hover { color: var(--text); }
 
-  /* ── Main Content ────────────────────────────── */
   main {
     max-width: 800px;
     margin: 0 auto;
@@ -125,6 +235,17 @@
     padding: 32px;
   }
 
+  .tldr {
+    background: rgba(201, 100, 66, 0.06);
+    border: 1px solid var(--key-border);
+    border-radius: 6px;
+    padding: 14px 16px;
+    margin-bottom: 28px;
+  }
+
+  .tldr > strong { color: var(--accent); display: block; margin-bottom: 6px; font-size: 15px; letter-spacing: 0.5px; text-transform: uppercase; }
+  .tldr p { margin: 0; font-size: 16px; color: var(--text); }
+
   h2 {
     font-size: 24px;
     font-weight: 700;
@@ -135,9 +256,7 @@
     border-bottom: 2px solid var(--border-faint);
   }
 
-  h2:first-child {
-    margin-top: 0;
-  }
+  h2:first-child { margin-top: 0; }
 
   h3 {
     font-size: 20px;
@@ -174,6 +293,23 @@
     color: var(--text);
   }
 
+  pre {
+    background: var(--key-bg);
+    border: 1px solid var(--key-border);
+    border-radius: 6px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    margin: 16px 0;
+  }
+
+  pre code {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
   .tip {
     background: rgba(201, 100, 66, 0.08);
     border-left: 4px solid var(--accent);
@@ -182,13 +318,37 @@
     border-radius: 4px;
   }
 
-  .tip strong {
-    color: var(--accent);
+  .tip strong { color: var(--accent); }
+
+  .cta {
+    margin-top: 32px;
+    padding: 20px;
+    background: var(--key-bg);
+    border: 1px solid var(--key-border);
+    border-radius: 6px;
+    text-align: center;
   }
 
-  /* ── Footer ──────────────────────────────────── */
+  .cta a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .cta a:hover { text-decoration: underline; }
+
+  .related {
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-faint);
+  }
+
+  .related h3 { margin-top: 0; }
+  .related ul { margin-left: 18px; }
+  .related a { color: var(--accent); text-decoration: none; }
+  .related a:hover { text-decoration: underline; }
+
   footer {
-    text-align: center;
     padding: 24px;
     border-top: 1px solid var(--border);
     margin-top: 40px;
@@ -196,14 +356,8 @@
     color: var(--text-2);
   }
 
-  footer a {
-    color: var(--accent);
-    text-decoration: none;
-  }
-
-  footer a:hover {
-    text-decoration: underline;
-  }
+  footer a { color: var(--accent); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
 
   @media (max-width: 640px) {
     article { padding: 20px; }
@@ -212,210 +366,71 @@
     header h1 { font-size: 24px; line-height: 1.3; }
   }
 
-  /* ── Navigation ──────────────────────────────── */
+  /* Navbar */
   .navbar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
+    position: fixed; top: 0; left: 0; right: 0;
     background: var(--surface);
     border-bottom: 1px solid var(--accent);
     z-index: 1000;
     padding: 0;
   }
-
   .nav-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
     padding: 12px 20px;
   }
-
   .logo {
-    font-weight: 600;
-    color: var(--text);
-    text-decoration: none;
-    margin-right: 40px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
+    font-weight: 600; color: var(--text); text-decoration: none;
+    margin-right: 40px; display: flex; align-items: center; gap: 8px;
   }
-
-  .logo-img {
-    height: 24px;
-    width: 24px;
-  }
-
+  .logo-img { height: 24px; width: 24px; }
   .nav-menu {
-    list-style: none;
-    display: flex;
-    gap: 30px;
-    margin: 0;
-    padding: 0;
-    align-items: center;
+    list-style: none; display: flex; gap: 30px;
+    margin: 0; padding: 0; align-items: center;
   }
-
-  .nav-menu a {
-    color: var(--text);
-    text-decoration: none;
-    font-weight: 500;
-    transition: color 0.2s;
-  }
-
-  .nav-menu a:hover {
-    color: var(--accent);
-  }
+  .nav-menu a { color: var(--text); text-decoration: none; font-weight: 500; transition: color 0.2s; }
+  .nav-menu a:hover { color: var(--accent); }
   .nav-menu a[aria-current="page"] {
     color: var(--accent);
     box-shadow: inset 0 -2px 0 var(--accent);
   }
-
-  .dropdown {
-    position: relative;
-  }
-
-  .dropdown-toggle {
-    cursor: pointer;
-  }
-
+  .dropdown { position: relative; }
+  .dropdown-toggle { cursor: pointer; }
   .dropdown-menu {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    background: var(--surface);
-    border: 1px solid var(--accent);
-    border-radius: 4px;
-    list-style: none;
-    margin: 8px 0 0 0;
-    padding: 8px 0;
-    min-width: 200px;
+    display: none; position: absolute; top: 100%; left: 0;
+    background: var(--surface); border: 1px solid var(--accent);
+    border-radius: 4px; list-style: none; margin: 8px 0 0 0;
+    padding: 8px 0; min-width: 200px;
   }
+  .dropdown:hover .dropdown-menu { display: block; }
+  .dropdown-menu li a { display: block; padding: 8px 16px; color: var(--text); }
+  .dropdown-menu li a:hover { background: rgba(201, 100, 66, 0.1); color: var(--accent); }
 
-  .dropdown:hover .dropdown-menu {
-    display: block;
-  }
+  main, [role="main"] { padding-top: 50px; }
+  body > header, body > section { padding-top: 50px; }
 
-  .dropdown-menu li a {
-    display: block;
-    padding: 8px 16px;
-    color: var(--text);
-  }
-
-  .dropdown-menu li a:hover {
-    background: rgba(201, 100, 66, 0.1);
-    color: var(--accent);
-  }
-
-  /* Adjust body padding for fixed navbar */
-  main, [role="main"] {
-    padding-top: 50px;
-  }
-  body > header, body > section {
-    padding-top: 50px;
-  }
-
-  /* Mobile responsive */
   @media (max-width: 768px) {
-    .nav-menu {
-      gap: 15px;
-    }
-
-    .logo {
-      margin-right: 20px;
-      font-size: 19px;
-    }
-
-    .nav-container {
-      padding: 10px 16px;
-    }
-
-    .dropdown-menu {
-      min-width: 150px;
-    }
-
-    .dropdown-menu li a {
-      padding: 6px 12px;
-      font-size: 19px;
-    }
+    .nav-menu { gap: 15px; }
+    .logo { margin-right: 20px; font-size: 19px; }
+    .nav-container { padding: 10px 16px; }
+    .dropdown-menu { min-width: 150px; }
+    .dropdown-menu li a { padding: 6px 12px; font-size: 19px; }
   }
 
-  /* Focus visible styles for accessibility */
-  .nav-menu a:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
+  .nav-menu a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .dropdown-menu li a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-  .dropdown-menu li a:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 15px; }
+  th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--key-bg); font-weight: 600; }
+  .sources { font-size: 15px; color: var(--text-2); }
+  .sources a { color: var(--accent); }
+  article a { color: var(--accent); }
 
   /* Phones: a wide table scrolls inside the column; long inline code and links wrap */
   article table { display: block; max-width: 100%; overflow-x: auto; }
   article :not(pre) > code, article a { overflow-wrap: anywhere; }
 </style>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "Claude Code Memory Management",
-  "description": "How Claude Code handles project memory, CLAUDE.md, and long sessions — and how to keep it useful instead of bloated.",
-  "image": "https://claude-guides.com/og-image.png",
-  "author": {
-    "@type": "Person",
-    "name": "Paul Larionov",
-    "url": "https://www.linkedin.com/in/paullarionov/"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "Claude Guides",
-    "logo": {
-      "@type": "ImageObject",
-      "url": "https://claude-guides.com/favicon.svg"
-    }
-  },
-  "datePublished": "2026-04-03",
-  "dateModified": "2026-12-24",
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": "https://claude-guides.com/blog/memory-management.html"
-  },
-  "keywords": [
-    "Memory",
-    "CLAUDE.md",
-    "Claude Code"
-  ]
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Home",
-      "item": "https://claude-guides.com/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Blog",
-      "item": "https://claude-guides.com/blog/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "name": "Claude Code Memory Management",
-      "item": "https://claude-guides.com/blog/memory-management.html"
-    }
-  ]
-}
-</script>
 <link rel="stylesheet" href="/css/site.css">
 <script src="/js/analytics.js" defer></script>
 </head>
@@ -437,119 +452,186 @@
   </div>
 </nav>
 
-
-
-
-
-
-
-<a href="/blog/" class="back-link">← Back to Blog</a>
+<a href="/blog/" class="back-link">← All posts</a>
 
 <header>
-  <h1>Advanced Memory Management for Claude Code</h1>
-  <p>Optimize your Claude Code experience by mastering context windows, session management, and memory strategies for long, productive conversations.</p>
+  <h1>Claude Code Memory: CLAUDE.md, Rules and Auto Memory</h1>
+  <p class="lede">Every session starts with an empty context. CLAUDE.md files and auto memory are how Claude Code remembers your project, and both are plain files you can read and edit.</p>
+  <div class="post-meta">
+    <span>April 3, 2026, updated December 24, 2026</span>
+    <span>8 min read</span>
+    <span>Guide</span>
+  </div>
 </header>
 
 <main>
 <article>
 
-<h2>1. Understand the Context Window Limits</h2>
-<p>Claude Code has a context window that limits how much information can be processed in a single conversation. Understanding this is key to working efficiently.</p>
-<ul>
-  <li>Context window includes all previous messages in the conversation</li>
-  <li>Large files and lengthy outputs consume significant tokens</li>
-  <li>When context gets full, older messages are compressed to make room</li>
-  <li>Monitor your conversation length for performance</li>
-</ul>
-<div class="tip"><strong>💡 Pro Tip:</strong> Start fresh conversations when tackling new projects to have a full context window for that specific task.</div>
+<div class="tldr">
+  <strong>Quick answer</strong>
+  <p>Claude Code starts every session with an empty context. Two things carry knowledge over: <strong>CLAUDE.md files</strong>, instructions you write that load in full every session, and <strong>auto memory</strong>, notes Claude writes itself in <code>~/.claude/projects/&lt;project&gt;/memory/</code>. Put team rules in <code>./CLAUDE.md</code>, personal ones in <code>~/.claude/CLAUDE.md</code>, file-type rules in <code>.claude/rules/</code>, and manage all of it with <code>/memory</code>.</p>
+</div>
 
-<h2>2. Use Persistent Memory Effectively</h2>
-<p>Claude Code can save information across conversations for easier recall:</p>
-<ul>
-  <li>Store project summaries in CLAUDE.md, or ask Claude to remember them so auto memory keeps them</li>
-  <li>Save important decisions and architecture notes</li>
-  <li>Document naming conventions and project patterns</li>
-  <li>Keep track of important URLs, IDs, and credentials (securely)</li>
-</ul>
+<h2>What are the two kinds of memory?</h2>
 
-<h2>3. Prune Old Conversations</h2>
-<p>Regular maintenance keeps your memory clean and efficient:</p>
-<ul>
-  <li>Delete completed conversations that you won't need again</li>
-  <li>Archive important learnings in documentation</li>
-  <li>Keep working conversations focused on current tasks</li>
-  <li>Use descriptive conversation titles for easy retrieval</li>
-</ul>
+<table>
+<tr><th></th><th>CLAUDE.md files</th><th>Auto memory</th></tr>
+<tr><td>Who writes it</td><td>You</td><td>Claude, from your corrections and preferences</td></tr>
+<tr><td>What it holds</td><td>Instructions and rules</td><td>Learnings and patterns</td></tr>
+<tr><td>Scope</td><td>Organization, user or project</td><td>One git repository, shared across its worktrees</td></tr>
+<tr><td>What loads</td><td>The whole file, every session</td><td>The first 200 lines or 25KB of <code>MEMORY.md</code>, whichever comes first</td></tr>
+</table>
 
-<h2>4. Break Up Large Tasks Into Smaller Conversations</h2>
-<p>Instead of trying to do everything in one conversation:</p>
-<ul>
-  <li><strong>Phase 1:</strong> Plan and design (separate conversation)</li>
-  <li><strong>Phase 2:</strong> Core implementation (separate conversation)</li>
-  <li><strong>Phase 3:</strong> Testing and refinement (separate conversation)</li>
-  <li><strong>Phase 4:</strong> Documentation and deployment (separate conversation)</li>
-</ul>
+<p>Use CLAUDE.md to steer behavior. Let auto memory pick up the things you would otherwise repeat, such as "use pnpm, not npm".</p>
 
-<h2>5. Use Agents for Memory-Heavy Tasks</h2>
-<p>Agents have their own context separate from your main conversation:</p>
+<h2>Where do CLAUDE.md files live?</h2>
+
+<table>
+<tr><th>Scope</th><th>Location</th><th>Use it for</th></tr>
+<tr><td>Managed policy</td><td>macOS <code>/Library/Application Support/ClaudeCode/CLAUDE.md</code>, Linux and WSL <code>/etc/claude-code/CLAUDE.md</code>, Windows <code>C:\Program Files\ClaudeCode\CLAUDE.md</code></td><td>Company standards that IT deploys to every machine</td></tr>
+<tr><td>User</td><td><code>~/.claude/CLAUDE.md</code></td><td>Your preferences in every project</td></tr>
+<tr><td>Project</td><td><code>./CLAUDE.md</code> or <code>./.claude/CLAUDE.md</code></td><td>Architecture, commands and conventions the team shares</td></tr>
+<tr><td>Local</td><td><code>./CLAUDE.local.md</code> (add it to <code>.gitignore</code>)</td><td>Your sandbox URLs and test data for this project</td></tr>
+</table>
+
+<p>Nothing overrides anything: every file that applies is concatenated into context. The order runs from the broadest scope to the most specific, and across folders from the highest directory down to the one you launched in, so the instructions closest to your work are read last. In each folder, <code>CLAUDE.local.md</code> comes after <code>CLAUDE.md</code>.</p>
+
+<h2>When does each file load?</h2>
+
 <ul>
-  <li>Launch agents for code exploration and research</li>
-  <li>Agents can read large files without filling your context</li>
-  <li>Perfect for understanding complex codebases</li>
-  <li>Results are summarized back to you efficiently</li>
+<li><strong>At launch:</strong> CLAUDE.md and CLAUDE.local.md in the working directory and every directory above it (the filesystem root is skipped, so start in <code>/app</code>, not <code>/</code>).</li>
+<li><strong>On demand:</strong> a CLAUDE.md in a subdirectory loads the first time Claude reads, writes or edits a file in that subdirectory.</li>
+<li><strong>AGENTS.md:</strong> if a repository has an <code>AGENTS.md</code> and no CLAUDE.md or CLAUDE.local.md, recent versions of Claude Code read the AGENTS.md instead. A CLAUDE.local.md counts, so adding one stops Claude from reading AGENTS.md unless you change the Project instructions setting.</li>
 </ul>
 
-<h2>6. Reference Files Instead of Pasting Them</h2>
-<p>When working with code, reference files strategically:</p>
+<p>To check what actually loaded, run <code>/context all</code> and look under <strong>Memory files</strong>.</p>
+
+<h2>What should a good CLAUDE.md contain?</h2>
+
+<p>The docs recommend under 200 lines per file: longer files use more context and Claude follows them less reliably. Write what Claude cannot guess from the code, and write it specifically:</p>
+
+<pre><code># Project: billing service
+
+## Commands
+- Test: pnpm test (needs Redis: docker compose up redis)
+- Lint before every commit: pnpm lint
+
+## Conventions
+- TypeScript strict mode, 2-space indentation
+- All database access goes through src/db/, never from route handlers
+- Money is stored as integer cents
+
+## Do not touch
+- migrations/ (generated) and config/production.yaml</code></pre>
+
+<p>Run <code>/init</code> to generate a first draft from the repository. It can also pull in existing instructions from other coding tools. Then cut it down: a vague line such as "write clean code" costs tokens every session and changes nothing.</p>
+
+<h2>How do @imports work?</h2>
+
+<p>Any CLAUDE.md can pull in another file with <code>@path</code>:</p>
+
+<pre><code>See @README.md for the architecture and @docs/testing.md for the test setup.
+- Personal overrides: @~/.claude/billing-notes.md</code></pre>
+
 <ul>
-  <li>Paste specific functions, not entire files</li>
-  <li>Use <code>Ctrl+G</code> (Mac: <code>⌃G</code>) to edit in external editor for large prompts</li>
-  <li>Reference file paths instead of full content when possible</li>
-  <li>Ask Claude Code to read files directly from your project</li>
+<li>Relative paths resolve from the file that contains the import, not from your working directory.</li>
+<li>Imported files can import others, up to four hops deep.</li>
+<li>An import outside the working directory is external: the first interactive session in that project asks you to approve it. Files in your own <code>~/.claude/</code> are trusted.</li>
+<li>Paths inside code spans and code blocks are not imported, so wrap a path in backticks to keep it literal.</li>
+<li>Imports organize text, they do not save tokens: the imported content loads like any other.</li>
 </ul>
 
-<h2>7. Implement Memory Saving Hooks</h2>
-<p>Use Claude Code's hook system to save important information automatically:</p>
+<h2>How do .claude/rules/ files work?</h2>
+
+<p>Put one topic per Markdown file in <code>.claude/rules/</code>, in subfolders if you like (<code>frontend/</code>, <code>backend/</code>). A rule without frontmatter loads at launch with the same priority as <code>.claude/CLAUDE.md</code>. A rule with <code>paths</code> loads only when Claude works with a matching file:</p>
+
+<pre><code>---
+paths:
+  - "src/api/**/*.ts"
+---
+
+# API rules
+- Validate every request body
+- Use the standard error response format</code></pre>
+
+<p>A path-scoped rule loads when Claude reads, writes or edits a matching file with its own tools. It does not load if Claude changes the file with a shell command such as <code>sed -i</code>, so keep rules that must always apply unscoped. Personal rules for every project go in <code>~/.claude/rules/</code>.</p>
+
+<h2>What is auto memory?</h2>
+
+<p>Auto memory is on by default in local sessions. When you say "remember that the API tests need a local Redis", or correct Claude the same way twice, Claude writes a note. The notes live in <code>~/.claude/projects/&lt;project&gt;/memory/</code>: <code>MEMORY.md</code> is a short index, and longer details go into topic files next to it. The project path comes from the git repository, so every worktree and subdirectory of one repo shares a single memory folder.</p>
+
+<p>Only the first 200 lines or 25KB of <code>MEMORY.md</code> load at session start, and Claude Code reminds Claude to keep the index short. To add something to CLAUDE.md instead, say so: "add this to CLAUDE.md".</p>
+
 <ul>
-  <li>Create hooks that save key decisions to memory</li>
-  <li>Auto-save architecture diagrams or design docs</li>
-  <li>Log important patterns discovered during development</li>
-  <li>Capture and store solutions to common problems</li>
+<li><strong>Turn it off everywhere:</strong> the toggle in <code>/memory</code> saves <code>autoMemoryEnabled</code> to <code>~/.claude/settings.json</code>.</li>
+<li><strong>Turn it off for one project:</strong> set <code>"autoMemoryEnabled": false</code> in that project's settings.</li>
+<li><strong>Environment variable:</strong> <code>CLAUDE_CODE_DISABLE_AUTO_MEMORY=1</code> disables it, <code>0</code> forces it on.</li>
+<li><strong>Move it:</strong> <code>autoMemoryDirectory</code> in settings stores the notes elsewhere.</li>
 </ul>
 
-<h2>8. Use Plan Mode Strategically</h2>
-<p>Plan mode helps you save tokens on certain tasks:</p>
+<h2>What does /memory do?</h2>
+
+<p><code>/memory</code> lists every CLAUDE.md, CLAUDE.local.md and other memory file across your user and project scopes, including the ones that do not exist yet. Pick one to open it in your editor (a missing file is created first). The same screen toggles auto memory and opens the auto memory folder, so you can read and prune what Claude wrote.</p>
+
+<h2>What survives /compact?</h2>
+
+<p>The project-root CLAUDE.md does: after <code>/compact</code>, Claude Code re-reads it from disk and injects it again. Path-scoped rules and subdirectory CLAUDE.md files load again on demand. What does not survive is an instruction you only typed in the conversation, so move anything you want to keep into CLAUDE.md. For the full picture of what compaction keeps, see <a href="/blog/claude-code-context-window-full.html">Claude Code context window full</a>.</p>
+
+<h2>How do I handle monorepos and extra directories?</h2>
+
 <ul>
-  <li>Launch plan mode to get structured approach before implementation</li>
-  <li>Read the plan without executing to save context</li>
-  <li>Ask targeted follow-up questions about specific aspects</li>
-  <li>Implement based on the plan with fresh context</li>
+<li><strong>Skip other teams' files:</strong> list glob patterns in <code>claudeMdExcludes</code> (matched against absolute paths, at any settings level). A managed CLAUDE.md cannot be excluded.</li>
+<li><strong>Directories added with <code>--add-dir</code></strong> give file access but do not load their memory files. Set <code>CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1</code> to load their CLAUDE.md, CLAUDE.local.md and rules too.</li>
+<li><strong>Debug loading:</strong> an <code>InstructionsLoaded</code> hook can log which CLAUDE.md and rules files load, when and why.</li>
 </ul>
 
-<h2>9. Summarize and Archive Completed Work</h2>
-<p>At the end of each conversation, create a summary:</p>
+<h2>How do I keep memory small?</h2>
+
 <ul>
-  <li>Document what was accomplished</li>
-  <li>Save key decisions and trade-offs made</li>
-  <li>Note any outstanding issues or follow-ups</li>
-  <li>Store for reference in future conversations</li>
+<li>Move procedures you need now and then out of CLAUDE.md into <a href="/blog/claude-code-skills-guide.html">skills</a>, which load only when used.</li>
+<li>Scope file-type rules with <code>paths</code> so they load only for matching files.</li>
+<li>Turn "always do X before a commit" into a <a href="/blog/claude-code-hooks-guide.html">hook</a>: a hook runs every time, an instruction is only read.</li>
+<li>Prune <code>MEMORY.md</code> from <code>/memory</code> when notes go stale.</li>
+<li>Check the cost with <code>/context</code>; <a href="/blog/context-optimization-guide.html">context optimization</a> has more ways to cut it.</li>
 </ul>
 
-<h2>10. Manage Memory for Long-Running Projects</h2>
-<p>For multi-week or multi-month projects:</p>
-<ul>
-  <li>Maintain a "project bible" document with overview and key info</li>
-  <li>Create weekly summaries of progress and decisions</li>
-  <li>Reference the summary at the start of new sessions</li>
-  <li>Keep technical decisions documented in code comments</li>
-</ul>
+<h2>FAQ</h2>
+
+<h3>Why is Claude ignoring my CLAUDE.md?</h3>
+<p>Run /context all and check that the file is listed under Memory files. If it is, make the instruction more specific and look for a conflicting line in another CLAUDE.md. CLAUDE.md is guidance, not enforcement; anything that must always happen belongs in a hook.</p>
+
+<h3>Should I commit CLAUDE.md?</h3>
+<p>Commit ./CLAUDE.md or ./.claude/CLAUDE.md so the team shares one set of instructions. Keep personal, project-specific notes in CLAUDE.local.md and add it to .gitignore.</p>
+
+<h3>How do I make Claude forget something it remembered?</h3>
+<p>Open /memory, open the auto memory folder and edit or delete the entry in MEMORY.md or the topic file. The files are plain Markdown.</p>
+
+<h3>Does auto memory replace CLAUDE.md?</h3>
+<p>No. CLAUDE.md holds instructions you write and loads in full every session. Auto memory holds notes Claude writes from your corrections, and only the first 200 lines or 25KB of MEMORY.md load at start.</p>
+
+<h2>Sources</h2>
+
+<p class="sources">Checked against the official docs on December 24, 2026:
+<a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">How Claude remembers your project</a>,
+<a href="https://code.claude.com/docs/en/commands" target="_blank" rel="noopener">Commands</a> and
+<a href="https://code.claude.com/docs/en/env-vars" target="_blank" rel="noopener">Environment variables</a>.</p>
+
 
 <p class="exam-link">Preparing for a Claude certification? See the <a href="/exams/ccar-f/">CCAR-F exam page</a> for the format, domains and a study plan.</p>
 
+<div class="related">
+  <h3>Related reading</h3>
+  <ul>
+    <li><a href="/blog/claude-code-context-window-full.html">Claude Code Context Window Full: What Auto-Compact Keeps</a></li>
+    <li><a href="/blog/claude-code-skills-guide.html">How to Create a Claude Code Skill With SKILL.md</a></li>
+    <li><a href="/blog/best-practices.html">Claude Code Best Practices</a></li>
+  </ul>
+</div>
+
 </article>
+
 </main>
 
-<script src="/js/navbar-loader.js"></script>
 <footer class="site-footer">
   <span><a href="/">Certification</a> <a href="/practice/">Practice tests</a> <a href="/blog/">Blog</a> <a href="https://github.com/paullarionov/claude-certified-architect">GitHub</a> <a href="https://www.linkedin.com/in/paullarionov/">LinkedIn</a> <a href="https://x.com/paullarionov">X</a></span>
   <span>© 2026 Claude Guides by Paul Larionov. Independent community project, not affiliated with or endorsed by Anthropic.</span>

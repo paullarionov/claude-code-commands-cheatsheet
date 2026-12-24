@@ -3,16 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Discover hidden and underused features in Claude Code. Learn advanced capabilities like session handoff, automation loops, hooks, and parallel execution.">
+<meta name="description" content="Hidden Claude Code features, from its creator Boris Cherny: teleport, /loop, hooks, session branching, worktrees, /batch, --bare, /voice and more, with practical use cases.">
 <meta name="author" content="Claude Guides">
 <meta name="robots" content="index, follow">
+<link rel="alternate" type="application/rss+xml" title="Claude Guides Blog RSS" href="https://claude-guides.com/blog/feed.xml">
 <link rel="canonical" href="https://claude-guides.com/blog/hidden-features.html">
 
 <!-- Open Graph / Social -->
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://claude-guides.com/blog/hidden-features.html">
-<meta property="og:title" content="Hidden and Underused Features in Claude Code — Advanced Guide">
-<meta property="og:description" content="Unlock the full potential of Claude Code with powerful but underrated features. Learn advanced capabilities like session handoff, automation loops, hooks, and parallel execution.">
+<meta property="og:title" content="Hidden Claude Code Features: 15 Tips From Boris Cherny">
+<meta property="og:description" content="Hidden Claude Code features, from its creator Boris Cherny: teleport, /loop, hooks, session branching, worktrees, /batch, --bare, /voice and more, with practical use cases.">
 <meta property="og:image" content="https://claude-guides.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -24,26 +25,59 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@paullarionov">
 <meta name="twitter:url" content="https://claude-guides.com/blog/hidden-features.html">
-<meta name="twitter:title" content="Hidden and Underused Features in Claude Code — Advanced Guide">
-<meta name="twitter:description" content="Unlock the full potential of Claude Code with powerful but underrated features most developers don't know about.">
+<meta name="twitter:title" content="Hidden Claude Code Features: 15 Tips From Boris Cherny">
+<meta name="twitter:description" content="Hidden Claude Code features, from its creator Boris Cherny: teleport, /loop, hooks, session branching, worktrees, /batch, --bare, /voice and more, with practical use cases.">
 <meta name="twitter:image" content="https://claude-guides.com/og-image.png">
-<meta name="twitter:image:alt" content="Hidden Features in Claude Code">
+<meta name="twitter:image:alt" content="Hidden Claude Code Features: 15 Tips From Boris Cherny">
 
 <!-- Article Meta -->
-<meta property="article:published_time" content="2025-02-01T00:00:00Z">
+<meta property="article:published_time" content="2026-04-01T00:00:00Z">
 <meta property="article:modified_time" content="2026-12-24T00:00:00Z">
-<meta property="article:section" content="Guide">
+<meta property="article:section" content="Tips">
 <meta property="article:tag" content="Claude Code">
-<meta property="article:tag" content="Advanced Features">
-<meta property="article:tag" content="Automation">
+<meta property="article:tag" content="Tips">
+<meta property="article:tag" content="Productivity">
 
-<title>Hidden and Underused Features in Claude Code — Advanced Guide</title>
+<title>Hidden Claude Code Features: 15 Tips From Boris Cherny</title>
 
 <!-- Favicon -->
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Hidden Claude Code Features: 15 Tips From Boris Cherny",
+  "description": "Hidden Claude Code features, from its creator Boris Cherny: teleport, /loop, hooks, session branching, worktrees, /batch, --bare, /voice and more, with practical use cases.",
+  "image": "https://claude-guides.com/og-image.png",
+  "author": {"@type": "Person", "name": "Paul Larionov", "url": "https://www.linkedin.com/in/paullarionov/"},
+  "publisher": {
+    "@type": "Organization",
+    "name": "Claude Guides",
+    "logo": {"@type": "ImageObject", "url": "https://claude-guides.com/favicon.svg"}
+  },
+  "datePublished": "2026-04-01T00:00:00Z",
+  "dateModified": "2026-12-24T00:00:00Z",
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://claude-guides.com/blog/hidden-features.html"}
+}
+</script>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://claude-guides.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://claude-guides.com/blog/"},
+    {"@type": "ListItem", "position": 3, "name": "Hidden Claude Code Features: 15 Tips From Boris Cherny", "item": "https://claude-guides.com/blog/hidden-features.html"}
+  ]
+}
+</script>
 
 <link rel="preload" href="/fonts/epilogue-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/fonts.css">
@@ -73,7 +107,6 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  /* ── Header ─────────────────────────────────── */
   header {
     text-align: center;
     padding: 28px 24px 18px;
@@ -86,26 +119,31 @@
     font-weight: 700;
     letter-spacing: -0.6px;
     color: var(--text);
-    line-height: 1.1;
-    margin-bottom: 8px;
+    line-height: 1.15;
+    margin-bottom: 10px;
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
   }
 
-  header p {
+  header p.lede {
     font-size: 17px;
     color: var(--text-2);
     max-width: 640px;
-    margin: 0 auto;
+    margin: 0 auto 10px;
   }
 
-  .byline {
+  .post-meta {
     font-size: 15px;
     color: var(--text-3);
-    margin-top: 12px;
+    margin-top: 8px;
   }
+
+  .post-meta span + span { margin-inline-start: 10px; }
 
   .back-link {
     display: inline-block;
-    margin-bottom: 24px;
+    margin: 16px 0 0 24px;
     color: var(--accent);
     text-decoration: none;
     font-weight: 500;
@@ -113,11 +151,8 @@
     transition: color 0.18s;
   }
 
-  .back-link:hover {
-    color: var(--text);
-  }
+  .back-link:hover { color: var(--text); }
 
-  /* ── Main Content ────────────────────────────── */
   main {
     max-width: 800px;
     margin: 0 auto;
@@ -131,19 +166,28 @@
     padding: 32px;
   }
 
-  h2 {
-    font-size: 22px;
-    font-weight: 700;
-    color: var(--text);
-    margin-top: 28px;
-    margin-bottom: 14px;
-    padding-bottom: 0;
-    border-bottom: none;
+  .tldr {
+    background: rgba(201, 100, 66, 0.06);
+    border: 1px solid var(--key-border);
+    border-radius: 6px;
+    padding: 14px 16px;
+    margin-bottom: 28px;
   }
 
-  h2:first-child {
-    margin-top: 0;
+  .tldr strong { color: var(--accent); display: block; margin-bottom: 6px; font-size: 15px; letter-spacing: 0.5px; text-transform: uppercase; }
+  .tldr p { margin: 0; font-size: 16px; color: var(--text); }
+
+  h2 {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text);
+    margin-top: 32px;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--border-faint);
   }
+
+  h2:first-child { margin-top: 0; }
 
   h3 {
     font-size: 20px;
@@ -160,12 +204,12 @@
   }
 
   ul, ol {
-    margin: 14px 0 14px 20px;
+    margin: 16px 0 16px 20px;
     padding: 0;
   }
 
   li {
-    margin-bottom: 8px;
+    margin-bottom: 10px;
     color: var(--text);
     line-height: 1.6;
   }
@@ -180,33 +224,61 @@
     color: var(--text);
   }
 
-  .divider {
-    text-align: center;
-    color: var(--text-3);
-    margin: 24px 0;
-    font-size: 16px;
-    letter-spacing: 2px;
+  pre {
+    background: var(--key-bg);
+    border: 1px solid var(--key-border);
+    border-radius: 6px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    margin: 16px 0;
   }
 
-  .feature-block {
-    margin: 20px 0;
+  pre code {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    font-size: 15px;
+    line-height: 1.55;
   }
 
-  .feature-block strong {
-    color: var(--text);
-    font-weight: 600;
-  }
-
-  .intro {
-    font-size: 17px;
-    line-height: 1.8;
-    margin-bottom: 24px;
+  .tip {
+    background: rgba(201, 100, 66, 0.08);
+    border-left: 4px solid var(--accent);
     padding: 16px;
-    background: rgba(201, 100, 66, 0.04);
+    margin: 20px 0;
     border-radius: 4px;
   }
 
-  /* ── Footer ──────────────────────────────────── */
+  .tip strong { color: var(--accent); }
+
+  .cta {
+    margin-top: 32px;
+    padding: 20px;
+    background: var(--key-bg);
+    border: 1px solid var(--key-border);
+    border-radius: 6px;
+    text-align: center;
+  }
+
+  .cta a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .cta a:hover { text-decoration: underline; }
+
+  .related {
+    margin-top: 32px;
+    padding-top: 0;
+    border-top: 1px solid var(--border-faint);
+  }
+
+  .related h3 { margin-top: 0; }
+  .related ul { margin-left: 18px; }
+  .related a { color: var(--accent); text-decoration: none; }
+  .related a:hover { text-decoration: underline; }
+
   footer {
     text-align: center;
     padding: 24px;
@@ -216,225 +288,74 @@
     color: var(--text-2);
   }
 
-  footer a {
-    color: var(--accent);
-    text-decoration: none;
-  }
-
-  footer a:hover {
-    text-decoration: underline;
-  }
+  footer a { color: var(--accent); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
 
   @media (max-width: 640px) {
     article { padding: 20px; }
-    h2 { font-size: 21px; }
+    h2 { font-size: 22px; }
+    h3 { font-size: 19px; }
     header h1 { font-size: 24px; line-height: 1.3; }
   }
 
-  /* ── Navigation ──────────────────────────────── */
+  /* Navbar */
   .navbar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
+    position: fixed; top: 0; left: 0; right: 0;
     background: var(--surface);
     border-bottom: 1px solid var(--accent);
     z-index: 1000;
     padding: 0;
   }
-
   .nav-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
     padding: 12px 20px;
   }
-
   .logo {
-    font-weight: 600;
-    color: var(--text);
-    text-decoration: none;
-    margin-right: 40px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
+    font-weight: 600; color: var(--text); text-decoration: none;
+    margin-right: 40px; display: flex; align-items: center; gap: 8px;
   }
-
-  .logo-img {
-    height: 24px;
-    width: 24px;
-  }
-
+  .logo-img { height: 24px; width: 24px; }
   .nav-menu {
-    list-style: none;
-    display: flex;
-    gap: 30px;
-    margin: 0;
-    padding: 0;
-    align-items: center;
+    list-style: none; display: flex; gap: 30px;
+    margin: 0; padding: 0; align-items: center;
   }
-
-  .nav-menu a {
-    color: var(--text);
-    text-decoration: none;
-    font-weight: 500;
-    transition: color 0.2s;
-  }
-
-  .nav-menu a:hover {
-    color: var(--accent);
-  }
+  .nav-menu a { color: var(--text); text-decoration: none; font-weight: 500; transition: color 0.2s; }
+  .nav-menu a:hover { color: var(--accent); }
   .nav-menu a[aria-current="page"] {
     color: var(--accent);
     box-shadow: inset 0 -2px 0 var(--accent);
   }
-
-  .dropdown {
-    position: relative;
-  }
-
-  .dropdown-toggle {
-    cursor: pointer;
-  }
-
+  .dropdown { position: relative; }
+  .dropdown-toggle { cursor: pointer; }
   .dropdown-menu {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    background: var(--surface);
-    border: 1px solid var(--accent);
-    border-radius: 4px;
-    list-style: none;
-    margin: 8px 0 0 0;
-    padding: 8px 0;
-    min-width: 200px;
+    display: none; position: absolute; top: 100%; left: 0;
+    background: var(--surface); border: 1px solid var(--accent);
+    border-radius: 4px; list-style: none; margin: 8px 0 0 0;
+    padding: 8px 0; min-width: 200px;
   }
+  .dropdown:hover .dropdown-menu { display: block; }
+  .dropdown-menu li a { display: block; padding: 8px 16px; color: var(--text); }
+  .dropdown-menu li a:hover { background: rgba(201, 100, 66, 0.1); color: var(--accent); }
 
-  .dropdown:hover .dropdown-menu {
-    display: block;
-  }
+  main, [role="main"] { padding-top: 50px; }
+  body > header, body > section { padding-top: 50px; }
 
-  .dropdown-menu li a {
-    display: block;
-    padding: 8px 16px;
-    color: var(--text);
-  }
-
-  .dropdown-menu li a:hover {
-    background: rgba(201, 100, 66, 0.1);
-    color: var(--accent);
-  }
-
-  /* Adjust body padding for fixed navbar */
-  main, [role="main"] {
-    padding-top: 50px;
-  }
-  body > header, body > section {
-    padding-top: 50px;
-  }
-
-  /* Mobile responsive */
   @media (max-width: 768px) {
-    .nav-menu {
-      gap: 15px;
-    }
-
-    .logo {
-      margin-right: 20px;
-      font-size: 19px;
-    }
-
-    .nav-container {
-      padding: 10px 16px;
-    }
-
-    .dropdown-menu {
-      min-width: 150px;
-    }
-
-    .dropdown-menu li a {
-      padding: 6px 12px;
-      font-size: 19px;
-    }
+    .nav-menu { gap: 15px; }
+    .logo { margin-right: 20px; font-size: 19px; }
+    .nav-container { padding: 10px 16px; }
+    .dropdown-menu { min-width: 150px; }
+    .dropdown-menu li a { padding: 6px 12px; font-size: 19px; }
   }
 
-  /* Focus visible styles for accessibility */
-  .nav-menu a:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
-
-  .dropdown-menu li a:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
+  .nav-menu a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .dropdown-menu li a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
   /* Phones: a wide table scrolls inside the column; long inline code and links wrap */
   article table { display: block; max-width: 100%; overflow-x: auto; }
   article :not(pre) > code, article a { overflow-wrap: anywhere; }
 </style>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "Hidden Claude Code Features",
-  "description": "The advanced Claude Code features most users never touch — and why the power users rely on them daily.",
-  "image": "https://claude-guides.com/og-image.png",
-  "author": {
-    "@type": "Person",
-    "name": "Paul Larionov",
-    "url": "https://www.linkedin.com/in/paullarionov/"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "Claude Guides",
-    "logo": {
-      "@type": "ImageObject",
-      "url": "https://claude-guides.com/favicon.svg"
-    }
-  },
-  "datePublished": "2026-04-01",
-  "dateModified": "2026-12-24",
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": "https://claude-guides.com/blog/hidden-features.html"
-  },
-  "keywords": [
-    "Claude Code",
-    "Advanced",
-    "Tips"
-  ]
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Home",
-      "item": "https://claude-guides.com/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Blog",
-      "item": "https://claude-guides.com/blog/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "name": "Hidden Claude Code Features",
-      "item": "https://claude-guides.com/blog/hidden-features.html"
-    }
-  ]
-}
-</script>
 <link rel="stylesheet" href="/css/site.css">
 <script src="/js/analytics.js" defer></script>
 </head>
@@ -461,231 +382,150 @@
 
 
 
-
-<a href="/blog/" class="back-link">← Back to Blog</a>
+<a href="/blog/" class="back-link">← All posts</a>
 
 <header>
-  <h1>Hidden and Underused Features in Claude Code</h1>
-  <p>Discover the powerful capabilities most people don't know about. Learn how to unlock Claude Code's full potential as an autonomous engineer.</p>
-  <div class="byline">By Boris Cherny, Anthropic</div>
+  <h1>Hidden Claude Code Features: 15 Tips From Boris Cherny</h1>
+  <p class="lede">Boris Cherny, the creator of Claude Code, ran through the features his own users keep missing. Here is the practical list.</p>
+  <div class="post-meta">
+    <span>April 1, 2026, updated December 24, 2026</span>
+    <span>7 min read</span>
+    <span>Tips</span>
+  </div>
 </header>
 
 <main>
 <article>
 
-<div class="intro">
-<strong>Most people use Claude Code as a simple coding assistant.</strong> But under the surface, it has a set of powerful features that can completely change how you work, especially if you treat it like an autonomous engineer rather than a chatbot. Here are some of the most useful and underrated capabilities.
+<div class="tldr">
+  <strong>TL;DR</strong>
+  <p>Teleport sessions between devices, automate with <code>/loop</code> and hooks, branch conversations, run parallel agents in worktrees, and cut SDK startup 10x with <code>--bare</code>. Fifteen features most Claude Code users never touch — straight from the person who built the tool.</p>
 </div>
 
-<div class="divider">⸻</div>
+<p>Boris Cherny built Claude Code. When he lists the features people are sleeping on, it is worth paying attention. In a recent thread he walked through fifteen of them — none exotic, all shipping today, most one command away.</p>
 
-<div class="feature-block">
-<h2>1. Mobile App for Coding Anywhere</h2>
-<p>Claude Code is not limited to desktop.</p>
-<p>You can write and modify code directly from the iOS or Android app. This is surprisingly practical for quick fixes, reviewing changes, or iterating on ideas without opening your laptop.</p>
-</div>
+<p>This is a practical digest: what each feature does, when to reach for it, and the one-liner that turns it on.</p>
 
-<div class="divider">⸻</div>
+<h2>Go mobile without losing your session</h2>
 
-<div class="feature-block">
-<h2>2. Seamless Session Handoff Across Devices</h2>
-<p>You can move sessions between mobile, web, desktop, and terminal.</p>
+<h3>1. The Claude Code mobile app</h3>
+<p>Claude Code ships a full mobile app. Download it on iOS or Android, tap the <strong>Code</strong> tab, and you can review diffs, approve PRs, and prompt from the train.</p>
+
+<h3>2. Teleport and remote control</h3>
+<p>Two commands make sessions portable:</p>
 <ul>
-  <li><code>claude --teleport</code> or <code>/teleport</code> — Continue a cloud session locally</li>
-  <li><code>/remote-control</code> — Control a local session from your phone or browser</li>
+  <li><code>claude --teleport</code> (or <code>/teleport</code>) pulls a cloud session down to your local terminal.</li>
+  <li><code>/remote-control</code> lets you drive a local session from your phone or browser.</li>
 </ul>
-<p>This turns Claude into a continuous workspace rather than a device-bound tool.</p>
+
+<div class="tip">
+  <strong>Tip.</strong> Flip <em>"Enable Remote Control for all sessions"</em> in <code>/config</code> once and stop thinking about it.
 </div>
 
-<div class="divider">⸻</div>
+<h2>Make Claude work while you don't</h2>
 
-<div class="feature-block">
-<h2>3. Automation with /loop and /schedule</h2>
-<p>Two of the most powerful features:</p>
+<h3>3. /loop and /schedule</h3>
+<p>Run Claude on a timer: <code>/loop</code> repeats a prompt while the session stays open (recurring tasks expire after 30 days), and <code>/schedule</code> runs it as a cloud scheduled task even when your machine is off. The pattern is: wrap a recurring chore in a skill, then loop it.</p>
 <ul>
-  <li><code>/loop</code> — Let Claude run tasks repeatedly</li>
-  <li><code>/schedule</code> — Run tasks as cloud scheduled tasks, even when your machine is off</li>
+  <li><code>/loop 5m /babysit</code> — walks PRs through review and rebase every five minutes.</li>
+  <li><code>/loop 30m /slack-feedback</code> — turns Slack feedback into PRs on a half-hour cadence.</li>
+  <li><code>/loop 1h /pr-pruner</code> — closes stale PRs hourly.</li>
 </ul>
-<p><strong>Example use cases:</strong></p>
+
+<h3>4. Hooks that fire every time</h3>
+<p>Hooks are scripts triggered by Claude's own events. Unlike a CLAUDE.md instruction, a hook runs every time — no hedging, no forgetting.</p>
 <ul>
-  <li>Auto-fixing code issues every 5 minutes</li>
-  <li>Running continuous code review</li>
-  <li>Keeping branches rebased</li>
+  <li><code>SessionStart</code> — preload context from files or an API.</li>
+  <li><code>PreToolUse</code> — log every bash command before it executes.</li>
+  <li><code>PermissionRequest</code> — ping your phone on WhatsApp so you can approve from anywhere.</li>
+  <li><code>Stop</code> — push Claude to keep going if the task isn't actually done.</li>
 </ul>
-<p>This is where Claude starts behaving like an autonomous agent.</p>
-</div>
 
-<div class="divider">⸻</div>
+<h3>5. Cowork Dispatch</h3>
+<p>Dispatch gives you secure remote control of the desktop Claude app. MCP servers, browser, file access — all usable from your phone, with your explicit permission. Useful for triaging Slack and email while you are away from the machine.</p>
 
-<div class="feature-block">
-<h2>4. Hooks for Deterministic Workflows</h2>
-<p>Hooks let you inject logic into the agent lifecycle.</p>
-<p>You can:</p>
+<h2>Let Claude see what it's building</h2>
+
+<h3>6. The Chrome extension for frontend work</h3>
+<p>The rule of thumb: <strong>if Claude can see the rendered page, the output gets dramatically better.</strong> Ask a human to build a website without a browser and you get the same problem. The Chrome extension is currently more reliable for this than equivalent MCP servers.</p>
+
+<h3>7. Desktop app auto-servers</h3>
+<p>The desktop Claude app will spin up a web server and test it in its built-in browser with zero setup. You can stitch the same loop together in the CLI via the Chrome extension — desktop just gives it to you out of the box.</p>
+
+<h2>Flexible conversations</h2>
+
+<h3>8. Session branching</h3>
+<p>Want to try a different approach without blowing up the main thread? Two options:</p>
 <ul>
-  <li>Load context automatically on session start</li>
-  <li>Log every command Claude runs</li>
-  <li>Route permission requests to external tools like WhatsApp</li>
+  <li>Run <code>/branch</code> inside the session.</li>
+  <li>From the terminal: <code>claude --resume &lt;session-id&gt; --fork-session</code>.</li>
 </ul>
-<p>This gives you fine-grained control over behavior and observability.</p>
-</div>
+<p>Return to the original with <code>claude -r &lt;original-session-id&gt;</code>.</p>
 
-<div class="divider">⸻</div>
+<h3>9. /btw for side questions</h3>
+<p>Claude is deep in a task, you need a quick answer. <code>/btw</code> asks without interrupting the agent.</p>
+<pre><code>/btw how do you spell "dachshund"?
+&gt; Dachshund — German: Dachs (badger) + Hund (dog).</code></pre>
+<p>The worker keeps going.</p>
 
-<div class="feature-block">
-<h2>5. Cowork Dispatch for Remote Execution</h2>
-<p>Dispatch allows you to control your Claude Desktop environment remotely.</p>
-<p>You can:</p>
+<h2>Parallelism: the real unlock</h2>
+
+<h3>10. Git worktrees</h3>
+<p>Claude Code has first-class worktree support, which means you can run dozens of isolated sessions in the same repo at once.</p>
 <ul>
-  <li>Manage files</li>
-  <li>Handle Slack and email</li>
-  <li>Execute tasks from your phone</li>
+  <li><code>claude -w</code> — new session in a new worktree.</li>
+  <li>Or tick the worktree checkbox in the desktop app.</li>
+  <li>Non-git VCS? Wire up a <code>WorktreeCreate</code> hook.</li>
 </ul>
-<p>It effectively turns Claude into a remote operating layer for your machine.</p>
+
+<h3>11. /batch for mass changes</h3>
+<p><code>/batch</code> clarifies the task, then fans it out across 5 to 30 background agents, each in its own worktree. The natural fit is large migrations: codemods, framework upgrades, API renames.</p>
+
+<div class="tip">
+  <strong>When to use /batch.</strong> Whenever the task decomposes cleanly into "apply this change to N things independently." If the pieces need to talk to each other, stay in one session.
 </div>
 
-<div class="divider">⸻</div>
+<h2>Scripting and automation</h2>
 
-<div class="feature-block">
-<h2>6. Chrome Extension for Frontend Work</h2>
-<p>Claude can connect directly to your browser.</p>
-<p>This enables:</p>
-<ul>
-  <li>Debugging with console logs</li>
-  <li>Testing UI changes</li>
-  <li>Automating browser workflows</li>
-</ul>
-<p>The key insight is simple: give Claude a way to verify its output, and it will iterate until the result is correct.</p>
+<h3>12. --bare for 10x faster startup</h3>
+<p>By default, <code>claude -p</code> and the SDKs scan for local CLAUDE.md, hooks, skills, and MCP servers on startup. In automation you are already passing <code>--system-prompt</code>, <code>--mcp-config</code>, and <code>--settings</code> — so the scan is pure waste.</p>
+<pre><code>claude -p "summarize this codebase" \
+    --output-format=stream-json \
+    --verbose \
+    --bare</code></pre>
+<p>Up to 10x faster cold start. Boris notes this will become the default in future versions.</p>
+
+<h3>13. --add-dir for multi-repo work</h3>
+<p>Start Claude in one repo, attach another with <code>--add-dir</code> (or <code>/add-dir</code>). This is not just visibility — it grants Claude permission to work in the second repo too. For a permanent setup, add the directory to <code>permissions.additionalDirectories</code> in the project's <code>settings.json</code>.</p>
+
+<h3>14. --agent for locked-down roles</h3>
+<p>Define a specialized agent in <code>.claude/agents/</code> — its own system prompt, tools, and model — then run:</p>
+<pre><code>claude --agent=&lt;agent-name&gt;</code></pre>
+<p>Good fits: read-only reviewers, security auditors, domain-specific assistants. You get to ship a narrower, safer tool without forking the whole product.</p>
+
+<h3>15. /voice</h3>
+<p>Code by talking. In the CLI, run <code>/voice</code> and hold space to record. The desktop app has a dedicated button. iOS system dictation also works if you want full hands-free drafting.</p>
+
+<div class="tip">
+  <strong>Pick three.</strong> Don't try to adopt all fifteen at once. Start with hooks (for guardrails), worktrees (for parallelism), and <code>--bare</code> (for scripts). Those three cover most of the productivity delta.
 </div>
 
-<div class="divider">⸻</div>
+<h2>The bottom line</h2>
 
-<div class="feature-block">
-<h2>7. Auto Running and Testing Web Servers</h2>
-<p>Claude Desktop can automatically:</p>
-<ul>
-  <li>Start your web server</li>
-  <li>Test it in a built-in browser</li>
-</ul>
-<p>This removes a lot of manual steps in development loops.</p>
-</div>
+<p>Most Claude Code users stop at the happy path: type a prompt, read the diff, accept. The features above are what the tool's own author reaches for — automation loops, hooks that fire without fail, parallel agents, portable sessions. None of them require a plugin or a hack. They just require you to try them once.</p>
 
-<div class="divider">⸻</div>
-
-<div class="feature-block">
-<h2>8. Forking Sessions</h2>
-<p>You can branch your work like Git.</p>
-<p><strong>Two ways:</strong></p>
-<ol>
-  <li><code>/branch</code> inside a session</li>
-  <li><code>claude --resume &lt;session-id&gt; --fork-session</code> from CLI</li>
-</ol>
-<p>This is extremely useful for exploring different approaches without losing progress.</p>
-</div>
-
-<div class="divider">⸻</div>
-
-<div class="feature-block">
-<h2>9. /btw for Side Queries</h2>
-<p>Use <code>/btw</code> to ask quick questions while your main task is running.</p>
-<p><strong>Example:</strong></p>
-<ul>
-  <li>Clarify syntax</li>
-  <li>Check definitions</li>
-  <li>Ask unrelated questions</li>
-</ul>
-<p>This keeps your workflow uninterrupted.</p>
-</div>
-
-<div class="divider">⸻</div>
-
-<div class="feature-block">
-<h2>10. Git Worktrees for Parallel Work</h2>
-<p>Claude has deep support for git worktrees.</p>
-<p>This allows:</p>
-<ul>
-  <li>Multiple parallel environments</li>
-  <li>Running many agents on the same repo</li>
-  <li>True parallel development</li>
-</ul>
-<p>Essential if you are scaling agent-based workflows.</p>
-</div>
-
-<div class="divider">⸻</div>
-
-<div class="feature-block">
-<h2>11. /batch for Massive Parallel Changes</h2>
-<p><code>/batch</code> lets Claude distribute work across many agents.</p>
-<p>It:</p>
-<ul>
-  <li>Researches the codebase and presents a plan for your approval</li>
-  <li>Splits work into multiple worktrees</li>
-  <li>Executes in parallel across 5 to 30 background agents</li>
-</ul>
-<p>Perfect for migrations and large-scale refactoring.</p>
-</div>
-
-<div class="divider">⸻</div>
-
-<div class="feature-block">
-<h2>12. --bare for Faster SDK Execution</h2>
-<p>By default, Claude discovers hooks, skills, MCP servers, and CLAUDE.md on startup.</p>
-<p>With <code>--bare</code>, you:</p>
-<ul>
-  <li>Skip unnecessary loading</li>
-  <li>Speed up execution</li>
-  <li>Gain more control in scripted workflows</li>
-</ul>
-</div>
-
-<div class="divider">⸻</div>
-
-<div class="feature-block">
-<h2>13. --add-dir for Multi-Repo Context</h2>
-<p>When working across repositories:</p>
-<p>Use <code>--add-dir</code> to give Claude access to additional folders.</p>
-<p>This allows:</p>
-<ul>
-  <li>Cross-repo understanding</li>
-  <li>Shared context</li>
-  <li>Safer multi-project operations</li>
-</ul>
-</div>
-
-<div class="divider">⸻</div>
-
-<div class="feature-block">
-<h2>14. Custom Agents with --agent</h2>
-<p>You can define your own agents with custom prompts and tools.</p>
-<p><strong>Steps:</strong></p>
-<ol>
-  <li>Create an agent in <code>.claude/agents</code></li>
-  <li>Run with <code>claude --agent=&lt;name&gt;</code></li>
-</ol>
-<p>This turns Claude into a system of specialized agents rather than a single general model.</p>
-</div>
-
-<div class="divider">⸻</div>
-
-<div class="feature-block">
-<h2>15. Voice Input for Coding</h2>
-<p>You can code by speaking.</p>
-<p>Use:</p>
-<ul>
-  <li><code>/voice</code> in CLI</li>
-  <li>Voice button in Desktop</li>
-  <li>iOS dictation</li>
-</ul>
-<p>Speaking often leads to more detailed instructions than typing, which improves output quality.</p>
-</div>
-
-<div class="divider">⸻</div>
-
-<h2>Why These Matter</h2>
-<p>The most successful Claude Code users treat it as an autonomous system rather than a chatbot. They automate repetitive work with <code>/loop</code> and <code>/schedule</code>, scale work across multiple agents with <code>/batch</code>, and use hooks to build deterministic workflows.</p>
-
-<p>The features listed above aren't flashy, but they're what separates casual users from power users. Start with session handoff and git worktrees, then gradually unlock automation and parallel execution as your workflows become more complex.</p>
+<p>The most successful Claude Code users treat it as an autonomous system rather than a chatbot. Start with session handoff and worktrees, then unlock automation and parallel execution as your workflows grow.</p>
 
 <p class="exam-link">Preparing for a Claude certification? See the <a href="/exams/ccdv-f/">CCDV-F exam page</a> for the format, domains and a study plan.</p>
+
+<div class="related">
+  <h3>Related reading</h3>
+  <ul>
+    <li><a href="/blog/35-claude-code-commands-tricks-workflows.html">35 Claude Code commands, tricks and workflows</a></li>
+    <li><a href="/blog/claude-code-2-months-review.html">Claude Code: two months in</a></li>
+    <li><a href="/blog/best-practices.html">Claude Code best practices</a></li>
+  </ul>
+</div>
 
 </article>
 </main>

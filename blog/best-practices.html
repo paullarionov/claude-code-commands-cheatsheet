@@ -30,7 +30,7 @@
 <meta name="twitter:image:alt" content="Best Practices for Claude Code">
 
 <!-- Article Meta -->
-<meta property="article:published_time" content="2025-01-15T00:00:00Z">
+<meta property="article:published_time" content="2026-04-01T00:00:00Z">
 <meta property="article:modified_time" content="2026-12-24T00:00:00Z">
 <meta property="article:section" content="Guide">
 <meta property="article:tag" content="Claude Code">
@@ -490,15 +490,16 @@
   <li><code>/memory</code> — View and manage your persistent memory</li>
   <li>Use <code>CLAUDE_CODE_EFFORT_LEVEL=medium</code> for balanced thinking depth vs. speed</li>
   <li>Let auto-compact handle overflow: Claude Code compacts on its own as the conversation nears its limit, and <code>/autocompact</code> sets when that happens</li>
-  <li>Use <code>MAX_THINKING_TOKENS=0</code> to disable extended thinking if not needed</li>
+  <li>Lower <code>/effort</code> when a task needs little reasoning; on older models with a fixed thinking budget, <code>MAX_THINKING_TOKENS=0</code> turns thinking off, while current Opus, Sonnet and Haiku models always think adaptively</li>
   <li>Archive old conversations to keep working context fresh</li>
 </ul>
+<p>The <a href="/blog/memory-management.html">memory guide</a> covers CLAUDE.md files, <code>.claude/rules/</code> and auto memory in detail.</p>
 
 <h2>5. Master Slash Commands for Workflow Control</h2>
 <p>Slash commands are shortcuts to common workflows. Key ones to master:</p>
 <ul>
   <li><code>/review</code> — Review the current diff, a PR, a branch or a path for correctness bugs</li>
-  <li><code>/debug</code> — Turn on debug logging and troubleshoot Claude Code itself from the session debug log</li>
+  <li><code>/debug</code> — Turn on debug logging and troubleshoot Claude Code itself from the session debug log (see the <a href="/blog/debugging-guide.html">debugging guide</a>)</li>
   <li><code>/commit-commands:commit</code> — Create a git commit with your changes (from the <code>commit-commands</code> plugin; without it, just ask Claude to commit)</li>
   <li><code>/help</code> — Get help on Claude Code features</li>
   <li><code>/fast</code> — Toggle fast mode for quicker responses</li>
@@ -520,7 +521,7 @@
 <p>Customize Claude Code behavior with environment variables:</p>
 <ul>
   <li><code>ANTHROPIC_API_KEY</code> — Set your API key securely</li>
-  <li><code>ANTHROPIC_MODEL</code> — Default model (e.g., <code>claude-opus-4-6</code>)</li>
+  <li><code>ANTHROPIC_MODEL</code> — Default model, as an alias such as <code>opus</code> or <code>sonnet</code> or a full model name</li>
   <li><code>CLAUDE_CODE_EFFORT_LEVEL</code> — Thinking effort (low/medium/high/xhigh/max, depending on the model)</li>
   <li><code>MAX_THINKING_TOKENS</code> — Fixed thinking budget on models without adaptive reasoning (0 turns thinking off where the model allows it)</li>
   <li><code>CLAUDE_CODE_MAX_OUTPUT_TOKENS</code> — Response length (defaults and caps vary by model)</li>
@@ -544,6 +545,7 @@
   <li><strong>Reference files:</strong> Use <code>@filename</code> to include file context automatically</li>
   <li><strong>Ask for the format:</strong> Specify JSON, markdown, or code format for structured responses</li>
 </ul>
+<p>For the techniques behind these tips, see the <a href="/blog/prompt-engineering-complete-guide.html">prompt engineering guide</a>.</p>
 
 <h2>10. Git Integration and Version Control</h2>
 <p>Claude Code integrates seamlessly with git for safe development:</p>
@@ -564,6 +566,7 @@
   <li>Let the <code>Explore</code> subagent handle codebase searches instead of <code>general-purpose</code></li>
   <li>Ask Claude to remember frequently needed facts so auto memory keeps them across sessions</li>
 </ul>
+<p>The <a href="/blog/performance-optimization.html">performance and cost guide</a> covers model choice, effort, context and token spend step by step.</p>
 
 <h2>12. Continuous Learning and Community</h2>
 <p>Stay updated with Claude Code features and best practices:</p>

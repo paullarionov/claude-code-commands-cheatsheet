@@ -601,12 +601,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://claude-guides.com/blog/boris-cherny-15-hidden-features.html</loc>
-    <lastmod>2026-04-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://claude-guides.com/blog/claude-code-2-months-review.html</loc>
     <lastmod>2026-04-08</lastmod>
     <changefreq>monthly</changefreq>
@@ -631,12 +625,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://claude-guides.com/blog/advanced-workflows.html</loc>
-    <lastmod>2026-04-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://claude-guides.com/blog/performance-optimization.html</loc>
     <lastmod>2026-04-03</lastmod>
     <changefreq>monthly</changefreq>
@@ -655,18 +643,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://claude-guides.com/blog/prompt-engineering.html</loc>
-    <lastmod>2026-04-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://claude-guides.com/blog/token-usage.html</loc>
-    <lastmod>2026-04-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://claude-guides.com/blog/hidden-features.html</loc>
     <lastmod>2026-04-01</lastmod>
     <changefreq>monthly</changefreq>
@@ -674,12 +650,6 @@
   </url>
   <url>
     <loc>https://claude-guides.com/blog/best-practices.html</loc>
-    <lastmod>2026-04-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://claude-guides.com/blog/anthropic-product-suite.html</loc>
     <lastmod>2026-04-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

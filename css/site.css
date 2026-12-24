@@ -56,6 +56,8 @@
   font-weight: 400;
   color: var(--text, #1C1917);
   text-decoration: none;
+  white-space: nowrap;
+  overflow-wrap: normal;
   transition: color 0.2s;
 }
 
@@ -133,6 +135,15 @@ body.night-theme .nav-lang-menu a:hover { background: #2A2A2A; }
   .navbar .nav-lang-name { display: none; }
   .navbar .nav-menu { gap: 12px; }
   .navbar .nav-menu a { font-size: 13px; }
+}
+
+/* The narrowest phones: the menu stays on one row and its words never break. */
+@media (max-width: 360px) {
+  .navbar .nav-container { padding-inline: 12px; }
+  .navbar .logo { margin-right: 8px; }
+  .navbar .nav-lang { margin-inline-start: 8px; }
+  .navbar .nav-menu { gap: 8px; }
+  .navbar .nav-menu a { font-size: 12px; letter-spacing: -0.01em; }
 }
 
 /* Footer: `all: unset` drops whatever a page's own `footer { }` rules set. */

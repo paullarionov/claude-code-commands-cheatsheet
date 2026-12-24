@@ -388,7 +388,7 @@
   <h1>2 Months with Claude Code: A Field Report</h1>
   <p class="lede">Daily use for two months — what clicked, what burned hours, and the features nobody writes about but everyone should use.</p>
   <div class="post-meta">
-    <span>April 8, 2026</span>
+    <span>April 8, 2026, updated December 24, 2026</span>
     <span>11 min read</span>
     <span>Review</span>
   </div>
@@ -413,12 +413,12 @@
 <h2>Pick the right model, not the biggest</h2>
 
 <ul>
-  <li><strong>Opus 4.6</strong> — heavy artillery. Architecture, hard debugging, 10+ file refactors.</li>
-  <li><strong>Sonnet 4.6</strong> — the workhorse. Default. Handles 90% of daily coding.</li>
-  <li><strong>Haiku</strong> — cheap and fast. Perfect for subagents and quick questions.</li>
+  <li><strong>Opus 5.6</strong> (<code>opus</code>) — heavy artillery. Architecture, hard debugging, 10+ file refactors. It is also the default model on Pro, Max, Ultra, Team and API plans.</li>
+  <li><strong>Sonnet 5.6</strong> (<code>sonnet</code>) — the workhorse. Handles most daily coding for less.</li>
+  <li><strong>Haiku 5.5</strong> (<code>haiku</code>) — cheap and fast. Perfect for subagents and quick questions.</li>
 </ul>
 
-<p>Match effort to task. Switch mid-session with <code>/model opus</code> when a hard problem lands. In week one I burned roughly $200 on Opus because it "felt smarter." Sonnet would have done most of it for a fraction of the cost.</p>
+<p>When I wrote this in April the lineup was Opus 4.6 and Sonnet 4.6; the names changed, the advice did not. Match effort to task. Switch mid-session with <code>/model sonnet</code> for routine work and <code>/model opus</code> when a hard problem lands. In week one I burned roughly $200 on Opus because it "felt smarter." Sonnet would have done most of it for a fraction of the cost.</p>
 
 <div class="tip">
   <strong>Reasoning depth is independent of model.</strong> <code>/effort low</code> for syntax questions, <code>/effort high</code> for debugging, <code>/effort max</code> for anything going to production. Tune both, not just the model.
@@ -515,7 +515,7 @@ Use zod for request body validation.</code></pre>
 
 <h3>Research, then implement</h3>
 
-<p>Shift+Tab twice to enter plan mode. Ask Claude to explore and produce a plan. Review. Then — and only then — approve and implement. The quality jump from "just do it" to "understand first, then do it" is enormous on legacy code.</p>
+<p>Press Shift+Tab to cycle into plan mode, or run <code>/plan</code>. Ask Claude to explore and produce a plan. Review. Then — and only then — approve and implement. The quality jump from "just do it" to "understand first, then do it" is enormous on legacy code.</p>
 
 <h3>Parallel worktrees</h3>
 
@@ -523,7 +523,7 @@ Use zod for request body validation.</code></pre>
 
 <h3>Context management</h3>
 
-<p>This is the #1 skill separating good users from great. The context window is 200K tokens on some models and up to 1M on others, and it runs out faster than you expect. Actively manage it:</p>
+<p>This is the #1 skill separating good users from great. Current Opus and Sonnet models have a 1M-token context window, and it still runs out faster than you expect. Actively manage it:</p>
 
 <ul>
   <li><code>/compact</code> — compress the conversation</li>
@@ -553,13 +553,15 @@ Use zod for request body validation.</code></pre>
 
 <p><strong>Claude Code</strong> wins on heavy lifting — refactors, architecture, debugging, anything touching more than three files. <strong>Cursor</strong> wins on Tab autocomplete and inline edits inside the IDE. <strong>Copilot</strong> has the cheapest tier and the safest enterprise story.</p>
 
-<p>You don't have to pick. Experienced developers average 2.3 AI coding tools. Most power users run Cursor for inline flow and Claude Code for everything else.</p>
+<p>You don't have to pick. Plenty of developers run Cursor for inline flow and Claude Code for everything else.</p>
+
+<p><em>Note, December 24, 2026: this comparison reflects the three tools as I used them in April 2026. All of them have shipped changes since, so check current features and pricing before you choose.</em></p>
 
 <h2>The bottom line</h2>
 
 <p>Claude Code isn't a tool. It's a partner that reads the entire codebase, follows your standards, runs tests, remembers your preferences, and gets better every time you use it.</p>
 
-<p>Developers who learn to work <em>with</em> it — not paste into it — are shipping at a pace that was unthinkable a year ago. Stop saving articles. Start building. If you want the short reference, the <a href="/blog/best-practices.html">best practices</a> page is the fastest way in. If you want deeper territory, the <a href="/blog/boris-cherny-15-hidden-features.html">15 hidden features write-up</a> is a good next stop.</p>
+<p>Developers who learn to work <em>with</em> it — not paste into it — are shipping at a pace that was unthinkable a year ago. Stop saving articles. Start building. If you want the short reference, the <a href="/blog/best-practices.html">best practices</a> page is the fastest way in. If you want deeper territory, the <a href="/blog/hidden-features.html">15 hidden features write-up</a> is a good next stop.</p>
 
 
 <p class="exam-link">Preparing for a Claude certification? See the <a href="/exams/ccdv-f/">CCDV-F exam page</a> for the format, domains and a study plan.</p>
@@ -568,7 +570,7 @@ Use zod for request body validation.</code></pre>
   <h3>Related reading</h3>
   <ul>
 <li><a href="/blog/best-practices.html">Claude Code Best Practices</a></li>
-<li><a href="/blog/boris-cherny-15-hidden-features.html">Boris Cherny: 15 Hidden Claude Code Features</a></li>
+<li><a href="/blog/hidden-features.html">Hidden Claude Code Features: 15 Tips From Boris Cherny</a></li>
   </ul>
 </div>
 

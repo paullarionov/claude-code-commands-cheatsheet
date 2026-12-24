@@ -32,7 +32,7 @@
 
 <!-- Article Meta -->
 <meta property="article:published_time" content="2026-04-22T00:00:00Z">
-<meta property="article:modified_time" content="2026-04-22T00:00:00Z">
+<meta property="article:modified_time" content="2026-12-24T00:00:00Z">
 <meta property="article:section" content="Blog">
 <meta property="article:tag" content="Claude Code">
 <meta property="article:tag" content="Commands">
@@ -56,7 +56,7 @@
     "logo": {"@type": "ImageObject", "url": "https://claude-guides.com/favicon.svg"}
   },
   "datePublished": "2026-04-22T00:00:00Z",
-  "dateModified": "2026-04-22T00:00:00Z",
+  "dateModified": "2026-12-24T00:00:00Z",
   "mainEntityOfPage": {"@type": "WebPage", "@id": "https://claude-guides.com/blog/35-claude-code-commands-tricks-workflows.html"},
   "wordCount": 4200,
   "keywords": ["Claude Code", "commands", "tricks", "workflows", "productivity", "plan mode", "/compact", "/init", "/memory", "git worktrees"]
@@ -378,7 +378,7 @@
   <h1>35 Claude Code Commands, Tricks, and Workflows Most Users Don't Know</h1>
   <p class="lede">The complete list of techniques that transform Claude Code from "useful assistant" into "the most productive I have ever been".</p>
   <div class="post-meta">
-    <span>April 22, 2026</span>
+    <span>April 22, 2026, updated December 24, 2026</span>
     <span>18 min read</span>
     <span>Tips & Workflows</span>
   </div>
@@ -412,11 +412,11 @@
 <h3>04. Init (/init)</h3>
 <p>Run this at the start of any new project. Claude Code scans your codebase and generates a <code>CLAUDE.md</code> file — a persistent context document that it reads automatically in every future session. Includes project structure, tech stack, coding patterns, and key architecture decisions.</p>
 
-<h3>05. The Cost Check (/cost)</h3>
-<p>Displays your token usage for the current session. Check this every hour during long sessions. AI-assisted development costs money and surprises are never fun. Set a mental budget per session and check against it.</p>
+<h3>05. The Usage Check (/usage)</h3>
+<p>Shows what the current session has used, your plan's usage limits and your activity stats. <code>/cost</code> still works as an alias of <code>/usage</code>. Check this every hour during long sessions. AI-assisted development costs money and surprises are never fun. Set a mental budget per session and check against it.</p>
 
 <h3>06. Memory (/memory)</h3>
-<p>Add persistent instructions that Claude Code remembers across all sessions. "Always use TypeScript strict mode." "Always add JSDoc comments to public functions." "Always run tests after modifying any file in <code>/src/core</code>." These rules apply automatically in every future conversation without repeating them.</p>
+<p>Add persistent instructions that Claude Code reads in every session. Run <code>/memory</code>, open your user or project <code>CLAUDE.md</code> in your editor and write rules like "Always use TypeScript strict mode." "Always add JSDoc comments to public functions." "Always run tests after modifying any file in <code>/src/core</code>." The same menu turns auto memory on or off and shows the notes Claude saved for itself. The <a href="/blog/memory-management.html">memory guide</a> covers where each file lives.</p>
 
 <h3>07. Terminal Integration (! prefix)</h3>
 <p>Prefix any message with <code>!</code> to run it as a terminal command instead of sending it to Claude. Quick way to run tests, check git status, or navigate directories without leaving the Claude Code interface.</p>
@@ -448,7 +448,7 @@
 <p>When something breaks, copy the COMPLETE error message and stack trace. Not a summary. The complete output. "I got this error: [paste full error]. Diagnose the root cause step by step before suggesting a fix." The step-by-step constraint prevents Claude from jumping to a wrong fix.</p>
 
 <h3>16. The Undo Checkpoint</h3>
-<p>Before every major change: <code>git add . && git commit -m "checkpoint before [change]"</code>. If Claude Code breaks something, you revert in seconds instead of spending thirty minutes debugging what used to work.</p>
+<p>Before every major change: <code>git add . && git commit -m "checkpoint before [change]"</code>. If Claude Code breaks something, you revert in seconds instead of spending thirty minutes debugging what used to work. Claude Code also checkpoints its own file edits, so pressing Esc twice or running <code>/rewind</code> undoes them, but changes made by shell commands are not tracked. Git stays the safety net.</p>
 
 <h3>17. The Parallel Session</h3>
 <p>For large features, open two terminal windows. One runs Claude Code for the backend implementation. The other runs Claude Code for the frontend. Each session has clean, focused context for its domain. Connect the pieces at the end.</p>
@@ -522,7 +522,7 @@
 <ol>
   <li><code>/init</code> — generate the <code>CLAUDE.md</code> file</li>
   <li>Add your coding standards and patterns to <code>CLAUDE.md</code></li>
-  <li><code>/memory</code> — add persistent rules you want in every session</li>
+  <li><code>/memory</code> — open your personal <code>CLAUDE.md</code> for rules you want in every project, and check auto memory</li>
   <li>Plan mode — design the architecture before writing any code</li>
   <li>Start building incrementally — one feature at a time, tested at each step</li>
 </ol>
@@ -538,9 +538,9 @@
 <div class="related">
   <h3>Related Articles</h3>
   <ul>
-    <li><a href="/blog/boris-cherny-15-hidden-features.html">15 Under-Used Claude Code Features (from Boris Cherny)</a></li>
-    <li><a href="/blog/claude-code-2-months-review.html">Claude Code After 2 Months: The Most Productive I've Ever Been</a></li>
-    <li><a href="/blog/advanced-workflows.html">Advanced Workflows</a></li>
+    <li><a href="/blog/hidden-features.html">Hidden Claude Code Features: 15 Tips From Boris Cherny</a></li>
+    <li><a href="/blog/claude-code-2-months-review.html">2 Months with Claude Code: A Field Report</a></li>
+    <li><a href="/blog/claude-code-architectural-patterns.html">Claude Code Architectural Patterns and Advanced Workflows</a></li>
   </ul>
 </div>
 

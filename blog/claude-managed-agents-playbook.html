@@ -388,7 +388,7 @@
   <h1>Claude Managed Agents: A Practical Playbook</h1>
   <p class="lede">Anthropic now runs the harness so you don't have to. Here's the concrete path from API key to a production agent.</p>
   <div class="post-meta">
-    <span>April 14, 2026</span>
+    <span>April 14, 2026, updated December 24, 2026</span>
     <span>8 min read</span>
     <span>Guide</span>
   </div>
@@ -429,7 +429,7 @@
 </ul>
 
 <div class="tip">
-  <strong>Access.</strong> Managed Agents is in open beta. All endpoints require the <code>managed-agents-2026-04-01</code> header (the SDK adds it automatically). Outcomes, Multiagent, and Memory are separate research previews — request them individually.
+  <strong>Access.</strong> Managed Agents is in open beta. All endpoints require the <code>managed-agents-2026-04-01</code> header (the SDK adds it automatically). Outcomes, Multiagent and Memory are beta features of their own; memory stores use an extra beta header, <code>agent-memory-2026-07-22</code>.
 </div>
 
 <h2>Your first agent in ten minutes</h2>
@@ -554,7 +554,7 @@ session = client.beta.sessions.create(
 
 <h2>Outcomes: turn conversations into jobs</h2>
 
-<p>Outcomes (research preview) promote a session from chat to job. You supply a rubric. The system spins up a separate grader in its own context — unbiased by the main agent's decisions — and scores each iteration. The agent keeps working until it passes or hits <code>max_iterations</code>.</p>
+<p>Outcomes (beta) promote a session from chat to job. You supply a rubric. The system spins up a separate grader in its own context — unbiased by the main agent's decisions — and scores each iteration. The agent keeps working until it passes or hits <code>max_iterations</code>.</p>
 
 <p>Rubric rule: concrete and checkable wins.</p>
 
@@ -587,7 +587,7 @@ session = client.beta.sessions.create(
 
 <h2>Cost and limits</h2>
 
-<p>Standard API token rates plus <strong>$0.08 per active session hour</strong>. A ten-minute coding session costs a few cents in compute on top of tokens. API rate limits: 60 writes/min for resource creation, 600 reads/min for gets, lists, and streaming. Your org and plan limits stack on top.</p>
+<p>Standard API token rates plus <strong>$0.08 per active session hour</strong>. A ten-minute coding session costs a few cents in compute on top of tokens. API rate limits per organization: 300 requests/min for create endpoints and 1,200 requests/min for reads. Your org and plan limits stack on top.</p>
 
 <h2>Launch checklist</h2>
 

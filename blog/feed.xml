@@ -334,7 +334,7 @@
       <guid isPermaLink="true">https://claude-guides.com/blog/claude-tools-complete-guide.html</guid>
       <pubDate>Mon, 13 Apr 2026 00:00:00 GMT</pubDate>
       <category>Guide</category>
-      <description>The four levels of Claude tool design, from your first tool definition up to MCP and multi-agent orchestration.</description>
+      <description>The four levels of Claude tool design, from your first tool definition up to MCP and multi-agent orchestration, plus how the Claude app, Claude Code and Cowork fit together.</description>
     </item>
 
     <item>
@@ -343,16 +343,16 @@
       <guid isPermaLink="true">https://claude-guides.com/blog/prompt-engineering-complete-guide.html</guid>
       <pubDate>Sun, 12 Apr 2026 00:00:00 GMT</pubDate>
       <category>Guide</category>
-      <description>Prompt engineering from the ground up — every technique that moved quality, ranked by how much it actually helped.</description>
+      <description>Prompt engineering from the ground up: every technique that moved quality, ranked by how much it helped, plus how to prompt Claude Code.</description>
     </item>
 
     <item>
-      <title>Claude Code Architectural Patterns</title>
+      <title>Claude Code Architectural Patterns and Advanced Workflows</title>
       <link>https://claude-guides.com/blog/claude-code-architectural-patterns.html</link>
       <guid isPermaLink="true">https://claude-guides.com/blog/claude-code-architectural-patterns.html</guid>
       <pubDate>Sun, 12 Apr 2026 00:00:00 GMT</pubDate>
       <category>Guide</category>
-      <description>Agent orchestration, multi-agent workflows, and the architectural patterns that scale beyond one-off scripts.</description>
+      <description>Agent orchestration, background tasks, hooks, worktrees and two complete automation workflows: the patterns that scale beyond one-off scripts.</description>
     </item>
 
     <item>
@@ -371,15 +371,6 @@
       <pubDate>Fri, 10 Apr 2026 00:00:00 GMT</pubDate>
       <category>Career</category>
       <description>A concrete month-by-month path from zero to your first paying clients as an AI automation builder. No fluff, no mountains-of-gold promises.</description>
-    </item>
-
-    <item>
-      <title>15 Under-Used Claude Code Features (from Boris Cherny)</title>
-      <link>https://claude-guides.com/blog/boris-cherny-15-hidden-features.html</link>
-      <guid isPermaLink="true">https://claude-guides.com/blog/boris-cherny-15-hidden-features.html</guid>
-      <pubDate>Thu, 09 Apr 2026 00:00:00 GMT</pubDate>
-      <category>Tips</category>
-      <description>Fifteen Claude Code features most users still miss — sourced from Boris Cherny, condensed into a practical checklist.</description>
     </item>
 
     <item>
@@ -419,66 +410,39 @@
     </item>
 
     <item>
-      <title>Advanced Claude Code Workflows</title>
-      <link>https://claude-guides.com/blog/advanced-workflows.html</link>
-      <guid isPermaLink="true">https://claude-guides.com/blog/advanced-workflows.html</guid>
-      <pubDate>Fri, 03 Apr 2026 00:00:00 GMT</pubDate>
-      <category>Guide</category>
-      <description>Push Claude Code past basics — plan mode, agents, subagents, custom commands, and the workflows that unlock serious output.</description>
-    </item>
-
-    <item>
       <title>Claude Code Performance: How to Make It Faster and Cheaper</title>
       <link>https://claude-guides.com/blog/performance-optimization.html</link>
       <guid isPermaLink="true">https://claude-guides.com/blog/performance-optimization.html</guid>
       <pubDate>Fri, 03 Apr 2026 00:00:00 GMT</pubDate>
       <category>Guide</category>
-      <description>How to make Claude Code faster and cheaper: model and effort choice, when fast mode pays off, keeping context small with /clear and /compact, subagents for verbose work, and reading /usage.</description>
+      <description>How to make Claude Code faster and cheaper: model and effort choice, fast mode, keeping context small, cutting token spend, budgets for scripted runs, and reading /usage.</description>
     </item>
 
     <item>
-      <title>Claude Code Memory Management</title>
+      <title>Claude Code Memory: CLAUDE.md, Rules and Auto Memory</title>
       <link>https://claude-guides.com/blog/memory-management.html</link>
       <guid isPermaLink="true">https://claude-guides.com/blog/memory-management.html</guid>
       <pubDate>Fri, 03 Apr 2026 00:00:00 GMT</pubDate>
       <category>Guide</category>
-      <description>How Claude Code handles project memory, CLAUDE.md, and long sessions — and how to keep it useful instead of bloated.</description>
+      <description>Where CLAUDE.md files live and load, @imports, .claude/rules, auto memory in MEMORY.md, the /memory command and what survives /compact.</description>
     </item>
 
     <item>
-      <title>Claude Code Debugging Guide</title>
+      <title>Debugging With Claude Code: A Practical Guide</title>
       <link>https://claude-guides.com/blog/debugging-guide.html</link>
       <guid isPermaLink="true">https://claude-guides.com/blog/debugging-guide.html</guid>
       <pubDate>Fri, 03 Apr 2026 00:00:00 GMT</pubDate>
       <category>Guide</category>
-      <description>A no-nonsense debugging playbook for Claude Code — catch the common failure modes and fix them fast.</description>
+      <description>Give Claude the evidence, diagnose before fixing, prove the fix with a failing test, undo with /rewind, read console errors with --chrome, and troubleshoot Claude Code itself.</description>
     </item>
 
     <item>
-      <title>Prompt Engineering for Claude Code</title>
-      <link>https://claude-guides.com/blog/prompt-engineering.html</link>
-      <guid isPermaLink="true">https://claude-guides.com/blog/prompt-engineering.html</guid>
-      <pubDate>Fri, 03 Apr 2026 00:00:00 GMT</pubDate>
-      <category>Guide</category>
-      <description>Clear, specific prompts make Claude Code dramatically better. A concise set of techniques that move quality fast.</description>
-    </item>
-
-    <item>
-      <title>Reduce Claude Token Usage</title>
-      <link>https://claude-guides.com/blog/token-usage.html</link>
-      <guid isPermaLink="true">https://claude-guides.com/blog/token-usage.html</guid>
-      <pubDate>Fri, 03 Apr 2026 00:00:00 GMT</pubDate>
-      <category>Tips</category>
-      <description>Concrete patterns to cut Claude token consumption without losing output quality.</description>
-    </item>
-
-    <item>
-      <title>Hidden Claude Code Features</title>
+      <title>Hidden Claude Code Features: 15 Tips From Boris Cherny</title>
       <link>https://claude-guides.com/blog/hidden-features.html</link>
       <guid isPermaLink="true">https://claude-guides.com/blog/hidden-features.html</guid>
       <pubDate>Wed, 01 Apr 2026 00:00:00 GMT</pubDate>
       <category>Tips</category>
-      <description>The advanced Claude Code features most users never touch — and why the power users rely on them daily.</description>
+      <description>Fifteen Claude Code features most users still miss, from the mobile app and session teleporting to /loop, hooks, worktrees and /batch, sourced from Boris Cherny.</description>
     </item>
 
     <item>
@@ -488,15 +452,6 @@
       <pubDate>Wed, 01 Apr 2026 00:00:00 GMT</pubDate>
       <category>Guide</category>
       <description>The complete best-practices guide for Claude Code — patterns we've watched work across dozens of real projects.</description>
-    </item>
-
-    <item>
-      <title>The Anthropic Product Suite</title>
-      <link>https://claude-guides.com/blog/anthropic-product-suite.html</link>
-      <guid isPermaLink="true">https://claude-guides.com/blog/anthropic-product-suite.html</guid>
-      <pubDate>Wed, 01 Apr 2026 00:00:00 GMT</pubDate>
-      <category>Overview</category>
-      <description>A tour of the Anthropic product line — Claude, Claude Code, the API, and how the pieces fit together.</description>
     </item>
 
     <item>

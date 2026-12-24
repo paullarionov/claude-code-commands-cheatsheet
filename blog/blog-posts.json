@@ -491,9 +491,9 @@
     {
       "url": "/blog/claude-tools-complete-guide.html",
       "title": "The Complete Claude Tools Guide: From Basics to Advanced",
-      "excerpt": "The four levels of Claude tool design, from your first tool definition up to MCP and multi-agent orchestration.",
+      "excerpt": "The four levels of Claude tool design, from your first tool definition up to MCP and multi-agent orchestration, plus how the Claude app, Claude Code and Cowork fit together.",
       "date": "2026-04-13",
-      "readTime": 8,
+      "readTime": 9,
       "category": "Guide",
       "tags": [
         "Claude",
@@ -504,9 +504,9 @@
     {
       "url": "/blog/prompt-engineering-complete-guide.html",
       "title": "The Complete Prompt Engineering Guide for Claude",
-      "excerpt": "Prompt engineering from the ground up — every technique that moved quality, ranked by how much it actually helped.",
+      "excerpt": "Prompt engineering from the ground up: every technique that moved quality, ranked by how much it helped, plus how to prompt Claude Code.",
       "date": "2026-04-12",
-      "readTime": 10,
+      "readTime": 11,
       "category": "Guide",
       "tags": [
         "Prompt Engineering",
@@ -516,10 +516,10 @@
     },
     {
       "url": "/blog/claude-code-architectural-patterns.html",
-      "title": "Claude Code Architectural Patterns",
-      "excerpt": "Agent orchestration, multi-agent workflows, and the architectural patterns that scale beyond one-off scripts.",
+      "title": "Claude Code Architectural Patterns and Advanced Workflows",
+      "excerpt": "Agent orchestration, background tasks, hooks, worktrees and two complete automation workflows: the patterns that scale beyond one-off scripts.",
       "date": "2026-04-12",
-      "readTime": 10,
+      "readTime": 12,
       "category": "Guide",
       "tags": [
         "Architecture",
@@ -551,19 +551,6 @@
         "AI Automation",
         "Career",
         "n8n"
-      ]
-    },
-    {
-      "url": "/blog/boris-cherny-15-hidden-features.html",
-      "title": "15 Under-Used Claude Code Features (from Boris Cherny)",
-      "excerpt": "Fifteen Claude Code features most users still miss — sourced from Boris Cherny, condensed into a practical checklist.",
-      "date": "2026-04-09",
-      "readTime": 7,
-      "category": "Tips",
-      "tags": [
-        "Claude Code",
-        "Tips",
-        "Productivity"
       ]
     },
     {
@@ -619,50 +606,39 @@
       ]
     },
     {
-      "url": "/blog/advanced-workflows.html",
-      "title": "Advanced Claude Code Workflows",
-      "excerpt": "Push Claude Code past basics — plan mode, agents, subagents, custom commands, and the workflows that unlock serious output.",
-      "date": "2026-04-03",
-      "readTime": 7,
-      "category": "Guide",
-      "tags": [
-        "Claude Code",
-        "Workflow",
-        "Advanced"
-      ]
-    },
-    {
       "url": "/blog/performance-optimization.html",
       "title": "Claude Code Performance: How to Make It Faster and Cheaper",
-      "excerpt": "How to make Claude Code faster and cheaper: model and effort choice, when fast mode pays off, keeping context small with /clear and /compact, subagents for verbose work, and reading /usage.",
+      "excerpt": "How to make Claude Code faster and cheaper: model and effort choice, fast mode, keeping context small, cutting token spend, budgets for scripted runs, and reading /usage.",
       "date": "2026-04-03",
-      "readTime": 5,
+      "readTime": 8,
       "category": "Guide",
       "tags": [
         "Performance",
         "Optimization",
+        "Tokens",
         "Claude Code"
       ]
     },
     {
       "url": "/blog/memory-management.html",
-      "title": "Claude Code Memory Management",
-      "excerpt": "How Claude Code handles project memory, CLAUDE.md, and long sessions — and how to keep it useful instead of bloated.",
+      "title": "Claude Code Memory: CLAUDE.md, Rules and Auto Memory",
+      "excerpt": "Where CLAUDE.md files live and load, @imports, .claude/rules, auto memory in MEMORY.md, the /memory command and what survives /compact.",
       "date": "2026-04-03",
-      "readTime": 4,
+      "readTime": 8,
       "category": "Guide",
       "tags": [
         "Memory",
         "CLAUDE.md",
+        "Auto Memory",
         "Claude Code"
       ]
     },
     {
       "url": "/blog/debugging-guide.html",
-      "title": "Claude Code Debugging Guide",
-      "excerpt": "A no-nonsense debugging playbook for Claude Code — catch the common failure modes and fix them fast.",
+      "title": "Debugging With Claude Code: A Practical Guide",
+      "excerpt": "Give Claude the evidence, diagnose before fixing, prove the fix with a failing test, undo with /rewind, read console errors with --chrome, and troubleshoot Claude Code itself.",
       "date": "2026-04-03",
-      "readTime": 4,
+      "readTime": 7,
       "category": "Guide",
       "tags": [
         "Debugging",
@@ -671,36 +647,11 @@
       ]
     },
     {
-      "url": "/blog/prompt-engineering.html",
-      "title": "Prompt Engineering for Claude Code",
-      "excerpt": "Clear, specific prompts make Claude Code dramatically better. A concise set of techniques that move quality fast.",
-      "date": "2026-04-03",
-      "readTime": 3,
-      "category": "Guide",
-      "tags": [
-        "Prompt Engineering",
-        "Claude Code"
-      ]
-    },
-    {
-      "url": "/blog/token-usage.html",
-      "title": "Reduce Claude Token Usage",
-      "excerpt": "Concrete patterns to cut Claude token consumption without losing output quality.",
-      "date": "2026-04-03",
-      "readTime": 8,
-      "category": "Tips",
-      "tags": [
-        "Tokens",
-        "Cost",
-        "Claude"
-      ]
-    },
-    {
       "url": "/blog/hidden-features.html",
-      "title": "Hidden Claude Code Features",
-      "excerpt": "The advanced Claude Code features most users never touch — and why the power users rely on them daily.",
+      "title": "Hidden Claude Code Features: 15 Tips From Boris Cherny",
+      "excerpt": "Fifteen Claude Code features most users still miss, from the mobile app and session teleporting to /loop, hooks, worktrees and /batch, sourced from Boris Cherny.",
       "date": "2026-04-01",
-      "readTime": 6,
+      "readTime": 7,
       "category": "Tips",
       "tags": [
         "Claude Code",
@@ -718,19 +669,6 @@
       "tags": [
         "Best Practices",
         "Claude Code"
-      ]
-    },
-    {
-      "url": "/blog/anthropic-product-suite.html",
-      "title": "The Anthropic Product Suite",
-      "excerpt": "A tour of the Anthropic product line — Claude, Claude Code, the API, and how the pieces fit together.",
-      "date": "2026-04-01",
-      "readTime": 5,
-      "category": "Overview",
-      "tags": [
-        "Anthropic",
-        "Claude",
-        "Products"
       ]
     },
     {

@@ -7,12 +7,21 @@ const ROOT = path.resolve(__dirname, '..');
 const PARTIALS = new Set(['navbar.html']);
 
 /** Retired addresses kept alive as instant redirects (no navbar, noindex). */
-const REDIRECTS = { 'cheatsheet.html': '/blog/35-claude-code-commands-tricks-workflows.html', 'cheatsheet-landing-page.html': '/blog/35-claude-code-commands-tricks-workflows.html' };
+const REDIRECTS = {
+  'cheatsheet.html': '/blog/35-claude-code-commands-tricks-workflows.html',
+  'cheatsheet-landing-page.html': '/blog/35-claude-code-commands-tricks-workflows.html',
+  // April 2026 posts merged into stronger ones on 24 December 2026.
+  'blog/boris-cherny-15-hidden-features.html': '/blog/hidden-features.html',
+  'blog/anthropic-product-suite.html': '/blog/claude-tools-complete-guide.html',
+  'blog/advanced-workflows.html': '/blog/claude-code-architectural-patterns.html',
+  'blog/prompt-engineering.html': '/blog/prompt-engineering-complete-guide.html',
+  'blog/token-usage.html': '/blog/performance-optimization.html',
+};
 
 /** Every HTML file the site ships, as repo-relative paths. */
 function htmlFiles() {
   const root = fs.readdirSync(ROOT).filter((f) => f.endsWith('.html') && !PARTIALS.has(f) && !(f in REDIRECTS));
-  const blog = fs.readdirSync(path.join(ROOT, 'blog')).filter((f) => f.endsWith('.html'));
+  const blog = fs.readdirSync(path.join(ROOT, 'blog')).filter((f) => f.endsWith('.html') && !(`blog/${f}` in REDIRECTS));
   // The home page in the other languages of the study guide: <lang>/index.html, built by scripts/build-home.mjs.
   const langs = fs.readdirSync(ROOT).filter((d) => /^[a-z]{2}(-[a-z]{2})?$/.test(d) && fs.existsSync(path.join(ROOT, d, 'index.html')));
   // The exam pages, English only: exams/index.html and exams/<code>/index.html, built by scripts/build-exams.mjs.
