@@ -41,6 +41,8 @@
   --line-strong: #8a847b;
   --accent: #a8492a;
   --accent-ink: #ffffff;
+  --action: #a8492a;       /* a filled button: white text on a deep terracotta (5.7:1) */
+  --action-ink: #ffffff;
   --accent-soft: #f8ece6;
   --good: #17663a;
   --good-soft: #e6f4ec;
@@ -59,6 +61,8 @@
     --line-strong: #727b8e;
     --accent: #e8956d;
     --accent-ink: #1c1210;
+    --action: #b4552f;     /* the button stays deep with white text in the dark too (4.9:1) */
+    --action-ink: #ffffff;
     --accent-soft: #3a2219;
     --good: #7dd3a0;
     --good-soft: #132b1d;
@@ -141,7 +145,7 @@ section { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--l
 }
 .btn:hover { border-color: var(--ink); }
 .btn:active { transform: translateY(1px); }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn.primary { background: var(--action); border-color: var(--action); color: var(--action-ink); }
 .btn.primary:hover { filter: brightness(1.1); }
 .btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
 .btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }

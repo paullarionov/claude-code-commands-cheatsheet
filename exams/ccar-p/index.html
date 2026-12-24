@@ -23,8 +23,8 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <style>
-  :root { --bg: #FAF8F5; --surface: #FFFFFF; --border: #EDE6DC; --text: #1C1917; --text-2: #57534E; --accent: #B4552F; --accent-ink: #FFFFFF; --error: #B42318; }
-  body.night-theme { --bg: #1A1A1A; --surface: #252525; --border: #3A3A3A; --text: #E5E5E5; --text-2: #B8B8B8; --accent: #E8956D; --accent-ink: #1A1A1A; --error: #F97066; }
+  :root { --bg: #FAF8F5; --surface: #FFFFFF; --border: #EDE6DC; --text: #1C1917; --text-2: #57534E; --accent: #B4552F; --accent-ink: #FFFFFF; --action: #B4552F; --action-ink: #FFFFFF; --error: #B42318; }
+  body.night-theme { --bg: #1A1A1A; --surface: #252525; --border: #3A3A3A; --text: #E5E5E5; --text-2: #B8B8B8; --accent: #E8956D; --accent-ink: #1A1A1A; --action: #B4552F; --action-ink: #FFFFFF; --error: #F97066; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { font-family: "Epilogue", -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased; overflow-wrap: break-word; }
   main { max-width: 760px; margin: 0 auto; padding: 104px 24px 24px; }
@@ -45,7 +45,7 @@
   .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 12px; }
   .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 18px; border: 1px solid var(--text-2); border-radius: 8px; color: var(--text); background: var(--surface); font-weight: 600; font-size: 16px; text-decoration: none; }
   .btn:hover { border-color: var(--text); }
-  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .btn.primary { background: var(--action); border-color: var(--action); color: var(--action-ink); }
   .btn.primary:hover { filter: brightness(1.08); }
   button.btn { font-family: inherit; line-height: inherit; cursor: pointer; }
   .btn:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
