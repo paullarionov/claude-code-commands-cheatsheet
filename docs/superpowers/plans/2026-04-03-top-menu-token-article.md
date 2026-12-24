@@ -192,7 +192,7 @@ Insert this markup right after the opening `<body>` tag (before any existing con
             <li><a href="token-usage.html">Reduce Token Usage</a></li>
           </ul>
         </li>
-        <li><a href="https://www.linkedin.com/in/paullarionov/" target="_blank">Contact</a></li>
+        <li><a href="mailto:support@claude-guides.com">Contact</a></li>
       </ul>
     </div>
   </nav>
@@ -244,7 +244,7 @@ Immediately after the opening `<body>` tag, add this same markup:
             <li><a href="token-usage.html">Reduce Token Usage</a></li>
           </ul>
         </li>
-        <li><a href="https://www.linkedin.com/in/paullarionov/" target="_blank">Contact</a></li>
+        <li><a href="mailto:support@claude-guides.com">Contact</a></li>
       </ul>
     </div>
   </nav>
@@ -290,7 +290,7 @@ Immediately after opening `<body>` tag, add:
             <li><a href="token-usage.html">Reduce Token Usage</a></li>
           </ul>
         </li>
-        <li><a href="https://www.linkedin.com/in/paullarionov/" target="_blank">Contact</a></li>
+        <li><a href="mailto:support@claude-guides.com">Contact</a></li>
       </ul>
     </div>
   </nav>
@@ -613,7 +613,7 @@ Create a new file at `/token-usage.html` with this content:
             <li><a href="token-usage.html">Reduce Token Usage</a></li>
           </ul>
         </li>
-        <li><a href="https://www.linkedin.com/in/paullarionov/" target="_blank">Contact</a></li>
+        <li><a href="mailto:support@claude-guides.com">Contact</a></li>
       </ul>
     </div>
   </nav>
