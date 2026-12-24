@@ -52,7 +52,7 @@
   "resume-button": "Reprendre",
   "resume-discard": "Abandonner",
   "premium-tag": "Premium",
-  "premium-title": "Premium",
+  "premium-title": "Premium : simulez l'examen réel",
   "premium-price-once": "{price} en une fois",
   "premium-price-note": "Prix en dollars US, taxes comprises. Le paiement peut l'afficher dans votre devise locale.",
   "premium-format": "70 questions en 120 minutes (60 pour CCAR-F), comme les vrais examens",
@@ -63,15 +63,10 @@
   },
   "premium-li-questions": "Des centaines de questions de mise en situation supplémentaires pour les cinq examens, plus difficiles que les questions gratuites, chacune expliquée et reliée à la documentation officielle.",
   "premium-li-mock": "Des examens blancs complets : {format}, tirés selon les pondérations officielles des domaines. Chaque examen est un nouveau tirage.",
-  "premium-li-coverage-count": {
-    "one": "Votre score de préparation, la répétition espacée et l'entraînement sur votre domaine le plus faible couvrent alors {n} question.",
-    "many": "Votre score de préparation, la répétition espacée et l'entraînement sur votre domaine le plus faible couvrent alors les {n} questions.",
-    "other": "Votre score de préparation, la répétition espacée et l'entraînement sur votre domaine le plus faible couvrent alors les {n} questions."
-  },
-  "premium-li-coverage": "Votre score de préparation, la répétition espacée et l'entraînement sur votre domaine le plus faible couvrent alors aussi les questions Premium.",
   "premium-li-value": "Un seul achat pour les cinq examens, soit environ {per} par examen : moins d'un quart des frais d'un seul examen à $125. Accès à vie, nouvelles questions et nouveaux examens compris. Sans abonnement, sans compte.",
   "premium-li-devices": "Utilisez votre clé de licence sur 3 navigateurs ou appareils à la fois ; vous pouvez la transférer de l'un à l'autre.",
   "premium-buy": "Obtenir Premium pour {price}",
+  "premium-trust": "{price} en une fois pour les cinq examens · sans compte, la clé de licence arrive par e-mail · satisfait ou remboursé pendant 10 jours",
   "premium-proof": "Issu du guide de révision public aux 5 600+ étoiles et 27 contributeurs sur GitHub. “…it's the most complete resource I've found for the Claude Certified Architect - Foundations exam.” {source}",
   "premium-proof-source": "{name} sur GitHub",
   "premium-guarantee-title": "Satisfait ou remboursé pendant 10 jours.",
@@ -88,12 +83,12 @@
   },
   "premium-active-failed": "{tag} est actif, mais ses questions n'ont pas pu être chargées pour le moment. Rechargez la page dans une minute.",
   "premium-remove": "Retirer de cet appareil",
-  "premium-strip-count": {
-    "one": "{tag} {n} question plus difficile et des examens blancs complets comme les vrais. {price} en une fois pour les cinq examens, satisfait ou remboursé pendant 10 jours. {more}",
-    "many": "{tag} {n} questions plus difficiles et des examens blancs complets comme les vrais. {price} en une fois pour les cinq examens, satisfait ou remboursé pendant 10 jours. {more}",
-    "other": "{tag} {n} questions plus difficiles et des examens blancs complets comme les vrais. {price} en une fois pour les cinq examens, satisfait ou remboursé pendant 10 jours. {more}"
+  "premium-strip-line-count": {
+    "one": "{tag} {n} question plus difficile et des examens blancs complets comme les vrais, {price} en une fois pour les cinq examens.",
+    "many": "{tag} {n} questions plus difficiles et des examens blancs complets comme les vrais, {price} en une fois pour les cinq examens.",
+    "other": "{tag} {n} questions plus difficiles et des examens blancs complets comme les vrais, {price} en une fois pour les cinq examens."
   },
-  "premium-strip": "{tag} Des centaines de questions plus difficiles et des examens blancs complets comme les vrais. {price} en une fois pour les cinq examens, satisfait ou remboursé pendant 10 jours. {more}",
+  "premium-strip-line": "{tag} Des centaines de questions plus difficiles et des examens blancs complets comme les vrais, {price} en une fois pour les cinq examens.",
   "premium-strip-more": "Voir le contenu",
   "premium-adds-count": {
     "one": "Premium ajoute {n} question plus difficile à cet examen",
@@ -101,8 +96,9 @@
     "other": "Premium ajoute {n} questions plus difficiles à cet examen"
   },
   "premium-adds": "Premium ajoute des questions plus difficiles à cet examen",
-  "premium-exam-notice-short": "{adds}, assez pour un examen blanc complet de {full} questions en 120 minutes. {buy}, {key}",
-  "premium-exam-notice-full": "{adds} : chaque examen blanc de {full} questions est un nouveau tirage. {buy}, {key}",
+  "premium-exam-pitch-short": "{adds}, assez pour un examen blanc complet de {full} questions en 120 minutes.",
+  "premium-exam-pitch-full": "{adds}. Vos {free} questions gratuites commencent à se répéter dès le deuxième examen blanc ; avec Premium, chaque examen blanc de {full} questions est un nouveau tirage.",
+  "premium-sample-try": "Essayer une question Premium",
   "premium-revoked": "Votre licence Premium n'est plus active sur cet appareil : seules les questions gratuites sont affichées. Si vous pensez que c'est une erreur, saisissez à nouveau votre clé de licence.",
   "premium-unlocked": "Premium est débloqué sur cet appareil. Merci ! Votre clé de licence figure aussi dans l'e-mail de Dodo Payments : utilisez-la pour débloquer Premium sur 2 autres navigateurs ou appareils au maximum. Choisissez un examen ci-dessous pour commencer.",
   "premium-paid-no-key": "Merci ! Votre paiement a bien été effectué. Votre clé de licence figure dans l'e-mail de Dodo Payments : saisissez-la ci-dessous sous « {have} ».",
@@ -160,7 +156,7 @@
     "other": "{n} min"
   },
   "exam-locked": "{count}, format complet, {buy}",
-  "exam-locked-buy": "avec Premium",
+  "exam-locked-buy-price": "avec Premium ({price})",
   "exam-start": "Commencer l'examen",
   "practice-title": "Entraînement",
   "practice-lede": "Voyez la réponse, le raisonnement et les sources après chaque question.",
@@ -192,6 +188,18 @@
   "blueprint-guide": "Guide d'examen officiel (PDF)",
   "blueprint-format": "Format et objectifs de l'examen",
   "ready-title": "Votre niveau de préparation",
+  "date-label": "Date de votre examen (facultatif)",
+  "date-days": {
+    "one": "Il reste {n} jour.",
+    "many": "Il reste {n} jours.",
+    "other": "Il reste {n} jours."
+  },
+  "date-today": "Votre examen a lieu aujourd'hui. Bonne chance !",
+  "date-pace": {
+    "one": "Environ {n} question par jour suffit pour couvrir toutes les questions gratuites que vous n'avez pas encore essayées.",
+    "many": "Environ {n} questions par jour suffisent pour couvrir toutes les questions gratuites que vous n'avez pas encore essayées.",
+    "other": "Environ {n} questions par jour suffisent pour couvrir toutes les questions gratuites que vous n'avez pas encore essayées."
+  },
   "ready-min": "Répondez à au moins {min} questions pour voir votre score de préparation. Pour l'instant : {n}.",
   "ready-score": "{percent} % {note}",
   "ready-weighted": "pondéré par domaine",
@@ -293,9 +301,36 @@
   "results-not-answered": "Sans réponse",
   "announce-result": "Résultat : {percent} % de bonnes réponses, {correct} sur {total}.",
   "announce-result-timeout": "Le temps est écoulé. Résultat : {percent} % de bonnes réponses, {correct} sur {total}.",
-  "offer-title": "Prêt pour une série {code} plus difficile ?",
-  "offer-body-count": "Vous avez essayé {tried} des {free} questions {code} gratuites. Premium en ajoute {extra} plus difficiles, avec des examens blancs complets : {full} questions en 120 minutes, tirées à chaque fois. {price} en une fois pour les cinq examens, avec une garantie satisfait ou remboursé de 10 jours.",
-  "offer-body": "Vous avez essayé {tried} des {free} questions {code} gratuites. Premium en ajoute de plus difficiles, avec des examens blancs complets : {full} questions en 120 minutes, tirées à chaque fois. {price} en une fois pour les cinq examens, avec une garantie satisfait ou remboursé de 10 jours.",
+  "offer-adds-count": {
+    "one": "Premium ajoute {n} nouvelle question {code} plus difficile",
+    "many": "Premium ajoute {n} nouvelles questions {code} plus difficiles",
+    "other": "Premium ajoute {n} nouvelles questions {code} plus difficiles"
+  },
+  "offer-adds": "Premium ajoute de nouvelles questions {code} plus difficiles",
+  "offer-sample-title": "C'était une question Premium",
+  "offer-sample-body": "{adds} de ce type : des scénarios réels, chaque option expliquée avec un lien vers la documentation officielle. Et des examens blancs complets : {full} questions en 120 minutes.",
+  "offer-full-title": "Simulez l'examen {code} complet",
+  "offer-full-body": "L'examen réel compte {full} questions en 120 minutes. {adds}, si bien que chaque examen blanc complet est un nouveau tirage plutôt que des questions déjà vues.",
+  "offer-domain-title": "Vous avez vu toutes les questions gratuites de {domain}",
+  "offer-domain-body": "Les refaire maintenant teste davantage la mémoire que la compréhension. {adds} dans chaque domaine, ainsi que des examens blancs complets : {full} questions en 120 minutes.",
+  "offer-all-title": "Vous avez essayé toutes les questions {code} gratuites",
+  "offer-left-title": {
+    "one": "Il reste {n} question {code} gratuite",
+    "many": "Il reste {n} questions {code} gratuites",
+    "other": "Il reste {n} questions {code} gratuites"
+  },
+  "offer-left-body": "{adds}, ainsi que des examens blancs complets : {full} questions en 120 minutes, avec un nouveau tirage à chaque fois.",
+  "offer-quiet": {
+    "one": "Encore {n} question {code} gratuite à essayer. {more}",
+    "many": "Encore {n} questions {code} gratuites à essayer. {more}",
+    "other": "Encore {n} questions {code} gratuites à essayer. {more}"
+  },
+  "offer-quiet-more": "Ce qu'apporte Premium",
+  "offer-days": {
+    "one": "Votre examen a lieu dans {n} jour.",
+    "many": "Votre examen a lieu dans {n} jours.",
+    "other": "Votre examen a lieu dans {n} jours."
+  },
   "share-title": "Partager ce résultat",
   "share-save": "Enregistrer l'image",
   "share-share": "Partager",
@@ -317,6 +352,7 @@
   "dialog-replace-body": "Cela supprime la session que vous n'avez pas terminée. Votre historique de questions est conservé.",
   "dialog-start-review": "Commencer la révision",
   "dialog-start-drill": "Commencer l'entraînement",
+  "dialog-start-sample": "Commencer la question Premium",
   "dialog-start-retry": "Recommencer",
   "dialog-submit-title": "Remettre l'examen ?",
   "dialog-submit-all": {

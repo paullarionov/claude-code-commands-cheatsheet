@@ -52,7 +52,7 @@
   "resume-button": "Riprendi",
   "resume-discard": "Scarta",
   "premium-tag": "Premium",
-  "premium-title": "Premium",
+  "premium-title": "Premium: prova l'esame vero",
   "premium-price-once": "{price} una tantum",
   "premium-price-note": "Prezzo in dollari USA, tasse incluse. Al pagamento potrebbe essere mostrato nella tua valuta locale.",
   "premium-format": "70 domande in 120 minuti (60 per CCAR-F), come negli esami reali",
@@ -63,15 +63,10 @@
   },
   "premium-li-questions": "Centinaia di domande in più basate su scenari per tutti e cinque gli esami, più difficili di quelle gratuite, ognuna spiegata e collegata alla documentazione ufficiale.",
   "premium-li-mock": "Simulazioni d'esame complete: {format}, estratte secondo i pesi ufficiali dei domini. Ogni simulazione è una nuova estrazione.",
-  "premium-li-coverage-count": {
-    "one": "Il tuo punteggio di preparazione, la ripetizione dilazionata e l'allenamento sul dominio più debole coprono quindi {n} domanda.",
-    "many": "Il tuo punteggio di preparazione, la ripetizione dilazionata e l'allenamento sul dominio più debole coprono quindi tutte le {n} domande.",
-    "other": "Il tuo punteggio di preparazione, la ripetizione dilazionata e l'allenamento sul dominio più debole coprono quindi tutte le {n} domande."
-  },
-  "premium-li-coverage": "Il tuo punteggio di preparazione, la ripetizione dilazionata e l'allenamento sul dominio più debole coprono quindi anche le domande Premium.",
   "premium-li-value": "Un solo acquisto per tutti e cinque gli esami, circa {per} ciascuno: meno di un quarto del costo di un singolo esame da $125. Accesso a vita, incluse nuove domande e nuovi esami. Nessun abbonamento, nessun account.",
   "premium-li-devices": "Usa la tua chiave di licenza su un massimo di 3 browser o dispositivi alla volta; puoi spostarla dall'uno all'altro.",
   "premium-buy": "Ottieni Premium a {price}",
+  "premium-trust": "{price} una tantum per tutti e cinque gli esami · nessun account, la chiave di licenza arriva via email · garanzia soddisfatti o rimborsati di 10 giorni",
   "premium-proof": "Dalla guida allo studio pubblica con oltre 5.600 stelle e 27 contributori su GitHub. “…it's the most complete resource I've found for the Claude Certified Architect - Foundations exam.” {source}",
   "premium-proof-source": "{name} su GitHub",
   "premium-guarantee-title": "Garanzia soddisfatti o rimborsati di 10 giorni.",
@@ -88,12 +83,12 @@
   },
   "premium-active-failed": "{tag} è attivo, ma al momento non è stato possibile caricare le sue domande. Ricarica la pagina tra un minuto.",
   "premium-remove": "Rimuovi da questo dispositivo",
-  "premium-strip-count": {
-    "one": "{tag} {n} domanda più difficile e simulazioni d'esame complete come quelle reali. {price} una tantum per tutti e cinque gli esami, garanzia soddisfatti o rimborsati di 10 giorni. {more}",
-    "many": "{tag} {n} domande più difficili e simulazioni d'esame complete come quelle reali. {price} una tantum per tutti e cinque gli esami, garanzia soddisfatti o rimborsati di 10 giorni. {more}",
-    "other": "{tag} {n} domande più difficili e simulazioni d'esame complete come quelle reali. {price} una tantum per tutti e cinque gli esami, garanzia soddisfatti o rimborsati di 10 giorni. {more}"
+  "premium-strip-line-count": {
+    "one": "{tag} {n} domanda più difficile e simulazioni d'esame complete come quelle reali, {price} una tantum per tutti e cinque gli esami.",
+    "many": "{tag} {n} domande più difficili e simulazioni d'esame complete come quelle reali, {price} una tantum per tutti e cinque gli esami.",
+    "other": "{tag} {n} domande più difficili e simulazioni d'esame complete come quelle reali, {price} una tantum per tutti e cinque gli esami."
   },
-  "premium-strip": "{tag} Centinaia di domande più difficili e simulazioni d'esame complete come quelle reali. {price} una tantum per tutti e cinque gli esami, garanzia soddisfatti o rimborsati di 10 giorni. {more}",
+  "premium-strip-line": "{tag} Centinaia di domande più difficili e simulazioni d'esame complete come quelle reali, {price} una tantum per tutti e cinque gli esami.",
   "premium-strip-more": "Scopri cosa include",
   "premium-adds-count": {
     "one": "Premium aggiunge {n} domanda più difficile a questo esame",
@@ -101,8 +96,9 @@
     "other": "Premium aggiunge {n} domande più difficili a questo esame"
   },
   "premium-adds": "Premium aggiunge domande più difficili a questo esame",
-  "premium-exam-notice-short": "{adds}, abbastanza per una simulazione completa di {full} domande in 120 minuti. {buy}, {key}",
-  "premium-exam-notice-full": "{adds}, così ogni simulazione da {full} domande è una nuova estrazione. {buy}, {key}",
+  "premium-exam-pitch-short": "{adds}, abbastanza per una simulazione completa di {full} domande in 120 minuti.",
+  "premium-exam-pitch-full": "{adds}. Le tue {free} domande gratuite iniziano a ripetersi dalla seconda simulazione; con Premium ogni simulazione da {full} domande è una nuova estrazione.",
+  "premium-sample-try": "Prova una domanda Premium",
   "premium-revoked": "La tua licenza Premium non è più attiva su questo dispositivo, quindi vengono mostrate solo le domande gratuite. Se pensi che sia un errore, inserisci di nuovo la chiave di licenza.",
   "premium-unlocked": "Premium è sbloccato su questo dispositivo. Grazie! La tua chiave di licenza è anche nell'email di Dodo Payments: usala per sbloccare Premium su un massimo di altri 2 browser o dispositivi. Scegli un esame qui sotto per iniziare.",
   "premium-paid-no-key": "Grazie! Il pagamento è andato a buon fine. La tua chiave di licenza è nell'email di Dodo Payments: inseriscila qui sotto in «{have}».",
@@ -160,7 +156,7 @@
     "other": "{n} min"
   },
   "exam-locked": "{count}, durata completa, {buy}",
-  "exam-locked-buy": "con Premium",
+  "exam-locked-buy-price": "con Premium ({price})",
   "exam-start": "Inizia l'esame",
   "practice-title": "Pratica",
   "practice-lede": "Dopo ogni domanda vedi la risposta, il ragionamento e le fonti.",
@@ -192,6 +188,18 @@
   "blueprint-guide": "Guida ufficiale all'esame (PDF)",
   "blueprint-format": "Formato e obiettivi dell'esame",
   "ready-title": "La tua preparazione",
+  "date-label": "Data del tuo esame (facoltativa)",
+  "date-days": {
+    "one": "Manca {n} giorno.",
+    "many": "Mancano {n} giorni.",
+    "other": "Mancano {n} giorni."
+  },
+  "date-today": "Il tuo esame è oggi. In bocca al lupo!",
+  "date-pace": {
+    "one": "Circa {n} domanda al giorno basta per coprire tutte le domande gratuite che non hai ancora provato.",
+    "many": "Circa {n} domande al giorno bastano per coprire tutte le domande gratuite che non hai ancora provato.",
+    "other": "Circa {n} domande al giorno bastano per coprire tutte le domande gratuite che non hai ancora provato."
+  },
   "ready-min": "Rispondi ad almeno {min} domande per vedere il punteggio di preparazione. Finora: {n}.",
   "ready-score": "{percent}% {note}",
   "ready-weighted": "ponderato per dominio",
@@ -293,9 +301,36 @@
   "results-not-answered": "Senza risposta",
   "announce-result": "Risultato: {percent}% di risposte corrette, {correct} su {total}.",
   "announce-result-timeout": "Il tempo è scaduto. Risultato: {percent}% di risposte corrette, {correct} su {total}.",
-  "offer-title": "Pronto per un set {code} più difficile?",
-  "offer-body-count": "Hai provato {tried} delle {free} domande gratuite di {code}. Premium ne aggiunge {extra} più difficili e simulazioni d'esame complete: {full} domande in 120 minuti, estratte ogni volta da capo. {price} una tantum per tutti e cinque gli esami, con garanzia soddisfatti o rimborsati di 10 giorni.",
-  "offer-body": "Hai provato {tried} delle {free} domande gratuite di {code}. Premium ne aggiunge di più difficili e simulazioni d'esame complete: {full} domande in 120 minuti, estratte ogni volta da capo. {price} una tantum per tutti e cinque gli esami, con garanzia soddisfatti o rimborsati di 10 giorni.",
+  "offer-adds-count": {
+    "one": "Premium aggiunge {n} domanda {code} nuova e più difficile",
+    "many": "Premium aggiunge {n} domande {code} nuove e più difficili",
+    "other": "Premium aggiunge {n} domande {code} nuove e più difficili"
+  },
+  "offer-adds": "Premium aggiunge domande {code} nuove e più difficili",
+  "offer-sample-title": "Era una domanda Premium",
+  "offer-sample-body": "{adds} come questa: scenari reali, ogni opzione spiegata e collegata alla documentazione ufficiale. In più, simulazioni d'esame complete: {full} domande in 120 minuti.",
+  "offer-full-title": "Prova l'esame {code} completo",
+  "offer-full-body": "L'esame reale ha {full} domande in 120 minuti. {adds}, così ogni simulazione completa è una nuova estrazione invece di domande che hai già visto.",
+  "offer-domain-title": "Hai visto tutte le domande gratuite di {domain}",
+  "offer-domain-body": "Rifarle adesso mette alla prova più la memoria che la comprensione. {adds} in ogni dominio, più simulazioni d'esame complete: {full} domande in 120 minuti.",
+  "offer-all-title": "Hai provato tutte le domande gratuite di {code}",
+  "offer-left-title": {
+    "one": "Ti resta {n} domanda gratuita di {code}",
+    "many": "Ti restano {n} domande gratuite di {code}",
+    "other": "Ti restano {n} domande gratuite di {code}"
+  },
+  "offer-left-body": "{adds}, più simulazioni d'esame complete: {full} domande in 120 minuti, estratte ogni volta da capo.",
+  "offer-quiet": {
+    "one": "Ancora {n} domanda gratuita di {code} da provare. {more}",
+    "many": "Ancora {n} domande gratuite di {code} da provare. {more}",
+    "other": "Ancora {n} domande gratuite di {code} da provare. {more}"
+  },
+  "offer-quiet-more": "Cosa aggiunge Premium",
+  "offer-days": {
+    "one": "Il tuo esame è tra {n} giorno.",
+    "many": "Il tuo esame è tra {n} giorni.",
+    "other": "Il tuo esame è tra {n} giorni."
+  },
   "share-title": "Condividi questo risultato",
   "share-save": "Salva immagine",
   "share-share": "Condividi",
@@ -317,6 +352,7 @@
   "dialog-replace-body": "Così rimuovi la sessione che non hai finito. La cronologia delle domande resta.",
   "dialog-start-review": "Inizia il ripasso",
   "dialog-start-drill": "Inizia l'allenamento",
+  "dialog-start-sample": "Inizia la domanda Premium",
   "dialog-start-retry": "Riprova",
   "dialog-submit-title": "Consegnare l'esame?",
   "dialog-submit-all": {

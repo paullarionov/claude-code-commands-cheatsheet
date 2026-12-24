@@ -49,7 +49,7 @@
   "resume-button": "Fortsetzen",
   "resume-discard": "Verwerfen",
   "premium-tag": "Premium",
-  "premium-title": "Premium",
+  "premium-title": "Premium: die echte Prüfung proben",
   "premium-price-once": "einmalig {price}",
   "premium-price-note": "Preis in US-Dollar, inklusive Steuern. Beim Bezahlen wird er eventuell in deiner Landeswährung angezeigt.",
   "premium-format": "70 Fragen in 120 Minuten (60 bei CCAR-F), wie in den echten Prüfungen",
@@ -59,14 +59,10 @@
   },
   "premium-li-questions": "Hunderte weitere Szenariofragen für alle fünf Prüfungen, schwieriger als die kostenlosen, jede erklärt und mit der offiziellen Dokumentation verlinkt.",
   "premium-li-mock": "Vollständige Probeprüfungen: {format}, nach den offiziellen Gewichtungen der Themenbereiche zusammengestellt. Jede wird neu ausgelost.",
-  "premium-li-coverage-count": {
-    "one": "Dein Bereitschaftswert, Spaced Repetition und das Training deines schwächsten Themenbereichs umfassen dann alle {n} Frage.",
-    "other": "Dein Bereitschaftswert, Spaced Repetition und das Training deines schwächsten Themenbereichs umfassen dann alle {n} Fragen."
-  },
-  "premium-li-coverage": "Dein Bereitschaftswert, Spaced Repetition und das Training deines schwächsten Themenbereichs umfassen dann auch die Premium-Fragen.",
   "premium-li-value": "Ein Kauf gilt für alle fünf Prüfungen, etwa {per} pro Prüfung: weniger als ein Viertel einer einzigen Prüfungsgebühr von $125. Dauerhafter Zugang, inklusive neuer Fragen und neuer Prüfungen. Kein Abo, kein Konto.",
   "premium-li-devices": "Nutze deinen Lizenzschlüssel auf bis zu 3 Browsern oder Geräten gleichzeitig; du kannst ihn von einem auf ein anderes übertragen.",
   "premium-buy": "Premium für {price} holen",
+  "premium-trust": "Einmalig {price} für alle fünf Prüfungen · kein Konto, der Lizenzschlüssel kommt per E-Mail · 10 Tage Geld-zurück-Garantie",
   "premium-proof": "Vom öffentlichen Lernleitfaden mit 5.600+ Sternen und 27 Mitwirkenden auf GitHub. “…it's the most complete resource I've found for the Claude Certified Architect - Foundations exam.” {source}",
   "premium-proof-source": "{name} auf GitHub",
   "premium-guarantee-title": "10 Tage Geld-zurück-Garantie.",
@@ -82,19 +78,20 @@
   },
   "premium-active-failed": "{tag} ist aktiv, aber die Fragen konnten gerade nicht geladen werden. Lade die Seite in einer Minute neu.",
   "premium-remove": "Von diesem Gerät entfernen",
-  "premium-strip-count": {
-    "one": "{tag} {n} schwierigere Frage und vollständige Probeprüfungen wie die echten. Einmalig {price} für alle fünf Prüfungen, 10 Tage Geld-zurück-Garantie. {more}",
-    "other": "{tag} {n} schwierigere Fragen und vollständige Probeprüfungen wie die echten. Einmalig {price} für alle fünf Prüfungen, 10 Tage Geld-zurück-Garantie. {more}"
+  "premium-strip-line-count": {
+    "one": "{tag} {n} schwierigere Frage und vollständige Probeprüfungen wie die echten, einmalig {price} für alle fünf Prüfungen.",
+    "other": "{tag} {n} schwierigere Fragen und vollständige Probeprüfungen wie die echten, einmalig {price} für alle fünf Prüfungen."
   },
-  "premium-strip": "{tag} Hunderte schwierigere Fragen und vollständige Probeprüfungen wie die echten. Einmalig {price} für alle fünf Prüfungen, 10 Tage Geld-zurück-Garantie. {more}",
+  "premium-strip-line": "{tag} Hunderte schwierigere Fragen und vollständige Probeprüfungen wie die echten, einmalig {price} für alle fünf Prüfungen.",
   "premium-strip-more": "Was enthalten ist",
   "premium-adds-count": {
     "one": "Premium bringt {n} schwierigere Frage für diese Prüfung",
     "other": "Premium bringt {n} schwierigere Fragen für diese Prüfung"
   },
   "premium-adds": "Premium bringt schwierigere Fragen für diese Prüfung",
-  "premium-exam-notice-short": "{adds}, genug für eine vollständige Probeprüfung mit {full} Fragen in 120 Minuten. {buy}, {key}",
-  "premium-exam-notice-full": "{adds}, sodass jede Probeprüfung mit {full} Fragen neu ausgelost wird. {buy}, {key}",
+  "premium-exam-pitch-short": "{adds}, genug für eine vollständige Probeprüfung mit {full} Fragen in 120 Minuten.",
+  "premium-exam-pitch-full": "{adds}. Deine {free} kostenlosen Fragen wiederholen sich ab der zweiten Probeprüfung; mit Premium wird jede Probeprüfung mit {full} Fragen neu ausgelost.",
+  "premium-sample-try": "Eine Premium-Frage ausprobieren",
   "premium-revoked": "Deine Premium-Lizenz ist auf diesem Gerät nicht mehr aktiv, daher werden nur die kostenlosen Fragen angezeigt. Falls das ein Fehler ist, gib deinen Lizenzschlüssel erneut ein.",
   "premium-unlocked": "Premium ist auf diesem Gerät freigeschaltet. Danke! Dein Lizenzschlüssel steht auch in der E-Mail von Dodo Payments: Damit schaltest du Premium auf bis zu 2 weiteren Browsern oder Geräten frei. Wähle unten eine Prüfung, um loszulegen.",
   "premium-paid-no-key": "Danke! Deine Zahlung ist eingegangen. Dein Lizenzschlüssel steht in der E-Mail von Dodo Payments: Gib ihn unten unter „{have}“ ein.",
@@ -148,7 +145,7 @@
     "other": "{n} Min."
   },
   "exam-locked": "{count}, volle Länge, {buy}",
-  "exam-locked-buy": "mit Premium",
+  "exam-locked-buy-price": "mit Premium ({price})",
   "exam-start": "Prüfung starten",
   "practice-title": "Üben",
   "practice-lede": "Nach jeder Frage siehst du die Antwort, die Begründung und die Quellen.",
@@ -179,6 +176,16 @@
   "blueprint-guide": "Offizieller Prüfungsleitfaden (PDF)",
   "blueprint-format": "Prüfungsformat und Lernziele",
   "ready-title": "Dein Stand",
+  "date-label": "Dein Prüfungstermin (optional)",
+  "date-days": {
+    "one": "Noch {n} Tag.",
+    "other": "Noch {n} Tage."
+  },
+  "date-today": "Deine Prüfung ist heute. Viel Erfolg!",
+  "date-pace": {
+    "one": "Etwa {n} Frage pro Tag, dann schaffst du alle kostenlosen Fragen, die du noch nicht bearbeitet hast.",
+    "other": "Etwa {n} Fragen pro Tag, dann schaffst du alle kostenlosen Fragen, die du noch nicht bearbeitet hast."
+  },
   "ready-min": "Beantworte mindestens {min} Fragen, um einen Bereitschaftswert zu sehen. Bisher: {n}.",
   "ready-score": "{percent} % {note}",
   "ready-weighted": "nach Themenbereichen gewichtet",
@@ -274,9 +281,32 @@
   "results-not-answered": "Nicht beantwortet",
   "announce-result": "Ergebnis: {percent} % richtig, {correct} von {total}.",
   "announce-result-timeout": "Die Zeit ist abgelaufen. Ergebnis: {percent} % richtig, {correct} von {total}.",
-  "offer-title": "Bereit für schwierigere {code}-Fragen?",
-  "offer-body-count": "Du hast {tried} der {free} kostenlosen {code}-Fragen bearbeitet. Premium bringt {extra} schwierigere dazu und vollständige Probeprüfungen: {full} Fragen in 120 Minuten, jedes Mal neu ausgelost. Einmalig {price} für alle fünf Prüfungen, mit 10 Tagen Geld-zurück-Garantie.",
-  "offer-body": "Du hast {tried} der {free} kostenlosen {code}-Fragen bearbeitet. Premium bringt schwierigere dazu und vollständige Probeprüfungen: {full} Fragen in 120 Minuten, jedes Mal neu ausgelost. Einmalig {price} für alle fünf Prüfungen, mit 10 Tagen Geld-zurück-Garantie.",
+  "offer-adds-count": {
+    "one": "Premium bringt {n} neue, schwierigere {code}-Frage",
+    "other": "Premium bringt {n} neue, schwierigere {code}-Fragen"
+  },
+  "offer-adds": "Premium bringt neue, schwierigere {code}-Fragen",
+  "offer-sample-title": "Das war eine Premium-Frage",
+  "offer-sample-body": "{adds} dieser Art: echte Szenarien, jede Antwort erklärt und mit der offiziellen Dokumentation verlinkt. Dazu vollständige Probeprüfungen: {full} Fragen in 120 Minuten.",
+  "offer-full-title": "Die komplette {code}-Prüfung proben",
+  "offer-full-body": "Die echte Prüfung hat {full} Fragen in 120 Minuten. {adds}, sodass jede vollständige Probeprüfung neu ausgelost wird, statt Fragen zu bringen, die du schon kennst.",
+  "offer-domain-title": "Du hast alle kostenlosen Fragen in {domain} gesehen",
+  "offer-domain-body": "Sie jetzt zu wiederholen prüft eher dein Gedächtnis als dein Verständnis. {adds} in jedem Themenbereich, dazu vollständige Probeprüfungen: {full} Fragen in 120 Minuten.",
+  "offer-all-title": "Du hast alle kostenlosen {code}-Fragen bearbeitet",
+  "offer-left-title": {
+    "one": "Noch {n} kostenlose {code}-Frage übrig",
+    "other": "Noch {n} kostenlose {code}-Fragen übrig"
+  },
+  "offer-left-body": "{adds}, dazu vollständige Probeprüfungen: {full} Fragen in 120 Minuten, jedes Mal neu ausgelost.",
+  "offer-quiet": {
+    "one": "Noch {n} kostenlose {code}-Frage zum Ausprobieren. {more}",
+    "other": "Noch {n} kostenlose {code}-Fragen zum Ausprobieren. {more}"
+  },
+  "offer-quiet-more": "Was Premium bietet",
+  "offer-days": {
+    "one": "Deine Prüfung ist in {n} Tag.",
+    "other": "Deine Prüfung ist in {n} Tagen."
+  },
   "share-title": "Ergebnis teilen",
   "share-save": "Bild speichern",
   "share-share": "Teilen",
@@ -298,6 +328,7 @@
   "dialog-replace-body": "Damit wird die Sitzung entfernt, die du noch nicht beendet hast. Dein Fragenverlauf bleibt erhalten.",
   "dialog-start-review": "Wiederholung starten",
   "dialog-start-drill": "Training starten",
+  "dialog-start-sample": "Premium-Frage starten",
   "dialog-start-retry": "Neuer Versuch",
   "dialog-submit-title": "Prüfung abgeben?",
   "dialog-submit-all": {

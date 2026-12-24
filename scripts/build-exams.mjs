@@ -23,6 +23,8 @@ const topics = JSON.parse(readFileSync(join(ROOT, 'i18n/ccar-f-topics.json'), 'u
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const examUrl = e => `/exams/${e.slug}/`;
 const practiceUrl = e => `/practice/#/${e.slug}`;
+// The trainer's paid add-on, as practice/index.html and the home page describe it.
+const PREMIUM = { perExam: 100, price: '$29' };
 const course = id => `https://academy.claude.com/courses/${id}`;
 const total = e => e.domains.reduce((n, d) => n + d.questions, 0);
 const list = items => items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
@@ -238,6 +240,7 @@ function examPage(e) {
 <a class="btn primary" href="${practiceUrl(e)}">Practise ${e.code} questions</a>
 <a class="btn" href="${esc(quizUrl(e))}" rel="noopener" target="_blank">Quiz me with Claude</a>
 </div>
+<p class="note">Premium adds ${PREMIUM.perExam} harder ${e.code} questions and full-length mock exams of ${e.fullLength} questions in 120 minutes: ${PREMIUM.price} once for all five exams, with a 10-day money-back guarantee. <a href="${practiceUrl(e)}">Try one Premium question free</a> or <a href="/practice/#premium">see what Premium includes</a>.</p>
 <ul class="links">
 <li><a href="${esc(e.guide)}" rel="noopener">Official exam guide (PDF)</a></li>
 <li><a href="${esc(e.samples)}" rel="noopener">Official sample questions</a></li>

@@ -82,6 +82,7 @@ test.describe('practice page', () => {
       .map(el => el.matches('.premium-strip') ? 'strip' : el.matches('.exam-row') ? 'exam' : 'offer'));
     expect(order).toEqual(['strip', 'exam', 'exam', 'exam', 'exam', 'exam', 'offer']);
 
+    await expect(page.locator('.premium-strip').getByRole('link', { name: 'Get Premium for $29' })).toHaveAttribute('href', /^https:\/\/checkout\.dodopayments\.com\//);
     await page.locator('.premium-strip').getByRole('button', { name: /See what.s included/ }).click();
     await expect(page.locator('#premium-title')).toBeFocused();
     await page.locator('#have-key').click();   // the footer link, for buyers coming back
@@ -102,15 +103,72 @@ test.describe('practice page', () => {
     await page.goto('/practice/#/ccao-f');
     await expect(page.locator('.notice', { hasText: 'Premium adds 100 harder questions to this exam' }))
       .toContainText('enough for a full-length mock exam of 70 questions in 120 minutes');
+    const notice = page.locator('.notice.premium-pitch');
+    await expect(notice.getByRole('link', { name: 'Get Premium for $29' })).toHaveClass(/btn primary/);
+    await expect(notice).toContainText('no account, the license key comes by email · 10-day money-back guarantee');
     const locked = page.locator('label.check.locked');
-    await expect(locked).toContainText('70 questions, full length, with Premium');
+    await expect(locked).toContainText('70 questions, full length, with Premium ($29)');
     await expect(locked.locator('input')).toBeDisabled();
-    await expect(locked.getByRole('link', { name: 'with Premium' })).toHaveAttribute('href', /^https:\/\/checkout\.dodopayments\.com\//);
+    await expect(locked.getByRole('link', { name: 'with Premium ($29)' })).toHaveAttribute('href', /^https:\/\/checkout\.dodopayments\.com\//);
     await page.getByRole('button', { name: 'I have a license key' }).click();
     await expect(page.locator('#license-key')).toBeFocused();
+    await page.goBack();   // the key form opened on the practice home; Back returns to the exam
+    await expect(page).toHaveURL(/#\/ccao-f$/);
+    await expect(page.locator('.notice.premium-pitch')).toBeVisible();
   });
 
-  test('results offer free users a harder set', async ({ page }) => {
+  test('exam page: one Premium question to try for free, then an offer about it', async ({ page }) => {
+    await withPremium(page);
+    await mockNetwork(page);
+    await page.goto('/practice/#/ccao-f');
+    await page.getByRole('button', { name: 'Try a Premium question' }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Question 1 of 1');
+    await expect(page.locator('.q-head .tag')).toHaveText('Premium');
+    await page.locator('label.opt').first().click();
+    await page.getByRole('button', { name: 'Check answer' }).click();
+    await page.getByRole('button', { name: 'See results' }).click();
+    const offer = page.locator('.premium.offer');
+    await expect(offer.getByRole('heading')).toHaveText('That was a Premium question');
+    await expect(offer).toContainText('Premium adds 100 new, harder CCAO-F questions like it');
+    // Tried once: the exam page stops offering it, and the free set and readiness ignore it.
+    await page.goto('/practice/#/ccao-f');
+    await expect(page.getByRole('button', { name: 'Try a Premium question' })).toHaveCount(0);
+    await expect(page.locator('.lede')).toContainText('50 practice questions');
+  });
+
+  test('exam page: an optional exam date shows the days left and the pace for the free set', async ({ page }) => {
+    await withPremium(page);
+    await mockNetwork(page);
+    await page.goto('/practice/#/ccao-f');
+    const date = new Date(Date.now() + 14 * 864e5);
+    const iso = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+    await page.getByLabel('Your exam date (optional)').fill(iso);
+    await expect(page.locator('#exam-date-status')).toHaveText('14 days to go. About 4 questions a day covers every free question you have not tried yet.');
+    await page.reload();
+    await expect(page.getByLabel('Your exam date (optional)')).toHaveValue(iso);
+    await expect(page.locator('#exam-date-status')).toContainText('14 days to go.');
+  });
+
+  test('exam page: the updates form is there too, and says where it was used', async ({ page }) => {
+    await withPremium(page);
+    const seen = await mockNetwork(page);
+    await page.goto('/practice/#/ccao-f');
+    await page.getByLabel('Your email').fill('a@b.c');
+    await page.getByRole('button', { name: 'Subscribe' }).click();
+    await expect(page.locator('#updates-status')).toContainText('confirm your address');
+    expect(seen.some(r => r.path === '/v1/subscribe')).toBe(true);
+  });
+
+  test('the header follows a dark system theme', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await withoutPremium(page);
+    await mockNetwork(page);
+    await page.goto('/practice/');
+    const colors = await page.locator('nav.navbar').evaluate(nav => [getComputedStyle(nav).backgroundColor, getComputedStyle(nav.querySelector('.logo')).color]);
+    expect(colors).toEqual(['rgb(17, 19, 25)', 'rgb(231, 233, 239)']);
+  });
+
+  test('results: early on, one quiet line instead of an offer', async ({ page }) => {
     await withPremium(page);
     await mockNetwork(page);
     await page.goto('/practice/#/ccao-f');
@@ -122,10 +180,51 @@ test.describe('practice page', () => {
     }
     await page.getByRole('button', { name: 'Finish' }).click();
     await page.locator('dialog').getByRole('button', { name: 'Finish' }).click();
-    const offer = page.locator('.premium.offer');
-    await expect(offer).toContainText('Ready for a harder CCAO-F set?');
-    await expect(offer).toContainText('You have tried 3 of the 50 free CCAO-F questions. Premium adds 100 harder ones');
-    await expect(offer.getByRole('link', { name: 'Get Premium for $29' })).toBeVisible();
+    await expect(page.locator('.premium.offer')).toHaveCount(0);
+    await expect(page.locator('.offer-quiet')).toHaveText('47 free CCAO-F questions still to try. What Premium adds');
+    await page.locator('.offer-quiet').getByRole('button', { name: 'What Premium adds' }).click();
+    await expect(page.locator('#premium-title')).toBeFocused();
+  });
+
+  // A finished session straight from storage: which free questions were answered before, and what this one held.
+  const ids = list => list.map(n => `ccao-f-${String(n).padStart(3, '0')}`);
+  const range = (from, to) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
+  async function finished(page, { history, items, mode = 'practice', dates }) {
+    await page.addInitScript(([history, items, mode, dates]) => {
+      localStorage.setItem('claude-cert-practice:history', JSON.stringify(Object.fromEntries(history.map(id => [id, { ok: true, at: Date.now(), streak: 1 }]))));
+      localStorage.setItem('claude-cert-practice:result', JSON.stringify({ exam: 'CCAO-F', mode, at: Date.now(), timedOut: false, items: items.map(id => ({ id, pick: 'A' })) }));
+      if (dates) localStorage.setItem('claude-cert-practice:dates', JSON.stringify(dates));
+    }, [history, items, mode, dates || null]);
+    await withPremium(page);
+    await mockNetwork(page);
+    await page.goto('/practice/#/ccao-f/results');
+  }
+  const offerCases = [
+    { name: 'a free domain used up', history: ids(range(1, 49).filter(n => n % 2)), items: ids([1]),
+      title: 'You have seen every free question in Domain one', body: 'Retrying them now tests memory more than understanding. Premium adds 100 new, harder CCAO-F questions in every domain' },
+    { name: 'most of the free set tried', history: ids(range(1, 31)), items: ids([2]),
+      title: '19 free CCAO-F questions left', body: 'Premium adds 100 new, harder CCAO-F questions, plus full-length mock exams' },
+    { name: 'the longest free exam', history: ids(range(1, 50)), items: ids(range(1, 50)), mode: 'exam',
+      title: 'Rehearse the full CCAO-F exam', body: 'The real exam is 70 questions in 120 minutes.' },
+    { name: 'every free question tried', history: ids(range(1, 50)), items: ids([7]),
+      title: 'You have tried every free CCAO-F question', body: 'plus full-length mock exams' },
+  ];
+  for (const c of offerCases) {
+    test(`results: the offer after ${c.name}`, async ({ page }) => {
+      await finished(page, c);
+      const offer = page.locator('.premium.offer');
+      await expect(offer.getByRole('heading')).toHaveText(c.title);
+      await expect(offer).toContainText(c.body);
+      await expect(offer.getByRole('link', { name: 'Get Premium for $29' })).toHaveClass(/btn primary/);
+      await expect(offer).toContainText('10-day money-back guarantee');
+    });
+  }
+
+  test('results: with an exam date, the offer says how many days are left', async ({ page }) => {
+    const date = new Date(Date.now() + 10 * 864e5);
+    const iso = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+    await finished(page, { history: ids(range(1, 31)), items: ids([2]), dates: { 'CCAO-F': iso } });
+    await expect(page.locator('.premium.offer p').first()).toContainText('Your exam is in 10 days. Premium adds 100 new');
   });
 
   test('back from checkout without a key: thanks on success, a clear message otherwise', async ({ page }) => {
@@ -376,7 +475,11 @@ test.describe('cookieless analytics', () => {
     await page.goto('https://claude-guides.com/practice/');
     await page.locator('#buy').evaluate(link => link.addEventListener('click', event => event.preventDefault()));   // stay on the page
     await page.locator('#buy').click();
-    expect(await calls(page)).toContainEqual(['capture', 'checkout_clicked', { placement: 'offer' }, { transport: 'sendBeacon' }]);
+    const seen = await calls(page);
+    expect(seen).toContainEqual(['capture', 'checkout_clicked', { placement: 'offer' }, { transport: 'sendBeacon' }]);
+    // Each offer on the page counts one view, however often the page redraws.
+    const views = seen.filter(call => call[1] === 'premium_offer_viewed').map(call => call[2].placement).sort();
+    expect(views).toEqual(['offer', 'strip']);
   });
 
   test('sessions name the set and the interface language, not its text', async ({ page, baseURL }) => {

@@ -1,0 +1,149 @@
+{
+  "note": "One Premium question per exam, shown free as a sample. Copied from the Premium bank.",
+  "exams": {
+    "ccao-f": {
+      "id": "ccao-f-113",
+      "domain": "d1",
+      "scenario": "You are an HR business partner using Claude Opus 5 for policy explainers. Answers are accurate but run far longer than staff will read. You lowered the effort level twice, and the answers are still long.",
+      "question": "Based on Anthropic's model-specific guidance, what should you change?",
+      "options": {
+        "A": "Lower the effort level to the minimum, since length is controlled by effort",
+        "B": "Ask explicitly for concise answers with a target length",
+        "C": "Turn thinking off",
+        "D": "Switch to incognito chats so Claude does not carry long-form habits from your memory"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "For this model, the guidance says lowering effort does not reliably shorten responses, which matches what you already observed.",
+        "B": "Correct. The guidance notes that Claude Opus 5's default responses can run long and that lowering effort does not reliably shorten them, so it recommends prompting explicitly for conciseness.",
+        "C": "Thinking controls whether Claude reasons in a separate section before replying; it is not the documented control for answer length on this model.",
+        "D": "Memory is not the cause. The long default output is a documented trait of this model, addressed by an explicit instruction."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+          "section": "Communication style and verbosity"
+        }
+      ],
+      "verified_on": "2026-12-21",
+      "status": "ai-checked",
+      "volatile": true
+    },
+    "ccdv-f": {
+      "id": "ccdv-f-112",
+      "domain": "d1",
+      "scenario": "Your SDK agent defines a custom tool, lookup_price, that only reads from a cache. Traces show Claude often asks for 10 lookups in one turn, but they run one after another and the turn takes 8 seconds.",
+      "question": "What lets these calls run concurrently?",
+      "options": {
+        "A": "Set destructiveHint to false in the tool's annotations",
+        "B": "Add lookup_price to allowedTools so it skips approval",
+        "C": "Set idempotentHint to true in the tool's annotations",
+        "D": "Set readOnlyHint to true in the tool's annotations"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "destructiveHint describes whether a tool may make destructive updates; the docs tie parallelism to readOnlyHint, not to this field.",
+        "B": "Pre-approval removes permission prompts but does not change the sequential execution of a custom tool.",
+        "C": "idempotentHint says repeated calls with the same arguments have no extra effect. It is not the field that enables parallel execution.",
+        "D": "Correct. Custom tools run sequentially by default. readOnlyHint is the annotation that controls whether a tool can run in parallel with other read-only tools."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop.md",
+          "section": "Parallel tool execution"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/custom-tools.md",
+          "section": "Add tool annotations"
+        }
+      ],
+      "verified_on": "2026-12-21",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    "ccdv-p": {
+      "id": "ccdv-p-115",
+      "domain": "d1",
+      "scenario": "Your long-running analyst agent uses compaction at a token threshold together with a 30k-token system prompt. Cost dashboards show a large cache write every time compaction fires, and the written tokens cover the whole system prompt as well as the new summary.",
+      "question": "Which change limits each write to the summary?",
+      "options": {
+        "A": "Move the system prompt into the first user message so that compaction summarizes it",
+        "B": "Give the system prompt the 1-hour cache TTL so its entry survives each compaction",
+        "C": "Add a cache_control breakpoint at the end of the system prompt",
+        "D": "Remove cache_control from the compaction block so the summary is never written"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "The instructions would then be summarized away with the conversation, and the summary content would still be written to the cache each time.",
+        "B": "The entry does not expire; it is invalidated because the summary is new content and, without a separate breakpoint, the system prompt is re-cached with it. A longer TTL does not change that.",
+        "C": "Correct. A breakpoint at the end of the system prompt caches it separately from the conversation, so when compaction occurs the system prompt is read from cache and only the summary is written as a new entry.",
+        "D": "This gives up caching the summarized content and does nothing to keep the system prompt's cache entry valid."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/compaction-threshold.md",
+          "section": "Maximizing cache hits with system prompts"
+        }
+      ],
+      "verified_on": "2026-12-21",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    "ccar-f": {
+      "id": "ccar-f-120",
+      "domain": "d1",
+      "scenario": "An agent uses Bash to call an internal CLI that prints a short-lived access token in its output. Security wants Claude never to see the token, but the command itself must still run unchanged. You add a PostToolUse hook for Bash.",
+      "question": "What should the hook return?",
+      "options": {
+        "A": "additionalContext telling Claude to ignore and never repeat the token.",
+        "B": "updatedToolOutput with the token redacted.",
+        "C": "updatedMCPToolOutput containing the redacted text.",
+        "D": "A permissionDecision of \"deny\" so the output is discarded."
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "additionalContext appends to the output. The token would still be in what Claude reads.",
+        "B": "Correct. In the SDK hooks docs, PostToolUse updatedToolOutput replaces the tool output for built-in and MCP tools, while additionalContext only appends.",
+        "C": "updatedMCPToolOutput applies to MCP tools only. Bash is a built-in tool.",
+        "D": "PostToolUse runs after the tool, and a PostToolUse decision cannot undo the run. Denying would also hide the legitimate result."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/hooks.md",
+          "section": "Outputs"
+        }
+      ],
+      "verified_on": "2026-12-21",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    "ccar-p": {
+      "id": "ccar-p-116",
+      "domain": "d1",
+      "scenario": "A platform team writes all services in Go. They want Claude Code's agent loop, with its built-in tools, permissions and sessions, embedded in a service they operate, and they do not want to hand-write a tool loop against the Client SDK.",
+      "question": "Which runtime choice meets these constraints?",
+      "options": {
+        "A": "Import the Agent SDK into the Go service",
+        "B": "Use the Go Client SDK's messages endpoint and write the tool loop by hand",
+        "C": "Run the Claude Code CLI as a subprocess with -p and --output-format json from the Go service",
+        "D": "Have developers run Claude Code interactively in terminals and paste the results into the service"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "Incorrect. The Agent SDK is offered for Python and TypeScript. The documented route from other languages is the CLI subprocess.",
+        "B": "Incorrect. The Client SDK gives direct API access and leaves the tool loop to you, which is what the team wants to avoid, and it does not bring Claude Code's built-in tools or permissions.",
+        "C": "Correct. The Agent SDK is a Python or TypeScript library that runs the Claude Code binary. The documentation says that to drive the same agent loop from another language, you run the CLI as a subprocess with -p and --output-format json.",
+        "D": "Incorrect. The interactive CLI is meant for daily development and one-off tasks, not for embedding in an operated service."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/overview.md",
+          "section": "Compare the Agent SDK to other Claude tools"
+        }
+      ],
+      "verified_on": "2026-12-21",
+      "status": "ai-checked",
+      "volatile": false
+    }
+  }
+}

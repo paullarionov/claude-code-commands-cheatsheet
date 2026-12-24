@@ -126,8 +126,8 @@ pre code { padding: 0; background: none; }
 .updates form .row { margin-top: .5rem; }
 .updates form .btn { width: auto; margin-top: 0; }
 .updates .status-line { margin-top: .75rem; }
-/* The updates form's honeypot: off-screen for people, still filled in by naive bots. */
-.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+/* The updates form's honeypot: hidden from people, still filled in by naive bots. */
+.hp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }   /* no offset: one to the left scrolls a right-to-left page */
 .tag { display: inline-block; padding: .05rem .5rem; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); font-size: .8125rem; font-weight: 700; }
 .status-line { margin-top: 1rem; font-weight: 600; }
 
@@ -260,10 +260,18 @@ th + th, td { padding-inline-start: 1rem; text-align: end; white-space: nowrap; 
 
 /* Results */
 .score { font-size: 2.25rem; }
-.panel.premium .guarantee { margin: .75rem 0 0; font-size: .875rem; }
+.panel.premium .guarantee { margin: .75rem 0 0; }
 .panel.premium .proof { margin: .75rem 0 0; color: var(--muted); }
 .premium-strip .linkish { font-weight: 600; }
 .panel.premium.offer { margin: 2rem 0 0; }
+.fine { margin: .5rem 0 0; }
+.notice .fine { margin-top: .5rem; }
+.offer-quiet { margin-top: 2rem; }
+.offer-quiet .linkish { min-height: 0; }
+.exam-date { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: 1.5rem; }
+.exam-date input { min-height: 2.75rem; padding: .375rem .5rem; border: 1px solid var(--line-strong); border-radius: .5rem; background: var(--surface); color: var(--ink); font: inherit; }
+.exam-date p { flex-basis: 100%; margin: 0; }
+.exam-date p:empty { display: none; }
 .check.locked { color: var(--muted); }
 .readiness { margin-top: 1.5rem; }
 .readiness .btn { white-space: normal; text-align: start; }   /* the domain name can be long on a phone */
@@ -299,7 +307,8 @@ dialog .row { justify-content: flex-end; }
 <link rel="stylesheet" href="/css/site.css">
 <style>
 /* site.css fixes the navbar to the top; here it scrolls away so the session bar can stick at top: 0. */
-.navbar { position: static; --surface: var(--bg); --text: var(--ink); }
+.navbar { position: static; --surface: var(--bg); --text: var(--ink); --border: var(--line); --key-bg: var(--accent-soft);
+  background: var(--bg); border-bottom-color: var(--line); }   /* the page's own colours, so the header follows a dark system theme too */
 </style>
 <script src="/js/analytics.js" defer></script>
 <script src="/js/ny-promo.js" defer></script>
@@ -410,18 +419,17 @@ dialog .row { justify-content: flex-end; }
   "resume-discard": "Discard",
 
   "premium-tag": "Premium",
-  "premium-title": "Premium",
+  "premium-title": "Premium: rehearse the real exam",
   "premium-price-once": "{price} once",
   "premium-price-note": "Price in US dollars, tax included. Checkout may show it in your local currency.",
   "premium-format": "70 questions in 120 minutes (60 for CCAR-F), like the real exams",
   "premium-li-questions-count": { "one": "{n} more scenario question across all five exams, harder than the free set, each explained and linked to the official documentation.", "other": "{n} more scenario questions across all five exams, harder than the free set, each explained and linked to the official documentation." },
   "premium-li-questions": "Hundreds more scenario questions across all five exams, harder than the free set, each explained and linked to the official documentation.",
   "premium-li-mock": "Full-length mock exams: {format}, sampled by the official domain weights. Each one is a new draw.",
-  "premium-li-coverage-count": { "one": "Your readiness score, spaced repetition and weakest-domain drills then cover all {n} question.", "other": "Your readiness score, spaced repetition and weakest-domain drills then cover all {n} questions." },
-  "premium-li-coverage": "Your readiness score, spaced repetition and weakest-domain drills then cover the Premium questions too.",
   "premium-li-value": "One purchase covers all five exams, about {per} each: less than a quarter of a single $125 exam fee. Lifetime access, including new questions and new exams. No subscription, no account.",
   "premium-li-devices": "Use your license key on up to 3 browsers or devices at a time; you can move it from one to another.",
   "premium-buy": "Get Premium for {price}",
+  "premium-trust": "{price} once for all five exams · no account, the license key comes by email · 10-day money-back guarantee",
   "premium-proof": "From the open study guide with 5,600+ stars and 27 contributors on GitHub. “…it's the most complete resource I've found for the Claude Certified Architect - Foundations exam.” {source}",
   "premium-proof-source": "{name} on GitHub",
   "premium-guarantee-title": "10-day money-back guarantee.",
@@ -434,13 +442,14 @@ dialog .row { justify-content: flex-end; }
   "premium-active": { "one": "{tag} is active on this device: {n} extra question and full-length mock exams.", "other": "{tag} is active on this device: {n} extra questions and full-length mock exams." },
   "premium-active-failed": "{tag} is active, but its questions could not be loaded right now. Reload the page in a minute.",
   "premium-remove": "Remove from this device",
-  "premium-strip-count": { "one": "{tag} {n} harder question and full-length mock exams like the real ones. {price} once for all five exams, 10-day money-back guarantee. {more}", "other": "{tag} {n} harder questions and full-length mock exams like the real ones. {price} once for all five exams, 10-day money-back guarantee. {more}" },
-  "premium-strip": "{tag} Hundreds of harder questions and full-length mock exams like the real ones. {price} once for all five exams, 10-day money-back guarantee. {more}",
+  "premium-strip-line-count": { "one": "{tag} {n} harder question and full-length mock exams like the real ones, {price} once for all five exams.", "other": "{tag} {n} harder questions and full-length mock exams like the real ones, {price} once for all five exams." },
+  "premium-strip-line": "{tag} Hundreds of harder questions and full-length mock exams like the real ones, {price} once for all five exams.",
   "premium-strip-more": "See what’s included",
   "premium-adds-count": { "one": "Premium adds {n} harder question to this exam", "other": "Premium adds {n} harder questions to this exam" },
   "premium-adds": "Premium adds harder questions to this exam",
-  "premium-exam-notice-short": "{adds}, enough for a full-length mock exam of {full} questions in 120 minutes. {buy}, {key}",
-  "premium-exam-notice-full": "{adds}, so every {full}-question mock exam is a new draw. {buy}, {key}",
+  "premium-exam-pitch-short": "{adds}, enough for a full-length mock exam of {full} questions in 120 minutes.",
+  "premium-exam-pitch-full": "{adds}. Your {free} free questions start to repeat from the second mock exam; with Premium every {full}-question mock exam is a new draw.",
+  "premium-sample-try": "Try a Premium question",
   "premium-revoked": "Your Premium license is no longer active on this device, so only the free questions are shown. If you think this is wrong, enter your license key again.",
   "premium-unlocked": "Premium is unlocked on this device. Thank you! Your license key is also in the email from Dodo Payments: use it to unlock Premium on up to 2 more browsers or devices. Pick an exam below to start.",
   "premium-paid-no-key": "Thank you! Your payment went through. Your license key is in the email from Dodo Payments: enter it under “{have}” below.",
@@ -484,7 +493,7 @@ dialog .row { justify-content: flex-end; }
   "exam-full-length": "{count}, full length",
   "exam-minutes": { "one": "{n} min", "other": "{n} min" },
   "exam-locked": "{count}, full length, {buy}",
-  "exam-locked-buy": "with Premium",
+  "exam-locked-buy-price": "with Premium ({price})",
   "exam-start": "Start exam",
 
   "practice-title": "Practice",
@@ -515,6 +524,10 @@ dialog .row { justify-content: flex-end; }
   "blueprint-format": "Exam format and objectives",
 
   "ready-title": "Your readiness",
+  "date-label": "Your exam date (optional)",
+  "date-days": { "one": "{n} day to go.", "other": "{n} days to go." },
+  "date-today": "Your exam is today. Good luck!",
+  "date-pace": { "one": "About {n} question a day covers every free question you have not tried yet.", "other": "About {n} questions a day covers every free question you have not tried yet." },
   "ready-min": "Answer at least {min} questions to see a readiness figure. So far: {n}.",
   "ready-score": "{percent}% {note}",
   "ready-weighted": "weighted by domain",
@@ -595,9 +608,20 @@ dialog .row { justify-content: flex-end; }
   "results-not-answered": "Not answered",
   "announce-result": "Result: {percent}% correct, {correct} of {total}.",
   "announce-result-timeout": "Time ran out. Result: {percent}% correct, {correct} of {total}.",
-  "offer-title": "Ready for a harder {code} set?",
-  "offer-body-count": "You have tried {tried} of the {free} free {code} questions. Premium adds {extra} harder ones and full-length mock exams: {full} questions in 120 minutes, drawn fresh each time. {price} once covers all five exams, with a 10-day money-back guarantee.",
-  "offer-body": "You have tried {tried} of the {free} free {code} questions. Premium adds harder ones and full-length mock exams: {full} questions in 120 minutes, drawn fresh each time. {price} once covers all five exams, with a 10-day money-back guarantee.",
+  "offer-adds-count": { "one": "Premium adds {n} new, harder {code} question", "other": "Premium adds {n} new, harder {code} questions" },
+  "offer-adds": "Premium adds new, harder {code} questions",
+  "offer-sample-title": "That was a Premium question",
+  "offer-sample-body": "{adds} like it: real scenarios, every option explained and linked to the official documentation. Plus full-length mock exams: {full} questions in 120 minutes.",
+  "offer-full-title": "Rehearse the full {code} exam",
+  "offer-full-body": "The real exam is {full} questions in 120 minutes. {adds}, so every full-length mock exam is a new draw instead of questions you have already seen.",
+  "offer-domain-title": "You have seen every free question in {domain}",
+  "offer-domain-body": "Retrying them now tests memory more than understanding. {adds} in every domain, plus full-length mock exams: {full} questions in 120 minutes.",
+  "offer-all-title": "You have tried every free {code} question",
+  "offer-left-title": { "one": "{n} free {code} question left", "other": "{n} free {code} questions left" },
+  "offer-left-body": "{adds}, plus full-length mock exams: {full} questions in 120 minutes, drawn fresh each time.",
+  "offer-quiet": { "one": "{n} free {code} question still to try. {more}", "other": "{n} free {code} questions still to try. {more}" },
+  "offer-quiet-more": "What Premium adds",
+  "offer-days": { "one": "Your exam is in {n} day.", "other": "Your exam is in {n} days." },
 
   "share-title": "Share this result",
   "share-save": "Save image",
@@ -621,6 +645,7 @@ dialog .row { justify-content: flex-end; }
   "dialog-replace-body": "Starting this removes the session you have not finished. Your question history stays.",
   "dialog-start-review": "Start review",
   "dialog-start-drill": "Start drill",
+  "dialog-start-sample": "Start the Premium question",
   "dialog-start-retry": "Start retry",
   "dialog-submit-title": "Submit the exam?",
   "dialog-submit-all": { "one": "You answered {answered} of {n} question.", "other": "You answered {answered} of {n} questions." },
@@ -851,26 +876,48 @@ async function loadBank(code) {
     const domains = bank.blueprint.domains;
     if (!Array.isArray(domains) || !Array.isArray(bank.questions)) throw new Error('Malformed bank');
     const domainIds = domains.map(d => d.id);
-    const isObject = value => !!value && typeof value === 'object';
     const extraQuestions = extra && Array.isArray(extra.questions) ? extra.questions.filter(isObject) : [];
     extraQuestions.forEach(q => premium.ids.add(q.id));
-    // A question the page could not show or score is left out, so one bad entry cannot break a view.
-    const questions = bank.questions.concat(extraQuestions).filter(q => isObject(q) && typeof q.id === 'string' && domainIds.includes(q.domain)
-      && isObject(q.options) && isObject(q.explanations) && has(q.options, q.answer)
-      && Array.isArray(q.sources) && q.sources.every(isObject));
+    const questions = bank.questions.concat(extraQuestions).filter(q => usable(q, domainIds));
     return { key: code.toUpperCase(), code: code.toUpperCase(), name: typeof bank.title === 'string' ? bank.title : '', blueprint: bank.blueprint, domains, questions };
   } catch (err) {
     return { key: code.toUpperCase(), code: code.toUpperCase(), failed: true, domains: [], questions: [] };
   }
 }
 
+const isObject = value => !!value && typeof value === 'object';
+// A question the page could not show or score is left out, so one bad entry cannot break a view.
+const usable = (q, domainIds) => isObject(q) && typeof q.id === 'string' && domainIds.includes(q.domain)
+  && isObject(q.options) && isObject(q.explanations) && has(q.options, q.answer)
+  && Array.isArray(q.sources) && q.sources.every(isObject);
+
+// One Premium question per exam, free to try before buying; not counted in the free set or the readiness score.
+async function loadSamples() {
+  if (!premiumOn() || license) return null;
+  try {
+    const response = await fetch('/practice/premium-sample.json');
+    if (!response.ok) return null;
+    const body = await response.json();
+    return isObject(body) && isObject(body.exams) ? body.exams : null;
+  } catch (err) { return null; }
+}
+
 async function loadAll() {
   await claimFromUrl();
   premium.ids.clear();
+  premium.samples = {};
   questionsById.clear();
   if (premiumOn() && !license) loadCatalog();   // counts for the offer; the page does not wait for them
-  [exams] = await Promise.all([Promise.all(CODES.map(loadBank)), langReady]);   // the first real view is drawn in the reader's language
+  let samples;
+  [exams, samples] = await Promise.all([Promise.all(CODES.map(loadBank)), loadSamples(), langReady]);   // the first real view is drawn in the reader's language
   for (const exam of exams) for (const q of exam.questions) questionsById.set(q.id, q);
+  for (const exam of exams) {
+    const q = samples && samples[slug(exam)];
+    if (!usable(q, exam.domains.map(d => d.id)) || questionsById.has(q.id)) continue;
+    premium.samples[slug(exam)] = q;
+    premium.ids.add(q.id);
+    questionsById.set(q.id, q);
+  }
   loadSaved();
   loading = false;
   render();
@@ -886,7 +933,7 @@ async function reload() {
 
 /* ---------- Premium: a Dodo Payments license key, checked by the cert-prep-api worker ---------- */
 
-const premium = { ids: new Set(), counts: null, notice: null, failed: false };
+const premium = { ids: new Set(), samples: {}, counts: null, notice: null, failed: false };
 const premiumOn = () => !!(PREMIUM.api && PREMIUM.checkout);
 const isPremium = q => premium.ids.has(q.id);
 let license = readLicense();
@@ -928,9 +975,18 @@ function track(event, props, beacon) {
 }
 
 // Every way to the checkout, so the analytics can tell which one sells.
-function buyLink(placement, text, attrs) {
+function buyLink(placement, text, attrs, props) {
   // The href is built again on click: a promo code can run out while the page stays open.
-  return h('a', { ...attrs, href: checkoutUrl(), onclick: event => { event.currentTarget.href = checkoutUrl(); track('checkout_clicked', { placement }, true); } }, text);
+  return h('a', { ...attrs, href: checkoutUrl(), onclick: event => { event.currentTarget.href = checkoutUrl(); track('checkout_clicked', { placement, ...props }, true); } }, text);
+}
+
+// An offer counts as seen once per page load and place, so clicks can be read against views.
+const offersSeen = new Set();
+function offerSeen(placement, kind) {
+  const key = `${placement}:${kind || ''}:${location.hash}`;
+  if (offersSeen.has(key)) return;
+  offersSeen.add(key);
+  track('premium_offer_viewed', kind ? { placement, kind } : { placement });
 }
 
 function checkoutUrl() {
@@ -1102,7 +1158,7 @@ function recoverForm() {
 }
 
 // On the practice home, below the exams: the updates list. The worker sends a confirmation email first.
-function updatesPanel() {
+function updatesPanel(placement) {
   if (!premiumOn()) return null;
   const input = emailField('updates-email', mail.updatesEmail);
   const trap = h('input', { type: 'text', name: 'website', cls: 'hp', tabindex: '-1', autocomplete: 'off', 'aria-hidden': 'true' });
@@ -1113,7 +1169,7 @@ function updatesPanel() {
     button.textContent = t('mail-sending');
     mail.updatesEmail = input.value.trim();
     mail.updates = await sendMailForm('/v1/subscribe', { email: mail.updatesEmail, website: trap.value }, () => t('updates-sent'));
-    track('updates_subscribe_started', { ok: !mail.updates.bad });
+    track('updates_subscribe_started', { ok: !mail.updates.bad, placement: placement || 'home' });
     render({ focusId: 'updates-status' });
   };
   return h('section', { cls: 'updates', 'aria-labelledby': 'updates-title' },
@@ -1191,11 +1247,12 @@ const isMap = value => !!value && typeof value === 'object' && !Array.isArray(va
 
 // Runs at start and again whenever another tab writes, so this tab never saves on top of stale data.
 function loadSaved() {
-  const history = read('history'), stars = read('stars');
+  const history = read('history'), stars = read('stars'), dates = read('dates');
   saved.session = stillValid(read('session'), true);
   saved.result = stillValid(read('result'));
   saved.history = isMap(history) ? history : {};
   saved.stars = isMap(stars) ? stars : {};
+  saved.dates = isMap(dates) ? dates : {};
   lastLeft = Infinity;
 }
 
@@ -1224,7 +1281,7 @@ function stillValid(run, isSession) {
   return run;
 }
 
-const saved = { session: null, result: null, history: {}, stars: {}, license: null };   // filled by loadAll once the banks are in
+const saved = { session: null, result: null, history: {}, stars: {}, dates: {}, license: null };   // filled by loadAll once the banks are in
 
 /* ---------- Small helpers ---------- */
 
@@ -1624,6 +1681,7 @@ function premiumPanel() {
       h('div', { cls: 'row' }, h('button', { type: 'button', cls: 'linkish', onclick: removeLicense }, t('premium-remove'))));
   }
   const total = premium.counts ? Object.values(premium.counts).reduce((sum, n) => sum + (n | 0), 0) : 0;
+  offerSeen('offer');
   const input = h('input', { type: 'text', name: 'key', id: 'license-key', autocomplete: 'off', spellcheck: 'false', required: true });
   const unlock = async event => {
     event.preventDefault();
@@ -1635,14 +1693,12 @@ function premiumPanel() {
   };
   return h('section', { cls: 'panel premium', 'aria-labelledby': 'premium-title' },
     h('h2', { id: 'premium-title', tabindex: '-1' }, t('premium-title'), h('span', { cls: 'price' }, t('premium-price-once', { price: PREMIUM.price }))),
-    h('p', { cls: 'muted small' }, t('premium-price-note')),
     h('ul', null,
       h('li', null, total ? tp('premium-li-questions-count', total) : t('premium-li-questions')),
       h('li', null, t('premium-li-mock', { format: t('premium-format') })),
-      h('li', null, total ? tp('premium-li-coverage-count', freeCount() + total) : t('premium-li-coverage')),
-      h('li', null, t('premium-li-value', { per: perExam() })),
-      h('li', null, t('premium-li-devices'))),
+      h('li', null, t('premium-li-value', { per: perExam() }))),
     h('div', { cls: 'row' }, buyLink('offer', t('premium-buy', { price: PREMIUM.price }), { cls: 'btn primary', id: 'buy' })),
+    h('p', { cls: 'muted small fine' }, t('premium-li-devices'), ' ', t('premium-price-note')),
     h('p', { cls: 'proof small' }, tn('premium-proof', {
       source: h('a', { href: 'https://github.com/paullarionov/claude-certified-architect/issues/51' }, t('premium-proof-source', { name: 'michaeljune0' })),
     })),
@@ -1660,12 +1716,10 @@ function premiumPanel() {
       recoverForm()));
 }
 
-const freeCount = () => exams.reduce((sum, exam) => sum + exam.questions.filter(q => !isPremium(q)).length, 0);
-
 // Scrolls to the Premium panel on the practice home and, for a returning buyer, opens the key form.
 function showPremium(openKey) {
   if (!premiumOn()) return;
-  if (location.hash.replace(/^#\/?/, '')) { history.replaceState(null, '', '#/'); render(); }
+  if (location.hash.replace(/^#\/?/, '')) { history.pushState(null, '', '#/'); render(); }
   const title = document.getElementById('premium-title'), details = document.getElementById('license-details');
   if (!title) { announce(t('announce-premium-active')); return; }
   if (openKey && details) details.open = true;
@@ -1677,12 +1731,14 @@ function showPremium(openKey) {
 function premiumStrip() {
   if (!premiumOn() || license) return null;
   const total = premium.counts ? Object.values(premium.counts).reduce((sum, n) => sum + (n | 0), 0) : 0;
-  const vars = {
-    tag: h('span', { cls: 'tag' }, t('premium-tag')),
-    price: PREMIUM.price,
-    more: h('button', { type: 'button', cls: 'linkish', onclick: () => showPremium(false) }, t('premium-strip-more')),
-  };
-  return h('p', { cls: 'notice premium-strip' }, total ? tn('premium-strip-count', vars, total) : tn('premium-strip', vars));
+  const vars = { tag: h('span', { cls: 'tag' }, t('premium-tag')), price: PREMIUM.price };
+  offerSeen('strip');
+  const more = () => { track('premium_details_opened', { from: 'strip' }); showPremium(false); };
+  return h('div', { cls: 'notice premium-strip' },
+    h('p', null, total ? tn('premium-strip-line-count', vars, total) : tn('premium-strip-line', vars)),
+    h('div', { cls: 'row' },
+      buyLink('strip', t('premium-buy', { price: PREMIUM.price }), { cls: 'btn primary' }),
+      h('button', { type: 'button', cls: 'linkish', onclick: more }, t('premium-strip-more'))));
 }
 
 function viewHome() {
@@ -1807,7 +1863,7 @@ function examForm(exam) {
       }),
       premiumOn() && !license && available < full ? h('label', { cls: 'check locked' },
         h('input', { type: 'radio', name: 'size', value: full, disabled: true }),
-        h('span', null, tn('exam-locked', { count: tp('n-questions', full), buy: buyLink('locked_exam', t('exam-locked-buy')) })),
+        h('span', null, tn('exam-locked', { count: tp('n-questions', full), buy: buyLink('locked_exam', t('exam-locked-buy-price', { price: PREMIUM.price })) })),
         h('span', { cls: 'num' }, tp('exam-minutes', 120))) : null),
     h('button', { type: 'submit', cls: 'btn primary' }, t('exam-start')));
 }
@@ -1875,16 +1931,57 @@ function readinessSection(exam) {
       byDomain(exam) ? h('button', { type: 'button', cls: 'btn', onclick: drill }, t('ready-drill', { domain: r.weakest.name })) : null));
 }
 
+const todayIso = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+// Whole days from today to the saved exam date; null without a date or once it has passed.
+function daysToExam(exam) {
+  const date = saved.dates[exam.key];
+  if (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
+  const days = Math.round((Date.parse(date) - Date.parse(todayIso())) / DAY);
+  return days >= 0 ? days : null;
+}
+
+function examDateField(exam) {
+  const status = h('p', { cls: 'muted small', id: 'exam-date-status', 'aria-live': 'polite' });
+  const fill = () => {
+    const days = daysToExam(exam), left = exam.questions.filter(q => !saved.history[q.id]).length;
+    status.replaceChildren(...(days == null ? [] : days === 0 ? [t('date-today')]
+      : [tp('date-days', days), left ? ' ' + tp('date-pace', Math.ceil(left / days)) : '']));
+  };
+  const change = event => {
+    const value = event.currentTarget.value;
+    if (value) saved.dates[exam.key] = value;
+    else delete saved.dates[exam.key];
+    persist('dates');
+    fill();   // in place, so a date being typed is not redrawn under the cursor
+  };
+  fill();
+  return h('div', { cls: 'exam-date' },
+    h('label', { for: 'exam-date' }, t('date-label')),
+    h('input', { type: 'date', id: 'exam-date', min: todayIso(), value: saved.dates[exam.key] || null, onchange: change }),
+    status);
+}
+
 // What Premium adds to this exam, with the way to buy it and the way in for a key already bought.
 function premiumExamNotice(exam, n) {
   const extra = premium.counts && premium.counts[exam.code.toLowerCase()];
-  const vars = {
-    adds: extra ? tp('premium-adds-count', extra) : t('premium-adds'),
-    full: fullLength(exam),
-    buy: buyLink('exam_page', t('premium-buy', { price: PREMIUM.price })),
-    key: h('button', { type: 'button', cls: 'linkish', onclick: () => showPremium(true) }, t('premium-have-key-button')),
-  };
-  return h('p', { cls: 'notice' }, n < fullLength(exam) ? tn('premium-exam-notice-short', vars) : tn('premium-exam-notice-full', vars));
+  const vars = { adds: extra ? tp('premium-adds-count', extra) : t('premium-adds'), full: fullLength(exam), free: n };
+  const sample = premium.samples[slug(exam)];
+  offerSeen('exam_page');
+  return h('div', { cls: 'notice premium-pitch' },
+    h('p', null, n < fullLength(exam) ? t('premium-exam-pitch-short', vars) : t('premium-exam-pitch-full', vars)),
+    h('div', { cls: 'row' },
+      buyLink('exam_page', t('premium-buy', { price: PREMIUM.price }), { cls: 'btn primary' }),
+      sample && !saved.history[sample.id] ? h('button', { type: 'button', cls: 'btn', onclick: () => startSample(exam, sample) }, t('premium-sample-try')) : null,
+      h('button', { type: 'button', cls: 'linkish', onclick: () => showPremium(true) }, t('premium-have-key-button'))),
+    h('p', { cls: 'muted small fine' }, t('premium-trust', { price: PREMIUM.price })));
+}
+
+// The free sample runs as a one-question practice session, so it looks and is scored like any other.
+function startSample(exam, q) {
+  startFresh(t('dialog-start-sample'), () => {
+    track('premium_sample_started', { exam: slug(exam) });
+    begin(exam, 'practice', [q]);
+  });
 }
 
 function viewExam(exam) {
@@ -1901,10 +1998,12 @@ function viewExam(exam) {
       premiumOn() && !license && n ? premiumExamNotice(exam, n) : null,
       resumeNotice(),
       n ? readinessSection(exam) : null,
+      n ? examDateField(exam) : null,
       n ? h('div', { cls: 'start' }, practiceForm(exam), examForm(exam))
         : h('div', { cls: 'notice' }, h('p', null, t('exam-none'))),
       saved.session && n ? h('p', { cls: 'muted small' }, t('exam-replaces')) : null,
       blueprintSection(exam),
+      license ? null : updatesPanel('exam_page'),
     ],
   };
 }
@@ -2208,15 +2307,45 @@ function shareSection(exam, sum) {
       h('button', { type: 'button', cls: 'btn', onclick: event => copyText(text, event.currentTarget) }, t('share-copy'))));
 }
 
-function resultsOffer(exam) {
+// Which offer a finished session earns, from the strongest reason to buy down to none.
+function offerKind(exam, result) {
+  const qs = result.items.map(item => questionsById.get(item.id)).filter(Boolean);
+  if (qs.length && qs.every(isPremium)) return { kind: 'sample' };
+  const free = exam.questions, left = free.filter(q => !saved.history[q.id]).length;
+  if (result.mode === 'exam' && qs.length >= Math.min(free.length, fullLength(exam))) return { kind: 'full' };
+  if (!left) return { kind: 'all' };
+  // A domain this session touched whose free questions have all been answered at least once.
+  const spent = byDomain(exam) && exam.domains.find(d => qs.some(q => q.domain === d.id)
+    && free.filter(q => q.domain === d.id).every(q => saved.history[q.id]));
+  if (spent) return { kind: 'domain', domain: spent.name };
+  if (left <= free.length * 0.4) return { kind: 'left', left };
+  return { kind: 'quiet', left };
+}
+
+function resultsOffer(exam, result) {
   if (!premiumOn() || license) return null;
-  const free = exam.questions.length, tried = exam.questions.filter(q => saved.history[q.id]).length;
-  const extra = premium.counts && premium.counts[exam.code.toLowerCase()];
-  const vars = { code: exam.code, tried, free, extra, full: fullLength(exam), price: PREMIUM.price };
-  return h('section', { cls: 'panel premium offer' },
-    h('h2', null, t('offer-title', { code: exam.code })),
-    h('p', null, extra ? t('offer-body-count', vars) : t('offer-body', vars)),
-    h('div', { cls: 'row' }, buyLink('results', t('premium-buy', { price: PREMIUM.price }), { cls: 'btn primary' })));
+  const offer = offerKind(exam, result);
+  const extra = premium.counts && premium.counts[slug(exam)];
+  const code = exam.code, full = fullLength(exam);
+  const adds = extra ? tp('offer-adds-count', extra, { code }) : t('offer-adds', { code });
+  offerSeen('results', offer.kind);
+  if (offer.kind === 'quiet') {
+    const more = h('button', { type: 'button', cls: 'linkish', onclick: () => { track('premium_details_opened', { from: 'results' }); showPremium(false); } }, t('offer-quiet-more'));
+    return h('p', { cls: 'muted offer-quiet' }, tn('offer-quiet', { code, more }, offer.left));
+  }
+  const text = {
+    sample: [t('offer-sample-title'), t('offer-sample-body', { adds, full })],
+    full: [t('offer-full-title', { code }), t('offer-full-body', { adds, full })],
+    all: [t('offer-all-title', { code }), t('offer-left-body', { adds, full })],
+    domain: [t('offer-domain-title', { domain: offer.domain }), t('offer-domain-body', { adds, full })],
+    left: [tp('offer-left-title', offer.left, { code }), t('offer-left-body', { adds, full })],
+  }[offer.kind];
+  const days = daysToExam(exam);
+  return h('section', { cls: 'panel premium offer', 'aria-labelledby': 'offer-title' },
+    h('h2', { id: 'offer-title' }, text[0]),
+    h('p', null, days ? [h('strong', null, tp('offer-days', days)), ' '] : null, text[1]),
+    h('div', { cls: 'row' }, buyLink('results', t('premium-buy', { price: PREMIUM.price }), { cls: 'btn primary' }, { offer: offer.kind })),
+    h('p', { cls: 'muted small fine' }, t('premium-trust', { price: PREMIUM.price })));
 }
 
 function viewResults(exam) {
@@ -2240,7 +2369,7 @@ function viewResults(exam) {
         h('ul', { cls: 'domain-list' }, sum.domains.map(d => h('li', null,
           h('div', null, h('span', null, d.name), h('span', { cls: 'num' }, domainScore(d))),
           h('span', { cls: 'bar' }, h('i', { style: `width:${percent(d)}%` })))))) : null,
-      resultsOffer(exam),
+      resultsOffer(exam, result),
       shareSection(exam, sum),
       h('section', null,
         h('h2', null, sum.missed.length ? t('results-missed-count', { n: sum.missed.length }) : t('results-missed')),
@@ -2326,7 +2455,8 @@ function resetProgress() {
     saved.session = saved.result = null;
     saved.history = {};
     saved.stars = {};
-    ['session', 'result', 'history', 'stars'].forEach(persist);
+    saved.dates = {};
+    ['session', 'result', 'history', 'stars', 'dates'].forEach(persist);
     go('#/');
     announce(t('announce-reset'));
   });

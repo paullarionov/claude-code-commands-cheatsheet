@@ -96,10 +96,10 @@ test.describe('journeys', () => {
       await expect(page.getByText('None. Every question in this session was answered correctly.')).toBeVisible();
     });
 
-    await test.step('results offer: the buy link goes to checkout and comes back here', async () => {
-      const offer = page.locator('.premium.offer');
-      await expect(offer).toContainText('Ready for a harder CCAR-F set?');
-      const buy = offer.getByRole('link', { name: 'Get Premium for $29' });
+    await test.step('results: one quiet line leads to the offer, whose buy link goes to checkout and comes back here', async () => {
+      await expect(page.locator('.premium.offer')).toHaveCount(0);   // 47 free questions are still untried
+      await page.locator('.offer-quiet').getByRole('button', { name: 'What Premium adds' }).click();
+      const buy = page.locator('#buy');
       await expect(buy).toHaveAttribute('href', `${CHECKOUT}?redirect_url=${encodeURIComponent(`${baseURL}/practice/`)}`);
     });
 
