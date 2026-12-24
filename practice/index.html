@@ -302,6 +302,7 @@ dialog .row { justify-content: flex-end; }
 .navbar { position: static; --surface: var(--bg); --text: var(--ink); }
 </style>
 <script src="/js/analytics.js" defer></script>
+<script src="/js/ny-promo.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main" id="skip" data-i18n="skip-link">Skip to content</a>
@@ -928,13 +929,18 @@ function track(event, props, beacon) {
 
 // Every way to the checkout, so the analytics can tell which one sells.
 function buyLink(placement, text, attrs) {
-  return h('a', { ...attrs, href: checkoutUrl(), onclick: () => track('checkout_clicked', { placement }, true) }, text);
+  // The href is built again on click: a promo code can run out while the page stays open.
+  return h('a', { ...attrs, href: checkoutUrl(), onclick: event => { event.currentTarget.href = checkoutUrl(); track('checkout_clicked', { placement }, true); } }, text);
 }
 
 function checkoutUrl() {
   const back = location.origin + location.pathname;
-  return PREMIUM.checkout + (PREMIUM.checkout.includes('?') ? '&' : '?') + 'redirect_url=' + encodeURIComponent(back);
+  // A site-wide offer (js/ny-promo.js) pre-applies its Dodo discount code while it lasts for this visitor.
+  const promo = window.claudeGuidesPromo ? window.claudeGuidesPromo.code() : '';
+  return PREMIUM.checkout + (PREMIUM.checkout.includes('?') ? '&' : '?') + 'redirect_url=' + encodeURIComponent(back)
+    + (promo ? '&discountCode=' + encodeURIComponent(promo) : '');
 }
+window.claudeGuidesCheckout = checkoutUrl;   // the offer banner's button goes straight to the checkout from this page
 
 async function premiumBank(code) {
   if (!premiumOn() || !license) return null;

@@ -170,6 +170,7 @@ ${STYLE}
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/site.css">
 <script src="/js/analytics.js" defer></script>
+<script src="/js/ny-promo.js" defer></script>
 ${head}${breadcrumbs(crumbs)}
 </head>
 <body>

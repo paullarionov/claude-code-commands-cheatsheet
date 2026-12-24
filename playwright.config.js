@@ -15,6 +15,9 @@ module.exports = defineConfig({
     // The practice page registers a service worker, and page.route cannot see requests a worker makes.
     // Tests that need the worker turn it back on with test.use({ serviceWorkers: 'allow' }).
     serviceWorkers: 'block',
+    // The New Year offer banner (js/ny-promo.js) would cover controls the tests click: every test starts with the
+    // visitor's offer already used up. tests/ny-promo.spec.js starts from empty storage instead.
+    storageState: { cookies: [], origins: [{ origin: `http://127.0.0.1:${PORT}`, localStorage: [{ name: 'claude-guides:ny2027', value: '{"start":0,"dismissed":true}' }] }] },
   },
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'] }, testIgnore: [/responsive\.spec\.js/, /[\\/]live[\\/]/] },   // live/: the deployed site, npm run test:live
