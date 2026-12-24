@@ -49,7 +49,7 @@
   "resume-button": "Fortsetzen",
   "resume-discard": "Verwerfen",
   "premium-tag": "Premium",
-  "premium-title": "Premium: die echte Prüfung proben",
+  "premium-title": "Premium: die ganze Prüfung erst zu Hause schreiben",
   "premium-price-once": "einmalig {price}",
   "premium-price-note": "Preis in US-Dollar, inklusive Steuern. Beim Bezahlen wird er eventuell in deiner Landeswährung angezeigt.",
   "premium-format": "70 Fragen in 120 Minuten (60 bei CCAR-F), wie in den echten Prüfungen",
@@ -58,7 +58,7 @@
     "other": "{n} weitere Szenariofragen für alle fünf Prüfungen, schwieriger als die kostenlosen, jede erklärt und mit der offiziellen Dokumentation verlinkt."
   },
   "premium-li-questions": "Hunderte weitere Szenariofragen für alle fünf Prüfungen, schwieriger als die kostenlosen, jede erklärt und mit der offiziellen Dokumentation verlinkt.",
-  "premium-li-mock": "Vollständige Probeprüfungen: {format}, nach den offiziellen Gewichtungen der Themenbereiche zusammengestellt. Jede wird neu ausgelost.",
+  "premium-li-mock": "Vollständige Probeprüfungen, {format}: Du gehst in die echte Prüfung, nachdem du sie in voller Länge geschrieben hast, mit Fragen, die du noch nicht kennst. Jede Probeprüfung folgt den offiziellen Gewichtungen der Themenbereiche.",
   "premium-li-value": "Ein Kauf gilt für alle fünf Prüfungen, etwa {per} pro Prüfung: weniger als ein Viertel einer einzigen Prüfungsgebühr von $125. Dauerhafter Zugang, inklusive neuer Fragen und neuer Prüfungen. Kein Abo, kein Konto.",
   "premium-li-devices": "Nutze deinen Lizenzschlüssel auf bis zu 3 Browsern oder Geräten gleichzeitig; du kannst ihn von einem auf ein anderes übertragen.",
   "premium-buy": "Premium für {price} holen",
@@ -89,7 +89,7 @@
     "other": "Premium bringt {n} schwierigere Fragen für diese Prüfung"
   },
   "premium-adds": "Premium bringt schwierigere Fragen für diese Prüfung",
-  "premium-exam-pitch-short": "{adds}, genug für eine vollständige Probeprüfung mit {full} Fragen in 120 Minuten.",
+  "premium-exam-pitch-short": "Die echte Prüfung hat {full} Fragen in 120 Minuten, das kostenlose Set {free}. {adds}, genug für vollständige Probeprüfungen, die jedes Mal neu ausgelost werden.",
   "premium-exam-pitch-full": "{adds}. Deine {free} kostenlosen Fragen wiederholen sich ab der zweiten Probeprüfung; mit Premium wird jede Probeprüfung mit {full} Fragen neu ausgelost.",
   "premium-sample-try": "Eine Premium-Frage ausprobieren",
   "premium-revoked": "Deine Premium-Lizenz ist auf diesem Gerät nicht mehr aktiv, daher werden nur die kostenlosen Fragen angezeigt. Falls das ein Fehler ist, gib deinen Lizenzschlüssel erneut ein.",

@@ -52,7 +52,7 @@
   "resume-button": "Riprendi",
   "resume-discard": "Scarta",
   "premium-tag": "Premium",
-  "premium-title": "Premium: prova l'esame vero",
+  "premium-title": "Premium: fai prima l'esame completo a casa",
   "premium-price-once": "{price} una tantum",
   "premium-price-note": "Prezzo in dollari USA, tasse incluse. Al pagamento potrebbe essere mostrato nella tua valuta locale.",
   "premium-format": "70 domande in 120 minuti (60 per CCAR-F), come negli esami reali",
@@ -62,7 +62,7 @@
     "other": "{n} domande in più basate su scenari per tutti e cinque gli esami, più difficili di quelle gratuite, ognuna spiegata e collegata alla documentazione ufficiale."
   },
   "premium-li-questions": "Centinaia di domande in più basate su scenari per tutti e cinque gli esami, più difficili di quelle gratuite, ognuna spiegata e collegata alla documentazione ufficiale.",
-  "premium-li-mock": "Simulazioni d'esame complete: {format}, estratte secondo i pesi ufficiali dei domini. Ogni simulazione è una nuova estrazione.",
+  "premium-li-mock": "Simulazioni d'esame complete, {format}: arrivi all'esame vero dopo averlo già fatto per intero, su domande che non hai mai visto. Ogni simulazione segue i pesi ufficiali dei domini.",
   "premium-li-value": "Un solo acquisto per tutti e cinque gli esami, circa {per} ciascuno: meno di un quarto del costo di un singolo esame da $125. Accesso a vita, incluse nuove domande e nuovi esami. Nessun abbonamento, nessun account.",
   "premium-li-devices": "Usa la tua chiave di licenza su un massimo di 3 browser o dispositivi alla volta; puoi spostarla dall'uno all'altro.",
   "premium-buy": "Ottieni Premium a {price}",
@@ -96,7 +96,7 @@
     "other": "Premium aggiunge {n} domande più difficili a questo esame"
   },
   "premium-adds": "Premium aggiunge domande più difficili a questo esame",
-  "premium-exam-pitch-short": "{adds}, abbastanza per una simulazione completa di {full} domande in 120 minuti.",
+  "premium-exam-pitch-short": "L'esame vero ha {full} domande in 120 minuti; il set gratuito ne ha {free}. {adds}, abbastanza per simulazioni complete, ogni volta una nuova estrazione.",
   "premium-exam-pitch-full": "{adds}. Le tue {free} domande gratuite iniziano a ripetersi dalla seconda simulazione; con Premium ogni simulazione da {full} domande è una nuova estrazione.",
   "premium-sample-try": "Prova una domanda Premium",
   "premium-revoked": "La tua licenza Premium non è più attiva su questo dispositivo, quindi vengono mostrate solo le domande gratuite. Se pensi che sia un errore, inserisci di nuovo la chiave di licenza.",

@@ -52,7 +52,7 @@
   "resume-button": "Reprendre",
   "resume-discard": "Abandonner",
   "premium-tag": "Premium",
-  "premium-title": "Premium : simulez l'examen réel",
+  "premium-title": "Premium : passez l'examen complet chez vous d'abord",
   "premium-price-once": "{price} en une fois",
   "premium-price-note": "Prix en dollars US, taxes comprises. Le paiement peut l'afficher dans votre devise locale.",
   "premium-format": "70 questions en 120 minutes (60 pour CCAR-F), comme les vrais examens",
@@ -62,7 +62,7 @@
     "other": "{n} questions de mise en situation supplémentaires pour les cinq examens, plus difficiles que les questions gratuites, chacune expliquée et reliée à la documentation officielle."
   },
   "premium-li-questions": "Des centaines de questions de mise en situation supplémentaires pour les cinq examens, plus difficiles que les questions gratuites, chacune expliquée et reliée à la documentation officielle.",
-  "premium-li-mock": "Des examens blancs complets : {format}, tirés selon les pondérations officielles des domaines. Chaque examen est un nouveau tirage.",
+  "premium-li-mock": "Des examens blancs complets, {format} : vous arrivez au vrai examen en l'ayant déjà passé en entier, sur des questions que vous n'avez jamais vues. Chaque examen est tiré selon les pondérations officielles des domaines.",
   "premium-li-value": "Un seul achat pour les cinq examens, soit environ {per} par examen : moins d'un quart des frais d'un seul examen à $125. Accès à vie, nouvelles questions et nouveaux examens compris. Sans abonnement, sans compte.",
   "premium-li-devices": "Utilisez votre clé de licence sur 3 navigateurs ou appareils à la fois ; vous pouvez la transférer de l'un à l'autre.",
   "premium-buy": "Obtenir Premium pour {price}",
@@ -96,7 +96,7 @@
     "other": "Premium ajoute {n} questions plus difficiles à cet examen"
   },
   "premium-adds": "Premium ajoute des questions plus difficiles à cet examen",
-  "premium-exam-pitch-short": "{adds}, assez pour un examen blanc complet de {full} questions en 120 minutes.",
+  "premium-exam-pitch-short": "Le vrai examen compte {full} questions en 120 minutes ; le jeu gratuit en a {free}. {adds}, assez pour des examens blancs complets, chacun un nouveau tirage.",
   "premium-exam-pitch-full": "{adds}. Vos {free} questions gratuites commencent à se répéter dès le deuxième examen blanc ; avec Premium, chaque examen blanc de {full} questions est un nouveau tirage.",
   "premium-sample-try": "Essayer une question Premium",
   "premium-revoked": "Votre licence Premium n'est plus active sur cet appareil : seules les questions gratuites sont affichées. Si vous pensez que c'est une erreur, saisissez à nouveau votre clé de licence.",

@@ -112,7 +112,7 @@ test.describe('practice page', () => {
     await mockNetwork(page);
     await page.goto('/practice/#/ccao-f');
     await expect(page.locator('.notice', { hasText: 'Premium adds 100 harder questions to this exam' }))
-      .toContainText('enough for a full-length mock exam of 70 questions in 120 minutes');
+      .toContainText('The real exam has 70 questions in 120 minutes; the free set has 50.');
     const notice = page.locator('.notice.premium-pitch');
     await expect(notice.getByRole('link', { name: 'Get Premium for $29' })).toHaveClass(/btn primary/);
     await expect(notice).toContainText('no account, the license key comes by email · 10-day money-back guarantee');
