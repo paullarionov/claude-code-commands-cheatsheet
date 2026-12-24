@@ -1009,6 +1009,8 @@ async function claimFromUrl() {
   const params = new URLSearchParams(location.search);
   const raw = params.get('license_key'), status = params.get('status');
   const confirmToken = params.get('confirm'), unsubToken = params.get('unsubscribe');
+  // A buyer back from the checkout or on our unlock link: the site's offer (js/ny-promo.js, deferred) stays away.
+  if (raw || status === 'succeeded') window.claudeGuidesBought = true;
   if ((!raw && !status && !confirmToken && !unsubToken) || !premiumOn()) return;
   ['license_key', 'payment_id', 'status', 'email', 'confirm', 'unsubscribe'].forEach(name => params.delete(name));
   history.replaceState(null, '', location.pathname + (params.toString() ? '?' + params : '') + location.hash);   // the key leaves the address bar at once

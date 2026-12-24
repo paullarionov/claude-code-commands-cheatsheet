@@ -11,8 +11,15 @@
   const STARTS = Date.parse('2026-12-25T00:00:00Z');
   const ENDS = Date.parse('2027-01-10T23:00:00Z');   // an hour before Dodo stops accepting the code
   const OFFER_MS = 20 * 60 * 1000;
-  const KEY = 'claude-guides:ny2027';
   const LICENSE_KEY = 'claude-cert-practice:license';   // practice/index.html: a buyer already has Premium
+  // Local demo: http://127.0.0.1:<port>/?promo-demo runs the offer as if the campaign were on, with its own storage
+  // (?promo-demo=reset starts the 20 minutes again). Never on the live site.
+  const params = new URLSearchParams(location.search);
+  const DEMO = /^(127\.0\.0\.1|localhost)$/.test(location.hostname) && params.has('promo-demo');
+  const KEY = DEMO ? 'claude-guides:ny2027-demo' : 'claude-guides:ny2027';
+  // The demo moves its clock forward by whole days into the campaign, so time runs and pages agree on it.
+  const SHIFT = DEMO ? Math.max(0, Math.ceil((STARTS - Date.now()) / 864e5) * 864e5) : 0;
+  const clock = () => Date.now() + SHIFT;
 
   // [line before the timer, button, after the time is up, close, region name]
   const TEXT = {
@@ -50,15 +57,24 @@
   const active = now => now >= STARTS && now < ENDS && remaining(now) > 0;
 
   // The checkout reads this: the code while the visitor's minutes last, otherwise ''.
-  window.claudeGuidesPromo = { code: () => (active(Date.now()) ? CODE : '') };
+  window.claudeGuidesPromo = { code: () => (active(clock()) ? CODE : '') };
 
   function track(event) {
     try { if (window.posthog) window.posthog.capture(event, { promo: CODE }); } catch (err) { /* analytics never breaks the page */ }
   }
 
-  const now = Date.now();
+  // A buyer back from the checkout or on our unlock link never sees the offer again, even before the key activates.
+  // practice/index.html sets the flag before it strips license_key and status from the address.
+  const justBought = () => window.claudeGuidesBought === true || params.has('license_key') || params.get('status') === 'succeeded';
+
+  if (DEMO && params.get('promo-demo') === 'reset') store.set(null);
+  const now = clock();
   if (now < STARTS || now >= ENDS || hasLicense()) return;
   state = store.get();
+  if (justBought()) {
+    store.set({ start: 0, dismissed: true });
+    return;
+  }
   if (!state || typeof state.start !== 'number' || state.start > now) {
     state = { start: now, dismissed: false };
     store.set(state);
@@ -214,8 +230,9 @@ html.nyp-on .nav-lang-menu { margin-top: var(--nyp-h); }
 
   function tick() {
     if (langOf() !== lang) { lang = langOf(); applyText(); }
-    const left = remaining(Date.now());
-    if (left <= 0 || Date.now() >= ENDS) {
+    if (hasLicense()) { leave(); return; }   // the key activated while the strip was up (a return from checkout, an email link)
+    const left = remaining(clock());
+    if (left <= 0 || clock() >= ENDS) {
       clearInterval(timer);
       ended = true;
       root.dataset.ended = '';

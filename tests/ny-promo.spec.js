@@ -26,12 +26,12 @@ test.describe('New Year offer', () => {
     await page.goto('/');
     await expect(banner(page)).toBeVisible();
     await expect(banner(page)).toContainText('−10% Premium New Year offer, applied at checkout. Ends in');
-    await expect(banner(page).getByRole('timer')).toHaveText('20:00');
+    await expect(banner(page).getByRole('timer')).toHaveText(/^(20:00|19:[45]\d)$/);   // the fake clock runs while the page loads
     await expect(banner(page).getByRole('link', { name: 'Get Premium' })).toHaveAttribute('href', '/practice/');
     expect(await promoCode(page)).toBe('NEWYEAR10');
 
     await page.clock.fastForward('05:00');
-    await expect(banner(page).getByRole('timer')).toHaveText('15:00');
+    await expect(banner(page).getByRole('timer')).toHaveText(/^1[45]:\d\d$/);
 
     // Another page keeps the same deadline instead of starting over.
     await page.goto('/ru/');
@@ -95,5 +95,39 @@ test.describe('New Year offer', () => {
     await expect(page.locator('h1').first()).toBeVisible();
     await expect(banner(page)).toHaveCount(0);
     expect(await promoCode(page)).toBe('');
+  });
+
+  test('back from a paid checkout: no strip, then or later, even before the key activates', async ({ page }) => {
+    await page.clock.install({ time: IN_WINDOW });
+    await withPremium(page);
+    await mockNetwork(page);
+    await page.goto('/practice/?payment_id=pay_1&status=succeeded&email=a%40b.c');
+    await expect(page.locator('h1').first()).toBeVisible();
+    await expect(banner(page)).toHaveCount(0);
+    await page.goto('/');
+    await expect(page.locator('h1').first()).toBeVisible();
+    await expect(banner(page)).toHaveCount(0);
+    expect(await promoCode(page)).toBe('');
+  });
+
+  test('a key that activates while the strip is up takes it away', async ({ page }) => {
+    await page.clock.install({ time: IN_WINDOW });
+    await page.goto('/');
+    await expect(banner(page)).toBeVisible();
+    await page.evaluate(() => localStorage.setItem('claude-cert-practice:license', '{"key":"K","instance":"i","sig":"s"}'));
+    await page.clock.fastForward('00:02');
+    await page.clock.fastForward('00:01');
+    await expect(banner(page)).toHaveCount(0);
+  });
+
+  test('?promo-demo on localhost runs the offer before the campaign, in its own storage', async ({ page }) => {
+    await page.clock.install({ time: new Date('2026-12-24T12:00:00Z') });
+    await page.goto('/?promo-demo');
+    await expect(banner(page)).toBeVisible();
+    expect(await promoCode(page)).toBe('NEWYEAR10');
+    expect(await page.evaluate(() => localStorage.getItem('claude-guides:ny2027'))).toBeNull();
+    await page.goto('/');
+    await expect(page.locator('h1').first()).toBeVisible();
+    await expect(banner(page)).toHaveCount(0);
   });
 });
