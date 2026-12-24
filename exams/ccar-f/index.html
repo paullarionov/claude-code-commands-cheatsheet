@@ -34,6 +34,7 @@
   h1 { font-size: 36px; letter-spacing: -0.8px; line-height: 1.15; margin-bottom: 12px; }
   .lede { font-size: 19px; color: var(--text-2); margin-bottom: 24px; }
   h2 { font-size: 24px; line-height: 1.3; margin: 44px 0 12px; padding-top: 20px; border-top: 1px solid var(--border); }
+  h2[id] { scroll-margin-top: 72px; }
   h3 { font-size: 19px; line-height: 1.35; font-weight: 600; margin: 24px 0 6px; }
   p { margin-bottom: 14px; }
   ul, ol { margin: 0 0 14px 22px; }
@@ -98,9 +99,8 @@
     tbody th { width: 40%; }
   }
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap">
+<link rel="preload" href="/fonts/epilogue-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/site.css">
 <script src="/js/analytics.js" defer></script>
 <script src="/js/retake-plan.js" defer></script>
@@ -200,7 +200,7 @@
 <tr><td>5</td><td>Context Management &amp; Reliability</td><td class="num">15%</td><td class="num">9</td></tr>
 </tbody>
 </table></div>
-<p class="note">The 60 free practice questions follow the blueprint weights, rounded to whole questions. Each free practice question has one best answer, an explanation for every option and a link to the documentation section it is based on. They are written from public documentation, not taken from real exams, and are reviewed by AI, not yet by a human.</p>
+<p class="note">The 60 free practice questions follow the blueprint weights, rounded to whole questions. Each free practice question has one best answer, an explanation for every option and a link to the documentation section it is based on. They are reviewed by AI, not yet by a human.</p>
 
 <h2>What the exam tests</h2>
 <div class="domain">
@@ -228,6 +228,54 @@
 <p class="meta">15% of the exam, 9 free practice questions</p>
 <p>Keeping critical information across long interactions, escalation and ambiguity resolution, error propagation across agents, context in large codebase exploration, human review and confidence calibration, and provenance and uncertainty in multi-source synthesis.</p>
 </div>
+
+<h2 id="task-statements">The 30 task statements</h2>
+<p>The official exam guide lists 30 task statements, and the exam items are written against them. Each one has a page here with what it covers, the key points and the free practice questions written for it.</p>
+<h3>1. Agentic Architecture &amp; Orchestration</h3>
+<ul>
+<li><a href="/exams/ccar-f/topics/1-1/">1.1 Design and implement agentic loops for autonomous task execution</a></li>
+<li><a href="/exams/ccar-f/topics/1-2/">1.2 Orchestrate multi-agent systems with coordinator-subagent patterns</a></li>
+<li><a href="/exams/ccar-f/topics/1-3/">1.3 Configure subagent invocation, context passing, and spawning</a></li>
+<li><a href="/exams/ccar-f/topics/1-4/">1.4 Implement multi-step workflows with enforcement and handoff patterns</a></li>
+<li><a href="/exams/ccar-f/topics/1-5/">1.5 Apply Agent SDK hooks for tool call interception and data normalization</a></li>
+<li><a href="/exams/ccar-f/topics/1-6/">1.6 Design task decomposition strategies for complex workflows</a></li>
+<li><a href="/exams/ccar-f/topics/1-7/">1.7 Manage session state, resumption, and forking</a></li>
+</ul>
+<h3>2. Tool Design &amp; MCP Integration</h3>
+<ul>
+<li><a href="/exams/ccar-f/topics/2-1/">2.1 Design effective tool interfaces with clear descriptions and boundaries</a></li>
+<li><a href="/exams/ccar-f/topics/2-2/">2.2 Implement structured error responses for MCP tools</a></li>
+<li><a href="/exams/ccar-f/topics/2-3/">2.3 Distribute tools appropriately across agents and configure tool choice</a></li>
+<li><a href="/exams/ccar-f/topics/2-4/">2.4 Integrate MCP servers into Claude Code and agent workflows</a></li>
+<li><a href="/exams/ccar-f/topics/2-5/">2.5 Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively</a></li>
+</ul>
+<h3>3. Claude Code Configuration &amp; Workflows</h3>
+<ul>
+<li><a href="/exams/ccar-f/topics/3-1/">3.1 Configure CLAUDE.md files with appropriate hierarchy, scoping, and modular organization</a></li>
+<li><a href="/exams/ccar-f/topics/3-2/">3.2 Create and configure custom slash commands and skills</a></li>
+<li><a href="/exams/ccar-f/topics/3-3/">3.3 Apply path-specific rules for conditional convention loading</a></li>
+<li><a href="/exams/ccar-f/topics/3-4/">3.4 Determine when to use plan mode vs direct execution</a></li>
+<li><a href="/exams/ccar-f/topics/3-5/">3.5 Apply iterative refinement techniques for progressive improvement</a></li>
+<li><a href="/exams/ccar-f/topics/3-6/">3.6 Integrate Claude Code into CI/CD pipelines</a></li>
+</ul>
+<h3>4. Prompt Engineering &amp; Structured Output</h3>
+<ul>
+<li><a href="/exams/ccar-f/topics/4-1/">4.1 Design prompts with explicit criteria to improve precision and reduce false positives</a></li>
+<li><a href="/exams/ccar-f/topics/4-2/">4.2 Apply few-shot prompting to improve output consistency and quality</a></li>
+<li><a href="/exams/ccar-f/topics/4-3/">4.3 Enforce structured output using tool use and JSON schemas</a></li>
+<li><a href="/exams/ccar-f/topics/4-4/">4.4 Implement validation, retry, and feedback loops for extraction quality</a></li>
+<li><a href="/exams/ccar-f/topics/4-5/">4.5 Design efficient batch processing strategies</a></li>
+<li><a href="/exams/ccar-f/topics/4-6/">4.6 Design multi-instance and multi-pass review architectures</a></li>
+</ul>
+<h3>5. Context Management &amp; Reliability</h3>
+<ul>
+<li><a href="/exams/ccar-f/topics/5-1/">5.1 Manage conversation context to preserve critical information across long interactions</a></li>
+<li><a href="/exams/ccar-f/topics/5-2/">5.2 Design effective escalation and ambiguity resolution patterns</a></li>
+<li><a href="/exams/ccar-f/topics/5-3/">5.3 Implement error propagation strategies across multi-agent systems</a></li>
+<li><a href="/exams/ccar-f/topics/5-4/">5.4 Manage context effectively in large codebase exploration</a></li>
+<li><a href="/exams/ccar-f/topics/5-5/">5.5 Design human review workflows and confidence calibration</a></li>
+<li><a href="/exams/ccar-f/topics/5-6/">5.6 Preserve information provenance and handle uncertainty in multi-source synthesis</a></li>
+</ul>
 
 <h2>Free Claude Academy courses</h2>
 <p>Anthropic's free courses on academy.claude.com that match the CCAR-F domains:</p>

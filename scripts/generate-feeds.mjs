@@ -14,6 +14,8 @@ import { LANGS, homePath } from '../i18n/langs.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://claude-guides.com';
+// The CCAR-F task statement pages, /exams/ccar-f/topics/<id>/, built by scripts/build-exams.mjs.
+const topics = JSON.parse(readFileSync(resolve(root, 'i18n/ccar-f-topics.json'), 'utf8'));
 
 /** Pages that live outside the blog and aren't listed in blog-posts.json. */
 const STATIC_PAGES = [
@@ -22,6 +24,7 @@ const STATIC_PAGES = [
   { path: '/blog/', priority: '0.9', changefreq: 'weekly' },
   { path: '/exams/', priority: '0.9', changefreq: 'monthly' },
   ...['ccao-f', 'ccdv-f', 'ccdv-p', 'ccar-f', 'ccar-p'].map((code) => ({ path: `/exams/${code}/`, priority: '0.8', changefreq: 'monthly' })),
+  ...topics.tasks.map((t) => ({ path: `/exams/${topics.exam}/topics/${t.id.replace('.', '-')}/`, priority: '0.6', changefreq: 'monthly' })),
   { path: '/about.html', priority: '0.4', changefreq: 'yearly' },
   { path: '/privacy.html', priority: '0.2', changefreq: 'yearly' },
   { path: '/terms.html', priority: '0.2', changefreq: 'yearly' },

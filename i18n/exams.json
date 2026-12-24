@@ -10,7 +10,7 @@
   ],
   "whichNote": "No exam requires another. The Professional guides recommend the matching Foundations exam as preparation.",
   "otherNames": "Other names you may see: CCAR-F was formerly called CCA-F, CCA-P is community shorthand for CCAR-P, and some course vendors label CCAO-F as CCAS-F.",
-  "aboutQuestions": "Each free practice question has one best answer, an explanation for every option and a link to the documentation section it is based on. They are written from public documentation, not taken from real exams, and are reviewed by AI, not yet by a human.",
+  "aboutQuestions": "Each free practice question has one best answer, an explanation for every option and a link to the documentation section it is based on. They are reviewed by AI, not yet by a human.",
   "courses": {
     "building-with-the-claude-api": "Building with the Claude API",
     "introduction-to-subagents": "Introduction to subagents",
@@ -39,7 +39,7 @@
       "source": "From the official exam guide (blueprint of December 7, 2026). Check the guide before booking: Anthropic may change these details.",
       "format": {
         "Items": "70 (60 scored, 10 unscored)",
-        "Item format": "Scenario-based multiple choice",
+        "Item format": "Scenario-based multiple choice; each item states how many responses to select",
         "Time limit": "120 minutes",
         "Passing score": "720 on a 100–1,000 scale",
         "Fee": "$99 USD",
@@ -76,7 +76,7 @@
       "source": "From the official exam guide (blueprint of December 7, 2026). Check the guide before booking: Anthropic may change these details.",
       "format": {
         "Items": "70 (60 scored, 10 unscored)",
-        "Item format": "Scenario-based multiple choice",
+        "Item format": "Scenario-based multiple choice; each item states how many responses to select",
         "Time limit": "120 minutes",
         "Passing score": "720 on a 100–1,000 scale",
         "Fee": "$125 USD",
@@ -118,7 +118,7 @@
       "source": "From the official exam guide (blueprint of November 2026). Check the guide before booking: Anthropic may change these details.",
       "format": {
         "Items": "70 (60 scored, 10 unscored)",
-        "Item format": "Scenario-based multiple choice and multiple response",
+        "Item format": "Scenario-based multiple choice and multiple response; each item states how many responses to select",
         "Time limit": "120 minutes",
         "Passing score": "720 on a 100–1,000 scale",
         "Fee": "$175 USD",
@@ -206,7 +206,7 @@
       "source": "From the official exam guide (blueprint of December 7, 2026). Check the guide before booking: Anthropic may change these details.",
       "format": {
         "Items": "70 (60 scored, 10 unscored)",
-        "Item format": "Scenario-based multiple choice",
+        "Item format": "Scenario-based multiple choice; each item states how many responses to select",
         "Time limit": "120 minutes",
         "Passing score": "720 on a 100–1,000 scale",
         "Fee": "$175 USD",

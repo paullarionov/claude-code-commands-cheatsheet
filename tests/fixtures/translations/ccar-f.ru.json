@@ -1,0 +1,26 @@
+{
+  "lang": "ru",
+  "source": "questions.en.json",
+  "translated_on": "2026-12-24",
+  "status": "machine-translated, not yet reviewed by a native speaker",
+  "questions": {
+    "ccar-f-001": {
+      "scenario": "Сценарий для ccar-f-001.",
+      "question": "Вопрос ccar-f-001?",
+      "options": { "A": "Верно", "B": "Неверно, первый", "C": "Неверно, второй", "D": "Неверно, третий" },
+      "explanations": { "A": "Потому что.", "B": "Нет.", "C": "Нет.", "D": "Нет." }
+    },
+    "ccar-f-002": {
+      "scenario": "Сценарий для ccar-f-002.",
+      "question": "Вопрос ccar-f-002?",
+      "options": { "A": "Верно", "B": "Неверно, первый", "C": "Неверно, второй", "D": "Неверно, третий" },
+      "explanations": { "A": "Потому что.", "B": "Нет.", "C": "Нет.", "D": "Нет." }
+    },
+    "ccar-f-003": {
+      "scenario": "Сценарий для ccar-f-003.",
+      "question": "Вопрос ccar-f-003?",
+      "options": { "A": "Верно", "B": "Неверно, первый", "C": "Неверно, второй", "D": "Неверно, третий" },
+      "explanations": { "A": "Потому что.", "B": "Нет.", "C": "Нет.", "D": "Нет." }
+    }
+  }
+}

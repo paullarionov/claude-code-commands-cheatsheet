@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CCAR-F task 1.2: Orchestrate multi-agent systems with coordinator-subagent patterns | Claude Guides</title>
+<meta name="description" content="What CCAR-F task statement 1.2 covers, from the official exam guide: orchestrate multi-agent systems with coordinator-subagent patterns. Key points and 2 free practice questions with answers.">
+<link rel="canonical" href="https://claude-guides.com/exams/ccar-f/topics/1-2/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://claude-guides.com/exams/ccar-f/topics/1-2/">
+<meta property="og:title" content="CCAR-F task 1.2: Orchestrate multi-agent systems with coordinator-subagent patterns | Claude Guides">
+<meta property="og:description" content="What CCAR-F task statement 1.2 covers, from the official exam guide: orchestrate multi-agent systems with coordinator-subagent patterns. Key points and 2 free practice questions with answers.">
+<meta property="og:image" content="https://claude-guides.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Claude Guides">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CCAR-F task 1.2: Orchestrate multi-agent systems with coordinator-subagent patterns | Claude Guides">
+<meta name="twitter:description" content="What CCAR-F task statement 1.2 covers, from the official exam guide: orchestrate multi-agent systems with coordinator-subagent patterns. Key points and 2 free practice questions with answers.">
+<meta name="twitter:image" content="https://claude-guides.com/og-image.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<style>
+  :root { --bg: #FAF8F5; --surface: #FFFFFF; --border: #EDE6DC; --text: #1C1917; --text-2: #57534E; --accent: #B4552F; --accent-ink: #FFFFFF; --error: #B42318; }
+  body.night-theme { --bg: #1A1A1A; --surface: #252525; --border: #3A3A3A; --text: #E5E5E5; --text-2: #B8B8B8; --accent: #E8956D; --accent-ink: #1A1A1A; --error: #F97066; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: "Epilogue", -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased; overflow-wrap: break-word; }
+  main { max-width: 760px; margin: 0 auto; padding: 104px 24px 24px; }
+  .crumbs { font-size: 15px; color: var(--text-2); margin-bottom: 14px; }
+  .crumbs ol { list-style: none; margin: 0; display: flex; flex-wrap: wrap; gap: 4px 8px; }
+  .crumbs li + li::before { content: "/"; margin-inline-end: 8px; color: var(--text-2); }
+  h1 { font-size: 36px; letter-spacing: -0.8px; line-height: 1.15; margin-bottom: 12px; }
+  .lede { font-size: 19px; color: var(--text-2); margin-bottom: 24px; }
+  h2 { font-size: 24px; line-height: 1.3; margin: 44px 0 12px; padding-top: 20px; border-top: 1px solid var(--border); }
+  h2[id] { scroll-margin-top: 72px; }
+  h3 { font-size: 19px; line-height: 1.35; font-weight: 600; margin: 24px 0 6px; }
+  p { margin-bottom: 14px; }
+  ul, ol { margin: 0 0 14px 22px; }
+  li { margin-bottom: 6px; }
+  a { color: var(--accent); text-underline-offset: 2px; }
+  code { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 15px; }
+  .note { color: var(--text-2); font-size: 16px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 12px; }
+  .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 18px; border: 1px solid var(--text-2); border-radius: 8px; color: var(--text); background: var(--surface); font-weight: 600; font-size: 16px; text-decoration: none; }
+  .btn:hover { border-color: var(--text); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .btn.primary:hover { filter: brightness(1.08); }
+  button.btn { font-family: inherit; line-height: inherit; cursor: pointer; }
+  .btn:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .links { list-style: none; margin: 0 0 14px; display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 16px; }
+  .links li { margin: 0; }
+  .table-wrap { overflow-x: auto; margin: 0 0 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 16px; background: var(--surface); border: 1px solid var(--border); }
+  th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--border); }
+  thead th { font-weight: 600; color: var(--text-2); font-size: 15px; }
+  tbody th { font-weight: 600; width: 34%; }
+  td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .domain p { margin-bottom: 6px; }
+  .domain .meta { color: var(--text-2); font-size: 16px; }
+  .weeks { list-style: none; margin: 0 0 14px; }
+  .weeks > li { margin-bottom: 18px; padding-left: 16px; border-left: 3px solid var(--border); }
+  .weeks h3 { margin-top: 0; }
+  details { margin: 6px 0 14px; }
+  summary { cursor: pointer; color: var(--accent); min-height: 44px; display: flex; align-items: center; }
+  details pre { white-space: pre-wrap; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 14px; line-height: 1.55; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px; }
+  .retake { margin: 0 0 14px; }
+  .retake .field { display: grid; grid-template-columns: minmax(0, 1fr) 104px; align-items: center; gap: 6px 16px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .retake .field:first-child { border-top: 1px solid var(--border); }
+  .retake label { font-size: 16px; line-height: 1.4; }
+  .retake input { width: 100%; min-height: 44px; padding: 8px 12px; font: inherit; font-variant-numeric: tabular-nums; color: var(--text); background: var(--surface); border: 1px solid var(--text-2); border-radius: 8px; }
+  .retake input[aria-invalid="true"] { border-color: var(--error); border-width: 2px; }
+  .retake .error { grid-column: 1 / -1; margin: 0; color: var(--error); font-size: 15px; font-weight: 600; }
+  .retake .error:empty { display: none; }
+  .retake .actions { margin-top: 16px; }
+  .retake-result:empty { display: none; }
+  .retake-result { margin: 8px 0 14px; padding: 18px 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+  .retake-result h3 { margin-top: 0; }
+  .retake-result ol { margin-bottom: 18px; }
+  .retake-result ol > li { margin-bottom: 12px; }
+  .retake-result li p { margin: 2px 0 0; }
+  .retake-result .meta { color: var(--text-2); font-size: 16px; }
+  .retake-result .schedule { margin: 0 0 10px 22px; }
+  .cards { list-style: none; margin: 0 0 14px; display: grid; gap: 14px; }
+  .cards li { margin: 0; padding: 18px 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+  .cards h2 { margin: 0 0 4px; padding: 0; border: 0; font-size: 21px; }
+  .cards h2 a { color: var(--text); text-decoration: none; }
+  .cards h2 a:hover { text-decoration: underline; }
+  .cards .code { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 15px; font-weight: 500; color: var(--accent); display: block; }
+  .cards p { margin: 4px 0 0; }
+  .cards .facts { color: var(--text-2); font-size: 16px; }
+  @media (max-width: 640px) {
+    main { padding-top: 88px; padding-inline: 18px; }
+    h1 { font-size: 29px; }
+    h2 { font-size: 22px; }
+    .lede { font-size: 18px; }
+    th, td { padding: 8px 9px; }
+    tbody th { width: 40%; }
+  }
+</style>
+<link rel="preload" href="/fonts/epilogue-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/css/site.css">
+<script src="/js/analytics.js" defer></script>
+<style>
+  .q { margin: 0 0 28px; padding: 18px 20px 6px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+  .q h3 { margin-top: 0; }
+  .q .qid { color: var(--text-2); font-weight: 400; font-size: 15px; }
+  .q .ask { font-weight: 600; }
+  .opts { list-style: none; margin: 0 0 8px; }
+  .opts li { display: grid; grid-template-columns: 1.6em minmax(0, 1fr); gap: 4px; margin-bottom: 8px; }
+  .opts b { font-weight: 600; }
+  .q details { border-top: 1px solid var(--border); margin: 12px 0 8px; }
+  .q details[open] summary { margin-bottom: 6px; }
+  .q details ul { margin-bottom: 10px; }
+  .pager { list-style: none; margin: 0 0 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .pager li { margin: 0; }
+  .pager a { display: block; height: 100%; padding: 14px 16px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); text-decoration: none; }
+  .pager a:hover { border-color: var(--text-2); }
+  .pager .dir { display: block; color: var(--text-2); font-size: 15px; }
+  .pager .next { text-align: right; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Certification",
+      "item": "https://claude-guides.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Exams",
+      "item": "https://claude-guides.com/exams/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "CCAR-F",
+      "item": "https://claude-guides.com/exams/ccar-f/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Task 1.2",
+      "item": "https://claude-guides.com/exams/ccar-f/topics/1-2/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<script>try { if (localStorage.getItem('nightTheme') === 'enabled') document.body.classList.add('night-theme'); } catch (e) {}</script>
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="/" class="logo"><img src="/favicon.svg" alt="Claude Code logo" class="logo-img" width="24" height="24">Claude Guides</a>
+    <ul class="nav-menu">
+      <li><a href="/">Certification</a></li>
+      <li><a href="/practice/">Practice</a></li>
+      <li><a href="/blog/">Blog</a></li>
+    </ul>
+    <!-- nav-lang: written by scripts/build-nav-lang.mjs and scripts/build-home.mjs -->
+    <button type="button" class="nav-lang" popovertarget="nav-lang-menu" aria-label="Language: English"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="6.3"/><path d="M1.7 8h12.6M8 1.7c1.8 1.9 2.6 4 2.6 6.3S9.8 12.4 8 14.3C6.2 12.4 5.4 10.3 5.4 8S6.2 3.6 8 1.7z"/></svg><span class="nav-lang-name">English</span></button>
+    <div id="nav-lang-menu" class="nav-lang-menu" popover aria-label="Language"><ul><li><a href="/" lang="en" data-lang="en" aria-current="true">English</a></li><li><a href="/ar/" lang="ar" data-lang="ar"><span dir="rtl">العربية</span></a></li><li><a href="/de/" lang="de" data-lang="de">Deutsch</a></li><li><a href="/es/" lang="es" data-lang="es">Español</a></li><li><a href="/fr/" lang="fr" data-lang="fr">Français</a></li><li><a href="/he/" lang="he" data-lang="he"><span dir="rtl">עברית</span></a></li><li><a href="/hi/" lang="hi" data-lang="hi">हिन्दी</a></li><li><a href="/it/" lang="it" data-lang="it">Italiano</a></li><li><a href="/ja/" lang="ja" data-lang="ja">日本語</a></li><li><a href="/ko/" lang="ko" data-lang="ko">한국어</a></li><li><a href="/pt-br/" lang="pt-BR" data-lang="pt-br">Português (Brasil)</a></li><li><a href="/ru/" lang="ru" data-lang="ru">Русский</a></li><li><a href="/tr/" lang="tr" data-lang="tr">Türkçe</a></li><li><a href="/uk/" lang="uk" data-lang="uk">Українська</a></li><li><a href="/ur/" lang="ur" data-lang="ur"><span dir="rtl">اردو</span></a></li><li><a href="/vi/" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="/zh/" lang="zh-Hans" data-lang="zh">简体中文</a></li><li><a href="/zh-tw/" lang="zh-Hant" data-lang="zh-tw">繁體中文</a></li></ul></div>
+    <script>document.getElementById('nav-lang-menu').addEventListener('click', function (e) { var a = e.target.closest('a[data-lang]'); if (a) try { localStorage.setItem('claude-guides:lang', a.dataset.lang); } catch (err) {} });</script>
+    <!-- /nav-lang -->
+  </div>
+</nav>
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Certification</a></li><li><a href="/exams/">Exams</a></li><li><a href="/exams/ccar-f/">CCAR-F</a></li><li><span aria-current="page">Task 1.2</span></li></ol></nav>
+<h1>CCAR-F task 1.2: Orchestrate multi-agent systems with coordinator-subagent patterns</h1>
+<p class="lede">Domain 1 of the CCAR-F exam: Agentic Architecture &amp; Orchestration (27% of the exam). One of the 30 task statements in the <a href="https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1796944047/Claude+Certified+Architect+-+Foundations+Exam+Guide+%28v1.2%29.pdf" rel="noopener">official exam guide</a>, version 1.2.</p>
+<div class="actions">
+<a class="btn primary" href="/practice/#/ccar-f">Practise CCAR-F questions</a>
+<a class="btn" href="/exams/ccar-f/">CCAR-F exam page</a>
+</div>
+
+<h2>What this task covers</h2>
+<p>This task covers the hub-and-spoke design, where one coordinator agent breaks the work down, hands pieces to subagents, collects their results and routes all communication between them. Subagents run with their own isolated context and do not see the coordinator's conversation unless it is passed to them. A good coordinator chooses which subagents a query needs instead of always running the full pipeline, and checks the combined result for gaps.</p>
+
+<h2>Key points</h2>
+<ul>
+<li>All subagent communication, error handling and information routing goes through the coordinator.</li>
+<li>Subagents do not inherit the coordinator's history automatically.</li>
+<li>Pick subagents to match the query's complexity rather than routing every request through every agent.</li>
+<li>Split research scope so subagents do not duplicate each other, for example by subtopic or source type.</li>
+<li>Watch for decomposition that is too narrow and leaves parts of a broad topic uncovered; loop back, re-delegate targeted queries and re-run synthesis until coverage is enough.</li>
+</ul>
+
+<h2>Practice questions</h2>
+<p>The 2 free questions written for task 1.2. Pick an answer, then open "Show answer" for the explanation of every option.</p>
+<section class="q" aria-labelledby="ccar-f-004">
+<h3 id="ccar-f-004">Question 1 <span class="qid">(004)</span></h3>
+<p>You design a compiler audit. Three independent target analyses generate lengthy traces, but the coordinator needs only incompatibilities and proof locations.</p>
+<p class="ask">Which architecture limits coordinator context?</p>
+<ol class="opts">
+<li><b>A.</b><span>Fork after first loading every trace</span></li>
+<li><b>B.</b><span>Replay every trace into the coordinator</span></li>
+<li><b>C.</b><span>Request summaries from isolated workers</span></li>
+<li><b>D.</b><span>Assign three workers to reread the same target</span></li>
+</ol>
+<details>
+<summary>Show answer</summary>
+<p><strong>Answer: C.</strong> Each subagent runs in its own conversation; its intermediate tool calls and results stay inside it and only its final message returns to the parent, so the coordinator receives concise summaries instead of full traces.</p>
+<p>Why the other options are wrong:</p>
+<ul>
+<li>A: The initial context cost is already incurred.</li>
+<li>B: The main context still absorbs all evidence.</li>
+<li>D: That duplicates work and misses the other targets.</li>
+</ul>
+<p>Source: <a href="https://code.claude.com/docs/en/agent-sdk/subagents" rel="noopener">Benefits of using subagents</a> (code.claude.com), <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" rel="noopener">Subagent orchestration</a> (platform.claude.com)</p>
+</details>
+</section>
+<section class="q" aria-labelledby="ccar-f-005">
+<h3 id="ccar-f-005">Question 2 <span class="qid">(005)</span></h3>
+<p>You orchestrate a restoration estimate. A materials worker needs the exact dimensions produced by a survey worker, but parallel starts lead to guessed quantities.</p>
+<p class="ask">Which change preserves the dependency?</p>
+<ol class="opts">
+<li><b>A.</b><span>Send the survey before estimation</span></li>
+<li><b>B.</b><span>Start both with the same project title</span></li>
+<li><b>C.</b><span>Increase parallelism across materials workers</span></li>
+<li><b>D.</b><span>Average several speculative estimates</span></li>
+</ol>
+<details>
+<summary>Show answer</summary>
+<p><strong>Answer: A.</strong> Anthropic's parallel-calling guidance says calls whose parameters depend on earlier results must run sequentially, never in parallel with guessed or placeholder values, so the survey has to finish before estimation starts.</p>
+<p>Why the other options are wrong:</p>
+<ul>
+<li>B: A title supplies no dimensions.</li>
+<li>C: Every worker still lacks the survey.</li>
+<li>D: Agreement cannot replace measurement.</li>
+</ul>
+<p>Source: <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" rel="noopener">Subagent orchestration</a> (platform.claude.com), <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" rel="noopener">Optimize parallel tool calling</a> (platform.claude.com)</p>
+</details>
+</section>
+<p>The <a href="/practice/#/ccar-f">trainer</a> has all 60 free CCAR-F questions, with progress saved in your browser and timed exams.</p>
+
+<h2>Documentation</h2>
+<p>The documentation pages these questions are based on, with the sections they cite:</p>
+<ul>
+<li><a href="https://code.claude.com/docs/en/agent-sdk/subagents" rel="noopener">code.claude.com/docs/en/agent-sdk/subagents</a>: Benefits of using subagents</li>
+<li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" rel="noopener">platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices</a>: Subagent orchestration; Optimize parallel tool calling</li>
+</ul>
+
+<h2>More CCAR-F task statements</h2>
+<ul class="pager">
+<li><a href="/exams/ccar-f/topics/1-1/" rel="prev"><span class="dir">Previous: task 1.1</span>Design and implement agentic loops for autonomous task execution</a></li>
+<li><a class="next" href="/exams/ccar-f/topics/1-3/" rel="next"><span class="dir">Next: task 1.3</span>Configure subagent invocation, context passing, and spawning</a></li>
+</ul>
+<p><a href="/exams/ccar-f/#task-statements">All 30 CCAR-F task statements</a> on the <a href="/exams/ccar-f/">CCAR-F exam page</a>, and <a href="/practice/#/ccar-f">practise CCAR-F in the trainer</a>.</p>
+</main>
+<script src="/js/navbar-loader.js" defer></script>
+<footer class="site-footer">
+  <span><a href="/">Certification</a> <a href="/practice/">Practice tests</a> <a href="/blog/">Blog</a> <a href="https://github.com/paullarionov/claude-certified-architect">GitHub</a> <a href="https://www.linkedin.com/in/paullarionov/">LinkedIn</a> <a href="https://x.com/paullarionov">X</a></span>
+  <span>© 2026 Claude Guides by Paul Larionov. Independent community project, not affiliated with or endorsed by Anthropic.</span>
+  <span><a href="/about.html">About</a> <a href="/privacy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="/refund.html">Refunds</a></span>
+</footer>
+</body>
+</html>

@@ -431,7 +431,7 @@ test.describe('practice page languages', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
     await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
     await expect(page.locator('.exam-row').first()).toContainText('50 вопросов');   // Intl.PluralRules('ru') picks "many" for 50
-    await expect(page.locator('.lede')).toContainText('Scenario questions written from public documentation');   // not in the fake: English
+    await expect(page.locator('.lede')).toContainText('Every answer links to the official source');   // not in the fake: English
     await expect(page.locator('#export')).toHaveText('Сохранить прогресс в файл');
     await expect(page.locator('#lang-select')).toHaveValue('ru');
     await expect(page.locator('.navbar .logo')).toHaveAttribute('href', '/ru/');
@@ -614,5 +614,127 @@ test.describe('the retired CCAR-F practical test', () => {
     await expect(page).toHaveURL(/#\/ccar-f$/);
     await expect(page.locator('form:has(input[name=size])')).toBeVisible();
     await expect(page.getByRole('button', { name: 'Resume' })).toHaveCount(0);
+  });
+});
+
+test.describe('practice page translations', () => {
+  // A practice session on fixed questions, so the test knows which ones have a translation in the fixture.
+  const seedSession = (page, exam, ids) => page.addInitScript(([exam, ids]) => {
+    localStorage.setItem('claude-cert-practice:session', JSON.stringify({ exam, mode: 'practice', pos: 0, items: ids.map(id => ({ id, pick: null })) }));
+  }, [exam, ids]);
+  const toggle = page => page.locator('#translate');
+
+  test('a free CCAR-F question switches to Russian and back, with lang set and a note', async ({ page }) => {
+    const errors = [];
+    page.on('console', msg => msg.type() === 'error' && errors.push(msg.text()));
+    const asked = [];
+    page.on('request', request => /\/translations\//.test(request.url()) && asked.push(request.url()));
+    await mockNetwork(page);
+    await withoutPremium(page);
+    await seedSession(page, 'CCAR-F', ['ccar-f-001', 'ccar-f-002']);
+    await page.goto('/practice/?lang=ru#/ccar-f/session');
+
+    await expect(toggle(page)).toHaveText('Показать перевод: Русский');
+    await expect(toggle(page)).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.locator('.scenario')).toHaveText('Scenario for ccar-f-001.');
+    expect(asked).toEqual([]);   // nothing is fetched until the reader asks for it
+    const box = await toggle(page).boundingBox();
+    expect(box.height).toBeGreaterThanOrEqual(44);
+
+    await toggle(page).focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('.scenario')).toHaveText('Сценарий для ccar-f-001.');
+    await expect(page.locator('.scenario')).toHaveAttribute('lang', 'ru');
+    await expect(page.locator('.options legend')).toHaveText('Вопрос ccar-f-001?');
+    await expect(page.locator('.options legend')).toHaveAttribute('lang', 'ru');
+    await expect(page.locator('label.opt').first()).toContainText('A.');
+    await expect(page.locator('label.opt').first()).toContainText('Верно');
+    await expect(page.locator('.translate-note')).toHaveText('Машинный перевод, носитель языка его ещё не проверял. Сам экзамен проходит на английском.');
+    await expect(toggle(page)).toHaveText('Показать оригинал');
+    await expect(toggle(page)).toHaveAttribute('aria-pressed', 'true');
+    await expect(toggle(page)).toBeFocused();
+    expect(asked).toEqual(['https://paullarionov.github.io/claude-certified-architect/exams/ccar-f/translations/questions.ru.json']);
+
+    // The choice is kept: a reload shows the translation again.
+    await page.reload();
+    await expect(page.locator('.scenario')).toHaveText('Сценарий для ccar-f-001.');
+    await expect(toggle(page)).toHaveAttribute('aria-pressed', 'true');
+
+    await toggle(page).click();
+    await expect(page.locator('.scenario')).toHaveText('Scenario for ccar-f-001.');
+    await expect(page.locator('.scenario')).toHaveAttribute('lang', 'en');
+    await expect(page.locator('.options legend')).toHaveText('Question ccar-f-001?');
+    await expect(page.locator('.translate-note')).toHaveCount(0);
+    await expect(toggle(page)).toHaveAttribute('aria-pressed', 'false');
+    expect(await page.evaluate(() => localStorage.getItem('claude-cert-practice:translate'))).toBe('false');
+    expect(errors).toEqual([]);
+  });
+
+  test('explanations are translated after answering; scoring and sources stay; a question without a translation has no toggle', async ({ page }) => {
+    await mockNetwork(page);
+    await withoutPremium(page);
+    await page.addInitScript(() => localStorage.setItem('claude-cert-practice:translate', 'true'));
+    await seedSession(page, 'CCAR-F', ['ccar-f-002', 'ccar-f-040']);
+    await page.goto('/practice/?lang=ru#/ccar-f/session');
+    await expect(page.locator('.options legend')).toHaveText('Вопрос ccar-f-002?');
+
+    await page.locator('label.opt').first().click();
+    await page.locator('#primary').click();
+    await expect(page.locator('.verdict.good')).toBeVisible();
+    await expect(page.locator('.question')).toHaveText('Вопрос ccar-f-002?');
+    await expect(page.locator('.review .why').first()).toHaveText('Потому что.');
+    await expect(page.locator('.review .why').first()).toHaveAttribute('lang', 'ru');
+    await expect(page.locator('.review-opts li.is-correct')).toContainText('Верно');
+    await expect(page.locator('.refs a[href*="platform.claude.com"]')).toHaveCount(1);
+    await expect(page.locator('.translate-note')).toBeVisible();
+
+    await page.locator('#primary').click();
+    await expect(page.locator('.scenario')).toHaveText('Scenario for ccar-f-040.');   // not in the file: English, no toggle
+    await expect(toggle(page)).toHaveCount(0);
+    await expect(page.locator('.translate-note')).toHaveCount(0);
+  });
+
+  test('no toggle for other exams, other languages or Premium questions', async ({ page }) => {
+    await mockNetwork(page);
+    await withoutPremium(page);
+    await seedSession(page, 'CCDV-F', ['ccdv-f-001']);
+    await page.goto('/practice/?lang=ru#/ccdv-f/session');
+    await expect(page.locator('.scenario')).toHaveText('Scenario for ccdv-f-001.');
+    await expect(toggle(page)).toHaveCount(0);
+
+    for (const code of ['en', 'de', 'zh-tw']) {
+      const other = await page.context().newPage();
+      await mockNetwork(other);
+      await withoutPremium(other);
+      await seedSession(other, 'CCAR-F', ['ccar-f-001']);
+      await other.goto(`/practice/?lang=${code}#/ccar-f/session`);
+      await expect(other.locator('.scenario')).toHaveText('Scenario for ccar-f-001.');
+      await expect(other.locator('#translate')).toHaveCount(0);
+      await other.close();
+    }
+
+    const paid = await page.context().newPage();
+    await withPremium(paid);
+    await storeLicense(paid);
+    await mockNetwork(paid);
+    await seedSession(paid, 'CCAR-F', ['ccar-f-101']);
+    await paid.goto('/practice/?lang=ru#/ccar-f/session');
+    await expect(paid.locator('.scenario')).toHaveText('Scenario for ccar-f-101.');
+    await expect(paid.locator('.tag')).toBeVisible();
+    await expect(paid.locator('#translate')).toHaveCount(0);
+    await paid.close();
+  });
+
+  test('a translation that does not load hides the toggle and keeps the English text', async ({ page }) => {
+    await mockNetwork(page);
+    await withoutPremium(page);
+    await page.route('**/ccar-f/translations/**', route => route.fulfill({ status: 500, body: '', headers: { 'access-control-allow-origin': '*' } }));
+    await seedSession(page, 'CCAR-F', ['ccar-f-001']);
+    await page.goto('/practice/?lang=ru#/ccar-f/session');
+    await toggle(page).click();
+    await expect(toggle(page)).toHaveCount(0);
+    await expect(page.locator('.scenario')).toHaveText('Scenario for ccar-f-001.');
+    await expect(page.locator('.translate-note')).toHaveCount(0);
+    await expect(page.locator('label.opt')).toHaveCount(4);
   });
 });

@@ -29,9 +29,8 @@
   .also { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--text-2); font-size: 15px; }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"AboutPage","name":"About Claude Guides","url":"https://claude-guides.com/about.html","mainEntity":{"@type":"Organization","name":"Claude Guides","url":"https://claude-guides.com/","founder":{"@type":"Person","name":"Paul Larionov","sameAs":["https://github.com/paullarionov","https://www.linkedin.com/in/paullarionov/","https://x.com/paullarionov"]}}}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap">
+<link rel="preload" href="/fonts/epilogue-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/site.css">
 <script src="/js/analytics.js" defer></script>
 </head>
@@ -55,7 +54,7 @@
 <main>
 <h1>About Claude Guides</h1>
 <p class="updated">Last updated 24 December 2026</p>
-<p>Claude Guides is a free study site for the five Claude certification exams: CCAO-F, CCDV-F, CCDV-P, CCAR-F and CCAR-P. Paul Larionov runs it as an independent community project. It is not affiliated with or endorsed by Anthropic, and none of the questions come from real exams.</p>
+<p>Claude Guides is a free study site for the five Claude certification exams: CCAO-F, CCDV-F, CCDV-P, CCAR-F and CCAR-P. Paul Larionov runs it as an independent community project. It is not affiliated with or endorsed by Anthropic.</p>
 
 <h2>What is free</h2>
 <ul>
@@ -65,10 +64,6 @@
 <li>The <a href="/blog/">blog</a>: guides to Claude Code, agents, MCP, hooks and skills.</li>
 </ul>
 <p>The free questions and the study guide are public on GitHub under the CC BY-NC 4.0 license. <a href="/practice/#premium">Premium</a> is an optional one-time purchase with harder questions and full-length mock exams.</p>
-
-<h2>How the questions are written</h2>
-<p>Every question is written from the official exam guide for its exam and from the public Claude documentation. Each one is tied to a domain of the exam guide, explains why each option is right or wrong, and links the documentation pages it relies on, with the date it was last checked.</p>
-<p>On every change, a validator checks each question bank: the answer key, the explanations for all options and the domain mix against the exam guide's weights. A scheduled run checks that every cited documentation page and section still exists, and a daily job compares our exam pages with Anthropic's list of exam guides and flags a new version, such as the CCAR-F exam guide 1.2 released in December 2026.</p>
 
 <h2>Found a mistake?</h2>
 <p>Documentation changes, and we sometimes get things wrong. If an answer looks wrong or a link is out of date, <a href="https://github.com/paullarionov/claude-certified-architect/issues">open an issue on GitHub</a> with the question ID, or write to <a href="mailto:support@claude-guides.com">support@claude-guides.com</a>.</p>

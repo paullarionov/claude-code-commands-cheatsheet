@@ -1,4 +1,6 @@
 // Network mocks for the practice page, shared by practice.spec.js and journeys.spec.js.
+const fs = require('fs');
+const path = require('path');
 
 // The practice page reads the free banks from GitHub Pages and Premium from the cert-prep-api worker.
 // Both are mocked here, so the tests need no network and no real license.
@@ -28,9 +30,18 @@ function bank(code, from, count) {
   };
 }
 
-/** Answers a request for a free bank on GitHub Pages with a generated exam bank. */
+// Machine translations of a free bank: tests/fixtures/translations/<code>.<lang>.json, 404 for any other.
+const TRANSLATION = /exams\/([a-z]{4}-[fp])\/translations\/questions\.([a-z-]+)\.json$/;
+const translationFile = (code, lang) => path.join(__dirname, '..', 'fixtures', 'translations', `${code}.${lang}.json`);
+
+/** Answers a request for a free bank on GitHub Pages with a generated exam bank, and one for a translation with its fixture. */
 function serveFree(route) {
   const url = route.request().url(), headers = { 'access-control-allow-origin': '*' };
+  const tr = TRANSLATION.exec(new URL(url).pathname);
+  if (tr) {
+    const file = translationFile(tr[1], tr[2]);
+    return fs.existsSync(file) ? route.fulfill({ path: file, headers }) : route.fulfill({ status: 404, json: {}, headers });
+  }
   const code = /exams\/([a-z]{4}-[fp])\//.exec(url)[1];
   return route.fulfill({ json: bank(code, 1, 50), headers });
 }

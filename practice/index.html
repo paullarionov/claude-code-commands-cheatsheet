@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <!-- License keys are typed here: the page may only talk to itself, the free banks and the license server. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://us-assets.i.posthog.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://paullarionov.github.io https://cert-prep-api.paul-larionov.workers.dev https://us.i.posthog.com https://us-assets.i.posthog.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://us-assets.i.posthog.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://paullarionov.github.io https://cert-prep-api.paul-larionov.workers.dev https://us.i.posthog.com https://us-assets.i.posthog.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- With scripts on, the static exam list in <main> is never painted: the app draws its own view in its place. -->
 <script>document.documentElement.classList.add('js');</script>
@@ -24,9 +24,8 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/practice/manifest.webmanifest">
 <meta name="theme-color" content="#C96442">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap">
+<link rel="preload" href="/fonts/epilogue-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/fonts.css">
 <style>
 /* Arial sized to Epilogue's width and line metrics, so text keeps its line breaks when Epilogue arrives after the
    first view is drawn (cached banks, slow font): no layout shift. Where Arial is missing the next font in --sans is used. */
@@ -190,6 +189,9 @@ th + th, td { padding-inline-start: 1rem; text-align: end; white-space: nowrap; 
 .flagged { display: inline-flex; align-items: center; gap: .25rem; font-weight: 600; }
 .flagged .icon { fill: currentColor; }
 .scenario { margin-top: 1rem; white-space: pre-line; max-width: 40rem; }
+.translate { margin: .75rem 0 0; }
+.translate .btn { white-space: normal; text-align: start; }   /* a long language name wraps on a phone */
+.translate-note { margin: .75rem 0 0; }
 /* Same box for the question before and after the answer is shown, so nothing jumps. */
 .question, .options legend { margin: 0; padding: 0; font-size: 1.125rem; font-weight: 700; line-height: 1.4; text-wrap: balance; }
 .question, .options { margin-top: 1.25rem; }
@@ -208,6 +210,9 @@ th + th, td { padding-inline-start: 1rem; text-align: end; white-space: nowrap; 
 .actions { position: sticky; bottom: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-top: 2rem; padding: .75rem 0; background: var(--bg); border-top: 1px solid var(--line); }
 .actions .hint { flex: 1; margin: 0; font-size: .875rem; font-weight: 600; }
 .actions .btn.primary { min-width: 7rem; margin-inline-start: auto; }
+/* Long labels (Russian) take a second row on a phone instead of pushing the bar past the screen; words never break. */
+.actions { flex-wrap: wrap; }
+.actions .btn { white-space: normal; overflow-wrap: normal; }
 
 .q-map { margin-top: 2rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--surface); }
 .q-map summary { min-height: 2.75rem; padding: .625rem 1rem; font-weight: 600; cursor: pointer; }
@@ -308,7 +313,7 @@ dialog .row { justify-content: flex-end; }
   <!-- For crawlers and readers without scripts; the app replaces it on start (see .js .static-home). English only. -->
   <div class="static-home">
     <h1>Free practice questions for the five Claude certification exams</h1>
-    <p class="lede">260 free scenario questions written from public Claude documentation, with an explanation for every option and timed exams at the real pace. No sign-up.</p>
+    <p class="lede">260 free scenario questions with an explanation for every option and timed exams at the real pace. No sign-up.</p>
     <noscript><p>The trainer needs JavaScript to run. Each exam page below describes the exam and links its free questions on GitHub.</p></noscript>
     <ul class="exam-list">
       <li class="exam-row"><h2><a href="/practice/#/ccao-f"><span class="code">CCAO-F</span> Claude Certified Associate – Foundations</a></h2><p class="muted">50 practice questions</p><p class="about"><a href="/exams/ccao-f/">About the exam</a></p></li>
@@ -323,7 +328,7 @@ dialog .row { justify-content: flex-end; }
 
 <footer class="site-foot">
   <div class="wrap">
-    <p data-i18n="footer-independent">Questions are written from public documentation. None come from real exams. This is an independent community project and is not affiliated with Anthropic.</p>
+    <p data-i18n="footer-independent">This is an independent community project and is not affiliated with Anthropic.</p>
     <p data-i18n="footer-premium">Premium is a one-time purchase with a 10-day money-back guarantee: write to <a href="mailto:support@claude-guides.com" data-i18n-slot="email">support@claude-guides.com</a>. Payments, taxes and invoices are handled by Dodo Payments, the merchant of record. <a href="/terms.html" data-i18n-slot="terms" data-i18n="link-terms">Terms</a>, <a href="/privacy.html" data-i18n-slot="privacy" data-i18n="link-privacy">Privacy</a>, <a href="/refund.html" data-i18n-slot="refund" data-i18n="link-refund">Refund policy</a></p>
     <p data-i18n="footer-progress">Your progress stays in this browser. To move it to another device, save it to a file here and load that file there.</p>
     <div class="row">
@@ -352,7 +357,7 @@ dialog .row { justify-content: flex-end; }
   "nav-practice": "Practice",
   "nav-blog": "Blog",
 
-  "footer-independent": "Questions are written from public documentation. None come from real exams. This is an independent community project and is not affiliated with Anthropic.",
+  "footer-independent": "This is an independent community project and is not affiliated with Anthropic.",
   "footer-premium": "Premium is a one-time purchase with a 10-day money-back guarantee: write to {email}. Payments, taxes and invoices are handled by Dodo Payments, the merchant of record. {terms}, {privacy}, {refund}",
   "footer-progress": "Your progress stays in this browser. To move it to another device, save it to a file here and load that file there.",
   "footer-github": "Free questions on GitHub",
@@ -376,7 +381,7 @@ dialog .row { justify-content: flex-end; }
   "n-questions": { "one": "{n} question", "other": "{n} questions" },
 
   "home-title": "Practice questions for the Claude certification exams",
-  "home-lede": "Scenario questions written from public documentation. Every answer links to the official source and shows the date it was checked. Works offline after your first visit.",
+  "home-lede": "Every answer links to the official source and shows the date it was checked. Works offline after your first visit.",
   "home-questions-english": "The questions and explanations are in English for now.",
   "home-n-questions": { "one": "{n} practice question", "other": "{n} practice questions" },
   "home-no-questions": "No questions written yet",
@@ -439,8 +444,8 @@ dialog .row { justify-content: flex-end; }
 
   "exam-page-title": "{code} | {site}",
   "exam-all-exams": "All exams",
-  "exam-lede": { "one": "{n} practice question written from public documentation, each linked to its source.", "other": "{n} practice questions written from public documentation, each linked to its source." },
-  "exam-lede-premium": { "one": "{n} practice question, {premium} of them Premium, written from public documentation, each linked to its source.", "other": "{n} practice questions, {premium} of them Premium, written from public documentation, each linked to its source." },
+  "exam-lede": { "one": "{n} practice question, each linked to its source.", "other": "{n} practice questions, each linked to its source." },
+  "exam-lede-premium": { "one": "{n} practice question, {premium} of them Premium, each linked to its source.", "other": "{n} practice questions, {premium} of them Premium, each linked to its source." },
   "exam-none": "No questions have been written for this exam yet.",
   "exam-replaces": "Starting a new session replaces the unfinished one.",
   "exam-title": "Exam mode",
@@ -505,6 +510,9 @@ dialog .row { justify-content: flex-end; }
   "session-flagged": "Flagged for review",
   "session-saved-for-review": "Saved for review",
   "session-keys": "Keys: 1 to {n} choose an answer, Enter continues.",
+  "translate-show": "Show in {language}",
+  "translate-original": "Show original",
+  "translate-note": "Machine translation, not yet reviewed by a native speaker. The exam itself is in English.",
   "session-previous": "Previous",
   "session-next": "Next",
   "session-flag": "Flag",
@@ -572,9 +580,9 @@ dialog .row { justify-content: flex-end; }
   "share-text-title": "{code} {name}: practice result",
   "share-text-score": "{percent}% correct ({correct} of {total}), {mode}, {date}",
   "share-text-domain": "{name}: {correct} of {total}",
-  "share-text-note": "Practice questions written from public documentation, not from real exams. Not an official score.",
+  "share-text-note": "Not an official score.",
   "card-correct": "{correct} of {total} correct",
-  "card-note": "Practice questions written from public documentation. Not an official exam score.",
+  "card-note": "Not an official exam score.",
   "announce-copied": "Result copied as text.",
   "announce-copy-unavailable": "Copying is not available in this browser.",
 
@@ -997,6 +1005,65 @@ function removeLicense() {
     premium.notice = { text: () => t('premium-removed') };
     await reload();
   });
+}
+
+/* ---------- Machine translations of the free questions, behind a toggle on the question ---------- */
+
+// Exams with translated free questions, and the interface languages they are in. A file is named by the
+// language code the page uses, so the interface language picks it directly: questions.pt-br.json for pt-br.
+const TRANSLATED_EXAMS = ['ccar-f'];
+const TRANSLATIONS = ['ru', 'es', 'pt-br', 'ja', 'zh'];
+const PENDING = Symbol('pending'), FAILED = Symbol('failed');
+const translations = new Map();   // "<exam>/<lang>" → the file's questions map, PENDING while it loads, FAILED after an error
+let translateOn = read('translate') === true;   // the reader's choice, kept for later visits
+
+// PENDING when the file has not arrived yet, the question's translated fields once it has, null for no toggle at all.
+// Never for Premium questions: only the free bank is translated.
+function translationOf(exam, q) {
+  if (!TRANSLATED_EXAMS.includes(slug(exam)) || isPremium(q) || !TRANSLATIONS.includes(lang)) return null;
+  const entry = translations.get(slug(exam) + '/' + lang);
+  if (entry === FAILED) return null;
+  if (!entry || entry === PENDING) return PENDING;
+  return has(entry, q.id) && isMap(entry[q.id]) ? entry[q.id] : null;
+}
+
+// Loads the file once per exam and language. A failure hides the toggle; the English text stays as it is.
+function loadTranslation(exam) {
+  const code = lang, key = slug(exam) + '/' + code;
+  if (translations.has(key)) return;
+  translations.set(key, PENDING);
+  fetch(`${FREE_BANKS}/${slug(exam)}/translations/questions.${code}.json`)
+    .then(response => { if (!response.ok) throw new Error('HTTP ' + response.status); return response.json(); })
+    .then(body => { if (!isMap(body) || !isMap(body.questions)) throw new Error('Malformed translation'); translations.set(key, body.questions); })
+    .catch(() => translations.set(key, FAILED))
+    .then(() => { if (!loading) redraw(); });
+}
+
+// The question as the reader sees it: translated text where the file has it, English for anything it lacks.
+// Letters, the answer and the sources are the question's own, so scoring and links do not change.
+function translated(q, tr) {
+  const text = (value, fallback) => typeof value === 'string' && value.trim() ? value : fallback;
+  const each = (own, other) => Object.fromEntries(Object.keys(own).map(letter => [letter, text(isMap(other) ? other[letter] : null, own[letter])]));
+  return {
+    ...q, lang,
+    scenario: q.scenario ? text(tr.scenario, q.scenario) : q.scenario,
+    question: text(tr.question, q.question),
+    options: each(q.options, tr.options),
+    explanations: each(q.explanations, tr.explanations),
+  };
+}
+
+function toggleTranslation(exam) {
+  translateOn = !translateOn;
+  try { localStorage.setItem(STORE + 'translate', JSON.stringify(translateOn)); } catch (err) { /* the choice lasts for this visit */ }
+  if (translateOn) loadTranslation(exam);
+  render({ focusId: 'translate' });
+}
+
+function translateToggle(exam) {
+  return h('p', { cls: 'translate' }, h('button', {
+    type: 'button', cls: 'btn', id: 'translate', 'aria-pressed': String(translateOn), onclick: () => toggleTranslation(exam),
+  }, translateOn ? t('translate-original') : t('translate-show', { language: LANG_NAMES[lang] })));
 }
 
 /* ---------- Saved state (kept in memory, mirrored to localStorage when it is available) ---------- */
@@ -1828,6 +1895,10 @@ function sessionActions(s, item) {
 function viewSession(exam) {
   const s = saved.session, item = current(), q = questionsById.get(item.id);
   const isExam = s.mode === 'exam';
+  const tr = translationOf(exam, q);
+  if (tr === PENDING && translateOn) loadTranslation(exam);   // turned on in an earlier visit: the file loads with the question
+  const shown = translateOn && tr && tr !== PENDING ? translated(q, tr) : q;
+  const note = shown !== q ? h('p', { cls: 'muted small translate-note' }, t('translate-note')) : null;
   return {
     title: t('session-title', { n: s.pos + 1, total: s.items.length, code: exam.code }),
     nodes: [
@@ -1841,12 +1912,13 @@ function viewSession(exam) {
         h('p', { cls: 'muted', ...inBankLang(q) }, questionLabel(exam, q)),
         isPremium(q) ? h('p', null, h('span', { cls: 'tag' }, t('premium-tag'))) : null,
         (isExam ? item.flag : isSaved(item.id)) ? h('p', { cls: 'flagged' }, icon('flag'), isExam ? t('session-flagged') : t('session-saved-for-review')) : null),
+      tr ? translateToggle(exam) : null,
       isExam || !item.done
-        ? [q.scenario ? h('p', { cls: 'scenario', ...inBankLang(q) }, rich(q.scenario)) : null, optionGroup(q, item)]
-        : [questionText(q, 'p'),
+        ? [shown.scenario ? h('p', { cls: 'scenario', ...inBankLang(shown) }, rich(shown.scenario)) : null, optionGroup(shown, item), note]
+        : [questionText(shown, 'p'), note,
            h('div', { cls: 'reveal' },
              h('p', { cls: 'verdict ' + (isRight(item) ? 'good' : 'bad') }, icon(isRight(item) ? 'check' : 'cross'), verdictText(item)),
-             answerReview(q, item))],
+             answerReview(shown, item))],
       isExam ? questionMap(s) : null,
       sessionActions(s, item),
     ],
@@ -2097,6 +2169,12 @@ function render(how) {
     const target = document.getElementById(how.focusId);
     if (target) target.focus({ preventScroll: true });
   }
+}
+
+// A redraw nobody asked for (a file arrived): keep the keyboard on the control it was on.
+function redraw() {
+  const id = document.activeElement && document.activeElement.id;
+  render(id ? { focusId: id } : undefined);
 }
 
 function go(hash) {

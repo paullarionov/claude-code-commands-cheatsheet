@@ -5,7 +5,7 @@
   "nav-certification": "Certificazione",
   "nav-practice": "Esercitazioni",
   "nav-blog": "Blog",
-  "footer-independent": "Le domande sono scritte a partire dalla documentazione pubblica. Nessuna proviene da esami reali. È un progetto indipendente della community, non affiliato ad Anthropic.",
+  "footer-independent": "È un progetto indipendente della community, non affiliato ad Anthropic.",
   "footer-premium": "Premium è un acquisto una tantum con garanzia soddisfatti o rimborsati di 10 giorni: scrivi a {email}. Pagamenti, tasse e fatture sono gestiti da Dodo Payments, il merchant of record. {terms}, {privacy}, {refund}",
   "footer-progress": "I tuoi progressi restano in questo browser. Per spostarli su un altro dispositivo, salvali qui in un file e carica quel file sull'altro dispositivo.",
   "footer-github": "Domande gratuite su GitHub",
@@ -31,7 +31,7 @@
     "other": "{n} domande"
   },
   "home-title": "Domande di pratica per gli esami di certificazione Claude",
-  "home-lede": "Domande basate su scenari, scritte a partire dalla documentazione pubblica. Ogni risposta rimanda alla fonte ufficiale e indica la data in cui è stata verificata. Funziona offline dopo la prima visita.",
+  "home-lede": "Ogni risposta rimanda alla fonte ufficiale e indica la data in cui è stata verificata. Funziona offline dopo la prima visita.",
   "home-questions-english": "Per ora domande e spiegazioni sono in inglese.",
   "home-n-questions": {
     "one": "{n} domanda di pratica",
@@ -119,14 +119,14 @@
   "exam-page-title": "{code} | {site}",
   "exam-all-exams": "Tutti gli esami",
   "exam-lede": {
-    "one": "{n} domanda di pratica scritta a partire dalla documentazione pubblica, collegata alla sua fonte.",
-    "many": "{n} domande di pratica scritte a partire dalla documentazione pubblica, ognuna collegata alla sua fonte.",
-    "other": "{n} domande di pratica scritte a partire dalla documentazione pubblica, ognuna collegata alla sua fonte."
+    "one": "{n} domanda di pratica collegata alla sua fonte.",
+    "many": "{n} domande di pratica, ognuna collegata alla sua fonte.",
+    "other": "{n} domande di pratica, ognuna collegata alla sua fonte."
   },
   "exam-lede-premium": {
-    "one": "{n} domanda di pratica, di cui {premium} Premium, scritta a partire dalla documentazione pubblica, collegata alla sua fonte.",
-    "many": "{n} domande di pratica, di cui {premium} Premium, scritte a partire dalla documentazione pubblica, ognuna collegata alla sua fonte.",
-    "other": "{n} domande di pratica, di cui {premium} Premium, scritte a partire dalla documentazione pubblica, ognuna collegata alla sua fonte."
+    "one": "{n} domanda di pratica, di cui {premium} Premium, collegata alla sua fonte.",
+    "many": "{n} domande di pratica, di cui {premium} Premium, ognuna collegata alla sua fonte.",
+    "other": "{n} domande di pratica, di cui {premium} Premium, ognuna collegata alla sua fonte."
   },
   "exam-none": "Per questo esame non sono ancora state scritte domande.",
   "exam-replaces": "Avviare una nuova sessione sostituisce quella non completata.",
@@ -216,6 +216,9 @@
   "session-flagged": "Segnata da rivedere",
   "session-saved-for-review": "Salvata per il ripasso",
   "session-keys": "Tasti: da 1 a {n} per scegliere una risposta, Invio per continuare.",
+  "translate-show": "Mostra in {language}",
+  "translate-original": "Mostra l’originale",
+  "translate-note": "Traduzione automatica, non ancora rivista da un madrelingua. L’esame vero e proprio è in inglese.",
   "session-previous": "Precedente",
   "session-next": "Successiva",
   "session-flag": "Segna",
@@ -288,9 +291,9 @@
   "share-text-title": "{code} {name}: risultato della pratica",
   "share-text-score": "{percent}% di risposte corrette ({correct} su {total}), {mode}, {date}",
   "share-text-domain": "{name}: {correct} su {total}",
-  "share-text-note": "Domande di pratica scritte a partire dalla documentazione pubblica, non da esami reali. Non è un punteggio ufficiale.",
+  "share-text-note": "Non è un punteggio ufficiale.",
   "card-correct": "{correct} su {total} corrette",
-  "card-note": "Domande di pratica scritte a partire dalla documentazione pubblica. Non è un punteggio d'esame ufficiale.",
+  "card-note": "Non è un punteggio d'esame ufficiale.",
   "announce-copied": "Risultato copiato come testo.",
   "announce-copy-unavailable": "In questo browser non è possibile copiare.",
   "dialog-ok": "OK",

@@ -19,6 +19,15 @@ function htmlFiles() {
   const exams = fs.readdirSync(path.join(ROOT, 'exams'), { withFileTypes: true })
     .filter((d) => d.isDirectory() && fs.existsSync(path.join(ROOT, 'exams', d.name, 'index.html')))
     .map((d) => `exams/${d.name}/index.html`);
+  // Task statement pages: exams/<code>/topics/<id>/index.html, built by the same script.
+  const topics = exams.flatMap((page) => {
+    const dir = path.join(ROOT, path.dirname(page), 'topics');
+    if (!fs.existsSync(dir)) return [];
+    return fs.readdirSync(dir, { withFileTypes: true })
+      .filter((d) => d.isDirectory() && fs.existsSync(path.join(dir, d.name, 'index.html')))
+      .map((d) => `${path.dirname(page)}/topics/${d.name}/index.html`);
+  });
+  exams.push(...topics);
   return [...root, ...blog.map((f) => `blog/${f}`), ...langs.map((d) => `${d}/index.html`), 'exams/index.html', ...exams];
 }
 

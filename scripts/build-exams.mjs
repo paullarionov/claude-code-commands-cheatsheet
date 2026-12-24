@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Builds the exam pages, English only: exams/index.html and exams/<code>/index.html, from i18n/exams.json.
+// Builds the exam pages, English only: exams/index.html and exams/<code>/index.html from i18n/exams.json, and the CCAR-F
+// task statement pages exams/ccar-f/topics/<id>/index.html from i18n/ccar-f-topics.json.
 //
 //   node scripts/build-exams.mjs          write the pages
 //   node scripts/build-exams.mjs --check  fail if a page is out of date
@@ -16,6 +17,8 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://claude-guides.com';
 const data = JSON.parse(readFileSync(join(ROOT, 'i18n/exams.json'), 'utf8'));
 const { exams, courses, repo } = data;
+// One page per task statement of one exam, at /exams/<exam>/topics/<id>/, from i18n/<exam>-topics.json.
+const topics = JSON.parse(readFileSync(join(ROOT, 'i18n/ccar-f-topics.json'), 'utf8'));
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const examUrl = e => `/exams/${e.slug}/`;
@@ -71,6 +74,7 @@ const STYLE = `<style>
   h1 { font-size: 36px; letter-spacing: -0.8px; line-height: 1.15; margin-bottom: 12px; }
   .lede { font-size: 19px; color: var(--text-2); margin-bottom: 24px; }
   h2 { font-size: 24px; line-height: 1.3; margin: 44px 0 12px; padding-top: 20px; border-top: 1px solid var(--border); }
+  h2[id] { scroll-margin-top: 72px; }
   h3 { font-size: 19px; line-height: 1.35; font-weight: 600; margin: 24px 0 6px; }
   p { margin-bottom: 14px; }
   ul, ol { margin: 0 0 14px 22px; }
@@ -162,9 +166,8 @@ function page({ path, title, description, crumbs, body, head = '' }) {
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 ${STYLE}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap">
+<link rel="preload" href="/fonts/epilogue-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/site.css">
 <script src="/js/analytics.js" defer></script>
 ${head}${breadcrumbs(crumbs)}
@@ -270,7 +273,7 @@ ${e.domains.map((d, i) => `<div class="domain">
 <p>${esc(d.tests)}</p>
 </div>`).join('\n')}
 
-<h2>Free Claude Academy courses</h2>
+${e.slug === topics.exam ? topicIndex(e) : ''}<h2>Free Claude Academy courses</h2>
 <p>Anthropic's free courses on academy.claude.com that match the ${e.code} domains:</p>
 <ul>
 ${courseItems}
@@ -366,7 +369,127 @@ ${data.which.map(w => `<li>${esc(w)}</li>`).join('\n')}
   });
 }
 
-const targets = [['exams/index.html', indexPage()], ...exams.map(e => [`exams/${e.slug}/index.html`, examPage(e)])];
+// Task statement pages. The questions are shown with their options; the answer sits in a <details>, so no script is needed.
+const topicExam = exams.find(e => e.slug === topics.exam);
+const topicUrl = t => `/exams/${topics.exam}/topics/${t.id.replace('.', '-')}/`;
+const taskDomain = t => topicExam.domains[Number(t.id.split('.')[0]) - 1];
+// The banks cite the Markdown copies of the docs; readers get the HTML page, as the trainer links them.
+const DOC_HOSTS = ['platform.claude.com', 'docs.claude.com', 'code.claude.com', 'modelcontextprotocol.io'];
+const docUrl = url => { const u = new URL(url); if (DOC_HOSTS.includes(u.hostname)) u.pathname = u.pathname.replace(/\.md$/, ''); return u.href; };
+const sourceLink = s => `<a href="${esc(docUrl(s.url))}" rel="noopener">${esc(s.section)}</a> (${esc(new URL(s.url).hostname)})`;
+
+const TOPIC_STYLE = `<style>
+  .q { margin: 0 0 28px; padding: 18px 20px 6px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+  .q h3 { margin-top: 0; }
+  .q .qid { color: var(--text-2); font-weight: 400; font-size: 15px; }
+  .q .ask { font-weight: 600; }
+  .opts { list-style: none; margin: 0 0 8px; }
+  .opts li { display: grid; grid-template-columns: 1.6em minmax(0, 1fr); gap: 4px; margin-bottom: 8px; }
+  .opts b { font-weight: 600; }
+  .q details { border-top: 1px solid var(--border); margin: 12px 0 8px; }
+  .q details[open] summary { margin-bottom: 6px; }
+  .q details ul { margin-bottom: 10px; }
+  .pager { list-style: none; margin: 0 0 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .pager li { margin: 0; }
+  .pager a { display: block; height: 100%; padding: 14px 16px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); text-decoration: none; }
+  .pager a:hover { border-color: var(--text-2); }
+  .pager .dir { display: block; color: var(--text-2); font-size: 15px; }
+  .pager .next { text-align: right; }
+</style>
+`;
+
+function topicIndex(e) {
+  return `<h2 id="task-statements">The ${topics.tasks.length} task statements</h2>
+<p>The official exam guide lists ${topics.tasks.length} task statements, and the exam items are written against them. Each one has a page here with what it covers, the key points and the free practice questions written for it.</p>
+${e.domains.map((d, i) => `<h3>${i + 1}. ${esc(d.name)}</h3>
+<ul>
+${topics.tasks.filter(t => taskDomain(t) === d).map(t => `<li><a href="${topicUrl(t)}">${t.id} ${esc(t.title)}</a></li>`).join('\n')}
+</ul>`).join('\n')}
+
+`;
+}
+
+function questionBlock(id, n) {
+  const q = topics.questions[id];
+  const others = Object.keys(q.options).filter(k => k !== q.answer);
+  return `<section class="q" aria-labelledby="${id}">
+<h3 id="${id}">Question ${n} <span class="qid">(${id.slice(-3)})</span></h3>
+<p>${esc(q.scenario)}</p>
+<p class="ask">${esc(q.question)}</p>
+<ol class="opts">
+${Object.entries(q.options).map(([k, v]) => `<li><b>${k}.</b><span>${esc(v)}</span></li>`).join('\n')}
+</ol>
+<details>
+<summary>Show answer</summary>
+<p><strong>Answer: ${q.answer}.</strong> ${esc(q.explanations[q.answer])}</p>
+<p>Why the other options are wrong:</p>
+<ul>
+${others.map(k => `<li>${k}: ${esc(q.explanations[k])}</li>`).join('\n')}
+</ul>
+<p>Source: ${q.sources.map(sourceLink).join(', ')}</p>
+</details>
+</section>`;
+}
+
+function topicPage(t, i) {
+  const e = topicExam, d = taskDomain(t), no = e.domains.indexOf(d) + 1;
+  const prev = topics.tasks[i - 1], next = topics.tasks[i + 1];
+  const h1 = `${e.code} task ${t.id}: ${t.title}`;
+  // Each documentation page once, with the sections the questions cite.
+  const docs = new Map();
+  for (const s of t.questions.flatMap(id => topics.questions[id].sources)) {
+    const href = docUrl(s.url), sections = docs.get(href) || [];
+    if (!sections.includes(s.section)) docs.set(href, [...sections, s.section]);
+  }
+  const questions = t.questions.length
+    ? `<p>${t.questions.length === 1 ? 'The free question' : `The ${t.questions.length} free questions`} written for task ${t.id}. Pick an answer, then open "Show answer" for the explanation of every option.</p>
+${t.questions.map((id, k) => questionBlock(id, k + 1)).join('\n')}
+<p>The <a href="${practiceUrl(e)}">trainer</a> has all ${total(e)} free ${e.code} questions, with progress saved in your browser and timed exams.</p>`
+    : `<p>Practice questions for this task are in the <a href="${practiceUrl(e)}">trainer</a>.</p>`;
+  const body = `
+<h1>${esc(h1)}</h1>
+<p class="lede">Domain ${no} of the ${e.code} exam: ${esc(d.name)} (${d.weight}% of the exam). One of the ${topics.tasks.length} task statements in the <a href="${esc(e.guide)}" rel="noopener">official exam guide</a>, version 1.2.</p>
+<div class="actions">
+<a class="btn primary" href="${practiceUrl(e)}">Practise ${e.code} questions</a>
+<a class="btn" href="${examUrl(e)}">${e.code} exam page</a>
+</div>
+
+<h2>What this task covers</h2>
+<p>${esc(t.summary)}</p>
+${topics.changed.includes(t.id) ? `<p class="note">Exam guide 1.2 added points to this task. The free questions below test the points that were already in version 1.1.</p>\n` : ''}
+<h2>Key points</h2>
+<ul>
+${t.points.map(p => `<li>${esc(p)}</li>`).join('\n')}
+</ul>
+
+<h2>Practice questions</h2>
+${questions}
+${docs.size ? `
+<h2>Documentation</h2>
+<p>The documentation pages these questions are based on, with the sections they cite:</p>
+<ul>
+${[...docs].map(([href, sections]) => `<li><a href="${esc(href)}" rel="noopener">${esc(href.replace(/^https:\/\//, ''))}</a>: ${sections.map(esc).join('; ')}</li>`).join('\n')}
+</ul>
+` : ''}
+<h2>More ${e.code} task statements</h2>
+<ul class="pager">
+${prev ? `<li><a href="${topicUrl(prev)}" rel="prev"><span class="dir">Previous: task ${prev.id}</span>${esc(prev.title)}</a></li>` : ''}
+${next ? `<li><a class="next" href="${topicUrl(next)}" rel="next"><span class="dir">Next: task ${next.id}</span>${esc(next.title)}</a></li>` : ''}
+</ul>
+<p><a href="${examUrl(e)}#task-statements">All ${topics.tasks.length} ${e.code} task statements</a> on the <a href="${examUrl(e)}">${e.code} exam page</a>, and <a href="${practiceUrl(e)}">practise ${e.code} in the trainer</a>.</p>
+`;
+  return page({
+    path: topicUrl(t),
+    title: `${h1} | Claude Guides`,
+    description: `What ${e.code} task statement ${t.id} covers, from the official exam guide: ${t.title.charAt(0).toLowerCase() + t.title.slice(1)}. Key points and ${t.questions.length ? `${t.questions.length} free practice question${t.questions.length > 1 ? 's' : ''} with answers` : 'a link to the free practice questions'}.`,
+    crumbs: [['Certification', '/'], ['Exams', '/exams/'], [e.code, examUrl(e)], [`Task ${t.id}`, topicUrl(t)]],
+    head: TOPIC_STYLE,
+    body,
+  });
+}
+
+const targets = [['exams/index.html', indexPage()], ...exams.map(e => [`exams/${e.slug}/index.html`, examPage(e)]),
+  ...topics.tasks.map((t, i) => [`${topicUrl(t).slice(1)}index.html`, topicPage(t, i)])];
 for (const [, html] of targets) if (html.includes('·')) throw new Error('A middle dot slipped into the exam pages');
 
 if (process.argv.includes('--check')) {
@@ -375,11 +498,11 @@ if (process.argv.includes('--check')) {
     console.error(`Out of date, run "node scripts/build-exams.mjs": ${stale.map(([rel]) => rel).join(', ')}`);
     process.exit(1);
   }
-  console.log(`The ${targets.length} exam pages are up to date.`);
+  console.log(`The ${targets.length} exam and task statement pages are up to date.`);
 } else {
   for (const [rel, html] of targets) {
     mkdirSync(dirname(join(ROOT, rel)), { recursive: true });
     writeFileSync(join(ROOT, rel), html);
   }
-  console.log(`Wrote ${targets.length} exam pages.`);
+  console.log(`Wrote ${targets.length} exam and task statement pages.`);
 }

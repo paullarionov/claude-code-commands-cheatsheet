@@ -3,8 +3,9 @@
 // question shows at once; the cache only answers when the network does not.
 
 // v2: the retired CCAR-F practical test bank leaves the cache when this version activates.
-const CACHE = 'claude-cert-practice-v2';
-const SHELL = ['/practice/', '/css/site.css', '/favicon.svg'];
+// v3: fonts are served from this site, so the shell keeps them for offline use.
+const CACHE = 'claude-cert-practice-v3';
+const SHELL = ['/practice/', '/css/site.css', '/css/fonts.css', '/fonts/epilogue-latin.woff2', '/fonts/jetbrains-mono-latin.woff2', '/favicon.svg'];
 const BANKS = 'https://paullarionov.github.io/claude-certified-architect/exams/';
 const API = 'https://cert-prep-api.paul-larionov.workers.dev/v1/';
 
@@ -25,7 +26,7 @@ function keyFor(request) {
   const url = new URL(request.url);
   if (url.origin === location.origin) {
     const path = url.pathname.replace(/index\.html$/, '');
-    return path.startsWith('/practice/') || SHELL.includes(path) ? url.origin + path : null;
+    return path.startsWith('/practice/') || path.startsWith('/fonts/') || SHELL.includes(path) ? url.origin + path : null;
   }
   if (url.href.startsWith(BANKS)) return url.href;
   if (url.href.startsWith(API + 'bank/') || url.href === API + 'catalog') return url.href;

@@ -5,7 +5,7 @@
   "nav-certification": "Certification",
   "nav-practice": "Entraînement",
   "nav-blog": "Blog",
-  "footer-independent": "Les questions sont rédigées à partir de la documentation publique. Aucune ne provient de vrais examens. Ce projet communautaire est indépendant et n'a aucun lien avec Anthropic.",
+  "footer-independent": "Ce projet communautaire est indépendant et n'a aucun lien avec Anthropic.",
   "footer-premium": "Premium est un achat unique avec une garantie satisfait ou remboursé de 10 jours : écrivez à {email}. Les paiements, taxes et factures sont gérés par Dodo Payments, le marchand officiel (merchant of record). {terms}, {privacy}, {refund}",
   "footer-progress": "Votre progression reste dans ce navigateur. Pour la transférer sur un autre appareil, enregistrez-la ici dans un fichier, puis chargez ce fichier là-bas.",
   "footer-github": "Questions gratuites sur GitHub",
@@ -31,7 +31,7 @@
     "other": "{n} questions"
   },
   "home-title": "Questions d'entraînement pour les examens de certification Claude",
-  "home-lede": "Des questions de mise en situation rédigées à partir de la documentation publique. Chaque réponse renvoie à la source officielle et indique la date de vérification. Fonctionne hors ligne après votre première visite.",
+  "home-lede": "Chaque réponse renvoie à la source officielle et indique la date de vérification. Fonctionne hors ligne après votre première visite.",
   "home-questions-english": "Les questions et les explications sont pour l'instant en anglais.",
   "home-n-questions": {
     "one": "{n} question d'entraînement",
@@ -119,14 +119,14 @@
   "exam-page-title": "{code} | {site}",
   "exam-all-exams": "Tous les examens",
   "exam-lede": {
-    "one": "{n} question d'entraînement rédigée à partir de la documentation publique et reliée à sa source.",
-    "many": "{n} questions d'entraînement rédigées à partir de la documentation publique, chacune reliée à sa source.",
-    "other": "{n} questions d'entraînement rédigées à partir de la documentation publique, chacune reliée à sa source."
+    "one": "{n} question d'entraînement reliée à sa source.",
+    "many": "{n} questions d'entraînement, chacune reliée à sa source.",
+    "other": "{n} questions d'entraînement, chacune reliée à sa source."
   },
   "exam-lede-premium": {
-    "one": "{n} question d'entraînement, dont {premium} Premium, rédigée à partir de la documentation publique et reliée à sa source.",
-    "many": "{n} questions d'entraînement, dont {premium} Premium, rédigées à partir de la documentation publique, chacune reliée à sa source.",
-    "other": "{n} questions d'entraînement, dont {premium} Premium, rédigées à partir de la documentation publique, chacune reliée à sa source."
+    "one": "{n} question d'entraînement, dont {premium} Premium, reliée à sa source.",
+    "many": "{n} questions d'entraînement, dont {premium} Premium, chacune reliée à sa source.",
+    "other": "{n} questions d'entraînement, dont {premium} Premium, chacune reliée à sa source."
   },
   "exam-none": "Aucune question n'a encore été rédigée pour cet examen.",
   "exam-replaces": "Démarrer une nouvelle session remplace celle qui n'est pas terminée.",
@@ -216,6 +216,9 @@
   "session-flagged": "Marquée pour y revenir",
   "session-saved-for-review": "Enregistrée pour révision",
   "session-keys": "Touches : 1 à {n} pour choisir une réponse, Entrée pour continuer.",
+  "translate-show": "Afficher en {language}",
+  "translate-original": "Afficher l’original",
+  "translate-note": "Traduction automatique, pas encore relue par un locuteur natif. L’examen lui-même est en anglais.",
   "session-previous": "Précédente",
   "session-next": "Suivante",
   "session-flag": "Marquer",
@@ -288,9 +291,9 @@
   "share-text-title": "{code} {name} : résultat d'entraînement",
   "share-text-score": "{percent} % de bonnes réponses ({correct} sur {total}), {mode}, {date}",
   "share-text-domain": "{name} : {correct} sur {total}",
-  "share-text-note": "Questions d'entraînement rédigées à partir de la documentation publique, pas issues de vrais examens. Score non officiel.",
+  "share-text-note": "Score non officiel.",
   "card-correct": "{correct} sur {total} correctes",
-  "card-note": "Questions d'entraînement rédigées à partir de la documentation publique. Score d'examen non officiel.",
+  "card-note": "Score d'examen non officiel.",
   "announce-copied": "Résultat copié en texte.",
   "announce-copy-unavailable": "La copie n'est pas disponible dans ce navigateur.",
   "dialog-ok": "OK",

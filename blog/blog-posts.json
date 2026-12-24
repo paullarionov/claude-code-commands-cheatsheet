@@ -1,6 +1,34 @@
 {
   "posts": [
     {
+      "url": "/blog/claude-certification-cost.html",
+      "title": "How Much Do the Claude Certification Exams Cost?",
+      "excerpt": "Fees for all five Claude certification exams ($99 to $175), the full fee for every retake, 50% and 100% partner-tier discounts, what is free (partner network membership, Claude Academy courses, on-time renewal, practice questions) and the total for a typical CCDV-F then CCDV-P path.",
+      "date": "2026-12-24",
+      "readTime": 7,
+      "category": "Career",
+      "tags": [
+        "Certification",
+        "Exam Fees",
+        "Claude Partner Network",
+        "Career"
+      ]
+    },
+    {
+      "url": "/blog/ccar-f-or-ccdv-f.html",
+      "title": "CCAR-F or CCDV-F: Which Claude Exam Should You Take First?",
+      "excerpt": "CCAR-F and CCDV-F compared from the official exam guides: intended candidates, domains and weights, 60 versus 70 items, the same $125 fee, where the exams overlap and differ, and who should take which first.",
+      "date": "2026-12-24",
+      "readTime": 7,
+      "category": "Career",
+      "tags": [
+        "Certification",
+        "CCAR-F",
+        "CCDV-F",
+        "Exam Prep"
+      ]
+    },
+    {
       "url": "/blog/ccar-f-exam-guide-1-2-changes.html",
       "title": "CCAR-F Exam Guide 1.2: What Changed From 1.1",
       "excerpt": "A word-by-word comparison of the CCAR-F exam guide 1.1 and 1.2: scenario-based multiple-choice items, new points on permission rules, hooks, CI turn and budget limits, REVIEW.md and sliding windows, and everything that stayed the same.",

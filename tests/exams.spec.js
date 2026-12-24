@@ -254,3 +254,81 @@ test.describe('trainer layout stability', () => {
     }
   }
 });
+
+// One page per CCAR-F task statement at /exams/ccar-f/topics/<id>/, built by scripts/build-exams.mjs from i18n/ccar-f-topics.json.
+test.describe('CCAR-F task statement pages', () => {
+  const topics = JSON.parse(read('i18n/ccar-f-topics.json'));
+  const exam = data.exams.find(e => e.slug === topics.exam);
+  const urlOf = t => `/exams/${topics.exam}/topics/${t.id.replace('.', '-')}/`;
+
+  test('there is a page for each of the 30 task statements, and every free question appears on one of them', () => {
+    expect(topics.tasks.map(t => t.id)).toEqual([1, 2, 3, 4, 5].flatMap(d => Array.from({ length: [7, 5, 6, 6, 6][d - 1] }, (_, i) => `${d}.${i + 1}`)));
+    const ids = topics.tasks.flatMap(t => t.questions);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(ids.length).toBe(exam.domains.reduce((n, d) => n + d.questions, 0));
+  });
+
+  for (const [i, t] of topics.tasks.entries()) {
+    const url = urlOf(t);
+    test(`${url}: heading, canonical, breadcrumbs, questions behind "Show answer" and prev/next`, async ({ page }) => {
+      const response = await page.goto(url);
+      expect(response.status()).toBe(200);
+      await expect(page.locator('h1')).toHaveText(`CCAR-F task ${t.id}: ${t.title}`);
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${SITE}${url}`);
+      await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', `${SITE}${url}`);
+      const ld = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+      expect(ld['@type']).toBe('BreadcrumbList');
+      expect(ld.itemListElement.map(item => [item.name, item.item])).toEqual([
+        ['Certification', `${SITE}/`], ['Exams', `${SITE}/exams/`], ['CCAR-F', `${SITE}/exams/ccar-f/`], [`Task ${t.id}`, `${SITE}${url}`],
+      ]);
+
+      // Each question with its four options; the answer is closed until the reader opens it.
+      expect(t.questions.length).toBeGreaterThanOrEqual(1);
+      await expect(page.locator('section.q')).toHaveCount(t.questions.length);
+      await expect(page.locator('section.q .opts > li')).toHaveCount(t.questions.length * 4);
+      await expect(page.locator('section.q details')).toHaveCount(t.questions.length);
+      await expect(page.locator('section.q details summary').first()).toHaveText('Show answer');
+      const q = topics.questions[t.questions[0]];
+      await expect(page.locator('section.q').first().getByText(`Answer: ${q.answer}.`)).toBeHidden();
+
+      await expect(page.locator('main a[href="/exams/ccar-f/"]').first()).toBeVisible();
+      await expect(page.locator('main a[href="/practice/#/ccar-f"]').first()).toBeVisible();
+      const prev = topics.tasks[i - 1], next = topics.tasks[i + 1];
+      await expect(page.locator('a[rel="prev"]')).toHaveCount(prev ? 1 : 0);
+      await expect(page.locator('a[rel="next"]')).toHaveCount(next ? 1 : 0);
+      if (prev) await expect(page.locator('a[rel="prev"]')).toHaveAttribute('href', urlOf(prev));
+      if (next) await expect(page.locator('a[rel="next"]')).toHaveAttribute('href', urlOf(next));
+      expect(await page.locator('body').innerText()).not.toContain('·');
+    });
+  }
+
+  test('"Show answer" opens the answer, every option\'s explanation and the cited docs', async ({ page }) => {
+    const t = topics.tasks[0], q = topics.questions[t.questions[0]];
+    await page.goto(urlOf(t));
+    const first = page.locator('section.q').first();
+    await first.getByText('Show answer').click();
+    await expect(first.getByText(`Answer: ${q.answer}.`)).toBeVisible();
+    for (const k of Object.keys(q.options).filter(k => k !== q.answer)) await expect(first.getByText(`${k}: ${q.explanations[k]}`)).toBeVisible();
+    await expect(first.locator('details a')).toHaveCount(q.sources.length);
+    await expect(first.locator('details a').first()).toHaveAttribute('href', q.sources[0].url.replace(/\.md$/, ''));
+  });
+
+  test('/exams/ccar-f/ links all 30 task statement pages', async ({ page }) => {
+    await page.goto('/exams/ccar-f/');
+    const links = page.locator('h2#task-statements ~ ul a[href*="/topics/"]');
+    await expect(links).toHaveCount(30);
+    for (const [i, t] of topics.tasks.entries()) await expect(links.nth(i)).toHaveAttribute('href', urlOf(t));
+  });
+
+  test('the sitemap lists the 30 task statement pages', () => {
+    const sitemap = read('sitemap.xml');
+    for (const t of topics.tasks) expect(sitemap).toContain(`<loc>${SITE}${urlOf(t)}</loc>`);
+  });
+
+  test('a task statement page does not scroll horizontally at 360px', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto(urlOf(topics.tasks.find(t => t.id === '3.1')), { waitUntil: 'networkidle' });
+    await page.locator('section.q details summary').first().click();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+  });
+});

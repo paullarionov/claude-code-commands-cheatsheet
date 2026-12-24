@@ -5,7 +5,7 @@
   "nav-certification": "Zertifizierung",
   "nav-practice": "Üben",
   "nav-blog": "Blog",
-  "footer-independent": "Die Fragen basieren auf öffentlicher Dokumentation. Keine stammt aus echten Prüfungen. Dies ist ein unabhängiges Community-Projekt und nicht mit Anthropic verbunden.",
+  "footer-independent": "Dies ist ein unabhängiges Community-Projekt und nicht mit Anthropic verbunden.",
   "footer-premium": "Premium ist ein einmaliger Kauf mit 10 Tagen Geld-zurück-Garantie: Schreib an {email}. Zahlungen, Steuern und Rechnungen wickelt Dodo Payments als Merchant of Record ab. {terms}, {privacy}, {refund}",
   "footer-progress": "Dein Fortschritt bleibt in diesem Browser. Um ihn auf ein anderes Gerät zu übertragen, speichere ihn hier in einer Datei und lade die Datei dort.",
   "footer-github": "Kostenlose Fragen auf GitHub",
@@ -30,7 +30,7 @@
     "other": "{n} Fragen"
   },
   "home-title": "Übungsfragen für die Claude-Zertifizierungsprüfungen",
-  "home-lede": "Szenariofragen auf Basis öffentlicher Dokumentation. Jede Antwort verlinkt die offizielle Quelle und zeigt, wann sie geprüft wurde. Funktioniert nach dem ersten Besuch auch offline.",
+  "home-lede": "Jede Antwort verlinkt die offizielle Quelle und zeigt, wann sie geprüft wurde. Funktioniert nach dem ersten Besuch auch offline.",
   "home-questions-english": "Fragen und Erklärungen sind vorerst auf Englisch.",
   "home-n-questions": {
     "one": "{n} Übungsfrage",
@@ -111,12 +111,12 @@
   "exam-page-title": "{code} | {site}",
   "exam-all-exams": "Alle Prüfungen",
   "exam-lede": {
-    "one": "{n} Übungsfrage auf Basis öffentlicher Dokumentation, mit Link zur Quelle.",
-    "other": "{n} Übungsfragen auf Basis öffentlicher Dokumentation, jede mit Link zur Quelle."
+    "one": "{n} Übungsfrage mit Link zur Quelle.",
+    "other": "{n} Übungsfragen, jede mit Link zur Quelle."
   },
   "exam-lede-premium": {
-    "one": "{n} Übungsfrage, davon {premium} Premium, auf Basis öffentlicher Dokumentation, mit Link zur Quelle.",
-    "other": "{n} Übungsfragen, davon {premium} Premium, auf Basis öffentlicher Dokumentation, jede mit Link zur Quelle."
+    "one": "{n} Übungsfrage, davon {premium} Premium, mit Link zur Quelle.",
+    "other": "{n} Übungsfragen, davon {premium} Premium, jede mit Link zur Quelle."
   },
   "exam-none": "Für diese Prüfung gibt es noch keine Fragen.",
   "exam-replaces": "Eine neue Sitzung ersetzt die nicht abgeschlossene.",
@@ -199,6 +199,9 @@
   "session-flagged": "Zum Nachsehen markiert",
   "session-saved-for-review": "Zum Wiederholen gespeichert",
   "session-keys": "Tasten: 1 bis {n} wählen eine Antwort, Enter geht weiter.",
+  "translate-show": "Auf {language} anzeigen",
+  "translate-original": "Original anzeigen",
+  "translate-note": "Maschinelle Übersetzung, noch nicht von Muttersprachlern geprüft. Die Prüfung selbst ist auf Englisch.",
   "session-previous": "Zurück",
   "session-next": "Weiter",
   "session-flag": "Markieren",
@@ -269,9 +272,9 @@
   "share-text-title": "{code} {name}: Übungsergebnis",
   "share-text-score": "{percent} % richtig ({correct} von {total}), {mode}, {date}",
   "share-text-domain": "{name}: {correct} von {total}",
-  "share-text-note": "Übungsfragen auf Basis öffentlicher Dokumentation, nicht aus echten Prüfungen. Kein offizielles Ergebnis.",
+  "share-text-note": "Kein offizielles Ergebnis.",
   "card-correct": "{correct} von {total} richtig",
-  "card-note": "Übungsfragen auf Basis öffentlicher Dokumentation. Kein offizielles Prüfungsergebnis.",
+  "card-note": "Kein offizielles Prüfungsergebnis.",
   "announce-copied": "Ergebnis als Text kopiert.",
   "announce-copy-unavailable": "Kopieren ist in diesem Browser nicht verfügbar.",
   "dialog-ok": "OK",

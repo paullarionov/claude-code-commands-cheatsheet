@@ -34,6 +34,7 @@
   h1 { font-size: 36px; letter-spacing: -0.8px; line-height: 1.15; margin-bottom: 12px; }
   .lede { font-size: 19px; color: var(--text-2); margin-bottom: 24px; }
   h2 { font-size: 24px; line-height: 1.3; margin: 44px 0 12px; padding-top: 20px; border-top: 1px solid var(--border); }
+  h2[id] { scroll-margin-top: 72px; }
   h3 { font-size: 19px; line-height: 1.35; font-weight: 600; margin: 24px 0 6px; }
   p { margin-bottom: 14px; }
   ul, ol { margin: 0 0 14px 22px; }
@@ -98,9 +99,8 @@
     tbody th { width: 40%; }
   }
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap">
+<link rel="preload" href="/fonts/epilogue-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/site.css">
 <script src="/js/analytics.js" defer></script>
 <script src="/js/retake-plan.js" defer></script>
@@ -166,7 +166,7 @@
 <div class="table-wrap"><table>
 <tbody>
 <tr><th scope="row">Items</th><td>70 (60 scored, 10 unscored)</td></tr>
-<tr><th scope="row">Item format</th><td>Scenario-based multiple choice and multiple response</td></tr>
+<tr><th scope="row">Item format</th><td>Scenario-based multiple choice and multiple response; each item states how many responses to select</td></tr>
 <tr><th scope="row">Time limit</th><td>120 minutes</td></tr>
 <tr><th scope="row">Passing score</th><td>720 on a 100–1,000 scale</td></tr>
 <tr><th scope="row">Fee</th><td>$175 USD</td></tr>
@@ -191,7 +191,7 @@
 <tr><td>8</td><td>Agent Fleet Operations for Software Delivery</td><td class="num">10%</td><td class="num">5</td></tr>
 </tbody>
 </table></div>
-<p class="note">The 50 free practice questions follow the blueprint weights, rounded to whole questions. Each free practice question has one best answer, an explanation for every option and a link to the documentation section it is based on. They are written from public documentation, not taken from real exams, and are reviewed by AI, not yet by a human.</p>
+<p class="note">The 50 free practice questions follow the blueprint weights, rounded to whole questions. Each free practice question has one best answer, an explanation for every option and a link to the documentation section it is based on. They are reviewed by AI, not yet by a human.</p>
 
 <h2>What the exam tests</h2>
 <div class="domain">
