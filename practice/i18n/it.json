@@ -33,7 +33,6 @@
   "home-title": "Domande di pratica per gli esami di certificazione Claude",
   "home-lede": "Domande basate su scenari, scritte a partire dalla documentazione pubblica. Ogni risposta rimanda alla fonte ufficiale e indica la data in cui è stata verificata. Funziona offline dopo la prima visita.",
   "home-questions-english": "Per ora domande e spiegazioni sono in inglese.",
-  "home-practical-test": "Test pratico: 60 domande CCAR-F ({language})",
   "home-n-questions": {
     "one": "{n} domanda di pratica",
     "many": "{n} domande di pratica",
@@ -47,17 +46,7 @@
     "many": "{n} domande da ripassare",
     "other": "{n} domande da ripassare"
   },
-  "practical-title": "Test pratico",
-  "practical-meta": {
-    "one": "{n} domanda in {language}",
-    "many": "{n} domande in {language}",
-    "other": "{n} domande in {language}"
-  },
-  "practical-lede": {
-    "one": "Il test pratico della guida allo studio: {n} domanda basata su uno scenario, in {language}, con il ragionamento dietro ogni risposta corretta.",
-    "many": "Il test pratico della guida allo studio: {n} domande basate su scenari, in {language}, con il ragionamento dietro ogni risposta corretta.",
-    "other": "Il test pratico della guida allo studio: {n} domande basate su scenari, in {language}, con il ragionamento dietro ogni risposta corretta."
-  },
+  "home-about-exam": "Informazioni sull'esame",
   "resume-exam": "Sessione in modalità esame non completata per {code}: domanda {n} di {total}, {time} rimasti sul timer.",
   "resume-practice": "Sessione di pratica non completata per {code}: domanda {n} di {total}.",
   "resume-button": "Riprendi",
@@ -144,7 +133,6 @@
   "exam-title": "Modalità esame",
   "exam-lede-weighted": "A tempo, al ritmo dell'esame reale ({full} domande in 120 minuti), senza feedback fino alla consegna. Le domande sono estratte in proporzione ai pesi dei domini.",
   "exam-lede-even": "A tempo, al ritmo dell'esame reale ({full} domande in 120 minuti), senza feedback fino alla consegna. Le domande sono distribuite in modo uniforme tra i domini, perché i pesi non sono noti.",
-  "exam-lede-practical": "A tempo, al ritmo dell'esame reale ({full} domande in 120 minuti), senza feedback fino alla consegna. Le domande sono estratte a caso dal set.",
   "exam-length-all": {
     "one": "L'unica domanda",
     "many": "Tutte le {n} domande",
@@ -161,7 +149,6 @@
   "exam-start": "Inizia l'esame",
   "practice-title": "Pratica",
   "practice-lede": "Dopo ogni domanda vedi la risposta, il ragionamento e le fonti.",
-  "practice-lede-practical": "Dopo ogni domanda vedi la risposta e il ragionamento.",
   "practice-so-far": "Finora hai risposto a {seen} domande su {total}; {missed} sbagliate all'ultimo tentativo.",
   "practice-start": {
     "one": "Inizia la pratica ({n} domanda)",
@@ -291,8 +278,6 @@
   "offer-title": "Pronto per un set {code} più difficile?",
   "offer-body-count": "Hai provato {tried} delle {free} domande gratuite di {code}. Premium ne aggiunge {extra} più difficili e simulazioni d'esame complete: {full} domande in 120 minuti, estratte ogni volta da capo. {price} una tantum per tutti e cinque gli esami, con garanzia soddisfatti o rimborsati di 10 giorni.",
   "offer-body": "Hai provato {tried} delle {free} domande gratuite di {code}. Premium ne aggiunge di più difficili e simulazioni d'esame complete: {full} domande in 120 minuti, estratte ogni volta da capo. {price} una tantum per tutti e cinque gli esami, con garanzia soddisfatti o rimborsati di 10 giorni.",
-  "offer-body-practical-count": "Hai provato {tried} delle {free} domande del test pratico. Premium ne aggiunge {extra} più difficili e simulazioni d'esame complete: {full} domande in 120 minuti, estratte ogni volta da capo. {price} una tantum per tutti e cinque gli esami, con garanzia soddisfatti o rimborsati di 10 giorni.",
-  "offer-body-practical": "Hai provato {tried} delle {free} domande del test pratico. Premium ne aggiunge di più difficili e simulazioni d'esame complete: {full} domande in 120 minuti, estratte ogni volta da capo. {price} una tantum per tutti e cinque gli esami, con garanzia soddisfatti o rimborsati di 10 giorni.",
   "share-title": "Condividi questo risultato",
   "share-save": "Salva immagine",
   "share-share": "Condividi",

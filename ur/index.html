@@ -100,8 +100,7 @@
   "sameAs": [
     "https://www.linkedin.com/in/paullarionov/",
     "https://x.com/paullarionov",
-    "https://github.com/paullarionov/claude-certified-architect",
-    "https://t.me/prompt_design"
+    "https://github.com/paullarionov/claude-certified-architect"
   ]
 }
 </script>
@@ -139,7 +138,7 @@
       "name": "کیا پریکٹس ٹیسٹ مفت ہیں؟",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "جی ہاں۔ اسٹڈی گائیڈ، تمام 260 پریکٹس سوالات، ٹائمڈ امتحانات، ای بکس اور Anki ڈیکس GitHub پر CC BY-NC 4.0 لائسنس کے تحت مفت ہیں۔ کوئی سائن اپ نہیں۔ Premium ایک اختیاری، ایک بار کا اپ گریڈ ہے۔"
+        "text": "جی ہاں۔ اسٹڈی گائیڈ، تمام 260 پریکٹس سوالات، ٹائمڈ امتحانات اور ای بکس GitHub پر CC BY-NC 4.0 لائسنس کے تحت مفت ہیں۔ کوئی سائن اپ نہیں۔ Premium ایک اختیاری، ایک بار کا اپ گریڈ ہے۔"
       }
     },
     {
@@ -187,7 +186,6 @@
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="/assets/moments/moments.js">
 <link rel="modulepreload" href="/assets/moments/lib.js">
-<link rel="modulepreload" href="/assets/moments/word-highlight/moment.js">
 <link rel="modulepreload" href="/assets/moments/iris-opens/moment.js">
 <!-- page CSS: what sits inside a visual (the trainer window, the review frame), the language menu and one --p-h per card group -->
 <style>
@@ -220,6 +218,7 @@
 .tw__exp { margin: 0; padding: 10px 12px; border-radius: 9px; background: #f6f2ec; font-size: 13px; }
 .tw__exp b { font-weight: 500; }
 .tw__src { font-size: 12px; color: #6b6661; }
+/* a long compound word (German "Geheimhaltungsvereinbarung") hyphenates instead of running past a phone screen */
 /* right to left: arrows point the way the line reads */
 html[dir="rtl"] .link::after { content: "\2190"; }
 html[dir="rtl"] :is(.btn--primary, .btn--secondary)::after, html[dir="rtl"] .m-arrow { transform: scaleX(-1); }
@@ -269,6 +268,8 @@ html[dir="rtl"] .m-arrow { margin-right: 0; margin-left: -2px; }
 .xw__rows li:first-child { border-top: 0; }
 .xw__code { grid-row: 1 / 3; font: 500 14px/1.4 var(--font-mono); color: var(--accent); }
 .xw__name { font-weight: 500; color: var(--u-ink); }
+a.xw__name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a.xw__name:hover { color: var(--accent); }
 .xw__fee { font-variant-numeric: tabular-nums; color: var(--u-ink); }
 .xw__rows .link { grid-column: 2 / 4; justify-self: start; font-size: var(--t-small); }
 @media (min-width: 1024px) {
@@ -301,7 +302,8 @@ html[dir="rtl"] .m-arrow { margin-right: 0; margin-left: -2px; }
 /* the guide's languages */
 #guide .panel { --p-h: 420px; }
 #guide .rows__value { display: flex; gap: var(--s-2); width: 72px; }
-@media (max-width: 639px) { #guide .panel { --p-h: 220px; } .hero .pill .muted { display: none; } }
+/* on a phone the badge keeps the proof: the stars, not the label */
+@media (max-width: 639px) { #guide .panel { --p-h: 220px; } .hero .pill > span:first-child { display: none; } .hero .pill .muted { color: inherit; } }
 /* the results screen beside the plans */
 #premium { --mo-gap: clamp(16px, 2vw, 24px); }
 #premium .grid > .stack-4 { display: flex; flex-direction: column; }
@@ -336,7 +338,7 @@ html[dir="rtl"] .m-arrow { margin-right: 0; margin-left: -2px; }
      close close-type, footer footer-statement, rhythm space, buttons arrow, mark the client's logo, ground painting
      palette: the client's own (Claude Guides cream, warm ink, terracotta) through start.mjs brand; type epilogue
      effect: painterly-landscape behind the hero window
-     moments: word-highlight (#source), iris-opens (#premium) -->
+     moments: iris-opens (#premium) -->
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">سیدھا مواد پر جائیں</a>
@@ -488,11 +490,11 @@ html[dir="rtl"] .m-arrow { margin-right: 0; margin-left: -2px; }
             <span class="ui-win__crumb"><img class="ui-brand" src="/favicon.svg" alt="" width="16" height="16" loading="lazy">Claude Guides <i>/</i> <b>امتحانات</b></span>
           </div>
           <ul class="xw__rows">
-              <li><span class="xw__code">CCAO-F</span><span class="xw__name">Associate – Foundations</span><span class="xw__fee">$99</span><a class="link" href="/practice/?lang=ur#/ccao-f">50 سوالات کی پریکٹس کریں</a></li>
-              <li><span class="xw__code">CCDV-F</span><span class="xw__name">Developer – Foundations</span><span class="xw__fee">$125</span><a class="link" href="/practice/?lang=ur#/ccdv-f">50 سوالات کی پریکٹس کریں</a></li>
-              <li><span class="xw__code">CCDV-P</span><span class="xw__name">Developer – Professional</span><span class="xw__fee">$175</span><a class="link" href="/practice/?lang=ur#/ccdv-p">50 سوالات کی پریکٹس کریں</a></li>
-              <li><span class="xw__code">CCAR-F</span><span class="xw__name">Architect – Foundations</span><span class="xw__fee">$125</span><a class="link" href="/practice/?lang=ur#/ccar-f">60 سوالات کی پریکٹس کریں</a></li>
-              <li><span class="xw__code">CCAR-P</span><span class="xw__name">Architect – Professional</span><span class="xw__fee">$175</span><a class="link" href="/practice/?lang=ur#/ccar-p">50 سوالات کی پریکٹس کریں</a></li>
+              <li><span class="xw__code">CCAO-F</span><a class="xw__name" href="/exams/ccao-f/" hreflang="en">Associate – Foundations</a><span class="xw__fee">$99</span><a class="link" href="/practice/?lang=ur#/ccao-f">50 سوالات کی پریکٹس کریں</a></li>
+              <li><span class="xw__code">CCDV-F</span><a class="xw__name" href="/exams/ccdv-f/" hreflang="en">Developer – Foundations</a><span class="xw__fee">$125</span><a class="link" href="/practice/?lang=ur#/ccdv-f">50 سوالات کی پریکٹس کریں</a></li>
+              <li><span class="xw__code">CCDV-P</span><a class="xw__name" href="/exams/ccdv-p/" hreflang="en">Developer – Professional</a><span class="xw__fee">$175</span><a class="link" href="/practice/?lang=ur#/ccdv-p">50 سوالات کی پریکٹس کریں</a></li>
+              <li><span class="xw__code">CCAR-F</span><a class="xw__name" href="/exams/ccar-f/" hreflang="en">Architect – Foundations</a><span class="xw__fee">$125</span><a class="link" href="/practice/?lang=ur#/ccar-f">60 سوالات کی پریکٹس کریں</a></li>
+              <li><span class="xw__code">CCAR-P</span><a class="xw__name" href="/exams/ccar-p/" hreflang="en">Architect – Professional</a><span class="xw__fee">$175</span><a class="link" href="/practice/?lang=ur#/ccar-p">50 سوالات کی پریکٹس کریں</a></li>
           </ul>
         </div>
       </div>
@@ -503,11 +505,9 @@ html[dir="rtl"] .m-arrow { margin-right: 0; margin-left: -2px; }
     <div class="wrap">
       <div class="grid">
         <div class="span-5 stack-5">
-          <h2 id="guide-h">اسٹڈی گائیڈ، 18 زبانوں اور چار فارمیٹس میں</h2>
+          <h2 id="guide-h">اسٹڈی گائیڈ، 18 زبانوں اور تین فارمیٹس میں</h2>
           <ul class="rows">
             <li><span class="rows__name"><a class="link" href="https://github.com/paullarionov/claude-certified-architect/releases/latest">PDF اور EPUB ای بکس</a></span><p>ہر زبان کے لیے ایک zip، یا تمام 18 ایک ساتھ۔</p><span class="rows__value"><img class="ic ic-32" src="/assets/icons/pdf.svg" alt="PDF" width="32" height="32" loading="lazy"> <img class="ic ic-32" src="/assets/icons/epub.svg" alt="EPUB" width="32" height="32" loading="lazy"></span></li>
-            <li><span class="rows__name"><a class="link" href="https://github.com/paullarionov/claude-certified-architect/tree/main/anki">Anki فلیش کارڈ ڈیکس</a></span><p>اسپیسڈ ریپیٹیشن کے لیے فلیش کارڈز کی صورت میں پریکٹیکل ٹیسٹ۔</p><span class="rows__value"><img class="ic ic-32 ic-tall" src="/assets/icons/anki.svg" alt="Anki" width="25" height="32" loading="lazy"></span></li>
-            <li><span class="rows__name"><a class="link" href="/practice/?lang=ur#/ccar-f-practical">CCAR-F پریکٹیکل ٹیسٹ</a></span><p>نو زبانوں میں 60 سیناریو سوالات، اسکورنگ ٹرینر میں ہوتی ہے۔</p><span class="rows__value"><img class="ic ic-32" src="/favicon.svg" alt="Claude Guides" width="32" height="32" loading="lazy"></span></li>
             <li><span class="rows__name"><a class="link" href="https://github.com/paullarionov/claude-certified-architect">GitHub پر اصلاحات اور ترجمے</a></span><p>27 لوگوں نے اصلاحات، ترجمے اور ٹولز بھیجے ہیں۔ کسی سوال پر شک ہو تو issue کھولیں۔</p><span class="rows__value"><img class="ic ic-32 ic-ink" src="/assets/icons/github.svg" alt="GitHub" width="32" height="31" loading="lazy"></span></li>
           </ul>
         </div>
@@ -540,13 +540,6 @@ html[dir="rtl"] .m-arrow { margin-right: 0; margin-left: -2px; }
     </div>
   </section>
 
-  <section class="section statement" id="source" data-moment="word-highlight" aria-label="سوالات کہاں سے آتے ہیں">
-    <div class="wrap">
-      <p class="t-label">سوالات کہاں سے آتے ہیں</p>
-      <p class="mo-wh__text">ہر پریکٹس سوال Anthropic کی عوامی ڈاکیومنٹیشن سے لکھا گیا ہے اور اس صفحے کا لنک دیتا ہے جہاں سے وہ لیا گیا ہے۔ اصل امتحان کے سوالات نان ڈسکلوژر ایگریمنٹ کے تحت آتے ہیں، اس لیے <strong>ان میں سے کوئی بھی</strong> یہاں موجود نہیں۔</p>
-    </div>
-  </section>
-
   <section class="section ground-inverse" id="premium" style="--hm: 2" data-moment="iris-opens" data-moment-opts='{"from": "base"}' aria-labelledby="premium-h">
     <div class="wrap">
       <div class="grid fill">
@@ -567,8 +560,7 @@ html[dir="rtl"] .m-arrow { margin-right: 0; margin-left: -2px; }
             <li>پانچ امتحانات کے 260 پریکٹس سوالات</li>
             <li>ہر آپشن کی وضاحت اور ماخذ</li>
             <li>ٹائمڈ امتحانی موڈ، ڈومین کے لحاظ سے اسکور</li>
-            <li>اسٹڈی گائیڈ، ای بکس اور Anki ڈیکس</li>
-            <li>CCAR-F پریکٹیکل ٹیسٹ</li>
+            <li>اسٹڈی گائیڈ اور ای بکس</li>
           </ul>
         </article>
         <article class="card card--plan is-featured span-4 start-9">
@@ -600,7 +592,7 @@ html[dir="rtl"] .m-arrow { margin-right: 0; margin-left: -2px; }
           <div class="faq__item"><h3>امتحان کا فارمیٹ اور پاسنگ اسکور کیا ہے؟</h3><p>ہر امتحان نگرانی میں ہوتا ہے اور 120 منٹ کا ہوتا ہے۔ 1,000 میں سے 720 کا اسکیلڈ اسکور حاصل کرنے پر آپ پاس ہو جاتے ہیں، اور سرٹیفکیٹ 12 ماہ تک کارآمد رہتا ہے۔</p></div>
           <div class="faq__item"><h3>Claude سرٹیفکیشن کے لیے کون رجسٹر کر سکتا ہے؟</h3><p>صرف Claude Partner Network تنظیموں کے افراد، پارٹنر ڈومین والی کمپنی ای میل کے ساتھ، رجسٹر کر سکتے ہیں۔ تنظیم کے لیے نیٹ ورک کی رکنیت مفت ہے۔</p></div>
           <div class="faq__item"><h3>مجھے سب سے پہلے کون سا امتحان دینا چاہیے؟</h3><p>اگر آپ تحریر، تجزیے یا آپریشنز کے لیے Claude استعمال کرتے ہیں تو CCAO-F سے شروع کریں۔ اگر آپ ایسا کوڈ لکھتے ہیں جو Claude کو کال کرتا ہے: CCDV-F۔ اگر آپ کسی ٹیم یا کلائنٹ کے لیے Claude کے گرد سسٹمز ڈیزائن کرتے ہیں: CCAR-F۔ کسی بھی امتحان کے لیے دوسرا امتحان لازمی نہیں۔</p></div>
-          <div class="faq__item"><h3>کیا پریکٹس ٹیسٹ مفت ہیں؟</h3><p>جی ہاں۔ اسٹڈی گائیڈ، تمام 260 پریکٹس سوالات، ٹائمڈ امتحانات، ای بکس اور Anki ڈیکس GitHub پر <a href="https://github.com/paullarionov/claude-certified-architect/blob/main/LICENSE">CC BY-NC 4.0</a> لائسنس کے تحت مفت ہیں۔ کوئی سائن اپ نہیں۔ <a href="/practice/?lang=ur">Premium</a> ایک اختیاری، ایک بار کا اپ گریڈ ہے۔</p></div>
+          <div class="faq__item"><h3>کیا پریکٹس ٹیسٹ مفت ہیں؟</h3><p>جی ہاں۔ اسٹڈی گائیڈ، تمام 260 پریکٹس سوالات، ٹائمڈ امتحانات اور ای بکس GitHub پر <a href="https://github.com/paullarionov/claude-certified-architect/blob/main/LICENSE">CC BY-NC 4.0</a> لائسنس کے تحت مفت ہیں۔ کوئی سائن اپ نہیں۔ <a href="/practice/?lang=ur">Premium</a> ایک اختیاری، ایک بار کا اپ گریڈ ہے۔</p></div>
           <div class="faq__item"><h3>Claude سرٹیفکیشن امتحان کی فیس کتنی ہے؟</h3><p>دسمبر 2026 تک: Associate – Foundations کے لیے $99، Developer یا Architect – Foundations کے لیے $125، اور ہر Professional امتحان کے لیے $175۔ بکنگ سے پہلے سرکاری ایگزام گائیڈ ضرور دیکھیں۔</p></div>
         </div>
       </div>
@@ -623,9 +615,9 @@ html[dir="rtl"] .m-arrow { margin-right: 0; margin-left: -2px; }
           <a class="nav__logo" href="/ur/"><img src="/favicon.svg" alt="" width="24" height="24" loading="lazy">Claude Guides</a>
           <p class="footer__lede">Claude امتحانات کے لیے پریکٹس ٹیسٹ اور اسٹڈی گائیڈ۔</p>
         </div>
-        <div class="span-2 start-7 footer__col"><h3>پریکٹس</h3><ul><li><a href="/practice/?lang=ur">پریکٹس ٹیسٹ</a></li><li><a href="/practice/?lang=ur#/ccar-f-practical">پریکٹیکل ٹیسٹ</a></li><li><a href="#premium">Premium</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>سیکھیں</h3><ul><li><a href="https://github.com/paullarionov/claude-certified-architect/blob/main/guide_ur.md">اسٹڈی گائیڈ</a></li><li><a href="https://github.com/paullarionov/claude-certified-architect/releases/latest">ای بکس</a></li><li><a href="https://github.com/paullarionov/claude-certified-architect/tree/main/anki">Anki ڈیکس</a></li><li><a href="/blog/">بلاگ</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>پروجیکٹ</h3><ul><li><a href="https://github.com/paullarionov/claude-certified-architect">GitHub</a></li><li><a href="https://www.linkedin.com/in/paullarionov/">LinkedIn</a></li><li><a href="https://x.com/paullarionov">X</a></li></ul></div>
+        <div class="span-2 start-7 footer__col"><h3>پریکٹس</h3><ul><li><a href="/practice/?lang=ur">پریکٹس ٹیسٹ</a></li><li><a href="#premium">Premium</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>سیکھیں</h3><ul><li><a href="https://github.com/paullarionov/claude-certified-architect/blob/main/guide_ur.md">اسٹڈی گائیڈ</a></li><li><a href="https://github.com/paullarionov/claude-certified-architect/releases/latest">ای بکس</a></li><li><a href="/blog/">بلاگ</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>پروجیکٹ</h3><ul><li><a href="/about.html">تعارف</a></li><li><a href="https://github.com/paullarionov/claude-certified-architect">GitHub</a></li><li><a href="https://www.linkedin.com/in/paullarionov/">LinkedIn</a></li><li><a href="https://x.com/paullarionov">X</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>© 2026 Claude Guides، از Paul Larionov۔ ایک آزاد کمیونٹی پروجیکٹ، جو نہ Anthropic سے وابستہ ہے اور نہ اس کا توثیق شدہ۔</span>

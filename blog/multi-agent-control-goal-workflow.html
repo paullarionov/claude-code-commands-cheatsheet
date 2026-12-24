@@ -34,7 +34,7 @@
 
 <!-- Article Meta -->
 <meta property="article:published_time" content="2026-05-14T00:00:00Z">
-<meta property="article:modified_time" content="2026-05-14T00:00:00Z">
+<meta property="article:modified_time" content="2026-12-24T00:00:00Z">
 <meta property="article:section" content="Blog">
 <meta property="article:tag" content="Claude Code">
 <meta property="article:tag" content="Multi-Agent">
@@ -58,7 +58,7 @@
     "logo": {"@type": "ImageObject", "url": "https://claude-guides.com/favicon.svg"}
   },
   "datePublished": "2026-05-14T00:00:00Z",
-  "dateModified": "2026-05-14T00:00:00Z",
+  "dateModified": "2026-12-24T00:00:00Z",
   "mainEntityOfPage": {"@type": "WebPage", "@id": "https://claude-guides.com/blog/multi-agent-control-goal-workflow.html"},
   "wordCount": 3200,
   "keywords": ["Claude Code", "Multi-Agent", "Control Mode", "/goal workflow", "Agent Coordination", "Automation"]
@@ -86,9 +86,9 @@
     --border:       #EDE6DC;
     --border-faint: #F4EFE8;
     --text:         #1C1917;
-    --text-2:       #7C6F65;
-    --text-3:       #B0A499;
-    --accent:       #C96442;
+    --text-2:       #57534E;
+    --text-3:       #76685D;
+    --accent:       #B4552F;
     --key-bg:       #F2EBE1;
     --key-border:   #E3D6C8;
   }
@@ -99,7 +99,7 @@
     font-family: "Epilogue", -apple-system, system-ui, sans-serif;
     background: var(--bg);
     color: var(--text);
-    font-size: 12px;
+    font-size: 16px;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
@@ -112,7 +112,7 @@
   }
 
   header h1 {
-    font-size: 28px;
+    font-size: 32px;
     font-weight: 700;
     letter-spacing: -0.6px;
     color: var(--text);
@@ -124,14 +124,14 @@
   }
 
   header p.lede {
-    font-size: 13px;
+    font-size: 17px;
     color: var(--text-2);
     max-width: 640px;
     margin: 0 auto 10px;
   }
 
   .post-meta {
-    font-size: 11px;
+    font-size: 15px;
     color: var(--text-3);
     margin-top: 8px;
   }
@@ -144,7 +144,7 @@
     color: var(--accent);
     text-decoration: none;
     font-weight: 500;
-    font-size: 11px;
+    font-size: 15px;
     transition: color 0.18s;
   }
 
@@ -171,11 +171,11 @@
     margin-bottom: 28px;
   }
 
-  .tldr strong { color: var(--accent); display: block; margin-bottom: 6px; font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; }
-  .tldr p { margin: 0; font-size: 12px; color: var(--text); }
+  .tldr strong { color: var(--accent); display: block; margin-bottom: 6px; font-size: 15px; letter-spacing: 0.5px; text-transform: uppercase; }
+  .tldr p { margin: 0; font-size: 16px; color: var(--text); }
 
   h2 {
-    font-size: 20px;
+    font-size: 24px;
     font-weight: 700;
     color: var(--text);
     margin-top: 32px;
@@ -187,7 +187,7 @@
   h2:first-child { margin-top: 0; }
 
   h3 {
-    font-size: 15px;
+    font-size: 20px;
     font-weight: 600;
     color: var(--text);
     margin-top: 24px;
@@ -217,7 +217,7 @@
     padding: 2px 6px;
     border-radius: 3px;
     font-family: 'SF Mono', 'Fira Code', ui-monospace, monospace;
-    font-size: 11px;
+    font-size: 15px;
     color: var(--text);
   }
 
@@ -234,7 +234,7 @@
     background: transparent;
     border: 0;
     padding: 0;
-    font-size: 11px;
+    font-size: 15px;
     line-height: 1.55;
   }
 
@@ -280,7 +280,7 @@
     padding: 24px;
     border-top: 1px solid var(--border);
     margin-top: 40px;
-    font-size: 11px;
+    font-size: 15px;
     color: var(--text-2);
   }
 
@@ -289,9 +289,9 @@
 
   @media (max-width: 640px) {
     article { padding: 20px; }
-    h2 { font-size: 18px; }
-    h3 { font-size: 14px; }
-    header h1 { font-size: 20px; line-height: 1.3; }
+    h2 { font-size: 22px; }
+    h3 { font-size: 19px; }
+    header h1 { font-size: 24px; line-height: 1.3; }
   }
 
   /* Navbar */
@@ -339,14 +339,18 @@
 
   @media (max-width: 768px) {
     .nav-menu { gap: 15px; }
-    .logo { margin-right: 20px; font-size: 14px; }
+    .logo { margin-right: 20px; font-size: 19px; }
     .nav-container { padding: 10px 16px; }
     .dropdown-menu { min-width: 150px; }
-    .dropdown-menu li a { padding: 6px 12px; font-size: 14px; }
+    .dropdown-menu li a { padding: 6px 12px; font-size: 19px; }
   }
 
   .nav-menu a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .dropdown-menu li a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* Phones: a wide table scrolls inside the column; long inline code and links wrap */
+  article table { display: block; max-width: 100%; overflow-x: auto; }
+  article :not(pre) > code, article a { overflow-wrap: anywhere; }
 </style>
 <link rel="stylesheet" href="/css/site.css">
 <script src="/js/analytics.js" defer></script>
@@ -386,7 +390,7 @@
 
 <div class="tldr">
   <strong>TL;DR</strong>
-  <p>Multi-agent control mode lets one engineer manage several agents simultaneously. /goal workflow keeps the model executing until objectives are fully completed instead of stopping after each step. Combined: 70% fewer terminals, complex features completed without manual intervention, and development that scales from solo to multi-agent coordination.</p>
+  <p>Multi-agent control (in Claude Code: agent teams, plus agent view for background sessions) lets one engineer manage several agents simultaneously. The /goal command keeps the model working until a completion condition you set is met instead of stopping after each turn. Combined: 70% fewer terminals, complex features completed without manual intervention, and development that scales from solo to multi-agent coordination.</p>
 </div>
 
 <h2>The Problem: Terminal Sprawl</h2>
@@ -395,21 +399,21 @@
 
 <p>Each new agent meant context switching. Each switch cost focus. Mistakes happened at integration points because agents couldn't see what the others were doing.</p>
 
-<p>Anthropic just solved this with multi-agent control mode and /goal workflow. The result: one engineer, multiple coordinated agents, 70% fewer terminals.</p>
+<p>Anthropic's answer is agent teams, agent view and the /goal command. The result: one engineer, multiple coordinated agents, 70% fewer terminals.</p>
 
 <h2>What is Multi-Agent Control Mode?</h2>
 
-<p>Multi-agent control mode is the ability to launch, manage, and coordinate multiple Claude Code agents from a single parent session. Instead of opening three terminals for backend, database, and frontend work, you orchestrate all three from one window.</p>
+<p>"Multi-agent control mode" is not a Claude Code setting; it is the way of working that <a href="https://code.claude.com/docs/en/agent-teams">agent teams</a> make possible: one lead session launches, manages, and coordinates several Claude Code teammates. Instead of opening three terminals for backend, database, and frontend work, you orchestrate all three from one window. Agent teams are experimental and off by default. To watch many independent background sessions from one screen instead, open <a href="https://code.claude.com/docs/en/agent-view">agent view</a> with <code>claude agents</code>.</p>
 
 <h3>Core Capabilities</h3>
 
 <p><strong>Launch agents on-demand:</strong> Spin up a new agent for a specific task without leaving your main session. Each agent gets a focused context.</p>
 
-<p><strong>Shared knowledge:</strong> Agents can read summaries of what other agents completed. The backend agent knows what the database agent built. The frontend agent sees both.</p>
+<p><strong>Shared knowledge:</strong> Teammates message each other directly and share a task list. The backend teammate can ask what the database teammate built. The frontend teammate can ask both.</p>
 
-<p><strong>Coordinated execution:</strong> You can queue tasks across agents. "Database schema first, then API routes, then frontend form." Each agent executes its piece. Dependencies automatically respect order.</p>
+<p><strong>Coordinated execution:</strong> The lead puts tasks on the shared task list. "Database schema first, then API routes, then frontend form." Each teammate executes its piece. A task that depends on others shows as blocked until they are completed.</p>
 
-<p><strong>Consolidated results:</strong> All outputs flow back to your parent session. You see merged diffs, consolidated logs, and a unified view of what changed.</p>
+<p><strong>Consolidated results:</strong> The lead synthesizes the teammates' results and reports back in your session. Teammates work in the same checkout, so their changes land in one working tree and you review them as one diff.</p>
 
 <h3>When to Use Multi-Agent Control Mode</h3>
 
@@ -419,12 +423,12 @@
 <li><strong>Feature has independent parts:</strong> "Add authentication flow with database schema, API endpoints, and frontend UI." Three parallel workstreams. Three agents.</li>
 <li><strong>Work can be parallelized:</strong> Database schema doesn't need frontend. Frontend doesn't need to wait for tests. Agents can work in parallel.</li>
 <li><strong>Context isolation helps:</strong> Database agent focused on schema design. API agent focused on routes. Frontend agent focused on UI. Clean separation.</li>
-<li><strong>Coordination is complex:</strong> Integration points need explicit management. Multi-agent control handles that automatically.</li>
+<li><strong>Coordination is complex:</strong> Integration points need explicit management. The shared task list and teammate messaging make that explicit.</li>
 </ul>
 
 <h2>The /goal Workflow</h2>
 
-<p>/goal is a new workflow mode that fundamentally changes how Claude executes. Instead of completing one step and waiting for your next prompt, /goal keeps the model running until the objective is actually achieved.</p>
+<p>/goal is a command that sets a completion condition for the session and fundamentally changes how Claude executes. Instead of completing one turn and waiting for your next prompt, Claude keeps working until the condition is actually met.</p>
 
 <h3>How /goal Works</h3>
 
@@ -450,13 +454,13 @@ Claude: [connects API automatically]
 Claude: [runs tests to verify completion]
 Claude: [stops only when the goal is actually achieved]</pre>
 
-<p>One command. Multiple automated steps. Model stops only when the objective is fully met.</p>
+<p>One command. Multiple automated steps. Claude stops when the evaluator confirms the objective is met, or judges it impossible.</p>
 
 <h3>Key Difference: Completion vs. Stopping</h3>
 
 <p>In regular mode, Claude Code stops after each response. You interpret "done" and decide what comes next.</p>
 
-<p>In /goal mode, Claude Code interprets "done" by checking if the goal is actually accomplished. Still missing a feature? It keeps going. Tests failing? It keeps fixing. Form validation incomplete? It completes it.</p>
+<p>With a goal set, a separate evaluator model checks after every turn whether your condition holds, judging from what Claude has shown in the conversation. Still missing a feature? It keeps going. Tests failing? It keeps fixing. Form validation incomplete? It completes it.</p>
 
 <p>This removes the manual iteration loop. You state the objective once. The model handles all intermediate steps.</p>
 
@@ -497,17 +501,18 @@ Claude: [stops only when the goal is actually achieved]</pre>
 
 <p><strong>With multi-agent /goal:</strong></p>
 
-<pre>/goal Create product recommendation system:
-  agent-db: Build the recommendations schema (products, ratings, user preferences)
-  agent-api: Build the recommendation engine endpoint (uses agent-db output)
-  agent-ui: Build the recommendation widget (consumes agent-api)</pre>
+<pre>/goal The product recommendation system works end to end and its tests pass.
+Use an agent team with three teammates:
+  db: Build the recommendations schema (products, ratings, user preferences)
+  api: Build the recommendation engine endpoint (uses the db schema)
+  ui: Build the recommendation widget (consumes the api endpoint)</pre>
 
-<p>You submit once. Three agents spawn. Each executes /goal for its section. Shared knowledge flows between them. They handle dependencies automatically. Results merge back to your session.</p>
+<p>You submit once. With agent teams turned on, the lead spawns three teammates and puts each section on the shared task list, with the api and ui tasks blocked until the pieces they depend on are done. Teammates message each other about the contracts between them. The goal stays on the lead session (one goal per session), and the evaluator keeps the lead going until the whole system works.</p>
 
 <p>You review the complete feature once it's done.</p>
 
 <div class="tip">
-  <strong>Practical tip:</strong> Start each agent-specific /goal with clear dependencies. "Build recommendations endpoint that uses the schema from agent-db" tells agent-api exactly what to expect. Prevents integration surprises.
+  <strong>Practical tip:</strong> Give each teammate's task clear dependencies. "Build the recommendations endpoint that uses the schema from the db teammate" tells the api teammate exactly what to expect. Prevents integration surprises.
 </div>
 
 <h2>Architecture Patterns</h2>
@@ -523,7 +528,7 @@ Claude: [stops only when the goal is actually achieved]</pre>
   4. Verify tests pass
   5. Deploy schema migrations</pre>
 
-<p>/goal executes each step, verifying completion before moving to the next. No manual "is this done?" decisions.</p>
+<p>/goal keeps Claude working through the steps turn after turn, and after each turn the evaluator checks whether the whole condition holds. No manual "is this done?" decisions.</p>
 
 <h3>Pattern 2: Parallel Agents with Merge Point</h3>
 
@@ -547,7 +552,7 @@ Claude: [stops only when the goal is actually achieved]</pre>
 <li>Phase 3: Tests (depends on Phase 2 output)</li>
 </ul>
 
-<p>/goal with explicit checkpoints prevents agents from working on outdated information. Each phase waits for the previous one to genuinely complete.</p>
+<p>Task dependencies in the shared task list keep teammates from working on outdated information: a dependent task stays blocked until the phase before it is completed.</p>
 
 <h2>Common Mistakes</h2>
 
@@ -573,7 +578,7 @@ Claude: [stops only when the goal is actually achieved]</pre>
 
 <p><strong>Step 1: Define with multi-agent control</strong></p>
 
-<pre>/goal Build notification system with:
+<pre>/goal The notification system is built and all its tests pass. Use an agent team:
   Agent 1 (database): Notifications schema, user preferences, notification history
   Agent 2 (backend): API routes for sending/fetching, preference logic
   Agent 3 (frontend): Notification UI component, settings panel
@@ -585,11 +590,11 @@ Claude: [stops only when the goal is actually achieved]</pre>
 
 <p><strong>Step 3: Execute</strong></p>
 
-<p>All four agents execute their /goal tasks. Some run in parallel (frontend and tests can work while backend finalizes). Dependencies automatically wait.</p>
+<p>All four teammates work through their tasks while the lead's goal stays active. Some run in parallel (frontend and tests can work while backend finalizes). Blocked tasks wait for the tasks they depend on.</p>
 
 <p><strong>Step 4: Review once</strong></p>
 
-<p>When all agents complete their /goal objectives, you see the full implementation in one consolidated diff. One review. One test run. One merge if approved.</p>
+<p>When the evaluator confirms the goal, you see the full implementation in one diff. One review. One test run. One merge if approved.</p>
 
 <p><strong>Result:</strong> Notification system fully built, tested, and integrated without context switching between four separate conversations.</p>
 
@@ -611,7 +616,7 @@ Claude: [stops only when the goal is actually achieved]</pre>
 
 <p><strong>Step 1: Enable multi-agent control</strong></p>
 
-<p>Check your Claude Code version. Multi-agent control and /goal are available in Claude Code 2.0+.</p>
+<p>Check your Claude Code version: /goal requires v2.1.139 or later. Agent teams are experimental and off by default; set <code>CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1</code> in your environment or <code>settings.json</code> to turn them on.</p>
 
 <p><strong>Step 2: Try single-agent /goal first</strong></p>
 
@@ -621,11 +626,11 @@ Claude: [stops only when the goal is actually achieved]</pre>
 
 <p><strong>Step 3: Add a second agent</strong></p>
 
-<pre>/goal Build search form with:
-  agent-component: React form component with input, button, loading state
-  agent-utils: Search utility functions and data validation</pre>
+<pre>/goal The search form works and its tests pass. Use an agent team with two teammates:
+  component: React form component with input, button, loading state
+  utils: Search utility functions and data validation</pre>
 
-<p>Two focused agents. Let them execute independently. See how shared context works.</p>
+<p>Two focused teammates. Let them execute independently. See how they message each other.</p>
 
 <p><strong>Step 4: Scale to complex features</strong></p>
 
@@ -648,6 +653,8 @@ Claude: [stops only when the goal is actually achieved]</pre>
   <p><a href="/blog/35-claude-code-commands-tricks-workflows.html">Read 35 Claude Code Commands, Tricks, and Workflows →</a></p>
 </div>
 
+<p class="exam-link">Preparing for a Claude certification? See the <a href="/exams/ccar-f/">CCAR-F exam page</a> for the format, domains and a study plan.</p>
+
 <div class="related">
   <h3>Related reading</h3>
   <ul>
@@ -663,7 +670,7 @@ Claude: [stops only when the goal is actually achieved]</pre>
 <footer class="site-footer">
   <span><a href="/">Certification</a> <a href="/practice/">Practice tests</a> <a href="/blog/">Blog</a> <a href="https://github.com/paullarionov/claude-certified-architect">GitHub</a> <a href="https://www.linkedin.com/in/paullarionov/">LinkedIn</a> <a href="https://x.com/paullarionov">X</a></span>
   <span>© 2026 Claude Guides by Paul Larionov. Independent community project, not affiliated with or endorsed by Anthropic.</span>
-  <span><a href="/privacy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="/refund.html">Refunds</a></span>
+  <span><a href="/about.html">About</a> <a href="/privacy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="/refund.html">Refunds</a></span>
 </footer>
 </body>
 </html>

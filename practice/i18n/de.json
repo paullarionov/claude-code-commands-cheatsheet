@@ -32,7 +32,6 @@
   "home-title": "Übungsfragen für die Claude-Zertifizierungsprüfungen",
   "home-lede": "Szenariofragen auf Basis öffentlicher Dokumentation. Jede Antwort verlinkt die offizielle Quelle und zeigt, wann sie geprüft wurde. Funktioniert nach dem ersten Besuch auch offline.",
   "home-questions-english": "Fragen und Erklärungen sind vorerst auf Englisch.",
-  "home-practical-test": "Praxistest: 60 CCAR-F-Fragen auf {language}",
   "home-n-questions": {
     "one": "{n} Übungsfrage",
     "other": "{n} Übungsfragen"
@@ -44,15 +43,7 @@
     "one": "{n} Frage zur Wiederholung fällig",
     "other": "{n} Fragen zur Wiederholung fällig"
   },
-  "practical-title": "Praxistest",
-  "practical-meta": {
-    "one": "{n} Frage auf {language}",
-    "other": "{n} Fragen auf {language}"
-  },
-  "practical-lede": {
-    "one": "Der Praxistest aus dem Lernleitfaden: {n} Szenariofrage auf {language}, mit der Begründung zu jeder richtigen Antwort.",
-    "other": "Der Praxistest aus dem Lernleitfaden: {n} Szenariofragen auf {language}, mit der Begründung zu jeder richtigen Antwort."
-  },
+  "home-about-exam": "Über die Prüfung",
   "resume-exam": "Nicht abgeschlossene Prüfung für {code}: Frage {n} von {total}, noch {time} auf der Uhr.",
   "resume-practice": "Nicht abgeschlossene Übung für {code}: Frage {n} von {total}.",
   "resume-button": "Fortsetzen",
@@ -132,7 +123,6 @@
   "exam-title": "Prüfungsmodus",
   "exam-lede-weighted": "Im Tempo der echten Prüfung ({full} Fragen in 120 Minuten), ohne Feedback bis zur Abgabe. Die Fragen werden anteilig nach den Gewichtungen der Themenbereiche ausgewählt.",
   "exam-lede-even": "Im Tempo der echten Prüfung ({full} Fragen in 120 Minuten), ohne Feedback bis zur Abgabe. Die Fragen werden gleichmäßig auf die Themenbereiche verteilt, da keine Gewichtungen bekannt sind.",
-  "exam-lede-practical": "Im Tempo der echten Prüfung ({full} Fragen in 120 Minuten), ohne Feedback bis zur Abgabe. Die Fragen werden zufällig aus dem Set gezogen.",
   "exam-length-all": {
     "one": "Die eine Frage",
     "other": "Alle {n} Fragen"
@@ -147,7 +137,6 @@
   "exam-start": "Prüfung starten",
   "practice-title": "Üben",
   "practice-lede": "Nach jeder Frage siehst du die Antwort, die Begründung und die Quellen.",
-  "practice-lede-practical": "Nach jeder Frage siehst du die Antwort und die Begründung.",
   "practice-so-far": "Bisher hast du {seen} von {total} beantwortet; {missed} beim letzten Versuch falsch.",
   "practice-start": {
     "one": "Übung starten ({n} Frage)",
@@ -270,8 +259,6 @@
   "offer-title": "Bereit für schwierigere {code}-Fragen?",
   "offer-body-count": "Du hast {tried} der {free} kostenlosen {code}-Fragen bearbeitet. Premium bringt {extra} schwierigere dazu und vollständige Probeprüfungen: {full} Fragen in 120 Minuten, jedes Mal neu ausgelost. Einmalig {price} für alle fünf Prüfungen, mit 10 Tagen Geld-zurück-Garantie.",
   "offer-body": "Du hast {tried} der {free} kostenlosen {code}-Fragen bearbeitet. Premium bringt schwierigere dazu und vollständige Probeprüfungen: {full} Fragen in 120 Minuten, jedes Mal neu ausgelost. Einmalig {price} für alle fünf Prüfungen, mit 10 Tagen Geld-zurück-Garantie.",
-  "offer-body-practical-count": "Du hast {tried} der {free} Fragen des Praxistests bearbeitet. Premium bringt {extra} schwierigere dazu und vollständige Probeprüfungen: {full} Fragen in 120 Minuten, jedes Mal neu ausgelost. Einmalig {price} für alle fünf Prüfungen, mit 10 Tagen Geld-zurück-Garantie.",
-  "offer-body-practical": "Du hast {tried} der {free} Fragen des Praxistests bearbeitet. Premium bringt schwierigere dazu und vollständige Probeprüfungen: {full} Fragen in 120 Minuten, jedes Mal neu ausgelost. Einmalig {price} für alle fünf Prüfungen, mit 10 Tagen Geld-zurück-Garantie.",
   "share-title": "Ergebnis teilen",
   "share-save": "Bild speichern",
   "share-share": "Teilen",

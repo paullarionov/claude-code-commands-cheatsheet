@@ -1,20 +1,17 @@
 const { test, expect } = require('@playwright/test');
 const {
-  FREE, API, CHECKOUT, CODES, GOOD, PRACTICAL_URL,
-  bank, practicalFixture, serveFree, mockNetwork, withoutPremium, withPremium, storeLicense,
+  FREE, API, CHECKOUT, CODES, GOOD,
+  bank, serveFree, mockNetwork, withoutPremium, withPremium, storeLicense,
 } = require('./helpers/practice-mocks');
 
 test.describe('practice page', () => {
-  test('free mode: five exams and the practical test, no offer, a question can be answered', async ({ page }) => {
+  test('free mode: five exams, no offer, a question can be answered', async ({ page }) => {
     const errors = [];
     page.on('console', msg => msg.type() === 'error' && errors.push(msg.text()));
     await mockNetwork(page);
     await withoutPremium(page);
     await page.goto('/practice/');
-    await expect(page.locator('.exam-row:not(.practical-row)')).toHaveCount(5);
-    await expect(page.locator('.exam-row').last()).toHaveClass(/practical-row/);   // right after the exams
-    await expect(page.locator('.practical-row')).toContainText('CCAR-F Practical test');
-    await expect(page.locator('.practical-row')).toContainText('60 questions in English');
+    await expect(page.locator('.exam-row')).toHaveCount(5);
     await expect(page.locator('.exam-row').first()).toContainText('50 practice questions');
     await expect(page.locator('.premium')).toHaveCount(0);
     await expect(page.locator('nav.navbar')).toHaveCount(1);
@@ -82,8 +79,8 @@ test.describe('practice page', () => {
     await page.goto('/practice/');
     await expect(page.locator('.premium-strip')).toContainText('500 harder questions and full-length mock exams');
     const order = await page.evaluate(() => [...document.querySelectorAll('.premium-strip, .exam-row, section.premium')]
-      .map(el => el.matches('.premium-strip') ? 'strip' : el.matches('.practical-row') ? 'practical' : el.matches('.exam-row') ? 'exam' : 'offer'));
-    expect(order).toEqual(['strip', 'exam', 'exam', 'exam', 'exam', 'exam', 'practical', 'offer']);
+      .map(el => el.matches('.premium-strip') ? 'strip' : el.matches('.exam-row') ? 'exam' : 'offer'));
+    expect(order).toEqual(['strip', 'exam', 'exam', 'exam', 'exam', 'exam', 'offer']);
 
     await page.locator('.premium-strip').getByRole('button', { name: /See what.s included/ }).click();
     await expect(page.locator('#premium-title')).toBeFocused();
@@ -291,17 +288,15 @@ test.describe('practice page offline', () => {
     await page.goto('/practice/');
     await page.evaluate(() => navigator.serviceWorker.ready);
     await page.reload();   // now the worker controls the page and keeps what it fetches
-    await expect(page.locator('.exam-row')).toHaveCount(6);
+    await expect(page.locator('.exam-row')).toHaveCount(5);
     await expect.poll(() => page.evaluate(async url => !!(await caches.match(url)), `${FREE}/ccar-p/questions.en.json`)).toBe(true);
-    await expect.poll(() => page.evaluate(async url => !!(await caches.match(url)), `${FREE}/ccar-f/practical/questions.en.json`)).toBe(true);
 
     await context.unroute(`${FREE}/**`);
     await context.route(`${FREE}/**`, route => route.abort('internetdisconnected'));
     await context.setOffline(true);
     await page.reload();
-    await expect(page.locator('.exam-row')).toHaveCount(6);
+    await expect(page.locator('.exam-row')).toHaveCount(5);
     await expect(page.locator('.exam-row').first()).toContainText('50 practice questions');
-    await expect(page.locator('.practical-row')).toContainText('60 questions in English');
   });
 });
 
@@ -384,11 +379,11 @@ test.describe('cookieless analytics', () => {
     expect(await calls(page)).toContainEqual(['capture', 'checkout_clicked', { placement: 'offer' }, { transport: 'sendBeacon' }]);
   });
 
-  test('practical test sessions name the set and the interface language, not its text', async ({ page, baseURL }) => {
+  test('sessions name the set and the interface language, not its text', async ({ page, baseURL }) => {
     await asLiveSite(page, baseURL);
     await withoutPremium(page);
     await mockNetwork(page);
-    await page.goto('https://claude-guides.com/practice/?lang=ru#/ccar-f-practical');
+    await page.goto('https://claude-guides.com/practice/?lang=ru#/ccar-f');
     await expect.poll(() => page.evaluate(() => window.__phLoaded)).toBe(true);
     await page.locator('form:has(input[name=size]) input[value="10"]').check();
     await page.locator('form:has(input[name=size]) button[type=submit]').click();
@@ -396,8 +391,8 @@ test.describe('cookieless analytics', () => {
     await page.locator('#dialog .btn.primary').click();
     await expect(page.locator('.score')).toBeVisible();
     const seen = await calls(page);
-    expect(seen.find(call => call[1] === 'session_started')[2]).toEqual({ exam: 'ccar-f-practical', mode: 'exam', questions: 10, premium: false, lang: 'ru' });
-    expect(seen.find(call => call[1] === 'session_finished')[2]).toEqual({ exam: 'ccar-f-practical', mode: 'exam', answered: 10, percent: 0, timed_out: false, premium: false, lang: 'ru' });
+    expect(seen.find(call => call[1] === 'session_started')[2]).toEqual({ exam: 'ccar-f', mode: 'exam', questions: 10, premium: false, lang: 'ru' });
+    expect(seen.find(call => call[1] === 'session_finished')[2]).toEqual({ exam: 'ccar-f', mode: 'exam', answered: 10, percent: 0, timed_out: false, premium: false, lang: 'ru' });
   });
 
   test('local copies of the site send nothing', async ({ page }) => {
@@ -406,7 +401,7 @@ test.describe('cookieless analytics', () => {
     await mockNetwork(page);
     await withPremium(page);
     await page.goto('/practice/');
-    await expect(page.locator('.exam-row')).toHaveCount(6);
+    await expect(page.locator('.exam-row')).toHaveCount(5);
     await page.goto('/');
     expect(await page.evaluate(() => typeof window.posthog)).toBe('undefined');
     expect(posthog).toEqual([]);
@@ -441,8 +436,7 @@ test.describe('practice page languages', () => {
     await expect(page.locator('#lang-select')).toHaveValue('ru');
     await expect(page.locator('.navbar .logo')).toHaveAttribute('href', '/ru/');
     await expect(page.locator('.navbar a[data-i18n="nav-certification"]')).toHaveAttribute('href', '/ru/');
-    const link = page.getByRole('link', { name: /60 CCAR-F questions in Русский/ });
-    await expect(link).toHaveAttribute('href', '#/ccar-f-practical');   // the set in Russian, in this trainer
+    await expect(page.locator('main a[href*="practical"]')).toHaveCount(0);   // the retired practical test is not offered
     await expect(page.getByText('The questions and explanations are in English for now.')).toBeVisible();
     const url = new URL(page.url());
     expect(url.searchParams.has('lang')).toBe(false);
@@ -460,6 +454,17 @@ test.describe('practice page languages', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
     expect(page.url()).not.toContain('lang=');
     expect(page.url()).not.toContain('license_key');
+  });
+
+  test('on a right-to-left page the English questions keep left-to-right text', async ({ page }) => {
+    await mockNetwork(page);
+    await withoutPremium(page);
+    await page.goto('/practice/?lang=ar#/ccar-f');
+    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+    await page.locator('form:has(input[name=set]) button[type=submit]').click();
+    for (const selector of ['.scenario', '#answers legend', 'label.opt span:last-child']) {
+      await expect(page.locator(selector).first()).toHaveAttribute('dir', 'ltr');
+    }
   });
 
   test('right-to-left languages set dir=rtl, and English sets it back', async ({ page }) => {
@@ -503,7 +508,7 @@ test.describe('practice page languages', () => {
     await withoutPremium(page);
     await page.route('**/practice/i18n/de.json', route => route.abort('internetdisconnected'));
     await page.goto('/practice/?lang=de');
-    await expect(page.locator('.exam-row')).toHaveCount(6);
+    await expect(page.locator('.exam-row')).toHaveCount(5);
     await expect(page.locator('h1')).toHaveText('Practice questions for the Claude certification exams');
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(page.getByText('The questions and explanations are in English for now.')).toHaveCount(0);
@@ -567,211 +572,47 @@ test.describe('practice page language from the browser', () => {
   });
 });
 
-test.describe('CCAR-F practical test', () => {
-  const en = practicalFixture('en'), ru = practicalFixture('ru'), ptbr = practicalFixture('pt-br');
-  const byId = (set, id) => set.questions.find(q => q.id === id);
-  // The question on screen and its right answer, read from the page's own state.
-  const shown = page => page.evaluate(() => {
-    const id = saved.session.items[saved.session.pos].id;
-    return { id, answer: questionsById.get(id).answer };
-  });
-  const practiceForm = page => page.locator('form:has(input[name=set])');
-  const examForm = page => page.locator('form:has(input[name=size])');
-  async function bankRequests(page) {
+test.describe('the retired CCAR-F practical test', () => {
+  test('an old link opens the free CCAR-F bank, in any language, and asks for no practical bank', async ({ page }) => {
     const asked = [];
-    page.on('request', request => PRACTICAL_URL.test(request.url()) && asked.push(PRACTICAL_URL.exec(request.url())[1]));
-    return asked;
-  }
-
-  test('in Russian: the row, the page and the questions come in Russian, and the note links to the set', async ({ page }) => {
+    page.on('request', request => /practical/.test(request.url()) && asked.push(request.url()));
     await mockNetwork(page);
     await withoutPremium(page);
-    const asked = await bankRequests(page);
-    await page.goto('/practice/?lang=ru');
-    const row = page.locator('.practical-row');
-    await expect(row).toContainText('CCAR-F Практический тест');
-    await expect(row).toContainText('60 вопросов, язык: Русский');
-    await expect(page.locator('a[href="#/ccar-f-practical"]', { hasText: 'практический тест из 60 вопросов' })).toBeVisible();
-    expect(asked).toEqual(['ru']);
-    expect(await page.locator('a[href*="github.io"]', { hasText: /практический/i }).count()).toBe(0);
-
-    await row.locator('h2 a').click();
-    await expect(page).toHaveURL(/#\/ccar-f-practical$/);
-    await expect(page).toHaveTitle(/CCAR-F Практический тест/);
-    await expect(page.locator('h1')).toContainText('Практический тест');
-    await expect(page.locator('.lede')).toContainText('60 вопросов по реальным сценариям, язык: Русский');
-    await expect(page.locator('h2', { hasText: 'Структура экзамена' })).toHaveCount(0);   // no blueprint
-    await expect(practiceForm(page).locator('fieldset input[type=checkbox]')).toHaveCount(0);   // no domain picker
-
-    await practiceForm(page).locator('button[type=submit]').click();
-    const { id } = await shown(page);
-    await expect(page.locator('.q-head .muted')).toHaveText(byId(ru, id).topic);
-    await expect(page.locator('.scenario')).toContainText(byId(ru, id).scenario.replace(/`/g, '').slice(0, 40));   // `code` is shown as code
-    await expect(page.locator('.scenario')).toHaveAttribute('lang', 'ru');   // the question text is marked with its own language
-  });
-
-  test('in German, which the study guide does not have, the set is in English', async ({ page }) => {
-    await mockNetwork(page);
-    await withoutPremium(page);
-    const asked = await bankRequests(page);
-    await page.goto('/practice/?lang=de');
-    const row = page.locator('.practical-row');
-    await expect(row).toContainText('Praxistest');
-    await expect(row).toContainText('English');
-    expect(asked).toEqual(['en']);   // German is not asked for: the guide has no German copy
-    // The note does not offer a German practical test that does not exist.
-    await expect(page.locator('main a[href="#/ccar-f-practical"]')).toHaveCount(1);   // only the row itself
-
-    await page.goto('/practice/?lang=de#/ccar-f-practical');
-    await practiceForm(page).locator('button[type=submit]').click();
-    const { id } = await shown(page);
-    await expect(page.locator('.q-head .muted')).toHaveText(byId(en, id).topic);
-    await expect(page.locator('.scenario')).toHaveAttribute('lang', 'en');
-  });
-
-  test('on a right-to-left page the English questions keep left-to-right text', async ({ page }) => {
-    await mockNetwork(page);
-    await withoutPremium(page);
-    await page.goto('/practice/?lang=ar#/ccar-f-practical');
-    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
-    await practiceForm(page).locator('button[type=submit]').click();
-    for (const selector of ['.scenario', '#answers legend', 'label.opt span:last-child']) {
-      await expect(page.locator(selector).first()).toHaveAttribute('dir', 'ltr');
+    for (const [address, lang] of [['/practice/#/ccar-f-practical', 'en'], ['/practice/?lang=ru#/ccar-f-practical', 'ru'],
+      ['/practice/?lang=ar#/CCAR-F-PRACTICAL/session', 'ar'], ['/practice/?lang=de#ccar-f-practical/results', 'de']]) {
+      await page.goto(address);
+      await expect(page).toHaveURL(/\/practice\/#\/ccar-f$/);
+      await expect(page.locator('html')).toHaveAttribute('lang', lang);
+      await expect(page.locator('h1')).toContainText('CCAR-F');
+      await expect(page.locator('form:has(input[name=size])')).toBeVisible();   // the exam page, not the trainer home
     }
+    expect(asked).toEqual([]);
   });
 
-  test('switching the language loads the set in the new language and keeps the question on screen', async ({ page }) => {
+  test('the redirect rewrites the address in place, so Back skips the old link', async ({ page }) => {
     await mockNetwork(page);
     await withoutPremium(page);
-    const asked = await bankRequests(page);
-    await page.goto('/practice/#/ccar-f-practical');
-    await practiceForm(page).locator('button[type=submit]').click();
-    const { id } = await shown(page);
-    await expect(page.locator('.q-head .muted')).toHaveText(byId(en, id).topic);
-
-    await page.locator('#lang-select').selectOption('ru');
-    await expect(page.locator('.q-head .muted')).toHaveText(byId(ru, id).topic);
-    expect((await shown(page)).id).toBe(id);
-    await page.locator('#lang-select').selectOption('en');
-    await expect(page.locator('.q-head .muted')).toHaveText(byId(en, id).topic);
-    expect(asked).toEqual(['en', 'ru', 'en']);
+    await page.goto('/practice/');
+    await expect(page.locator('.exam-row')).toHaveCount(5);
+    const before = await page.evaluate(() => history.length);
+    await page.evaluate(() => { location.hash = '#/ccar-f-practical'; });
+    await expect(page).toHaveURL(/#\/ccar-f$/);
+    await expect(page.locator('h1')).toContainText('CCAR-F');
+    expect(await page.evaluate(() => history.length)).toBe(before + 1);   // one entry, for the bank it landed on
+    await page.goBack();
+    await expect(page).toHaveURL(/\/practice\/$/);
+    await expect(page.locator('.exam-row')).toHaveCount(5);
   });
 
-  test('a practice answer shows the explanation under the right option only, without sources or a check date', async ({ page }) => {
+  test('a saved session of the practical test is dropped, not resumed', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('claude-cert-practice:session', JSON.stringify({
+      exam: 'CCAR-F-PRACTICAL', mode: 'practice', pos: 0, items: [{ id: 'ccar-f-pt-01', pick: null }],
+    })));
     await mockNetwork(page);
     await withoutPremium(page);
-    await page.goto('/practice/#/ccar-f-practical');
-    await expect(practiceForm(page)).toContainText('See the answer and the reasoning after every question.');   // no sources to promise
-    await practiceForm(page).locator('button[type=submit]').click();
-    await expect(page.locator('.session-name')).toHaveText('CCAR-F Practical test: Practice');
-    const { id, answer } = await shown(page);
-    const wrong = ['A', 'B', 'C', 'D'].find(letter => letter !== answer);
-    await page.locator('label.opt', { has: page.locator(`#opt-${wrong}`) }).click();
-    await page.getByRole('button', { name: 'Check answer' }).click();
-
-    await expect(page.locator('.verdict')).toHaveClass(/bad/);
-    const review = page.locator('.review');
-    await expect(review.locator('.why')).toHaveCount(1);
-    await expect(review.locator('li.is-correct .why')).toHaveText(byId(en, id).explanation.replace(/`/g, ''));   // `code` is shown as code
-    await expect(review.locator('li.is-wrong .why')).toHaveCount(0);
-    await expect(review).not.toContainText('Sources');
-    await expect(review).not.toContainText('Checked');
-    const report = await review.getByRole('link', { name: /Report/ }).getAttribute('href');
-    expect(report).toContain('github.com/paullarionov/claude-certified-architect/issues/new?template=wrong-answer.yml');
-    expect(report).toContain('question=' + id);
-  });
-
-  test('exam mode: 60 questions in 120 minutes, then an overall score with no domain sections', async ({ page }) => {
-    await mockNetwork(page);
-    await withoutPremium(page);
-    await page.goto('/practice/#/ccar-f-practical');
-    const full = examForm(page).locator('label.check', { hasText: 'full length' });
-    await expect(full).toContainText('All 60 questions, full length');
-    await expect(full).toContainText('120 min');
-    await expect(examForm(page)).toContainText('Questions are drawn at random from the set.');
-    await full.locator('input').check();
-    await examForm(page).locator('button[type=submit]').click();
-    await expect(page.locator('.session-name')).toHaveText('CCAR-F Practical test: Exam mode');
-    await expect(page.locator('.q-head h1')).toHaveText('Question 1 of 60');
-
-    // One right answer, nine wrong, fifty left open.
-    for (let i = 0; i < 10; i++) {
-      const { answer } = await shown(page);
-      const letter = i === 0 ? answer : ['A', 'B', 'C', 'D'].find(l => l !== answer);
-      await page.locator('label.opt', { has: page.locator(`#opt-${letter}`) }).click();
-      await page.locator('#primary').click();
-    }
-    await page.locator('#end').click();
-    await page.locator('#dialog .btn.primary').click();
-    await expect(page.locator('.score')).toHaveText('2% correct');   // 1 of 60
-    await expect(page).toHaveTitle(/CCAR-F Practical test/);
-    await expect(page.locator('h2', { hasText: 'By domain' })).toHaveCount(0);
-    await expect(page.locator('.domain-list')).toHaveCount(0);
-    await expect(page.locator('.missed')).toHaveCount(59);
-    await expect(page.locator('canvas[role=img]')).toHaveAttribute('aria-label', /CCAR-F Practical test, 2% correct/);
-
-    // Readiness on the set page is one overall figure, with no domains to rank or drill.
-    await page.goto('/practice/#/ccar-f-practical');
-    const ready = page.locator('.readiness');
-    await expect(ready.locator('.ready-score')).toHaveText('10%');
-    await expect(ready).toContainText('From your last answer to each of the 10 questions you have tried, out of 60.');
-    await expect(ready.locator('.domain-list')).toHaveCount(0);
-    await expect(ready.getByRole('button', { name: /Drill/ })).toHaveCount(0);
-  });
-
-  test('the results offer the CCAR-F Premium questions, and the set itself has none', async ({ page }) => {
-    await withPremium(page);
-    await mockNetwork(page);
-    await page.goto('/practice/#/ccar-f-practical');
-    await expect(page.locator('h1')).toContainText('Practical test');
-    await expect(page.locator('p.notice')).toHaveCount(0);   // no "what Premium adds to this exam" notice
-    expect(await page.evaluate(() => practical.questions.every(q => q.id.startsWith('ccar-f-pt-')))).toBe(true);
-    await examForm(page).locator('input[value="10"]').check();
-    await examForm(page).locator('button[type=submit]').click();
-    await page.locator('#end').click();
-    await page.locator('#dialog .btn.primary').click();
-    const offer = page.locator('section.premium.offer');
-    await expect(offer).toContainText('You have tried 0 of the 60 practical test questions. Premium adds 100 harder ones');
-    await expect(offer).not.toContainText('free CCAR-F questions');   // the practical test is not the free exam bank
-  });
-
-  test('progress is kept by question id, so it carries over to another language', async ({ page }) => {
-    await mockNetwork(page);
-    await withoutPremium(page);
-    await page.goto('/practice/#/ccar-f-practical');
-    await practiceForm(page).locator('button[type=submit]').click();
-    const { id, answer } = await shown(page);
-    const wrong = ['A', 'B', 'C', 'D'].find(letter => letter !== answer);
-    await page.locator('label.opt', { has: page.locator(`#opt-${wrong}`) }).click();
-    await page.getByRole('button', { name: 'Check answer' }).click();
-    await page.getByRole('button', { name: 'Save for review' }).click();
-    expect(await page.evaluate(() => Object.keys(saved.history))).toEqual([id]);
-
-    await page.goto('/practice/?lang=ru');
-    await expect(page.locator('.practical-row .due')).toHaveText('1 вопрос к повторению');
-    await page.goto('/practice/?lang=ru#/ccar-f-practical');
-    await page.locator('input[name=set][value=saved]').check();
-    await practiceForm(page).locator('button[type=submit]').click();
-    expect((await shown(page)).id).toBe(id);
-    await expect(page.locator('.q-head .muted')).toHaveText(byId(ru, id).topic);
-  });
-
-  test('a language whose copy orders the options differently keeps a right answer right', async ({ page }) => {
-    // In Brazilian Portuguese question 30 has its right option under another letter.
-    const id = 'ccar-f-pt-30';
-    expect(byId(en, id).answer).not.toBe(byId(ptbr, id).answer);
-    await mockNetwork(page);
-    await withoutPremium(page);
-    await page.goto('/practice/#/ccar-f-practical');
-    await page.evaluate(id => begin(practical, 'practice', [questionsById.get(id)]), id);
-    await page.locator('label.opt', { has: page.locator(`#opt-${byId(en, id).answer}`) }).click();
-    await page.getByRole('button', { name: 'Check answer' }).click();
-    await expect(page.locator('.verdict')).toHaveClass(/good/);
-
-    await page.locator('#lang-select').selectOption('pt-br');
-    await expect(page.locator('.q-head .muted')).toHaveText(byId(ptbr, id).topic);
-    await expect(page.locator('.verdict')).toHaveClass(/good/);
-    expect(await page.evaluate(() => saved.session.items[0].pick)).toBe(byId(ptbr, id).answer);
-    expect(await page.evaluate(id => saved.history[id].ok, id)).toBe(true);
+    await page.goto('/practice/#/ccar-f-practical/session');
+    await expect(page).toHaveURL(/#\/ccar-f$/);
+    await expect(page.locator('form:has(input[name=size])')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Resume' })).toHaveCount(0);
   });
 });

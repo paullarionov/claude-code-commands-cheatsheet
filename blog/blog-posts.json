@@ -1,6 +1,62 @@
 {
   "posts": [
     {
+      "url": "/blog/ccar-f-exam-guide-1-2-changes.html",
+      "title": "CCAR-F Exam Guide 1.2: What Changed From 1.1",
+      "excerpt": "A word-by-word comparison of the CCAR-F exam guide 1.1 and 1.2: scenario-based multiple-choice items, new points on permission rules, hooks, CI turn and budget limits, REVIEW.md and sliding windows, and everything that stayed the same.",
+      "date": "2026-12-24",
+      "readTime": 6,
+      "category": "Career",
+      "tags": [
+        "Certification",
+        "CCAR-F",
+        "Claude Code",
+        "Exam Prep"
+      ]
+    },
+    {
+      "url": "/blog/claude-certification-retake-renewal-passing-score.html",
+      "title": "Claude Certification Retakes, Renewal and Passing Score",
+      "excerpt": "Retake and renewal rules for all five Claude certification exams: the 720 scaled passing score and what the score report shows, waits of 14, 30 and 90 days, four attempts per rolling 12 months, full fee per attempt, 12-month validity and free on-time renewal.",
+      "date": "2026-12-24",
+      "readTime": 6,
+      "category": "Career",
+      "tags": [
+        "Certification",
+        "Retake",
+        "Renewal",
+        "Exam Prep"
+      ]
+    },
+    {
+      "url": "/blog/claude-certification-exam-accommodations-extra-time.html",
+      "title": "Claude Certification Accommodations and Extra Time",
+      "excerpt": "How to get extra time or other accommodations on a Claude certification exam: Pearson VUE's request system, evaluator documentation, the ESL time extension for non-native English speakers, and why approval must come before you book.",
+      "date": "2026-12-24",
+      "readTime": 5,
+      "category": "Career",
+      "tags": [
+        "Certification",
+        "Accommodations",
+        "Pearson VUE",
+        "Exam Prep"
+      ]
+    },
+    {
+      "url": "/blog/claude-partner-three-certifications.html",
+      "title": "Claude Partner Certifications: The Three Tracks and What They Count For",
+      "excerpt": "The Associate, Developer and Architect certification tracks, which of the five exams count toward Claude Partner Network tiers, the three-person Certified tier and Claude Partner badge, the Select to Global Premier requirements, and how a team plans its certifications.",
+      "date": "2026-12-24",
+      "readTime": 6,
+      "category": "Career",
+      "tags": [
+        "Certification",
+        "Claude Partner Network",
+        "Career",
+        "Strategy"
+      ]
+    },
+    {
       "url": "/blog/agentic-engineering-hacks-december-2026.html",
       "title": "Agentic Engineering Hacks, December 2026: What to Copy and What to Skip",
       "excerpt": "Summary of 14 agentic engineering hacks from Matt Van Horn's December 2026 stack: cross-model plan review, background computer use, fail-closed spend limits, and a clear list of what not to copy blindly.",
@@ -381,7 +437,7 @@
     {
       "url": "/blog/hermes-self-learning-agent.html",
       "title": "Hermes: Build a Self-Learning Agent with 7 Workflows",
-      "excerpt": "A full walkthrough of Hermes — a Claude Code agent that learns from its own runs through seven composable workflows.",
+      "excerpt": "A walkthrough of Hermes, an open-source agent that learns from its own runs: install it, connect MCP and a messaging app, and build seven workflows.",
       "date": "2026-04-15",
       "readTime": 7,
       "category": "Tutorial",

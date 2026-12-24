@@ -34,7 +34,7 @@
 
 <!-- Article Meta -->
 <meta property="article:published_time" content="2026-05-08T00:00:00Z">
-<meta property="article:modified_time" content="2026-05-08T00:00:00Z">
+<meta property="article:modified_time" content="2026-12-24T00:00:00Z">
 <meta property="article:section" content="Blog">
 <meta property="article:tag" content="AI Engineering">
 <meta property="article:tag" content="Agents">
@@ -63,7 +63,7 @@
     "logo": {"@type": "ImageObject", "url": "https://claude-guides.com/favicon.svg"}
   },
   "datePublished": "2026-05-08T00:00:00Z",
-  "dateModified": "2026-05-08T00:00:00Z",
+  "dateModified": "2026-12-24T00:00:00Z",
   "mainEntityOfPage": {"@type": "WebPage", "@id": "https://claude-guides.com/blog/ai-engineer-roadmap-2026.html"}
 }
 </script>
@@ -89,9 +89,9 @@
     --border:       #EDE6DC;
     --border-faint: #F4EFE8;
     --text:         #1C1917;
-    --text-2:       #7C6F65;
-    --text-3:       #B0A499;
-    --accent:       #C96442;
+    --text-2:       #57534E;
+    --text-3:       #76685D;
+    --accent:       #B4552F;
     --key-bg:       #F2EBE1;
     --key-border:   #E3D6C8;
   }
@@ -102,7 +102,7 @@
     font-family: "Epilogue", -apple-system, system-ui, sans-serif;
     background: var(--bg);
     color: var(--text);
-    font-size: 12px;
+    font-size: 16px;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
@@ -115,7 +115,7 @@
   }
 
   header h1 {
-    font-size: 28px;
+    font-size: 32px;
     font-weight: 700;
     letter-spacing: -0.6px;
     color: var(--text);
@@ -127,14 +127,14 @@
   }
 
   header p.lede {
-    font-size: 13px;
+    font-size: 17px;
     color: var(--text-2);
     max-width: 640px;
     margin: 0 auto 10px;
   }
 
   .post-meta {
-    font-size: 11px;
+    font-size: 15px;
     color: var(--text-3);
     margin-top: 8px;
   }
@@ -147,7 +147,7 @@
     color: var(--accent);
     text-decoration: none;
     font-weight: 500;
-    font-size: 11px;
+    font-size: 15px;
     transition: color 0.18s;
   }
 
@@ -174,11 +174,11 @@
     margin-bottom: 28px;
   }
 
-  .tldr strong { color: var(--accent); display: block; margin-bottom: 6px; font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; }
-  .tldr p { margin: 0; font-size: 12px; color: var(--text); }
+  .tldr strong { color: var(--accent); display: block; margin-bottom: 6px; font-size: 15px; letter-spacing: 0.5px; text-transform: uppercase; }
+  .tldr p { margin: 0; font-size: 16px; color: var(--text); }
 
   h2 {
-    font-size: 20px;
+    font-size: 24px;
     font-weight: 700;
     color: var(--text);
     margin-top: 32px;
@@ -190,7 +190,7 @@
   h2:first-child { margin-top: 0; }
 
   h3 {
-    font-size: 15px;
+    font-size: 20px;
     font-weight: 600;
     color: var(--text);
     margin-top: 24px;
@@ -220,7 +220,7 @@
     padding: 2px 6px;
     border-radius: 3px;
     font-family: 'SF Mono', 'Fira Code', ui-monospace, monospace;
-    font-size: 11px;
+    font-size: 15px;
     color: var(--text);
   }
 
@@ -237,7 +237,7 @@
     background: transparent;
     border: 0;
     padding: 0;
-    font-size: 11px;
+    font-size: 15px;
     line-height: 1.55;
   }
 
@@ -257,7 +257,7 @@
     border-radius: 6px;
     padding: 14px 16px;
     margin: 12px 0;
-    font-size: 12px;
+    font-size: 16px;
   }
 
   .resource-box strong { color: var(--accent); }
@@ -305,7 +305,7 @@
     padding: 24px;
     border-top: 1px solid var(--border);
     margin-top: 40px;
-    font-size: 11px;
+    font-size: 15px;
     color: var(--text-2);
   }
 
@@ -357,10 +357,10 @@
 
   @media (max-width: 768px) {
     .nav-menu { gap: 15px; }
-    .logo { margin-right: 20px; font-size: 14px; }
+    .logo { margin-right: 20px; font-size: 19px; }
     .nav-container { padding: 10px 16px; }
     .dropdown-menu { min-width: 150px; }
-    .dropdown-menu li a { padding: 6px 12px; font-size: 14px; }
+    .dropdown-menu li a { padding: 6px 12px; font-size: 19px; }
   }
 
   .nav-menu a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -368,10 +368,14 @@
 
   @media (max-width: 640px) {
     article { padding: 20px; }
-    h2 { font-size: 18px; }
-    h3 { font-size: 14px; }
-    header h1 { font-size: 20px; line-height: 1.3; }
+    h2 { font-size: 22px; }
+    h3 { font-size: 19px; }
+    header h1 { font-size: 24px; line-height: 1.3; }
   }
+
+  /* Phones: a wide table scrolls inside the column; long inline code and links wrap */
+  article table { display: block; max-width: 100%; overflow-x: auto; }
+  article :not(pre) > code, article a { overflow-wrap: anywhere; }
 </style>
 <link rel="stylesheet" href="/css/site.css">
 <script src="/js/analytics.js" defer></script>
@@ -450,24 +454,24 @@
   <strong>Engineering Blogs & Essays</strong>
   <ul style="margin: 8px 0 0 20px;">
     <li><a href="https://www.anthropic.com/research" target="_blank">Anthropic Research Blog</a> — Foundation models, scaling laws, and agentic reasoning patterns.</li>
-    <li><a href="https://arxiv.org/abs/2404.00050" target="_blank">"Agentic Loops in LLM-based Systems" (arXiv)</a> — Formal treatment of agent loops and state management.</li>
-    <li><a href="https://www.loom.com/share/agent-engineering-overview" target="_blank">Agent Engineering Overview (video essay)</a> — 30-minute walkthrough of agent architecture decisions.</li>
+    <li><a href="https://arxiv.org/abs/2210.03629" target="_blank">"ReAct: Synergizing Reasoning and Acting in Language Models" (arXiv)</a> — The paper behind the reason, act, observe loop most agents still run.</li>
+    <li><a href="https://www.youtube.com/watch?v=D7_ipDqhtwk" target="_blank">How We Build Effective Agents (Barry Zhang, Anthropic, talk)</a> — When to build an agent, why to keep it simple, and how to think like your agent.</li>
   </ul>
 </div>
 
 <div class="resource-box">
   <strong>Free Courses & Tutorials</strong>
   <ul style="margin: 8px 0 0 20px;">
-    <li><a href="https://github.com/anthropics/anthropic-cookbook/tree/main/agents" target="_blank">Anthropic Agent Cookbook</a> — Step-by-step examples from basic to advanced.</li>
-    <li><a href="https://www.deeplearning.ai/short-courses/agentic-rag/" target="_blank">DeepLearning.AI: Agentic RAG</a> — Free course on agents + retrieval, practical code samples.</li>
+    <li><a href="https://github.com/anthropics/claude-cookbooks/tree/main/patterns/agents" target="_blank">Claude Cookbooks: Agent Patterns</a> — Step-by-step examples from basic to advanced.</li>
+    <li><a href="https://www.deeplearning.ai/courses/building-agentic-rag-with-llamaindex" target="_blank">DeepLearning.AI: Building Agentic RAG with LlamaIndex</a> — Free course on agents + retrieval, practical code samples.</li>
   </ul>
 </div>
 
 <div class="resource-box">
   <strong>YouTube & Talks</strong>
   <ul style="margin: 8px 0 0 20px;">
-    <li><a href="https://www.youtube.com/watch?v=sal78ACtGTc" target="_blank">Andrej Karpathy — "Attention Is All You Need" deep dive</a> — Foundation for understanding transformer scaling and context windows.</li>
-    <li><a href="https://www.youtube.com/watch?v=n_5-o7jdqvk" target="_blank">Jason Wei (OpenAI) — Chain-of-Thought Prompting</a> — Why agents work: emergence of reasoning through intermediate steps.</li>
+    <li><a href="https://www.youtube.com/watch?v=kCc8FmEb1nY" target="_blank">Andrej Karpathy — "Let's build GPT: from scratch, in code, spelled out"</a> — Builds a transformer step by step: the foundation for understanding scaling and context windows.</li>
+    <li><a href="https://www.youtube.com/watch?v=3gb-ZkVRemQ" target="_blank">Stanford CS25: Jason Wei & Hyung Won Chung (OpenAI)</a> — The lead author of the chain-of-thought paper on why reasoning emerges as language models scale.</li>
   </ul>
 </div>
 
@@ -482,7 +486,7 @@
 <div class="resource-box">
   <strong>Podcasts</strong>
   <ul style="margin: 8px 0 0 20px;">
-    <li><a href="https://www.youtube.com/playlist?list=PLfaIDFEXVKqgsIl-XZSVrulNIWJ6-8u5C" target="_blank">"The Gradient Podcast" (episodes on agents)</a> — Interviews with researchers, practical patterns.</li>
+    <li><a href="https://thegradientpub.substack.com/s/podcast" target="_blank">"The Gradient Podcast"</a> — Interviews with researchers, practical patterns.</li>
   </ul>
 </div>
 
@@ -518,7 +522,7 @@
 <div class="resource-box">
   <strong>Engineering Blogs & Docs</strong>
   <ul style="margin: 8px 0 0 20px;">
-    <li><a href="https://docs.anthropic.com" target="_blank">Anthropic Documentation (Claude API & Agent SDK)</a> — Authoritative reference.</li>
+    <li><a href="https://platform.claude.com/docs/en/home" target="_blank">Claude Platform Docs (Claude API)</a> — Authoritative reference.</li>
     <li><a href="https://github.com/anthropics/anthropic-sdk-python/tree/main/examples" target="_blank">Anthropic SDK Examples</a> — Tool calling, agents, structured output patterns.</li>
   </ul>
 </div>
@@ -526,14 +530,14 @@
 <div class="resource-box">
   <strong>Tutorials</strong>
   <ul style="margin: 8px 0 0 20px;">
-    <li><a href="https://prompt.best/claude-agent-sdk" target="_blank">Claude Agent SDK Tutorial</a> — Step-by-step guide with toy examples.</li>
+    <li><a href="https://code.claude.com/docs/en/agent-sdk/quickstart" target="_blank">Claude Agent SDK Quickstart</a> — Step-by-step guide: build an agent that reads your code, finds bugs and fixes them.</li>
   </ul>
 </div>
 
 <div class="resource-box">
   <strong>Open-Source Examples</strong>
   <ul style="margin: 8px 0 0 20px;">
-    <li><a href="https://github.com/anthropics/anthropic-sdk-python/tree/main/examples/agent_examples" target="_blank">Anthropic Agent Examples Repository</a> — Multiple reference agents (search, analysis, coding).</li>
+    <li><a href="https://github.com/anthropics/claude-agent-sdk-demos" target="_blank">Claude Agent SDK Demos</a> — Multiple reference agents (research, email, spreadsheets, chat).</li>
   </ul>
 </div>
 
@@ -571,31 +575,31 @@
 <div class="resource-box">
   <strong>Frameworks & Architecture</strong>
   <ul style="margin: 8px 0 0 20px;">
-    <li><a href="https://github.com/langchain-ai/langgraph" target="_blank">LangGraph Documentation</a> — State graphs, checkpointing, persistence.</li>
-    <li><a href="https://docs.anthropic.com/agents" target="_blank">Anthropic Agent SDK (advanced patterns)</a> — Composing agents, streaming, error handling.</li>
+    <li><a href="https://docs.langchain.com/oss/python/langgraph/overview" target="_blank">LangGraph Documentation</a> — State graphs, checkpointing, persistence.</li>
+    <li><a href="https://code.claude.com/docs/en/agent-sdk/subagents" target="_blank">Claude Agent SDK: Subagents</a> — Composing a main agent with focused subagents that keep their own context.</li>
   </ul>
 </div>
 
 <div class="resource-box">
   <strong>Research & Papers</strong>
   <ul style="margin: 8px 0 0 20px;">
-    <li><a href="https://arxiv.org/abs/2403.04651" target="_blank">"Agentic Workflow Design" (Research paper)</a> — Formal patterns for multi-step agents.</li>
-    <li><a href="https://www.anthropic.com/research/agents" target="_blank">Anthropic Research: Planning and Routing in Agents</a> — How agents decide what to do next.</li>
+    <li><a href="https://arxiv.org/abs/2404.11584" target="_blank">"The Landscape of Emerging AI Agent Architectures for Reasoning, Planning, and Tool Calling" (arXiv survey)</a> — Single-agent and multi-agent patterns for multi-step work.</li>
+    <li><a href="https://www.anthropic.com/research/building-effective-agents" target="_blank">Anthropic: Building Effective Agents</a> — Routing, orchestrator-workers, and how agents decide what to do next.</li>
   </ul>
 </div>
 
 <div class="resource-box">
   <strong>Open-Source Reference Implementations</strong>
   <ul style="margin: 8px 0 0 20px;">
-    <li><a href="https://github.com/langchain-ai/langgraph/tree/main/examples" target="_blank">LangGraph Examples</a> — Multi-agent systems, complex workflows.</li>
-    <li><a href="https://github.com/anthropics/agents-sdk/examples" target="_blank">Anthropic Agents SDK Examples</a> — Research agents, code generation agents.</li>
+    <li><a href="https://docs.langchain.com/oss/python/langgraph/workflows-agents" target="_blank">LangGraph: Workflows and Agents</a> — Routing, orchestrator-worker and other multi-step workflows in code.</li>
+    <li><a href="https://github.com/anthropics/claude-cookbooks/tree/main/claude_agent_sdk" target="_blank">Claude Agent SDK Cookbook</a> — Research, chief-of-staff, SRE and code review agents.</li>
   </ul>
 </div>
 
 <div class="resource-box">
   <strong>Tutorials & Walkthroughs</strong>
   <ul style="margin: 8px 0 0 20px;">
-    <li><a href="https://blog.langchain.dev/agentic-rag/" target="_blank">LangChain Blog: Building Agentic RAG Systems</a> — Production patterns for multi-step retrieval.</li>
+    <li><a href="https://docs.langchain.com/oss/python/langgraph/agentic-rag" target="_blank">LangGraph: Build a Custom RAG Agent</a> — Multi-step retrieval that grades documents and rewrites the question.</li>
   </ul>
 </div>
 
@@ -630,8 +634,8 @@
 <div class="resource-box">
   <strong>System Design</strong>
   <ul style="margin: 8px 0 0 20px;">
-    <li><a href="https://docs.anthropic.com/agents" target="_blank">Anthropic Agent Patterns (advanced section)</a> — Reliability patterns, state management.</li>
-    <li><a href="https://github.com/langchain-ai/langgraph/blob/main/langgraph/graph/graph.py" target="_blank">LangGraph Source Code</a> — Study the state graph implementation.</li>
+    <li><a href="https://www.anthropic.com/research/effective-harnesses-for-long-running-agents" target="_blank">Anthropic: Effective Harnesses for Long-Running Agents</a> — Reliability patterns, state carried across context windows.</li>
+    <li><a href="https://github.com/langchain-ai/langgraph/blob/main/libs/langgraph/langgraph/graph/state.py" target="_blank">LangGraph Source Code (StateGraph)</a> — Study the state graph implementation.</li>
   </ul>
 </div>
 
@@ -639,14 +643,14 @@
   <strong>Databases & Persistence</strong>
   <ul style="margin: 8px 0 0 20px;">
     <li><a href="https://www.postgresql.org/docs/current/" target="_blank">PostgreSQL Documentation</a> — For agent state storage. JSONB for storing execution traces.</li>
-    <li><a href="https://sqlalchemy.org/docs/" target="_blank">SQLAlchemy ORM</a> — Clean pattern for state persistence.</li>
+    <li><a href="https://docs.sqlalchemy.org/en/latest/orm/" target="_blank">SQLAlchemy ORM</a> — Clean pattern for state persistence.</li>
   </ul>
 </div>
 
 <div class="resource-box">
   <strong>Distributed Systems Fundamentals</strong>
   <ul style="margin: 8px 0 0 20px;">
-    <li><a href="https://martin.kleppmann.com/papers/fp-consistency-locks.pdf" target="_blank">"Understanding Distributed Systems" (excerpt on consensus)</a> — Why fault tolerance is hard.</li>
+    <li><a href="https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html" target="_blank">Martin Kleppmann — "How to do distributed locking"</a> — Why fault tolerance is hard: leases, pauses and fencing tokens.</li>
   </ul>
 </div>
 
@@ -680,15 +684,15 @@
 <div class="resource-box">
   <strong>Evaluation Frameworks</strong>
   <ul style="margin: 8px 0 0 20px;">
-    <li><a href="https://github.com/anthropics/anthropic-sdk-python/tree/main/examples/evals" target="_blank">Anthropic Evals Examples</a> — Reference implementations.</li>
-    <li><a href="https://github.com/langchain-ai/langsmith" target="_blank">LangSmith</a> — Purpose-built evaluation and observability for agents.</li>
+    <li><a href="https://github.com/anthropics/claude-cookbooks/blob/main/misc/building_evals.ipynb" target="_blank">Claude Cookbooks: Building Evals</a> — Reference implementations.</li>
+    <li><a href="https://docs.langchain.com/langsmith/evaluation" target="_blank">LangSmith</a> — Purpose-built evaluation and observability for agents.</li>
   </ul>
 </div>
 
 <div class="resource-box">
   <strong>Observability Platforms</strong>
   <ul style="margin: 8px 0 0 20px;">
-    <li><a href="https://www.datadog.com/blog/llm-observability/" target="_blank">Datadog: LLM Observability</a> — Production-grade monitoring.</li>
+    <li><a href="https://www.datadoghq.com/products/ai/agent-observability/" target="_blank">Datadog: LLM Observability</a> — Production-grade monitoring.</li>
     <li><a href="https://prometheus.io/docs/" target="_blank">Prometheus Documentation</a> — For DIY approach.</li>
   </ul>
 </div>
@@ -696,7 +700,7 @@
 <div class="resource-box">
   <strong>Testing & Quality</strong>
   <ul style="margin: 8px 0 0 20px;">
-    <li><a href="https://docs.anthropic.com/agents/test-agents" target="_blank">Anthropic: Testing Agents</a> — Best practices.</li>
+    <li><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank">Anthropic: Demystifying Evals for AI Agents</a> — Best practices.</li>
   </ul>
 </div>
 
@@ -732,30 +736,30 @@
 <div class="resource-box">
   <strong>Cost & Efficiency</strong>
   <ul style="margin: 8px 0 0 20px;">
-    <li><a href="https://www.anthropic.com/research/prompt-caching" target="_blank">Anthropic: Prompt Caching</a> — Reduce token costs dramatically.</li>
-    <li><a href="https://blog.langchain.dev/agentic-design-patterns/" target="_blank">LangChain Blog: Cost Optimization for Agents</a></li>
+    <li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching" target="_blank">Anthropic: Prompt Caching</a> — Reduce token costs dramatically.</li>
+    <li><a href="https://platform.claude.com/docs/en/build-with-claude/batch-processing" target="_blank">Anthropic: Batch Processing</a> — Half price for requests that can wait.</li>
   </ul>
 </div>
 
 <div class="resource-box">
   <strong>Safety & Security</strong>
   <ul style="margin: 8px 0 0 20px;">
-    <li><a href="https://docs.anthropic.com/agents/safety" target="_blank">Anthropic: Safety & Security Guardrails</a></li>
-    <li><a href="https://github.com/anthropics/anthropic-sdk-python/tree/main/examples/safety" target="_blank">Safety Implementation Examples</a></li>
+    <li><a href="https://code.claude.com/docs/en/agent-sdk/secure-deployment" target="_blank">Anthropic: Securely Deploying AI Agents</a></li>
+    <li><a href="https://github.com/anthropics/claude-cookbooks/blob/main/misc/building_moderation_filter.ipynb" target="_blank">Claude Cookbooks: Building a Moderation Filter</a></li>
   </ul>
 </div>
 
 <div class="resource-box">
   <strong>Production Resilience</strong>
   <ul style="margin: 8px 0 0 20px;">
-    <li><a href="https://release.anthropic.com/en/docs/agents" target="_blank">Anthropic: Production Agent Patterns</a> — Retry, timeout, fallback strategies.</li>
+    <li><a href="https://platform.claude.com/docs/en/api/errors" target="_blank">Anthropic: Claude API Errors</a> — Which errors to retry, timeouts, and how the SDKs back off.</li>
   </ul>
 </div>
 
 <div class="resource-box">
   <strong>Monitoring & Observability</strong>
   <ul style="margin: 8px 0 0 20px;">
-    <li><a href="https://blog.langchain.dev/agent-monitoring/" target="_blank">LangChain: Agent Monitoring in Production</a></li>
+    <li><a href="https://docs.langchain.com/langsmith/observability" target="_blank">LangChain: LangSmith Observability</a></li>
   </ul>
 </div>
 
@@ -779,11 +783,11 @@
 
 <h3>If Studying One Harness as Reference</h3>
 
-<p>Study the <a href="https://github.com/anthropics/anthropic-sdk-python" target="_blank">Anthropic Agent SDK</a>. It's small, clean, and makes the right architectural choices. Or <a href="https://github.com/langchain-ai/langgraph" target="_blank">LangGraph</a> if you prefer the framework-agnostic approach.</p>
+<p>Study the <a href="https://github.com/anthropics/claude-agent-sdk-python" target="_blank">Claude Agent SDK</a>. It's small, clean, and makes the right architectural choices. Or <a href="https://github.com/langchain-ai/langgraph" target="_blank">LangGraph</a> if you prefer the framework-agnostic approach.</p>
 
 <h3>If Reading One Thing on Context</h3>
 
-<p>Read <a href="https://www.anthropic.com/research/context-is-all-you-need" target="_blank">"Context Is All You Need" (Anthropic research)</a>. Most agent failures come from context problems, not model problems. Understand how context shapes what agents see.</p>
+<p>Read <a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents" target="_blank">"Effective context engineering for AI agents" (Anthropic)</a>. Most agent failures come from context problems, not model problems. Understand how context shapes what agents see.</p>
 
 <h3>If Choosing One Observability Tool</h3>
 
@@ -840,6 +844,8 @@
   <p>Ready to start? Begin with Phase 0 and pick one resource from each category. Build the research assistant project by end of week 1. 17 weeks from now, you'll have production agent systems running.</p>
 </div>
 
+<p class="exam-link">Preparing for a Claude certification? See the <a href="/exams/">Claude certification exams page</a> for the format, domains and a study plan.</p>
+
 <div class="related">
   <h3>Related Articles</h3>
   <ul>
@@ -853,12 +859,12 @@
 </main>
 
 <div class="page-notes">
-<p>Last updated May 8, 2026. Agent engineering moves fast. Share feedback.</p>
+<p>Last updated December 24, 2026. Agent engineering moves fast. Share feedback.</p>
 </div>
 <footer class="site-footer">
   <span><a href="/">Certification</a> <a href="/practice/">Practice tests</a> <a href="/blog/">Blog</a> <a href="https://github.com/paullarionov/claude-certified-architect">GitHub</a> <a href="https://www.linkedin.com/in/paullarionov/">LinkedIn</a> <a href="https://x.com/paullarionov">X</a></span>
   <span>© 2026 Claude Guides by Paul Larionov. Independent community project, not affiliated with or endorsed by Anthropic.</span>
-  <span><a href="/privacy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="/refund.html">Refunds</a></span>
+  <span><a href="/about.html">About</a> <a href="/privacy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="/refund.html">Refunds</a></span>
 </footer>
 </body>
 </html>

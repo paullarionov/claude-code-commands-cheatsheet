@@ -24,7 +24,8 @@ const menu = rel => (rel === 'practice/index.html'
   : navLang({ current: 'en', href: homePath, label: 'Language' }));
 
 const checking = process.argv.includes('--check');
-const files = execFileSync('git', ['ls-files', '*.html'], { cwd: ROOT, encoding: 'utf8' }).split('\n').filter(Boolean);
+// Tracked pages and new ones not yet committed (the exam pages from scripts/build-exams.mjs, for one); .gitignore still applies.
+const files = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '*.html'], { cwd: ROOT, encoding: 'utf8' }).split('\n').filter(Boolean);
 let changed = 0;
 for (const rel of files) {
   if (HOMES.has(rel)) continue;

@@ -27,7 +27,7 @@ test.describe('home page in every language', () => {
       await expect(page.locator('.hero .btn--primary')).toHaveAttribute('href', practice);
       await expect(page.locator(`a[href="${practice}#/ccar-f"]`)).toHaveCount(1);
       await expect(page.locator('.hero .btn--secondary')).toHaveAttribute('href', new RegExp(`/guide_${code}\\.md$`));
-      await expect(page.locator(`a[href="${practice}#/ccar-f-practical"]`)).toHaveCount(2);   // the guide row and the footer
+      await expect(page.locator('a[href*="ccar-f-practical"], a[href*="/anki"], img[src*="anki"]')).toHaveCount(0);   // both retired
 
       const faq = await page.evaluate(() => [...document.querySelectorAll('script[type="application/ld+json"]')]
         .map(s => JSON.parse(s.textContent)).find(d => d['@type'] === 'FAQPage'));

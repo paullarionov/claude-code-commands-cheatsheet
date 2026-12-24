@@ -82,8 +82,7 @@
   "sameAs": [
     "https://www.linkedin.com/in/paullarionov/",
     "https://x.com/paullarionov",
-    "https://github.com/paullarionov/claude-certified-architect",
-    "https://t.me/prompt_design"
+    "https://github.com/paullarionov/claude-certified-architect"
   ]
 }
 </script>
@@ -122,7 +121,6 @@
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="/assets/moments/moments.js">
 <link rel="modulepreload" href="/assets/moments/lib.js">
-<link rel="modulepreload" href="/assets/moments/word-highlight/moment.js">
 <link rel="modulepreload" href="/assets/moments/iris-opens/moment.js">
 <!-- page CSS: what sits inside a visual (the trainer window, the review frame), the language menu and one --p-h per card group -->
 <style>
@@ -155,6 +153,7 @@
 .tw__exp { margin: 0; padding: 10px 12px; border-radius: 9px; background: #f6f2ec; font-size: 13px; }
 .tw__exp b { font-weight: 500; }
 .tw__src { font-size: 12px; color: #6b6661; }
+/* a long compound word (German "Geheimhaltungsvereinbarung") hyphenates instead of running past a phone screen */
 /* right to left: arrows point the way the line reads */
 html[dir="rtl"] .link::after { content: "\2190"; }
 html[dir="rtl"] :is(.btn--primary, .btn--secondary)::after, html[dir="rtl"] .m-arrow { transform: scaleX(-1); }
@@ -204,6 +203,8 @@ html[dir="rtl"] .m-arrow { margin-right: 0; margin-left: -2px; }
 .xw__rows li:first-child { border-top: 0; }
 .xw__code { grid-row: 1 / 3; font: 500 14px/1.4 var(--font-mono); color: var(--accent); }
 .xw__name { font-weight: 500; color: var(--u-ink); }
+a.xw__name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a.xw__name:hover { color: var(--accent); }
 .xw__fee { font-variant-numeric: tabular-nums; color: var(--u-ink); }
 .xw__rows .link { grid-column: 2 / 4; justify-self: start; font-size: var(--t-small); }
 @media (min-width: 1024px) {
@@ -236,7 +237,8 @@ html[dir="rtl"] .m-arrow { margin-right: 0; margin-left: -2px; }
 /* the guide's languages */
 #guide .panel { --p-h: 420px; }
 #guide .rows__value { display: flex; gap: var(--s-2); width: 72px; }
-@media (max-width: 639px) { #guide .panel { --p-h: 220px; } .hero .pill .muted { display: none; } }
+/* on a phone the badge keeps the proof: the stars, not the label */
+@media (max-width: 639px) { #guide .panel { --p-h: 220px; } .hero .pill > span:first-child { display: none; } .hero .pill .muted { color: inherit; } }
 /* the results screen beside the plans */
 #premium { --mo-gap: clamp(16px, 2vw, 24px); }
 #premium .grid > .stack-4 { display: flex; flex-direction: column; }
@@ -271,7 +273,7 @@ html[dir="rtl"] .m-arrow { margin-right: 0; margin-left: -2px; }
      close close-type, footer footer-statement, rhythm space, buttons arrow, mark the client's logo, ground painting
      palette: the client's own (Claude Guides cream, warm ink, terracotta) through start.mjs brand; type epilogue
      effect: painterly-landscape behind the hero window
-     moments: word-highlight (#source), iris-opens (#premium) -->
+     moments: iris-opens (#premium) -->
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">{{skip-link}}</a>
@@ -419,11 +421,11 @@ html[dir="rtl"] .m-arrow { margin-right: 0; margin-left: -2px; }
             <span class="ui-win__crumb"><img class="ui-brand" src="/favicon.svg" alt="" width="16" height="16" loading="lazy">Claude Guides <i>/</i> <b>{{nav-exams}}</b></span>
           </div>
           <ul class="xw__rows">
-              <li><span class="xw__code">CCAO-F</span><span class="xw__name">{{track-associate}} – {{level-foundations}}</span><span class="xw__fee">$99</span><a class="link" href="{{@practice}}#/ccao-f">{{exams-50-questions}}</a></li>
-              <li><span class="xw__code">CCDV-F</span><span class="xw__name">{{track-developer}} – {{level-foundations}}</span><span class="xw__fee">$125</span><a class="link" href="{{@practice}}#/ccdv-f">{{exams-50-questions}}</a></li>
-              <li><span class="xw__code">CCDV-P</span><span class="xw__name">{{track-developer}} – {{level-professional}}</span><span class="xw__fee">$175</span><a class="link" href="{{@practice}}#/ccdv-p">{{exams-50-questions}}</a></li>
-              <li><span class="xw__code">CCAR-F</span><span class="xw__name">{{track-architect}} – {{level-foundations}}</span><span class="xw__fee">$125</span><a class="link" href="{{@practice}}#/ccar-f">{{exams-60-questions}}</a></li>
-              <li><span class="xw__code">CCAR-P</span><span class="xw__name">{{track-architect}} – {{level-professional}}</span><span class="xw__fee">$175</span><a class="link" href="{{@practice}}#/ccar-p">{{exams-50-questions}}</a></li>
+              <li><span class="xw__code">CCAO-F</span><a class="xw__name" href="/exams/ccao-f/" hreflang="en">{{track-associate}} – {{level-foundations}}</a><span class="xw__fee">$99</span><a class="link" href="{{@practice}}#/ccao-f">{{exams-50-questions}}</a></li>
+              <li><span class="xw__code">CCDV-F</span><a class="xw__name" href="/exams/ccdv-f/" hreflang="en">{{track-developer}} – {{level-foundations}}</a><span class="xw__fee">$125</span><a class="link" href="{{@practice}}#/ccdv-f">{{exams-50-questions}}</a></li>
+              <li><span class="xw__code">CCDV-P</span><a class="xw__name" href="/exams/ccdv-p/" hreflang="en">{{track-developer}} – {{level-professional}}</a><span class="xw__fee">$175</span><a class="link" href="{{@practice}}#/ccdv-p">{{exams-50-questions}}</a></li>
+              <li><span class="xw__code">CCAR-F</span><a class="xw__name" href="/exams/ccar-f/" hreflang="en">{{track-architect}} – {{level-foundations}}</a><span class="xw__fee">$125</span><a class="link" href="{{@practice}}#/ccar-f">{{exams-60-questions}}</a></li>
+              <li><span class="xw__code">CCAR-P</span><a class="xw__name" href="/exams/ccar-p/" hreflang="en">{{track-architect}} – {{level-professional}}</a><span class="xw__fee">$175</span><a class="link" href="{{@practice}}#/ccar-p">{{exams-50-questions}}</a></li>
           </ul>
         </div>
       </div>
@@ -437,8 +439,6 @@ html[dir="rtl"] .m-arrow { margin-right: 0; margin-left: -2px; }
           <h2 id="guide-h">{{guide-h2}}</h2>
           <ul class="rows">
             <li><span class="rows__name"><a class="link" href="https://github.com/paullarionov/claude-certified-architect/releases/latest">{{guide-ebooks-h3}}</a></span><p>{{guide-ebooks-p}}</p><span class="rows__value"><img class="ic ic-32" src="/assets/icons/pdf.svg" alt="PDF" width="32" height="32" loading="lazy"> <img class="ic ic-32" src="/assets/icons/epub.svg" alt="EPUB" width="32" height="32" loading="lazy"></span></li>
-            <li><span class="rows__name"><a class="link" href="https://github.com/paullarionov/claude-certified-architect/tree/main/anki">{{guide-anki-h3}}</a></span><p>{{guide-anki-p}}</p><span class="rows__value"><img class="ic ic-32 ic-tall" src="/assets/icons/anki.svg" alt="Anki" width="25" height="32" loading="lazy"></span></li>
-            <li><span class="rows__name"><a class="link" href="{{@practical}}">{{guide-practical-h3}}</a></span><p>{{guide-practical-p}}</p><span class="rows__value"><img class="ic ic-32" src="/favicon.svg" alt="Claude Guides" width="32" height="32" loading="lazy"></span></li>
             <li><span class="rows__name"><a class="link" href="https://github.com/paullarionov/claude-certified-architect">{{guide-fix-h3}}</a></span><p>{{guide-fix-p}}</p><span class="rows__value"><img class="ic ic-32 ic-ink" src="/assets/icons/github.svg" alt="GitHub" width="32" height="31" loading="lazy"></span></li>
           </ul>
         </div>
@@ -471,13 +471,6 @@ html[dir="rtl"] .m-arrow { margin-right: 0; margin-left: -2px; }
     </div>
   </section>
 
-  <section class="section statement" id="source" data-moment="word-highlight" aria-label="{{statement-label}}">
-    <div class="wrap">
-      <p class="t-label">{{statement-label}}</p>
-      <p class="mo-wh__text">{{statement-text}}</p>
-    </div>
-  </section>
-
   <section class="section ground-inverse" id="premium" style="--hm: 2" data-moment="iris-opens" data-moment-opts='{"from": "base"}' aria-labelledby="premium-h">
     <div class="wrap">
       <div class="grid fill">
@@ -499,7 +492,6 @@ html[dir="rtl"] .m-arrow { margin-right: 0; margin-left: -2px; }
             <li>{{plan-free-2}}</li>
             <li>{{plan-free-3}}</li>
             <li>{{plan-free-4}}</li>
-            <li>{{plan-free-5}}</li>
           </ul>
         </article>
         <article class="card card--plan is-featured span-4 start-9">
@@ -554,9 +546,9 @@ html[dir="rtl"] .m-arrow { margin-right: 0; margin-left: -2px; }
           <a class="nav__logo" href="{{@home}}"><img src="/favicon.svg" alt="" width="24" height="24" loading="lazy">Claude Guides</a>
           <p class="footer__lede">{{footer-lede}}</p>
         </div>
-        <div class="span-2 start-7 footer__col"><h3>{{footer-col-practice}}</h3><ul><li><a href="{{@practice}}">{{footer-trainer}}</a></li><li><a href="{{@practical}}">{{footer-practical}}</a></li><li><a href="#premium">{{nav-premium}}</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>{{footer-col-learn}}</h3><ul><li><a href="{{@guide}}">{{footer-guide}}</a></li><li><a href="https://github.com/paullarionov/claude-certified-architect/releases/latest">{{footer-ebooks}}</a></li><li><a href="https://github.com/paullarionov/claude-certified-architect/tree/main/anki">{{footer-anki}}</a></li><li><a href="/blog/">{{nav-blog}}</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>{{footer-col-project}}</h3><ul><li><a href="https://github.com/paullarionov/claude-certified-architect">GitHub</a></li><li><a href="https://www.linkedin.com/in/paullarionov/">LinkedIn</a></li><li><a href="https://x.com/paullarionov">X</a></li></ul></div>
+        <div class="span-2 start-7 footer__col"><h3>{{footer-col-practice}}</h3><ul><li><a href="{{@practice}}">{{footer-trainer}}</a></li><li><a href="#premium">{{nav-premium}}</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>{{footer-col-learn}}</h3><ul><li><a href="{{@guide}}">{{footer-guide}}</a></li><li><a href="https://github.com/paullarionov/claude-certified-architect/releases/latest">{{footer-ebooks}}</a></li><li><a href="/blog/">{{nav-blog}}</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>{{footer-col-project}}</h3><ul><li><a href="/about.html">{{footer-about}}</a></li><li><a href="https://github.com/paullarionov/claude-certified-architect">GitHub</a></li><li><a href="https://www.linkedin.com/in/paullarionov/">LinkedIn</a></li><li><a href="https://x.com/paullarionov">X</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>{{footer-copyright}}</span>

@@ -33,7 +33,6 @@
   "home-title": "Questions d'entraînement pour les examens de certification Claude",
   "home-lede": "Des questions de mise en situation rédigées à partir de la documentation publique. Chaque réponse renvoie à la source officielle et indique la date de vérification. Fonctionne hors ligne après votre première visite.",
   "home-questions-english": "Les questions et les explications sont pour l'instant en anglais.",
-  "home-practical-test": "Test pratique : 60 questions CCAR-F ({language})",
   "home-n-questions": {
     "one": "{n} question d'entraînement",
     "many": "{n} questions d'entraînement",
@@ -47,17 +46,7 @@
     "many": "{n} questions à réviser",
     "other": "{n} questions à réviser"
   },
-  "practical-title": "Test pratique",
-  "practical-meta": {
-    "one": "{n} question en {language}",
-    "many": "{n} questions en {language}",
-    "other": "{n} questions en {language}"
-  },
-  "practical-lede": {
-    "one": "Le test pratique du guide de révision : {n} question de mise en situation en {language}, avec le raisonnement derrière chaque bonne réponse.",
-    "many": "Le test pratique du guide de révision : {n} questions de mise en situation en {language}, avec le raisonnement derrière chaque bonne réponse.",
-    "other": "Le test pratique du guide de révision : {n} questions de mise en situation en {language}, avec le raisonnement derrière chaque bonne réponse."
-  },
+  "home-about-exam": "À propos de l'examen",
   "resume-exam": "Session en mode examen non terminée pour {code} : question {n} sur {total}, encore {time} au chronomètre.",
   "resume-practice": "Session d'entraînement non terminée pour {code} : question {n} sur {total}.",
   "resume-button": "Reprendre",
@@ -144,7 +133,6 @@
   "exam-title": "Mode examen",
   "exam-lede-weighted": "Chronométré au rythme du vrai examen ({full} questions en 120 minutes), sans correction avant la remise. Les questions sont tirées en proportion des pondérations des domaines.",
   "exam-lede-even": "Chronométré au rythme du vrai examen ({full} questions en 120 minutes), sans correction avant la remise. Les questions sont réparties à parts égales entre les domaines, faute de pondérations connues.",
-  "exam-lede-practical": "Chronométré au rythme du vrai examen ({full} questions en 120 minutes), sans correction avant la remise. Les questions sont tirées au hasard dans le test.",
   "exam-length-all": {
     "one": "La seule question",
     "many": "Les {n} questions",
@@ -161,7 +149,6 @@
   "exam-start": "Commencer l'examen",
   "practice-title": "Entraînement",
   "practice-lede": "Voyez la réponse, le raisonnement et les sources après chaque question.",
-  "practice-lede-practical": "Voyez la réponse et le raisonnement après chaque question.",
   "practice-so-far": "Jusqu'ici, vous avez répondu à {seen} questions sur {total} ; {missed} ratées au dernier essai.",
   "practice-start": {
     "one": "Commencer ({n} question)",
@@ -291,8 +278,6 @@
   "offer-title": "Prêt pour une série {code} plus difficile ?",
   "offer-body-count": "Vous avez essayé {tried} des {free} questions {code} gratuites. Premium en ajoute {extra} plus difficiles, avec des examens blancs complets : {full} questions en 120 minutes, tirées à chaque fois. {price} en une fois pour les cinq examens, avec une garantie satisfait ou remboursé de 10 jours.",
   "offer-body": "Vous avez essayé {tried} des {free} questions {code} gratuites. Premium en ajoute de plus difficiles, avec des examens blancs complets : {full} questions en 120 minutes, tirées à chaque fois. {price} en une fois pour les cinq examens, avec une garantie satisfait ou remboursé de 10 jours.",
-  "offer-body-practical-count": "Vous avez essayé {tried} des {free} questions du test pratique. Premium en ajoute {extra} plus difficiles, avec des examens blancs complets : {full} questions en 120 minutes, tirées à chaque fois. {price} en une fois pour les cinq examens, avec une garantie satisfait ou remboursé de 10 jours.",
-  "offer-body-practical": "Vous avez essayé {tried} des {free} questions du test pratique. Premium en ajoute de plus difficiles, avec des examens blancs complets : {full} questions en 120 minutes, tirées à chaque fois. {price} en une fois pour les cinq examens, avec une garantie satisfait ou remboursé de 10 jours.",
   "share-title": "Partager ce résultat",
   "share-save": "Enregistrer l'image",
   "share-share": "Partager",

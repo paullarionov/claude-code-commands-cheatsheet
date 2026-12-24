@@ -31,7 +31,7 @@
 
   <!-- Article Meta -->
   <meta property="article:published_time" content="2026-04-12T00:00:00Z">
-  <meta property="article:modified_time" content="2026-04-12T00:00:00Z">
+  <meta property="article:modified_time" content="2026-12-24T00:00:00Z">
   <meta property="article:section" content="Guide">
   <meta property="article:tag" content="Claude Code">
   <meta property="article:tag" content="Architecture">
@@ -57,9 +57,9 @@
       --border:       #EDE6DC;
       --border-faint: #F4EFE8;
       --text:         #1C1917;
-      --text-2:       #7C6F65;
-      --text-3:       #B0A499;
-      --accent:       #C96442;
+      --text-2:       #57534E;
+      --text-3:       #76685D;
+      --accent:       #B4552F;
       --key-bg:       #F2EBE1;
       --key-border:   #E3D6C8;
     }
@@ -70,7 +70,7 @@
       font-family: "Epilogue", -apple-system, system-ui, sans-serif;
       background: var(--bg);
       color: var(--text);
-      font-size: 12px;
+      font-size: 16px;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
@@ -84,7 +84,7 @@
     }
 
     header h1 {
-      font-size: 28px;
+      font-size: 32px;
       font-weight: 700;
       letter-spacing: -0.6px;
       color: var(--text);
@@ -93,7 +93,7 @@
     }
 
     header p {
-      font-size: 13px;
+      font-size: 17px;
       color: var(--text-2);
       max-width: 640px;
       margin: 0 auto;
@@ -105,7 +105,7 @@
       color: var(--accent);
       text-decoration: none;
       font-weight: 500;
-      font-size: 11px;
+      font-size: 15px;
       transition: color 0.18s;
       padding: 0 24px;
     }
@@ -125,7 +125,7 @@
     }
 
     article h2 {
-      font-size: 18px;
+      font-size: 22px;
       font-weight: 600;
       margin: 32px 0 12px;
       letter-spacing: -0.3px;
@@ -133,7 +133,7 @@
     }
 
     article h3 {
-      font-size: 14px;
+      font-size: 19px;
       font-weight: 600;
       margin: 20px 0 8px;
       color: var(--text);
@@ -142,13 +142,13 @@
     article p {
       margin-bottom: 12px;
       color: var(--text);
-      font-size: 12px;
+      font-size: 16px;
       line-height: 1.7;
     }
 
     article ul, article ol {
       margin: 12px 0 12px 20px;
-      font-size: 12px;
+      font-size: 16px;
     }
 
     article li {
@@ -162,7 +162,7 @@
       padding: 2px 6px;
       border-radius: 3px;
       font-family: 'Courier New', monospace;
-      font-size: 11px;
+      font-size: 15px;
     }
 
     pre {
@@ -172,7 +172,7 @@
       border-radius: 4px;
       overflow-x: auto;
       margin: 12px 0;
-      font-size: 11px;
+      font-size: 15px;
       line-height: 1.4;
     }
 
@@ -188,7 +188,7 @@
       padding: 12px 16px;
       margin: 16px 0;
       border-radius: 2px;
-      font-size: 12px;
+      font-size: 16px;
     }
 
     .tip strong {
@@ -202,11 +202,11 @@
       padding: 16px;
       margin: 16px 0;
       border-radius: 4px;
-      font-size: 12px;
+      font-size: 16px;
     }
 
     .feature-box h3 {
-      font-size: 13px;
+      font-size: 17px;
       font-weight: 600;
       margin-bottom: 8px;
       color: var(--text);
@@ -217,7 +217,7 @@
       text-align: center;
       padding: 40px 24px;
       color: var(--text-3);
-      font-size: 11px;
+      font-size: 15px;
       border-top: 1px solid var(--border);
       margin-top: 40px;
     }
@@ -256,7 +256,7 @@
       text-decoration: none;
       color: var(--text);
       font-weight: 600;
-      font-size: 14px;
+      font-size: 19px;
       transition: color 0.18s;
     }
 
@@ -281,7 +281,7 @@
     .nav-menu a {
       color: var(--text);
       text-decoration: none;
-      font-size: 13px;
+      font-size: 17px;
       font-weight: 500;
       transition: color 0.18s;
     }
@@ -299,13 +299,17 @@
     /* ── Mobile Responsive ─────────────────────── */
     @media (max-width: 768px) {
       header { padding: 20px 16px 16px; }
-      header h1 { font-size: 20px; line-height: 1.3; }
-      article h2 { font-size: 16px; margin: 24px 0 8px; }
+      header h1 { font-size: 24px; line-height: 1.3; }
+      article h2 { font-size: 21px; margin: 24px 0 8px; }
       main { padding: 0 16px 32px; }
       .nav-menu { gap: 16px; }
-      .logo { font-size: 13px; }
+      .logo { font-size: 17px; }
     }
-  </style>
+  
+  /* Phones: a wide table scrolls inside the column; long inline code and links wrap */
+  article table { display: block; max-width: 100%; overflow-x: auto; }
+  article :not(pre) > code, article a { overflow-wrap: anywhere; }
+</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -327,7 +331,7 @@
     }
   },
   "datePublished": "2026-04-12",
-  "dateModified": "2026-04-12",
+  "dateModified": "2026-12-24",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://claude-guides.com/blog/claude-code-architectural-patterns.html"
@@ -427,16 +431,16 @@
       </ul>
 
       <h3>Agent Teams for Parallel Development:</h3>
-      <p>Launch multiple agents simultaneously, each with its own worktree (isolated git branch). This enables true parallelization without conflicts:</p>
+      <p>Launch multiple agents simultaneously, each owning its own part of the work. Teammates share one checkout, so split the work by file; for full isolation, run separate sessions in worktrees with <code>claude --worktree</code>:</p>
       <pre><code># Agent A works on feature/auth
 # Agent B works on feature/database
 # Agent C works on feature/api
 # All merge back to main when ready</code></pre>
-      <div class="tip"><strong>💡 Pro Tip:</strong> Use agent teams for features that can be developed independently. Each agent gets a dedicated git worktree, eliminating merge conflicts during development.</div>
+      <div class="tip"><strong>💡 Pro Tip:</strong> Use agent teams for features that can be developed independently. Give each teammate its own set of files: two teammates editing the same file overwrite each other.</div>
 
       <h2>3. Auto Mode: Safety Without Prompts</h2>
       <p>By default, Claude Code asks for permission before executing sensitive operations. <strong>Auto Mode</strong> replaces manual permission prompts with a background safety classifier:</p>
-      <pre><code>claude --enable-auto-mode</code></pre>
+      <pre><code>claude --permission-mode auto</code></pre>
       <p>This allows agents to work autonomously while maintaining safety guardrails. The classifier evaluates risk and auto-approves safe operations, blocking suspicious ones.</p>
 
       <h2>4. Organization & Context Management</h2>
@@ -447,7 +451,7 @@
       <div class="feature-box">
         <h3>Commands</h3>
         <p>"Knowledge injected into existing context — simple user-invoked prompt templates for workflow orchestration."</p>
-        <p>Use when: You need a quick, repeatable workflow. Examples: <code>/batch</code>, <code>/simplify</code>, <code>/commit</code></p>
+        <p>Use when: You need a quick, repeatable workflow. Examples: <code>/batch</code>, <code>/simplify</code>, <code>/security-review</code></p>
       </div>
 
       <div class="feature-box">
@@ -474,18 +478,18 @@
 
       <h3>Scheduled Tasks: /loop vs. /schedule</h3>
       <ul>
-        <li><strong>/loop:</strong> Runs prompts locally on your machine, up to 3 days of persistence. Perfect for polling, monitoring, and recurring tasks that don't require continuous uptime</li>
+        <li><strong>/loop:</strong> Runs prompts locally in your open session; recurring tasks expire after 30 days. Perfect for polling, monitoring, and recurring tasks that don't require continuous uptime</li>
         <li><strong>/schedule:</strong> Runs tasks in the cloud even when your machine is offline. For workflows that must run continuously regardless of your local session state</li>
       </ul>
 
-      <p><strong>Example:</strong> Use <code>/loop 5m "check deployment status"</code> to poll status every 5 minutes for the next 3 days.</p>
+      <p><strong>Example:</strong> Use <code>/loop 5m "check deployment status"</code> to poll status every 5 minutes while the session stays open.</p>
 
       <h3>Parallel Development with Git Worktrees</h3>
-      <p>Claude Code automatically creates isolated git worktrees for each agent, enabling truly parallel development:</p>
-      <pre><code># Each agent gets its own worktree
-agent-1: .git/worktrees/feature-auth
-agent-2: .git/worktrees/feature-database
-agent-3: .git/worktrees/feature-api
+      <p>Claude Code creates isolated git worktrees under <code>.claude/worktrees/</code> for sessions started with <code>--worktree</code> and for subagents set to <code>isolation: worktree</code>, enabling truly parallel development:</p>
+      <pre><code># Each session gets its own worktree
+claude -w feature-auth      # .claude/worktrees/feature-auth
+claude -w feature-database  # .claude/worktrees/feature-database
+claude -w feature-api       # .claude/worktrees/feature-api
 
 # All changes merge cleanly back to main</code></pre>
 
@@ -508,13 +512,7 @@ agent-3: .git/worktrees/feature-api
       </ul>
 
       <h3>Ultraplan: Cloud-Based Planning</h3>
-      <p>Draft implementation plans in the cloud with:</p>
-      <ul>
-        <li>Browser-based review interface</li>
-        <li>Inline comments and suggestions</li>
-        <li>Real-time collaboration with teammates</li>
-        <li>Version history and approval workflows</li>
-      </ul>
+      <p>Ultraplan, which sent a planning task to a cloud session for review in the browser, has been removed from Claude Code. Use plan mode (<code>/plan</code> or <code>Shift+Tab</code>) instead.</p>
 
       <h3>Claude Code Web</h3>
       <p>Run tasks on cloud infrastructure with:</p>
@@ -567,7 +565,7 @@ agent-3: .git/worktrees/feature-api
       <ul>
         <li><strong>Permissions:</strong> Which operations require approval</li>
         <li><strong>Model Config:</strong> Default model, temperature, max tokens</li>
-        <li><strong>Output Styles:</strong> Formatting, colors, verbosity</li>
+        <li><strong>Output Styles:</strong> How Claude formats and explains its responses</li>
         <li><strong>Keyboard Bindings:</strong> Custom shortcuts for frequent actions</li>
         <li><strong>Auto-Behaviors:</strong> Hooks that run before/after operations</li>
       </ul>
@@ -631,6 +629,8 @@ agent-3: .git/worktrees/feature-api
 
       <div class="tip"><strong>🚀 Next Steps:</strong> Start with a single agent on a small feature, master the Research → Plan → Execute pattern, then scale to multi-agent teams and cloud-based workflows. Each step is a natural progression that builds on the previous one.</div>
 
+    <p class="exam-link">Preparing for a Claude certification? See the <a href="/exams/ccar-f/">CCAR-F exam page</a> for the format, domains and a study plan.</p>
+
     </article>
   </main>
 
@@ -641,7 +641,7 @@ agent-3: .git/worktrees/feature-api
 <footer class="site-footer">
   <span><a href="/">Certification</a> <a href="/practice/">Practice tests</a> <a href="/blog/">Blog</a> <a href="https://github.com/paullarionov/claude-certified-architect">GitHub</a> <a href="https://www.linkedin.com/in/paullarionov/">LinkedIn</a> <a href="https://x.com/paullarionov">X</a></span>
   <span>© 2026 Claude Guides by Paul Larionov. Independent community project, not affiliated with or endorsed by Anthropic.</span>
-  <span><a href="/privacy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="/refund.html">Refunds</a></span>
+  <span><a href="/about.html">About</a> <a href="/privacy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="/refund.html">Refunds</a></span>
 </footer>
 </body>
 </html>

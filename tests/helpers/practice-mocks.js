@@ -1,6 +1,4 @@
 // Network mocks for the practice page, shared by practice.spec.js and journeys.spec.js.
-const fs = require('node:fs');
-const path = require('node:path');
 
 // The practice page reads the free banks from GitHub Pages and Premium from the cert-prep-api worker.
 // Both are mocked here, so the tests need no network and no real license.
@@ -30,22 +28,9 @@ function bank(code, from, count) {
   };
 }
 
-// The CCAR-F practical test is served from copies of the study guide's own files (tests/fixtures/ccar-f-practical).
-// A language without a copy gets a 404, as on GitHub Pages for a language the guide has not translated.
-const PRACTICAL_URL = /\/exams\/ccar-f\/practical\/questions\.([a-z-]+)\.json$/;
-function practicalFixture(lang) {
-  const file = path.join(__dirname, '../fixtures/ccar-f-practical', `questions.${lang}.json`);
-  return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null;
-}
-
-/** Answers a request for a free bank on GitHub Pages: a generated exam bank, or the practical test. */
+/** Answers a request for a free bank on GitHub Pages with a generated exam bank. */
 function serveFree(route) {
   const url = route.request().url(), headers = { 'access-control-allow-origin': '*' };
-  const practical = PRACTICAL_URL.exec(url);
-  if (practical) {
-    const json = practicalFixture(practical[1]);
-    return json ? route.fulfill({ json, headers }) : route.fulfill({ status: 404, body: 'Not found', headers });
-  }
   const code = /exams\/([a-z]{4}-[fp])\//.exec(url)[1];
   return route.fulfill({ json: bank(code, 1, 50), headers });
 }
@@ -81,6 +66,6 @@ const withPremium = page => page.addInitScript(cfg => { window.PREMIUM_CONFIG = 
 const storeLicense = page => page.addInitScript(lic => { localStorage.setItem('claude-cert-practice:license', JSON.stringify(lic)); }, GOOD);
 
 module.exports = {
-  FREE, API, CHECKOUT, CODES, GOOD, PRACTICAL_URL,
-  question, bank, practicalFixture, serveFree, mockNetwork, withoutPremium, withPremium, storeLicense,
+  FREE, API, CHECKOUT, CODES, GOOD,
+  question, bank, serveFree, mockNetwork, withoutPremium, withPremium, storeLicense,
 };

@@ -19,6 +19,7 @@
     "og": "node scripts/generate-og-image.mjs",
     "build:home": "node scripts/build-home.mjs",
     "build:nav": "node scripts/build-nav-lang.mjs",
+    "build:exams": "node scripts/build-exams.mjs",
     "i18n:check": "node scripts/check-practice-i18n.mjs",
     "test:live": "playwright test -c playwright.live.config.js"
   },

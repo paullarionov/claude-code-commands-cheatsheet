@@ -30,8 +30,8 @@
 <meta name="twitter:image:alt" content="Claude Certified Architect Certification">
 
 <!-- Article Meta -->
-<meta property="article:published_time" content="2025-04-09T00:00:00Z">
-<meta property="article:modified_time" content="2025-04-09T00:00:00Z">
+<meta property="article:published_time" content="2026-04-01T00:00:00Z">
+<meta property="article:modified_time" content="2026-12-24T00:00:00Z">
 <meta property="article:section" content="Certification">
 <meta property="article:tag" content="Claude">
 <meta property="article:tag" content="Certification">
@@ -57,9 +57,9 @@
     --border:       #EDE6DC;
     --border-faint: #F4EFE8;
     --text:         #1C1917;
-    --text-2:       #7C6F65;
-    --text-3:       #B0A499;
-    --accent:       #C96442;
+    --text-2:       #57534E;
+    --text-3:       #76685D;
+    --accent:       #B4552F;
     --key-bg:       #F2EBE1;
     --key-border:   #E3D6C8;
   }
@@ -70,7 +70,7 @@
     font-family: "Epilogue", -apple-system, system-ui, sans-serif;
     background: var(--bg);
     color: var(--text);
-    font-size: 12px;
+    font-size: 16px;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
@@ -84,7 +84,7 @@
   }
 
   header h1 {
-    font-size: 28px;
+    font-size: 32px;
     font-weight: 700;
     letter-spacing: -0.6px;
     color: var(--text);
@@ -93,7 +93,7 @@
   }
 
   header p {
-    font-size: 13px;
+    font-size: 17px;
     color: var(--text-2);
     max-width: 640px;
     margin: 0 auto;
@@ -105,7 +105,7 @@
     color: var(--accent);
     text-decoration: none;
     font-weight: 500;
-    font-size: 11px;
+    font-size: 15px;
     transition: color 0.18s;
   }
 
@@ -128,7 +128,7 @@
   }
 
   h2 {
-    font-size: 20px;
+    font-size: 24px;
     font-weight: 700;
     color: var(--text);
     margin-top: 32px;
@@ -142,7 +142,7 @@
   }
 
   h3 {
-    font-size: 15px;
+    font-size: 20px;
     font-weight: 600;
     color: var(--text);
     margin-top: 24px;
@@ -172,7 +172,7 @@
     padding: 2px 6px;
     border-radius: 3px;
     font-family: 'SF Mono', 'Fira Code', ui-monospace, monospace;
-    font-size: 11px;
+    font-size: 15px;
     color: var(--text);
   }
 
@@ -207,7 +207,7 @@
     padding: 24px;
     border-top: 1px solid var(--border);
     margin-top: 40px;
-    font-size: 11px;
+    font-size: 15px;
     color: var(--text-2);
   }
 
@@ -222,9 +222,9 @@
 
   @media (max-width: 640px) {
     article { padding: 20px; }
-    h2 { font-size: 18px; }
-    h3 { font-size: 14px; }
-    header h1 { font-size: 20px; line-height: 1.3; }
+    h2 { font-size: 22px; }
+    h3 { font-size: 19px; }
+    header h1 { font-size: 24px; line-height: 1.3; }
   }
 
   /* ── Navigation ──────────────────────────────── */
@@ -274,7 +274,7 @@
   .nav-menu a {
     color: var(--text);
     text-decoration: none;
-    font-size: 12px;
+    font-size: 16px;
     font-weight: 500;
     transition: color 0.18s;
   }
@@ -361,7 +361,7 @@
 
     .logo {
       margin-right: 20px;
-      font-size: 14px;
+      font-size: 19px;
     }
 
     .nav-container {
@@ -379,7 +379,7 @@
 
     .dropdown-menu li a {
       padding: 6px 12px;
-      font-size: 14px;
+      font-size: 19px;
       white-space: normal;
     }
   }
@@ -406,6 +406,10 @@
     --key-bg:       #333333;
     --key-border:   #444444;
   }
+
+  /* Phones: a wide table scrolls inside the column; long inline code and links wrap */
+  article table { display: block; max-width: 100%; overflow-x: auto; }
+  article :not(pre) > code, article a { overflow-wrap: anywhere; }
 </style>
 
 <script src="/js/navbar-loader.js" defer></script>
@@ -430,7 +434,7 @@
     }
   },
   "datePublished": "2026-04-01",
-  "dateModified": "2026-12-22",
+  "dateModified": "2026-12-24",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://claude-guides.com/blog/claude-certified-architect.html"
@@ -505,21 +509,22 @@
 <main>
 <article>
 
-<h2>What is Claude Certified Architect?</h2>
-<p><strong>Claude Certified Architect — Foundations</strong> is Anthropic's official certification program designed to validate expertise in building production-grade applications with the Claude API. This certification demonstrates your mastery of advanced topics including tool integration, context management, structured outputs, and building reliable AI systems.</p>
-<p>The certification is part of Anthropic's commitment to building a community of expert Claude developers and architects who understand best practices for scaling AI applications in enterprise environments.</p>
+<p><strong>Updated for exam guide 1.2:</strong> see <a href="/blog/ccar-f-exam-guide-1-2-changes.html">what changed in the CCAR-F exam guide from version 1.1</a>.</p>
 
-<div class="tip"><strong>📚 Official Source:</strong> Study materials are available at <a href="https://github.com/paullarionov/claude-certified-architect" target="_blank">github.com/paullarionov/claude-certified-architect</a></div>
+<h2>What is Claude Certified Architect?</h2>
+<p><strong>Claude Certified Architect — Foundations</strong> (CCAR-F) is Anthropic's official certification exam for solution architects who build production applications with Claude: the Claude API, the Claude Agent SDK, Claude Code and the Model Context Protocol (MCP). This certification demonstrates your mastery of advanced topics including tool integration, context management, structured outputs, and building reliable AI systems.</p>
+<p>It is one of five Claude certification exams on three tracks: CCAO-F (Associate – Foundations), CCDV-F and CCDV-P (Developer), CCAR-F and CCAR-P (Architect). CCAR-P is the Professional exam that follows CCAR-F on the Architect track.</p>
+
+<div class="tip"><strong>📚 Study guide:</strong> A free community study guide (not an official Anthropic resource) is available at <a href="https://github.com/paullarionov/claude-certified-architect" target="_blank">github.com/paullarionov/claude-certified-architect</a></div>
 
 <h2>Certification Overview</h2>
-<p>The Claude Certified Architect program focuses on foundations-level architecture with comprehensive coverage of:</p>
+<p>CCAR-F is a proctored exam of 60 questions in 120 minutes, all scenario-based multiple choice, built around 4 scenarios drawn from a bank of 6. You pass at a scaled score of 720 out of 1,000, and the certificate is valid for 12 months. The official exam guide (version 1.2, December 2026) splits it into five domains:</p>
 <ul>
-  <li><strong>Tool Design & Integration:</strong> Building custom tools that Claude can use effectively</li>
-  <li><strong>Model Context Protocol (MCP):</strong> Standardized approach to connecting Claude with external systems</li>
-  <li><strong>Structured Outputs:</strong> Ensuring reliable, parseable AI responses with JSON schema</li>
-  <li><strong>Context Management:</strong> Optimizing prompt structure, token usage, and conversation flow</li>
-  <li><strong>Reliability Patterns:</strong> Implementing error handling, retries, and validation strategies</li>
-  <li><strong>Advanced Prompting:</strong> Techniques for controlling behavior and improving output quality</li>
+  <li><strong>Agentic Architecture & Orchestration (27%):</strong> agentic loops, coordinator-subagent systems, Agent SDK hooks, session state</li>
+  <li><strong>Tool Design & MCP Integration (18%):</strong> tool interfaces, structured error responses, MCP servers in Claude Code and agents, built-in tools</li>
+  <li><strong>Claude Code Configuration & Workflows (20%):</strong> CLAUDE.md hierarchy, slash commands and skills, plan mode, CI/CD</li>
+  <li><strong>Prompt Engineering & Structured Output (20%):</strong> explicit criteria, few-shot examples, JSON schemas, validation and retry, batch processing</li>
+  <li><strong>Context Management & Reliability (15%):</strong> long context, escalation, error handling, human review</li>
 </ul>
 
 <h2>Who Should Get Certified?</h2>
@@ -535,7 +540,7 @@
 
 <h2>Certification Access & Eligibility</h2>
 <h3>Partner Network Access</h3>
-<p>The certification is currently available to members of the <strong>Anthropic Partner Network</strong> with verified company emails. This ensures the program maintains high standards and reaches professionals actively building with Claude.</p>
+<p>Only people at <strong>Claude Partner Network</strong> organizations can register, with a company email on a partner domain. Membership in the network is free for the organization.</p>
 
 <h3>Pricing Model</h3>
 <ul>
@@ -544,12 +549,12 @@
 </ul>
 
 <h3>How to Request Access</h3>
-<p>Partner organizations and employees can request access through <strong>Anthropic's Skilljar platform</strong>. Contact Anthropic or your partner network representative with your company email to get started.</p>
+<p>Employees of partner organizations register on <strong>Anthropic's partner certification portal</strong> (Skilljar) with their company email (<a href="https://anthropic-partners.skilljar.com/page/faq-certifications" target="_blank" rel="noopener">certification FAQ</a>). If your organization is not a partner yet, it can apply to the network at <a href="https://claude.com/partners" target="_blank" rel="noopener">claude.com/partners</a>.</p>
 
-<div class="tip"><strong>💡 For Partners:</strong> If your company is part of the Anthropic Partner Network, work with your organization's Anthropic account manager to register employees for the free certification.</div>
+<div class="tip"><strong>💡 For Partners:</strong> If your company is part of the Claude Partner Network, register with your company email on the partner domain. The certification is not free: CCAR-F costs $125.</div>
 
 <h2>Study Materials & Resources</h2>
-<p>The free community study guide (not an official Anthropic resource) is available in <strong>18 languages</strong> and comes in two formats:</p>
+<p>The free community study guide (not an official Anthropic resource) is available in <strong>18 languages</strong> and comes in three formats:</p>
 
 <h3>Available Languages</h3>
 <p>English, Spanish, French, German, Italian, Portuguese (Brazil), Russian, Ukrainian, Turkish, Arabic, Hebrew, Hindi, Urdu, Vietnamese, Japanese, Korean, Chinese (Simplified) and Chinese (Traditional).</p>
@@ -558,6 +563,7 @@
 <ul>
   <li><strong>Markdown files:</strong> Available in the GitHub repository for online reading</li>
   <li><strong>PDF documents:</strong> Downloadable for offline study and reference</li>
+  <li><strong>EPUB ebooks:</strong> For e-readers, one download per language</li>
 </ul>
 
 <p>All materials are maintained in the <a href="https://github.com/paullarionov/claude-certified-architect" target="_blank">claude-certified-architect GitHub repository</a> with regular updates as Claude API evolves.</p>
@@ -588,7 +594,7 @@
 <p>Ensure Claude returns reliable, parseable data with guaranteed formats:</p>
 <ul>
   <li>JSON Schema specification and validation</li>
-  <li>Forcing structured output with <code>response_format</code> parameter</li>
+  <li>Forcing structured output with <code>output_config.format</code> (<code>type: "json_schema"</code>), or strict tool use with <code>strict: true</code></li>
   <li>Handling edge cases in structured outputs</li>
   <li>Combining structured outputs with tool use</li>
   <li>Performance implications of structured outputs</li>
@@ -601,7 +607,7 @@
   <li>Prompt structure best practices (system prompts, examples, instructions)</li>
   <li>Few-shot prompting and in-context learning</li>
   <li>Handling long documents and large datasets</li>
-  <li>Cache control with prompt caching (beta feature)</li>
+  <li>Prompt caching with <code>cache_control</code></li>
 </ul>
 
 <h3>5. Reliability & Error Handling</h3>
@@ -625,14 +631,14 @@
 </ul>
 
 <h2>Complementary Free Courses</h2>
-<p>Anthropic Academy offers 13 complementary free courses that align with the certification:</p>
+<p>Claude Academy offers 13 complementary free courses that align with the certification:</p>
 <ul>
   <li><strong>Claude 101:</strong> Foundation knowledge about Claude and its capabilities</li>
-  <li><strong>AI Fluency:</strong> Understanding AI concepts, limitations, and responsible use</li>
-  <li><strong>Agent Skills:</strong> Building autonomous agents with Claude</li>
-  <li><strong>API Development:</strong> Using the Claude API effectively</li>
-  <li><strong>MCP Fundamentals:</strong> Introduction to Model Context Protocol</li>
-  <li><strong>Prompt Engineering:</strong> Crafting effective prompts for different use cases</li>
+  <li><strong>AI Fluency: Framework & Foundations:</strong> Understanding AI concepts, limitations, and responsible use</li>
+  <li><strong>Introduction to Agent Skills:</strong> Building, configuring and sharing Skills in Claude Code</li>
+  <li><strong>Building with the Claude API:</strong> Tool use, streaming, SDKs and production patterns</li>
+  <li><strong>Introduction to Model Context Protocol:</strong> MCP servers and clients from scratch</li>
+  <li><strong>Claude Code in Action:</strong> Claude Code in a real development workflow</li>
   <li><strong>And more...</strong> Covering specialized topics in AI architecture</li>
 </ul>
 
@@ -665,10 +671,10 @@
 <h2>Repository & Community</h2>
 <p>The certification materials are maintained in an open GitHub repository with strong community engagement:</p>
 <ul>
-  <li><strong>~1,000 stars:</strong> Popular resource in the Claude developer community</li>
-  <li><strong>~193 forks:</strong> Used as basis for company-specific training</li>
+  <li><strong>5,600+ stars:</strong> Popular resource in the Claude developer community</li>
+  <li><strong>1,300+ forks:</strong> Used as basis for company-specific training</li>
   <li><strong>Open contributions:</strong> Community submissions for language translations and improvements</li>
-  <li><strong>Auto-conversion:</strong> Markdown files automatically convert to PDF format</li>
+  <li><strong>Auto-conversion:</strong> Markdown files automatically convert to PDF and EPUB</li>
 </ul>
 
 <p>The repository encourages contributions, especially language translations. If you can help translate materials to additional languages, your contributions are welcome!</p>
@@ -696,19 +702,19 @@
 
 <h3>For Partner Network Members</h3>
 <ol>
-  <li>Verify your company email with Anthropic Partner Network</li>
-  <li>Request access through Anthropic's Skilljar platform</li>
+  <li>Confirm that your organization is in the Claude Partner Network</li>
+  <li>Register on Anthropic's partner certification portal with your company email</li>
   <li>Study the materials in your preferred language</li>
   <li>Complete practice assessments and projects</li>
-  <li>Take the certification exam</li>
+  <li>Book and take the proctored exam ($125, 120 minutes)</li>
 </ol>
 
 <h3>For Everyone Else</h3>
 <ol>
   <li>Explore the <a href="https://github.com/paullarionov/claude-certified-architect" target="_blank">GitHub repository</a> to preview materials</li>
-  <li>Sign up for free Anthropic Academy courses</li>
+  <li>Sign up for free Claude Academy courses</li>
   <li>Experiment with Claude API and build projects</li>
-  <li>Watch for general availability ($99) coming soon</li>
+  <li>Registration needs a Claude Partner Network organization; if your employer is not a partner, it can join the network for free</li>
 </ol>
 
 <div class="tip"><strong>🚀 Next Step:</strong> Visit the community repository to browse study materials and get started with your certification journey.</div>
@@ -717,9 +723,9 @@
 <ul>
   <li><strong>Official certification:</strong> Validated credential from Anthropic</li>
   <li><strong>Comprehensive curriculum:</strong> Covers MCP, tools, structured outputs, context, and reliability</li>
-  <li><strong>Multiple formats:</strong> Study in markdown or PDF, 18 languages</li>
+  <li><strong>Multiple formats:</strong> Study in Markdown, PDF or EPUB, 18 languages</li>
   <li><strong>Practical focus:</strong> Real-world scenarios, exercises, and hands-on projects</li>
-  <li><strong>Community-driven:</strong> ~1,000 developers already studying and contributing</li>
+  <li><strong>Community-driven:</strong> 5,600+ stars on GitHub and 27 contributors</li>
   <li><strong>Career value:</strong> Demonstrates expertise in production AI architecture</li>
   <li><strong>Access:</strong> Open to people at Claude Partner Network organizations; exams cost $99 to $175</li>
 </ul>
@@ -729,14 +735,16 @@
   <li><a href="/blog/claude-certified-architect-practice-questions.html">Practice Questions With Explanations</a></li>
   <li><a href="https://github.com/paullarionov/claude-certified-architect" target="_blank">Claude Certified Architect Repository</a></li>
   <li><a href="https://www.anthropic.com/" target="_blank">Anthropic Official Website</a></li>
-  <li><a href="https://docs.anthropic.com/" target="_blank">Claude API Documentation</a></li>
+  <li><a href="https://platform.claude.com/docs/" target="_blank">Claude API Documentation</a></li>
   <li><a href="https://academy.claude.com/" target="_blank" rel="noopener">Claude Academy (Free Courses)</a></li>
-  <li><a href="https://www.anthropic.com/partners" target="_blank">Anthropic Partner Network</a></li>
+  <li><a href="https://www.anthropic.com/news/claude-partner-network" target="_blank">Claude Partner Network</a></li>
 </ul>
 
 <h2>Conclusion</h2>
 <p>The Claude Certified Architect — Foundations certification is your pathway to becoming an expert in building production-grade AI systems with Claude. Whether you're designing enterprise AI applications, leading AI initiatives, or building the next generation of AI-powered products, this certification provides the knowledge and credentials you need.</p>
 <p>Start with the free study materials, experiment with building tools and integrations, and join the growing community of Claude architects. The future of AI development rewards those who understand not just how to use Claude, but how to architect robust, scalable systems around it.</p>
+
+<p class="exam-link">Preparing for a Claude certification? See the <a href="/exams/ccar-f/">CCAR-F exam page</a> for the format, domains and a study plan.</p>
 
 </article>
 </main>
@@ -744,7 +752,7 @@
 <footer class="site-footer">
   <span><a href="/">Certification</a> <a href="/practice/">Practice tests</a> <a href="/blog/">Blog</a> <a href="https://github.com/paullarionov/claude-certified-architect">GitHub</a> <a href="https://www.linkedin.com/in/paullarionov/">LinkedIn</a> <a href="https://x.com/paullarionov">X</a></span>
   <span>© 2026 Claude Guides by Paul Larionov. Independent community project, not affiliated with or endorsed by Anthropic.</span>
-  <span><a href="/privacy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="/refund.html">Refunds</a></span>
+  <span><a href="/about.html">About</a> <a href="/privacy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="/refund.html">Refunds</a></span>
 </footer>
 </body>
 </html>

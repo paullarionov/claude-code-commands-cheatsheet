@@ -100,8 +100,7 @@
   "sameAs": [
     "https://www.linkedin.com/in/paullarionov/",
     "https://x.com/paullarionov",
-    "https://github.com/paullarionov/claude-certified-architect",
-    "https://t.me/prompt_design"
+    "https://github.com/paullarionov/claude-certified-architect"
   ]
 }
 </script>
@@ -139,7 +138,7 @@
       "name": "練習題是免費的嗎？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "是的。學習指南、全部 260 道練習題、計時考試、電子書與 Anki 牌組都在 GitHub 上免費提供，採用 CC BY-NC 4.0 授權。不用註冊。Premium 是選購的一次性升級。"
+        "text": "是的。學習指南、全部 260 道練習題、計時考試與電子書都在 GitHub 上免費提供，採用 CC BY-NC 4.0 授權。不用註冊。Premium 是選購的一次性升級。"
       }
     },
     {
@@ -187,7 +186,6 @@
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="/assets/moments/moments.js">
 <link rel="modulepreload" href="/assets/moments/lib.js">
-<link rel="modulepreload" href="/assets/moments/word-highlight/moment.js">
 <link rel="modulepreload" href="/assets/moments/iris-opens/moment.js">
 <!-- page CSS: what sits inside a visual (the trainer window, the review frame), the language menu and one --p-h per card group -->
 <style>
@@ -220,6 +218,7 @@
 .tw__exp { margin: 0; padding: 10px 12px; border-radius: 9px; background: #f6f2ec; font-size: 13px; }
 .tw__exp b { font-weight: 500; }
 .tw__src { font-size: 12px; color: #6b6661; }
+/* a long compound word (German "Geheimhaltungsvereinbarung") hyphenates instead of running past a phone screen */
 /* right to left: arrows point the way the line reads */
 html[dir="rtl"] .link::after { content: "\2190"; }
 html[dir="rtl"] :is(.btn--primary, .btn--secondary)::after, html[dir="rtl"] .m-arrow { transform: scaleX(-1); }
@@ -269,6 +268,8 @@ html[dir="rtl"] .m-arrow { margin-right: 0; margin-left: -2px; }
 .xw__rows li:first-child { border-top: 0; }
 .xw__code { grid-row: 1 / 3; font: 500 14px/1.4 var(--font-mono); color: var(--accent); }
 .xw__name { font-weight: 500; color: var(--u-ink); }
+a.xw__name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a.xw__name:hover { color: var(--accent); }
 .xw__fee { font-variant-numeric: tabular-nums; color: var(--u-ink); }
 .xw__rows .link { grid-column: 2 / 4; justify-self: start; font-size: var(--t-small); }
 @media (min-width: 1024px) {
@@ -301,7 +302,8 @@ html[dir="rtl"] .m-arrow { margin-right: 0; margin-left: -2px; }
 /* the guide's languages */
 #guide .panel { --p-h: 420px; }
 #guide .rows__value { display: flex; gap: var(--s-2); width: 72px; }
-@media (max-width: 639px) { #guide .panel { --p-h: 220px; } .hero .pill .muted { display: none; } }
+/* on a phone the badge keeps the proof: the stars, not the label */
+@media (max-width: 639px) { #guide .panel { --p-h: 220px; } .hero .pill > span:first-child { display: none; } .hero .pill .muted { color: inherit; } }
 /* the results screen beside the plans */
 #premium { --mo-gap: clamp(16px, 2vw, 24px); }
 #premium .grid > .stack-4 { display: flex; flex-direction: column; }
@@ -336,7 +338,7 @@ html[dir="rtl"] .m-arrow { margin-right: 0; margin-left: -2px; }
      close close-type, footer footer-statement, rhythm space, buttons arrow, mark the client's logo, ground painting
      palette: the client's own (Claude Guides cream, warm ink, terracotta) through start.mjs brand; type epilogue
      effect: painterly-landscape behind the hero window
-     moments: word-highlight (#source), iris-opens (#premium) -->
+     moments: iris-opens (#premium) -->
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">跳到主要內容</a>
@@ -488,11 +490,11 @@ html[dir="rtl"] .m-arrow { margin-right: 0; margin-left: -2px; }
             <span class="ui-win__crumb"><img class="ui-brand" src="/favicon.svg" alt="" width="16" height="16" loading="lazy">Claude Guides <i>/</i> <b>考試</b></span>
           </div>
           <ul class="xw__rows">
-              <li><span class="xw__code">CCAO-F</span><span class="xw__name">Associate – Foundations</span><span class="xw__fee">$99</span><a class="link" href="/practice/?lang=zh-tw#/ccao-f">練習 50 道題</a></li>
-              <li><span class="xw__code">CCDV-F</span><span class="xw__name">Developer – Foundations</span><span class="xw__fee">$125</span><a class="link" href="/practice/?lang=zh-tw#/ccdv-f">練習 50 道題</a></li>
-              <li><span class="xw__code">CCDV-P</span><span class="xw__name">Developer – Professional</span><span class="xw__fee">$175</span><a class="link" href="/practice/?lang=zh-tw#/ccdv-p">練習 50 道題</a></li>
-              <li><span class="xw__code">CCAR-F</span><span class="xw__name">Architect – Foundations</span><span class="xw__fee">$125</span><a class="link" href="/practice/?lang=zh-tw#/ccar-f">練習 60 道題</a></li>
-              <li><span class="xw__code">CCAR-P</span><span class="xw__name">Architect – Professional</span><span class="xw__fee">$175</span><a class="link" href="/practice/?lang=zh-tw#/ccar-p">練習 50 道題</a></li>
+              <li><span class="xw__code">CCAO-F</span><a class="xw__name" href="/exams/ccao-f/" hreflang="en">Associate – Foundations</a><span class="xw__fee">$99</span><a class="link" href="/practice/?lang=zh-tw#/ccao-f">練習 50 道題</a></li>
+              <li><span class="xw__code">CCDV-F</span><a class="xw__name" href="/exams/ccdv-f/" hreflang="en">Developer – Foundations</a><span class="xw__fee">$125</span><a class="link" href="/practice/?lang=zh-tw#/ccdv-f">練習 50 道題</a></li>
+              <li><span class="xw__code">CCDV-P</span><a class="xw__name" href="/exams/ccdv-p/" hreflang="en">Developer – Professional</a><span class="xw__fee">$175</span><a class="link" href="/practice/?lang=zh-tw#/ccdv-p">練習 50 道題</a></li>
+              <li><span class="xw__code">CCAR-F</span><a class="xw__name" href="/exams/ccar-f/" hreflang="en">Architect – Foundations</a><span class="xw__fee">$125</span><a class="link" href="/practice/?lang=zh-tw#/ccar-f">練習 60 道題</a></li>
+              <li><span class="xw__code">CCAR-P</span><a class="xw__name" href="/exams/ccar-p/" hreflang="en">Architect – Professional</a><span class="xw__fee">$175</span><a class="link" href="/practice/?lang=zh-tw#/ccar-p">練習 50 道題</a></li>
           </ul>
         </div>
       </div>
@@ -503,11 +505,9 @@ html[dir="rtl"] .m-arrow { margin-right: 0; margin-left: -2px; }
     <div class="wrap">
       <div class="grid">
         <div class="span-5 stack-5">
-          <h2 id="guide-h">學習指南：18 種語言、四種格式</h2>
+          <h2 id="guide-h">學習指南：18 種語言、三種格式</h2>
           <ul class="rows">
             <li><span class="rows__name"><a class="link" href="https://github.com/paullarionov/claude-certified-architect/releases/latest">PDF 與 EPUB 電子書</a></span><p>每種語言一個 zip 檔，也可一次下載全部 18 種。</p><span class="rows__value"><img class="ic ic-32" src="/assets/icons/pdf.svg" alt="PDF" width="32" height="32" loading="lazy"> <img class="ic ic-32" src="/assets/icons/epub.svg" alt="EPUB" width="32" height="32" loading="lazy"></span></li>
-            <li><span class="rows__name"><a class="link" href="https://github.com/paullarionov/claude-certified-architect/tree/main/anki">Anki 記憶卡牌組</a></span><p>把實作測驗做成記憶卡，用於間隔重複。</p><span class="rows__value"><img class="ic ic-32 ic-tall" src="/assets/icons/anki.svg" alt="Anki" width="25" height="32" loading="lazy"></span></li>
-            <li><span class="rows__name"><a class="link" href="/practice/?lang=zh-tw#/ccar-f-practical">CCAR-F 實作測驗</a></span><p>60 道情境題，提供九種語言，在練習工具中評分。</p><span class="rows__value"><img class="ic ic-32" src="/favicon.svg" alt="Claude Guides" width="32" height="32" loading="lazy"></span></li>
             <li><span class="rows__name"><a class="link" href="https://github.com/paullarionov/claude-certified-architect">GitHub 上的修正與翻譯</a></span><p>已有 27 人提交修正、翻譯與工具。對任何題目有疑問，歡迎開 issue。</p><span class="rows__value"><img class="ic ic-32 ic-ink" src="/assets/icons/github.svg" alt="GitHub" width="32" height="31" loading="lazy"></span></li>
           </ul>
         </div>
@@ -540,13 +540,6 @@ html[dir="rtl"] .m-arrow { margin-right: 0; margin-left: -2px; }
     </div>
   </section>
 
-  <section class="section statement" id="source" data-moment="word-highlight" aria-label="題目從哪裡來">
-    <div class="wrap">
-      <p class="t-label">題目從哪裡來</p>
-      <p class="mo-wh__text">每道練習題都根據 Anthropic 的公開文件撰寫，並連結到出處頁面。真正的考題受保密協議約束，所以這裡<strong>一題也沒有</strong>。</p>
-    </div>
-  </section>
-
   <section class="section ground-inverse" id="premium" style="--hm: 2" data-moment="iris-opens" data-moment-opts='{"from": "base"}' aria-labelledby="premium-h">
     <div class="wrap">
       <div class="grid fill">
@@ -567,8 +560,7 @@ html[dir="rtl"] .m-arrow { margin-right: 0; margin-left: -2px; }
             <li>五項考試的 260 道練習題</li>
             <li>每個選項都附詳解與出處</li>
             <li>計時考試模式，依領域評分</li>
-            <li>學習指南、電子書與 Anki 牌組</li>
-            <li>CCAR-F 實作測驗</li>
+            <li>學習指南與電子書</li>
           </ul>
         </article>
         <article class="card card--plan is-featured span-4 start-9">
@@ -600,7 +592,7 @@ html[dir="rtl"] .m-arrow { margin-right: 0; margin-left: -2px; }
           <div class="faq__item"><h3>考試形式與及格分數為何？</h3><p>每項考試皆有監考，時長 120 分鐘。量尺分數達 720 分（滿分 1,000 分）即及格，證照效期 12 個月。</p></div>
           <div class="faq__item"><h3>誰可以報名 Claude 認證？</h3><p>只有 Claude Partner Network 成員組織的人員可以報名，且須使用合作夥伴網域的公司電子郵件。組織加入此網路不需付費。</p></div>
           <div class="faq__item"><h3>應該先考哪一項？</h3><p>用 Claude 處理寫作、分析或營運：從 CCAO-F 開始。撰寫呼叫 Claude 的程式碼：CCDV-F。為團隊或客戶設計以 Claude 為核心的系統：CCAR-F。所有考試都沒有先修要求。</p></div>
-          <div class="faq__item"><h3>練習題是免費的嗎？</h3><p>是的。學習指南、全部 260 道練習題、計時考試、電子書與 Anki 牌組都在 GitHub 上免費提供，採用 <a href="https://github.com/paullarionov/claude-certified-architect/blob/main/LICENSE">CC BY-NC 4.0</a> 授權。不用註冊。<a href="/practice/?lang=zh-tw">Premium</a> 是選購的一次性升級。</p></div>
+          <div class="faq__item"><h3>練習題是免費的嗎？</h3><p>是的。學習指南、全部 260 道練習題、計時考試與電子書都在 GitHub 上免費提供，採用 <a href="https://github.com/paullarionov/claude-certified-architect/blob/main/LICENSE">CC BY-NC 4.0</a> 授權。不用註冊。<a href="/practice/?lang=zh-tw">Premium</a> 是選購的一次性升級。</p></div>
           <div class="faq__item"><h3>Claude 認證考試要多少錢？</h3><p>截至 2026 年 12 月：Associate – Foundations 為 $99，Developer 或 Architect – Foundations 為 $125，每項 Professional 考試為 $175。報名前請先查閱官方考試指南。</p></div>
         </div>
       </div>
@@ -623,9 +615,9 @@ html[dir="rtl"] .m-arrow { margin-right: 0; margin-left: -2px; }
           <a class="nav__logo" href="/zh-tw/"><img src="/favicon.svg" alt="" width="24" height="24" loading="lazy">Claude Guides</a>
           <p class="footer__lede">Claude 考試的練習題與學習指南。</p>
         </div>
-        <div class="span-2 start-7 footer__col"><h3>練習</h3><ul><li><a href="/practice/?lang=zh-tw">練習測驗</a></li><li><a href="/practice/?lang=zh-tw#/ccar-f-practical">實作測驗</a></li><li><a href="#premium">Premium</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>學習</h3><ul><li><a href="https://github.com/paullarionov/claude-certified-architect/blob/main/guide_zh-tw.md">學習指南</a></li><li><a href="https://github.com/paullarionov/claude-certified-architect/releases/latest">電子書</a></li><li><a href="https://github.com/paullarionov/claude-certified-architect/tree/main/anki">Anki 牌組</a></li><li><a href="/blog/">部落格</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>專案</h3><ul><li><a href="https://github.com/paullarionov/claude-certified-architect">GitHub</a></li><li><a href="https://www.linkedin.com/in/paullarionov/">LinkedIn</a></li><li><a href="https://x.com/paullarionov">X</a></li></ul></div>
+        <div class="span-2 start-7 footer__col"><h3>練習</h3><ul><li><a href="/practice/?lang=zh-tw">練習測驗</a></li><li><a href="#premium">Premium</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>學習</h3><ul><li><a href="https://github.com/paullarionov/claude-certified-architect/blob/main/guide_zh-tw.md">學習指南</a></li><li><a href="https://github.com/paullarionov/claude-certified-architect/releases/latest">電子書</a></li><li><a href="/blog/">部落格</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>專案</h3><ul><li><a href="/about.html">關於本站</a></li><li><a href="https://github.com/paullarionov/claude-certified-architect">GitHub</a></li><li><a href="https://www.linkedin.com/in/paullarionov/">LinkedIn</a></li><li><a href="https://x.com/paullarionov">X</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>© 2026 Claude Guides，作者 Paul Larionov。獨立社群專案，與 Anthropic 無關，亦未獲其背書。</span>

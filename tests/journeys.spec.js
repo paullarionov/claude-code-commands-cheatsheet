@@ -1,6 +1,6 @@
 const { test, expect, devices } = require('@playwright/test');
 const fs = require('node:fs');
-const { CHECKOUT, mockNetwork, withPremium, withoutPremium, practicalFixture, FREE, API } = require('./helpers/practice-mocks');
+const { CHECKOUT, mockNetwork, withPremium, withoutPremium, FREE, API } = require('./helpers/practice-mocks');
 
 // Whole visitor journeys across pages, clicking what a person sees. Only other hosts are mocked:
 // the free banks on github.io, the license worker, PostHog and Dodo checkout (never opened).
@@ -31,8 +31,6 @@ async function visitor(page, baseURL, { premium = true, allow } = {}) {
   return { seen, problems: watch(page, baseURL, allow) };
 }
 
-const noBackticks = text => text.replace(/`/g, '');   // `code` in a bank is shown as code
-
 test.describe('journeys', () => {
   test('an English newcomer finds the trainer, practises, retries the misses and sees the offer', async ({ page, baseURL }) => {
     const { problems } = await visitor(page, baseURL);
@@ -44,10 +42,9 @@ test.describe('journeys', () => {
       await expect(page).toHaveURL(/\/practice\/$/);
     });
 
-    await test.step('trainer home: five exams and the practical test', async () => {
+    await test.step('trainer home: five exams', async () => {
       await expect(page.getByRole('heading', { level: 1 })).toHaveText('Practice questions for the Claude certification exams');
-      await expect(page.locator('.exam-row:not(.practical-row)')).toHaveCount(5);
-      await expect(page.getByRole('link', { name: 'CCAR-F Practical test' })).toBeVisible();
+      await expect(page.locator('.exam-row')).toHaveCount(5);
       await page.getByRole('link', { name: /^CCAR-F Exam/ }).click();
       await expect(page).toHaveURL(/#\/ccar-f$/);
     });
@@ -239,7 +236,7 @@ test.describe('journeys', () => {
       await page.goto('/blog/best-practices.html');
       await page.locator('nav.navbar').getByRole('link', { name: 'Practice' }).click();
       await expect(page).toHaveURL(/\/practice\/$/);
-      await expect(page.locator('.exam-row')).toHaveCount(6);
+      await expect(page.locator('.exam-row')).toHaveCount(5);
     });
 
     await test.step('blog post: answers stay hidden until asked for', async () => {
@@ -294,7 +291,7 @@ test.describe('journeys', () => {
     await test.step('the license server is down: the free trainer still works', async () => {
       await page.route(`${API}/**`, route => route.fulfill({ status: 503, body: 'Unavailable', headers: { 'access-control-allow-origin': '*' } }));
       await page.goto('/practice/');
-      await expect(page.locator('.exam-row')).toHaveCount(6);
+      await expect(page.locator('.exam-row')).toHaveCount(5);
       await page.getByRole('link', { name: /^CCAO-F/ }).click();
       await page.getByRole('button', { name: /^Start practice/ }).click();
       await page.getByText('Right', { exact: true }).click();
@@ -321,9 +318,8 @@ test.describe('journeys', () => {
 test.describe('journeys: a Russian visitor', () => {
   test.use({ locale: 'ru-RU' });
 
-  test('follows the language suggestion and does the practical test in Russian', async ({ page, baseURL }) => {
+  test('follows the language suggestion and practises CCAR-F in Russian', async ({ page, baseURL }) => {
     const { problems } = await visitor(page, baseURL, { premium: false });
-    const tasks = practicalFixture('ru');
 
     await test.step('English home page suggests Russian', async () => {
       await page.goto('/');
@@ -341,28 +337,29 @@ test.describe('journeys: a Russian visitor', () => {
       expect(await page.evaluate(() => localStorage.getItem('claude-guides:lang'))).toBe('ru');
     });
 
-    await test.step('the practical test row is in Russian', async () => {
-      const row = page.locator('.practical-row');
-      await expect(row).toContainText('60 вопросов, язык: Русский');
-      await row.getByRole('link', { name: 'CCAR-F Практический тест' }).click();
-      await page.getByRole('button', { name: 'Начать тренировку (60 вопросов)' }).click();
+    await test.step('the exam rows are in Russian; the questions are in English, and the page says so', async () => {
+      await expect(page.locator('main')).toContainText(ru['home-questions-english']);
+      const row = page.locator('.exam-row', { hasText: 'CCAR-F' });
+      await expect(row).toContainText('50 тренировочных вопросов');
+      await row.locator('h2 a').click();
+      await expect(page).toHaveURL(/#\/ccar-f$/);
+      await page.getByRole('button', { name: 'Начать тренировку (50 вопросов)' }).click();
     });
 
-    await test.step('a wrong answer: the Russian explanation under the right option', async () => {
-      await page.locator('label.opt').first().click();
+    await test.step('a wrong answer: the Russian verdict, the English explanation under the right option', async () => {
+      await page.getByText('Wrong one', { exact: true }).click();   // the generated banks keep the right answer under A
       await page.getByRole('button', { name: ru['session-check'] }).click();
-      const id = await page.locator('.refs .code').textContent();
-      const task = tasks.questions.find(q => q.id === id);
-      await expect(page.locator('.q-head .muted')).toHaveText(task.topic);
-      await expect(page.locator('li.is-correct .why')).toHaveText(noBackticks(task.explanation));
-      await expect(page.locator('li.is-correct .mark')).toContainText(/Правильный ответ|Ваш ответ — верный/);
+      await expect(page.locator('.q-head .muted')).toHaveText(/^Domain (one|two)$/);
+      await expect(page.locator('li.is-correct .why')).toHaveText('Because.');
+      await expect(page.locator('li.is-correct .why')).toHaveAttribute('lang', 'en');
+      await expect(page.locator('li.is-correct .mark')).toContainText(ru['review-correct']);
     });
 
     await test.step('finish: the results are in Russian', async () => {
       await page.getByRole('button', { name: ru['session-finish'] }).click();
       await page.getByRole('dialog').getByRole('button', { name: ru['dialog-finish-ok'] }).click();
-      await expect(page.locator('.score')).toHaveText(/^Верно: (0|100)%$/);
-      await expect(page).toHaveTitle(/CCAR-F Практический тест/);
+      await expect(page.locator('.score')).toHaveText('Верно: 0%');
+      await expect(page).toHaveTitle(/CCAR-F/);
     });
 
     await test.step('the navbar leads back to the Russian home page', async () => {
@@ -384,7 +381,7 @@ test.describe('journeys: an Arabic visitor on a phone', () => {
   const { defaultBrowserType, ...iphone } = devices['iPhone 13'];   // CI has Chromium only
   test.use(iphone);
 
-  test('reads right to left, takes a short exam of the English practical test, then switches to English', async ({ page, baseURL }) => {
+  test('reads right to left, takes a short CCAR-F exam in English, then switches to English', async ({ page, baseURL }) => {
     const { problems } = await visitor(page, baseURL, { premium: false });
 
     await test.step('Arabic home page is right to left', async () => {
@@ -397,8 +394,9 @@ test.describe('journeys: an Arabic visitor on a phone', () => {
     await test.step('trainer in Arabic, right to left', async () => {
       await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(ar['home-title']);
-      await expect(page.locator('.practical-row')).toContainText('English');
-      await page.locator('.practical-row').getByRole('link', { name: `CCAR-F ${ar['practical-title']}` }).click();
+      await expect(page.locator('main')).toContainText(ar['home-questions-english']);
+      await page.locator('.exam-row', { hasText: 'CCAR-F' }).locator('h2 a').click();
+      await expect(page).toHaveURL(/#\/ccar-f$/);
     });
 
     await test.step('a 10-question exam: English questions keep left-to-right text', async () => {

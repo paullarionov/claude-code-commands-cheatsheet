@@ -2,7 +2,8 @@
 // Offline copy of the practice page and its question banks. Network first, so a deploy or a new
 // question shows at once; the cache only answers when the network does not.
 
-const CACHE = 'claude-cert-practice-v1';
+// v2: the retired CCAR-F practical test bank leaves the cache when this version activates.
+const CACHE = 'claude-cert-practice-v2';
 const SHELL = ['/practice/', '/css/site.css', '/favicon.svg'];
 const BANKS = 'https://paullarionov.github.io/claude-certified-architect/exams/';
 const API = 'https://cert-prep-api.paul-larionov.workers.dev/v1/';

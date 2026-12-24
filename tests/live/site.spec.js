@@ -14,6 +14,7 @@ const SITE = 'https://claude-guides.com';
 const PAGES = 'https://paullarionov.github.io/claude-certified-architect';
 const PRODUCT = 'pdt_0NuaaizSeUgB44q6Y2zzl';
 const EXAMS = { 'ccao-f': 50, 'ccdv-f': 50, 'ccdv-p': 50, 'ccar-f': 60, 'ccar-p': 50 };
+// The languages the retired CCAR-F practical test had; its old addresses must still lead somewhere.
 const PRACTICAL = ['en', 'es', 'fr', 'ja', 'ko', 'pt-br', 'ru', 'uk', 'zh'];
 const homeOf = code => (code === 'en' ? '/' : `/${code}/`);
 
@@ -55,7 +56,7 @@ test.describe('the live site', () => {
       await expect(page.locator('link[rel=alternate][hreflang]')).toHaveCount(19);
       const practice = lang.code === 'en' ? '/practice/' : `/practice/?lang=${lang.code}`;
       await expect(page.locator('.hero .btn.primary')).toHaveAttribute('href', practice);
-      await expect(page.locator('.formats a').nth(1)).toHaveAttribute('href', `${practice}#/ccar-f-practical`);
+      await expect(page.locator('a[href*="ccar-f-practical"], a[href*="/anki"]')).toHaveCount(0);   // both retired
       await expect(page.locator('.lang-switch a[aria-current="page"]')).toHaveAttribute('href', homeOf(lang.code));
     }
     expect(errors).toEqual([]);
@@ -69,13 +70,12 @@ test.describe('the live site', () => {
       await page.locator('.hero .btn.primary').click();
       await expect(page).toHaveURL(/\/practice\/(#\/)?$/);
     });
-    await test.step('the real banks, the practical test and the real Premium catalog', async () => {
+    await test.step('the real banks and the real Premium catalog', async () => {
       const rows = page.locator('.exam-row');
-      await expect(rows).toHaveCount(6);
+      await expect(rows).toHaveCount(5);
       for (const [code, n] of Object.entries(EXAMS)) {
         await expect(page.locator('.exam-row', { hasText: code.toUpperCase() }).first()).toContainText(`${n} practice questions`);
       }
-      await expect(page.locator('.practical-row')).toContainText('60 questions');
       await expect(page.locator('.premium-strip')).toContainText('$29');
       await expect(page.locator('#buy')).toHaveAttribute('href',
         `https://checkout.dodopayments.com/buy/${PRODUCT}?redirect_url=${encodeURIComponent(`${SITE}/practice/`)}`);
@@ -103,21 +103,18 @@ test.describe('the live site', () => {
     expect(failed).toEqual([]);
   });
 
-  test('Russian visitor: /ru/ → trainer in Russian → the practical test in Russian from GitHub Pages @mobile', async ({ page }) => {
+  test('Russian visitor: /ru/ → trainer in Russian → CCAR-F practice on the real questions @mobile', async ({ page }) => {
     const { errors, failed } = await guard(page);
     await page.goto('/ru/');
     await expect(page.locator('h1')).toContainText('Сдайте');
     await page.locator('.hero .btn.primary').click();
     await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
-    await expect(page.locator('.practical-row')).toContainText('60 вопросов');
-    await page.locator('.practical-row a').first().click();
-    await expect(page.locator('h1')).toHaveText('CCAR-F Практический тест');
+    await page.locator('.exam-row', { hasText: 'CCAR-F' }).locator('h2 a').click();
+    await expect(page).toHaveURL(/#\/ccar-f$/);
     await page.locator('form button[type=submit]').first().click();
     await page.locator('label.opt').first().click();
     await page.getByRole('button', { name: 'Проверить ответ' }).click();
-    const why = page.locator('.review li.is-correct .why');
-    await expect(why).toBeVisible();
-    expect(await why.innerText()).toMatch(/[а-яё]{4,}/i);
+    await expect(page.locator('.review li.is-correct .why')).toBeVisible();
     await expect(page.locator('.navbar .logo')).toHaveAttribute('href', '/ru/');
     expect(errors).toEqual([]);
     expect(failed).toEqual([]);
@@ -166,7 +163,7 @@ test.describe('the live site', () => {
     await guard(page);
     for (const lang of PRACTICAL) {
       await page.goto(`${PAGES}/practical_test_${lang}.html`);
-      await page.waitForURL(`${SITE}/practice/#/ccar-f-practical`);
+      await page.waitForURL(`${SITE}/practice/#/ccar-f`);   // the retired practical test now opens the free CCAR-F bank
       await expect(page.locator('html')).toHaveAttribute('lang', lang);
       await expect(page.locator('h1')).toContainText('CCAR-F');
       await expect(page.locator('.notice.error, .error-box')).toHaveCount(0);
@@ -175,17 +172,10 @@ test.describe('the live site', () => {
     await page.waitForURL(new RegExp(`^${SITE}/practice/`));
   });
 
-  test('the practical test banks on GitHub Pages: 60 questions in each language, the same questions by id', async ({ request }) => {
-    let ids = null;
+  test('the retired practical test banks are gone from GitHub Pages', async ({ request }) => {
     for (const lang of PRACTICAL) {
       const res = await request.get(`${PAGES}/exams/ccar-f/practical/questions.${lang}.json`);
-      expect(res.status(), lang).toBe(200);
-      const bank = await res.json();
-      expect(bank.lang).toBe(lang);
-      expect(bank.questions, lang).toHaveLength(60);
-      for (const q of bank.questions) expect(Object.keys(q.options), `${lang} ${q.id}`).toContain(q.answer);
-      const these = bank.questions.map(q => q.id);
-      if (ids) expect(these, lang).toEqual(ids); else ids = these;
+      expect(res.status(), lang).toBe(404);
     }
   });
 

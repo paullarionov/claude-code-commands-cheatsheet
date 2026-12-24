@@ -6,12 +6,48 @@
     <atom:link href="https://claude-guides.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Practical guides, field reports, and research on Claude Code, AI agents, prompt engineering, and automation.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 06 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 00:00:00 GMT</lastBuildDate>
     <image>
       <url>https://claude-guides.com/og-image.png</url>
       <title>Claude Guides Blog</title>
       <link>https://claude-guides.com/blog/</link>
     </image>
+
+    <item>
+      <title>CCAR-F Exam Guide 1.2: What Changed From 1.1</title>
+      <link>https://claude-guides.com/blog/ccar-f-exam-guide-1-2-changes.html</link>
+      <guid isPermaLink="true">https://claude-guides.com/blog/ccar-f-exam-guide-1-2-changes.html</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+      <category>Career</category>
+      <description>A word-by-word comparison of the CCAR-F exam guide 1.1 and 1.2: scenario-based multiple-choice items, new points on permission rules, hooks, CI turn and budget limits, REVIEW.md and sliding windows, and everything that stayed the same.</description>
+    </item>
+
+    <item>
+      <title>Claude Certification Retakes, Renewal and Passing Score</title>
+      <link>https://claude-guides.com/blog/claude-certification-retake-renewal-passing-score.html</link>
+      <guid isPermaLink="true">https://claude-guides.com/blog/claude-certification-retake-renewal-passing-score.html</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+      <category>Career</category>
+      <description>Retake and renewal rules for all five Claude certification exams: the 720 scaled passing score and what the score report shows, waits of 14, 30 and 90 days, four attempts per rolling 12 months, full fee per attempt, 12-month validity and free on-time renewal.</description>
+    </item>
+
+    <item>
+      <title>Claude Certification Accommodations and Extra Time</title>
+      <link>https://claude-guides.com/blog/claude-certification-exam-accommodations-extra-time.html</link>
+      <guid isPermaLink="true">https://claude-guides.com/blog/claude-certification-exam-accommodations-extra-time.html</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+      <category>Career</category>
+      <description>How to get extra time or other accommodations on a Claude certification exam: Pearson VUE's request system, evaluator documentation, the ESL time extension for non-native English speakers, and why approval must come before you book.</description>
+    </item>
+
+    <item>
+      <title>Claude Partner Certifications: The Three Tracks and What They Count For</title>
+      <link>https://claude-guides.com/blog/claude-partner-three-certifications.html</link>
+      <guid isPermaLink="true">https://claude-guides.com/blog/claude-partner-three-certifications.html</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+      <category>Career</category>
+      <description>The Associate, Developer and Architect certification tracks, which of the five exams count toward Claude Partner Network tiers, the three-person Certified tier and Claude Partner badge, the Select to Global Premier requirements, and how a team plans its certifications.</description>
+    </item>
 
     <item>
       <title>Agentic Engineering Hacks, December 2026: What to Copy and What to Skip</title>
@@ -262,7 +298,7 @@
       <guid isPermaLink="true">https://claude-guides.com/blog/hermes-self-learning-agent.html</guid>
       <pubDate>Wed, 15 Apr 2026 00:00:00 GMT</pubDate>
       <category>Tutorial</category>
-      <description>A full walkthrough of Hermes — a Claude Code agent that learns from its own runs through seven composable workflows.</description>
+      <description>A walkthrough of Hermes, an open-source agent that learns from its own runs: install it, connect MCP and a messaging app, and build seven workflows.</description>
     </item>
 
     <item>

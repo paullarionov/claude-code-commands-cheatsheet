@@ -99,8 +99,6 @@ function build(lang, template, dict, dicts) {
     lang: lang.hreflang, dir: lang.dir || 'ltr', locale: lang.locale, url: SITE + home(lang), home: home(lang),
     practice: lang.code === 'en' ? '/practice/' : `/practice/?lang=${lang.code}`,
     guide: `${REPO}/blob/main/guide_${lang.code}.md`,
-    // The practical test runs in the trainer, in this language where a translation exists, else in English.
-    practical: `${lang.code === 'en' ? '/practice/' : `/practice/?lang=${lang.code}`}#/ccar-f-practical`,
     hreflang: hreflang(), 'faq-jsonld': faqJsonLd(dict), 'nav-lang': navLang({ current: lang.code, href: home, label: plain(dict['lang-switch-label']) }), 'lang-suggest': langSuggest(lang, dicts),
   };
   // Meta tags and JSON-LD descriptions are attribute or JSON text: the dictionary keeps them plain.

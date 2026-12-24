@@ -86,14 +86,14 @@
 
   :root {
     --bg: #FAF8F5; --surface: #FFFFFF; --border: #EDE6DC; --border-faint: #F4EFE8;
-    --text: #1C1917; --text-2: #7C6F65; --text-3: #B0A499; --accent: #C96442;
+    --text: #1C1917; --text-2: #57534E; --text-3: #76685D; --accent: #B4552F;
     --key-bg: #F2EBE1; --key-border: #E3D6C8;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
     font-family: "Epilogue", -apple-system, system-ui, sans-serif;
     background: var(--bg); color: var(--text);
-    font-size: 12px; line-height: 1.6;
+    font-size: 16px; line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -105,12 +105,12 @@
     margin-top: 100px;
   }
   header.page-header h1 {
-    font-size: 32px; font-weight: 700;
+    font-size: 36px; font-weight: 700;
     letter-spacing: -0.6px; color: var(--text);
     line-height: 1.15; margin-bottom: 12px;
   }
   header.page-header p {
-    font-size: 14px; color: var(--text-2);
+    font-size: 19px; color: var(--text-2);
     max-width: 640px; margin: 0 auto;
   }
 
@@ -126,7 +126,7 @@
   }
 
   h2.section-divider {
-    font-size: 14px;
+    font-size: 19px;
     font-weight: 600;
     color: var(--text-2);
     text-transform: uppercase;
@@ -155,7 +155,7 @@
   }
 
   .post-card h2 {
-    font-size: 18px;
+    font-size: 22px;
     font-weight: 700;
     margin-bottom: 8px;
     letter-spacing: -0.2px;
@@ -171,7 +171,7 @@
   }
 
   .post-meta {
-    font-size: 11px;
+    font-size: 15px;
     color: var(--text-3);
   }
 
@@ -185,7 +185,7 @@
     padding: 2px 10px;
     margin-right: 6px;
     margin-top: 8px;
-    font-size: 10px;
+    font-size: 13px;
     color: var(--text-2);
   }
 
@@ -194,7 +194,7 @@
     padding: 24px;
     border-top: 1px solid var(--border);
     margin-top: 40px;
-    font-size: 11px;
+    font-size: 15px;
     color: var(--text-2);
   }
   footer a { color: var(--accent); text-decoration: none; }
@@ -235,7 +235,7 @@
   }
 
   .control-group label {
-    font-size: 12px;
+    font-size: 16px;
     font-weight: 600;
     color: var(--text-2);
     text-transform: uppercase;
@@ -247,7 +247,7 @@
     border: 1px solid var(--border);
     border-radius: 4px;
     padding: 6px 12px;
-    font-size: 11px;
+    font-size: 15px;
     color: var(--text);
     cursor: pointer;
     transition: border-color 0.2s, background-color 0.2s;
@@ -268,6 +268,21 @@
     border-color: var(--accent);
   }
 
+  /* Filters and topics stay folded so the first post shows without scrolling */
+  .filters { margin-bottom: 12px; }
+  .filters summary {
+    display: inline-flex; align-items: center; min-height: 44px;
+    font-size: 15px; color: var(--text-2); cursor: pointer;
+  }
+  .filters summary:hover { color: var(--accent); }
+  .filters summary { list-style: none; gap: 8px; }
+  .filters summary::-webkit-details-marker { display: none; }
+  .filters summary::after { content: ""; width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+  .filters[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+  header.page-header a { color: var(--accent); }
+  .filters[open] summary { margin-bottom: 12px; }
+  .filters-label { font-size: 13px; color: var(--text-2); text-transform: uppercase; letter-spacing: 0.5px; margin: 4px 0 8px; }
+
   .filter-tags {
     display: flex;
     gap: 6px;
@@ -275,7 +290,7 @@
   }
 
   .clear-filters {
-    font-size: 11px;
+    font-size: 15px;
     color: var(--accent);
     cursor: pointer;
     text-decoration: underline;
@@ -287,20 +302,26 @@
   }
 
   .results-count {
-    font-size: 11px;
+    font-size: 15px;
     color: var(--text-2);
     margin-top: 8px;
   }
 
   @media (max-width: 768px) {
     .nav-menu { gap: 15px; }
-    .logo { margin-right: 20px; font-size: 14px; }
+    .logo { margin-right: 20px; font-size: 19px; }
     .nav-container { padding: 10px 16px; }
-    header.page-header h1 { font-size: 26px; }
+    header.page-header h1 { font-size: 30px; }
+    header.page-header { margin-top: 64px; padding: 24px 16px 16px; }
+    header.page-header p + p { font-size: 15px; }
     .controls { flex-direction: column; align-items: stretch; }
     .control-group { flex-direction: column; align-items: stretch; }
     .control-group select { width: 100%; }
   }
+
+  /* Phones: a wide table scrolls inside the column; long inline code and links wrap */
+  article table { display: block; max-width: 100%; overflow-x: auto; }
+  article :not(pre) > code, article a { overflow-wrap: anywhere; }
 </style>
 <link rel="stylesheet" href="/css/site.css">
 <script src="/js/analytics.js" defer></script>
@@ -335,6 +356,12 @@
 </header>
 
 <main>
+<div style="margin-bottom:16px;">
+  <input type="text" id="search-input" placeholder="🔍 Search posts by title, excerpt, or tags..." style="width:100%;background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:10px 12px;font-size:16px;color:var(--text);" />
+</div>
+
+<details class="filters">
+  <summary>Filter and sort</summary>
 <div class="controls">
   <div class="control-group">
     <label for="category-select">Category</label>
@@ -361,16 +388,37 @@
     </select>
   </div>
 </div>
-
-<div style="margin-bottom:16px;">
-  <input type="text" id="search-input" placeholder="🔍 Search posts by title, excerpt, or tags..." style="width:100%;background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:10px 12px;font-size:12px;color:var(--text);" />
-</div>
-
+<p class="filters-label">Topics</p>
 <div id="filter-tags" class="filter-tags"></div>
-<div id="active-filters" style="margin-bottom:12px;font-size:11px;color:var(--text-2);"></div>
+</details>
+<div id="active-filters" style="margin-bottom:12px;font-size:14px;color:var(--text-2);"></div>
 <div id="clear-filters" class="clear-filters" style="display:none;">Clear all filters</div>
 <div class="results-count" id="results-count"></div>
 <div class="post-list" id="post-list"><!-- posts:start (generated by scripts/generate-feeds.mjs) -->
+      <article class="post-card">
+        <a href="/blog/ccar-f-exam-guide-1-2-changes.html" class="post-title-link"><h2>CCAR-F Exam Guide 1.2: What Changed From 1.1</h2></a>
+        <p class="excerpt">A word-by-word comparison of the CCAR-F exam guide 1.1 and 1.2: scenario-based multiple-choice items, new points on permission rules, hooks, CI turn and budget limits, REVIEW.md and sliding windows, and everything that stayed the same.</p>
+        <div class="post-meta"><span>6 min read</span><span>Career</span></div>
+        <span class="tag">Certification</span><span class="tag">CCAR-F</span><span class="tag">Claude Code</span><span class="tag">Exam Prep</span>
+      </article>
+      <article class="post-card">
+        <a href="/blog/claude-certification-retake-renewal-passing-score.html" class="post-title-link"><h2>Claude Certification Retakes, Renewal and Passing Score</h2></a>
+        <p class="excerpt">Retake and renewal rules for all five Claude certification exams: the 720 scaled passing score and what the score report shows, waits of 14, 30 and 90 days, four attempts per rolling 12 months, full fee per attempt, 12-month validity and free on-time renewal.</p>
+        <div class="post-meta"><span>6 min read</span><span>Career</span></div>
+        <span class="tag">Certification</span><span class="tag">Retake</span><span class="tag">Renewal</span><span class="tag">Exam Prep</span>
+      </article>
+      <article class="post-card">
+        <a href="/blog/claude-certification-exam-accommodations-extra-time.html" class="post-title-link"><h2>Claude Certification Accommodations and Extra Time</h2></a>
+        <p class="excerpt">How to get extra time or other accommodations on a Claude certification exam: Pearson VUE's request system, evaluator documentation, the ESL time extension for non-native English speakers, and why approval must come before you book.</p>
+        <div class="post-meta"><span>5 min read</span><span>Career</span></div>
+        <span class="tag">Certification</span><span class="tag">Accommodations</span><span class="tag">Pearson VUE</span><span class="tag">Exam Prep</span>
+      </article>
+      <article class="post-card">
+        <a href="/blog/claude-partner-three-certifications.html" class="post-title-link"><h2>Claude Partner Certifications: The Three Tracks and What They Count For</h2></a>
+        <p class="excerpt">The Associate, Developer and Architect certification tracks, which of the five exams count toward Claude Partner Network tiers, the three-person Certified tier and Claude Partner badge, the Select to Global Premier requirements, and how a team plans its certifications.</p>
+        <div class="post-meta"><span>6 min read</span><span>Career</span></div>
+        <span class="tag">Certification</span><span class="tag">Claude Partner Network</span><span class="tag">Career</span><span class="tag">Strategy</span>
+      </article>
       <article class="post-card">
         <a href="/blog/agentic-engineering-hacks-december-2026.html" class="post-title-link"><h2>Agentic Engineering Hacks, December 2026: What to Copy and What to Skip</h2></a>
         <p class="excerpt">Summary of 14 agentic engineering hacks from Matt Van Horn's December 2026 stack: cross-model plan review, background computer use, fail-closed spend limits, and a clear list of what not to copy blindly.</p>
@@ -535,7 +583,7 @@
       </article>
       <article class="post-card">
         <a href="/blog/hermes-self-learning-agent.html" class="post-title-link"><h2>Hermes: Build a Self-Learning Agent with 7 Workflows</h2></a>
-        <p class="excerpt">A full walkthrough of Hermes — a Claude Code agent that learns from its own runs through seven composable workflows.</p>
+        <p class="excerpt">A walkthrough of Hermes, an open-source agent that learns from its own runs: install it, connect MCP and a messaging app, and build seven workflows.</p>
         <div class="post-meta"><span>7 min read</span><span>Tutorial</span></div>
         <span class="tag">Agents</span><span class="tag">Claude Code</span><span class="tag">Automation</span>
       </article>
@@ -788,7 +836,7 @@ function updateActiveFiltersDisplay() {
   if (selectedTags.length > 0) activeFiltersList.push(`Tags: <strong>${selectedTags.join(', ')}</strong>`);
 
   if (activeFiltersList.length > 0) {
-    activeFiltersDiv.innerHTML = `<div style="font-size:11px;color:var(--text-2);padding:8px;background:rgba(0,0,0,0.02);border-radius:4px;border:1px solid var(--border-faint);">Active filters: ${activeFiltersList.join(' • ')}</div>`;
+    activeFiltersDiv.innerHTML = `<div style="font-size:14px;color:var(--text-2);padding:8px;background:rgba(0,0,0,0.02);border-radius:4px;border:1px solid var(--border-faint);">Active filters: ${activeFiltersList.join(', ')}</div>`;
   } else {
     activeFiltersDiv.innerHTML = '';
   }
@@ -890,7 +938,7 @@ loadPosts();
 <footer class="site-footer">
   <span><a href="/">Certification</a> <a href="/practice/">Practice tests</a> <a href="/blog/">Blog</a> <a href="https://github.com/paullarionov/claude-certified-architect">GitHub</a> <a href="https://www.linkedin.com/in/paullarionov/">LinkedIn</a> <a href="https://x.com/paullarionov">X</a></span>
   <span>© 2026 Claude Guides by Paul Larionov. Independent community project, not affiliated with or endorsed by Anthropic.</span>
-  <span><a href="/privacy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="/refund.html">Refunds</a></span>
+  <span><a href="/about.html">About</a> <a href="/privacy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="/refund.html">Refunds</a></span>
 </footer>
 </body>
 </html>

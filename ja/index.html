@@ -100,8 +100,7 @@
   "sameAs": [
     "https://www.linkedin.com/in/paullarionov/",
     "https://x.com/paullarionov",
-    "https://github.com/paullarionov/claude-certified-architect",
-    "https://t.me/prompt_design"
+    "https://github.com/paullarionov/claude-certified-architect"
   ]
 }
 </script>
@@ -139,7 +138,7 @@
       "name": "練習問題は無料ですか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "はい。学習ガイド、260問の練習問題すべて、時間制限付きの模擬試験、電子書籍、Anki デッキは、CC BY-NC 4.0 ライセンスのもと GitHub で無料公開しています。登録も不要です。Premiumは任意の買い切りアップグレードです。"
+        "text": "はい。学習ガイド、260問の練習問題すべて、時間制限付きの模擬試験、電子書籍は、CC BY-NC 4.0 ライセンスのもと GitHub で無料公開しています。登録も不要です。Premiumは任意の買い切りアップグレードです。"
       }
     },
     {
@@ -187,7 +186,6 @@
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="/assets/moments/moments.js">
 <link rel="modulepreload" href="/assets/moments/lib.js">
-<link rel="modulepreload" href="/assets/moments/word-highlight/moment.js">
 <link rel="modulepreload" href="/assets/moments/iris-opens/moment.js">
 <!-- page CSS: what sits inside a visual (the trainer window, the review frame), the language menu and one --p-h per card group -->
 <style>
@@ -220,6 +218,7 @@
 .tw__exp { margin: 0; padding: 10px 12px; border-radius: 9px; background: #f6f2ec; font-size: 13px; }
 .tw__exp b { font-weight: 500; }
 .tw__src { font-size: 12px; color: #6b6661; }
+/* a long compound word (German "Geheimhaltungsvereinbarung") hyphenates instead of running past a phone screen */
 /* right to left: arrows point the way the line reads */
 html[dir="rtl"] .link::after { content: "\2190"; }
 html[dir="rtl"] :is(.btn--primary, .btn--secondary)::after, html[dir="rtl"] .m-arrow { transform: scaleX(-1); }
@@ -269,6 +268,8 @@ html[dir="rtl"] .m-arrow { margin-right: 0; margin-left: -2px; }
 .xw__rows li:first-child { border-top: 0; }
 .xw__code { grid-row: 1 / 3; font: 500 14px/1.4 var(--font-mono); color: var(--accent); }
 .xw__name { font-weight: 500; color: var(--u-ink); }
+a.xw__name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a.xw__name:hover { color: var(--accent); }
 .xw__fee { font-variant-numeric: tabular-nums; color: var(--u-ink); }
 .xw__rows .link { grid-column: 2 / 4; justify-self: start; font-size: var(--t-small); }
 @media (min-width: 1024px) {
@@ -301,7 +302,8 @@ html[dir="rtl"] .m-arrow { margin-right: 0; margin-left: -2px; }
 /* the guide's languages */
 #guide .panel { --p-h: 420px; }
 #guide .rows__value { display: flex; gap: var(--s-2); width: 72px; }
-@media (max-width: 639px) { #guide .panel { --p-h: 220px; } .hero .pill .muted { display: none; } }
+/* on a phone the badge keeps the proof: the stars, not the label */
+@media (max-width: 639px) { #guide .panel { --p-h: 220px; } .hero .pill > span:first-child { display: none; } .hero .pill .muted { color: inherit; } }
 /* the results screen beside the plans */
 #premium { --mo-gap: clamp(16px, 2vw, 24px); }
 #premium .grid > .stack-4 { display: flex; flex-direction: column; }
@@ -336,7 +338,7 @@ html[dir="rtl"] .m-arrow { margin-right: 0; margin-left: -2px; }
      close close-type, footer footer-statement, rhythm space, buttons arrow, mark the client's logo, ground painting
      palette: the client's own (Claude Guides cream, warm ink, terracotta) through start.mjs brand; type epilogue
      effect: painterly-landscape behind the hero window
-     moments: word-highlight (#source), iris-opens (#premium) -->
+     moments: iris-opens (#premium) -->
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">本文へスキップ</a>
@@ -488,11 +490,11 @@ html[dir="rtl"] .m-arrow { margin-right: 0; margin-left: -2px; }
             <span class="ui-win__crumb"><img class="ui-brand" src="/favicon.svg" alt="" width="16" height="16" loading="lazy">Claude Guides <i>/</i> <b>試験</b></span>
           </div>
           <ul class="xw__rows">
-              <li><span class="xw__code">CCAO-F</span><span class="xw__name">Associate – Foundations</span><span class="xw__fee">$99</span><a class="link" href="/practice/?lang=ja#/ccao-f">50問を練習</a></li>
-              <li><span class="xw__code">CCDV-F</span><span class="xw__name">Developer – Foundations</span><span class="xw__fee">$125</span><a class="link" href="/practice/?lang=ja#/ccdv-f">50問を練習</a></li>
-              <li><span class="xw__code">CCDV-P</span><span class="xw__name">Developer – Professional</span><span class="xw__fee">$175</span><a class="link" href="/practice/?lang=ja#/ccdv-p">50問を練習</a></li>
-              <li><span class="xw__code">CCAR-F</span><span class="xw__name">Architect – Foundations</span><span class="xw__fee">$125</span><a class="link" href="/practice/?lang=ja#/ccar-f">60問を練習</a></li>
-              <li><span class="xw__code">CCAR-P</span><span class="xw__name">Architect – Professional</span><span class="xw__fee">$175</span><a class="link" href="/practice/?lang=ja#/ccar-p">50問を練習</a></li>
+              <li><span class="xw__code">CCAO-F</span><a class="xw__name" href="/exams/ccao-f/" hreflang="en">Associate – Foundations</a><span class="xw__fee">$99</span><a class="link" href="/practice/?lang=ja#/ccao-f">50問を練習</a></li>
+              <li><span class="xw__code">CCDV-F</span><a class="xw__name" href="/exams/ccdv-f/" hreflang="en">Developer – Foundations</a><span class="xw__fee">$125</span><a class="link" href="/practice/?lang=ja#/ccdv-f">50問を練習</a></li>
+              <li><span class="xw__code">CCDV-P</span><a class="xw__name" href="/exams/ccdv-p/" hreflang="en">Developer – Professional</a><span class="xw__fee">$175</span><a class="link" href="/practice/?lang=ja#/ccdv-p">50問を練習</a></li>
+              <li><span class="xw__code">CCAR-F</span><a class="xw__name" href="/exams/ccar-f/" hreflang="en">Architect – Foundations</a><span class="xw__fee">$125</span><a class="link" href="/practice/?lang=ja#/ccar-f">60問を練習</a></li>
+              <li><span class="xw__code">CCAR-P</span><a class="xw__name" href="/exams/ccar-p/" hreflang="en">Architect – Professional</a><span class="xw__fee">$175</span><a class="link" href="/practice/?lang=ja#/ccar-p">50問を練習</a></li>
           </ul>
         </div>
       </div>
@@ -503,11 +505,9 @@ html[dir="rtl"] .m-arrow { margin-right: 0; margin-left: -2px; }
     <div class="wrap">
       <div class="grid">
         <div class="span-5 stack-5">
-          <h2 id="guide-h">18言語、4形式の学習ガイド</h2>
+          <h2 id="guide-h">18言語、3形式の学習ガイド</h2>
           <ul class="rows">
             <li><span class="rows__name"><a class="link" href="https://github.com/paullarionov/claude-certified-architect/releases/latest">PDF と EPUB の電子書籍</a></span><p>言語ごとの zip、または18言語をまとめて。</p><span class="rows__value"><img class="ic ic-32" src="/assets/icons/pdf.svg" alt="PDF" width="32" height="32" loading="lazy"> <img class="ic ic-32" src="/assets/icons/epub.svg" alt="EPUB" width="32" height="32" loading="lazy"></span></li>
-            <li><span class="rows__name"><a class="link" href="https://github.com/paullarionov/claude-certified-architect/tree/main/anki">Anki フラッシュカードデッキ</a></span><p>実践テストを間隔反復用のフラッシュカードに。</p><span class="rows__value"><img class="ic ic-32 ic-tall" src="/assets/icons/anki.svg" alt="Anki" width="25" height="32" loading="lazy"></span></li>
-            <li><span class="rows__name"><a class="link" href="/practice/?lang=ja#/ccar-f-practical">CCAR-F 実践テスト</a></span><p>9言語のシナリオ問題60問。練習ツールで採点されます。</p><span class="rows__value"><img class="ic ic-32" src="/favicon.svg" alt="Claude Guides" width="32" height="32" loading="lazy"></span></li>
             <li><span class="rows__name"><a class="link" href="https://github.com/paullarionov/claude-certified-architect">GitHub で修正と翻訳</a></span><p>これまでに27人が修正、翻訳、ツールを寄せています。疑問のある問題があれば issue を立ててください。</p><span class="rows__value"><img class="ic ic-32 ic-ink" src="/assets/icons/github.svg" alt="GitHub" width="32" height="31" loading="lazy"></span></li>
           </ul>
         </div>
@@ -540,13 +540,6 @@ html[dir="rtl"] .m-arrow { margin-right: 0; margin-left: -2px; }
     </div>
   </section>
 
-  <section class="section statement" id="source" data-moment="word-highlight" aria-label="問題の出どころ">
-    <div class="wrap">
-      <p class="t-label">問題の出どころ</p>
-      <p class="mo-wh__text">練習問題はすべて Anthropic の公開ドキュメントをもとに作成し、出典ページへのリンクを付けています。本番の試験問題は秘密保持契約の対象なので、ここには<strong>一問もありません</strong>。</p>
-    </div>
-  </section>
-
   <section class="section ground-inverse" id="premium" style="--hm: 2" data-moment="iris-opens" data-moment-opts='{"from": "base"}' aria-labelledby="premium-h">
     <div class="wrap">
       <div class="grid fill">
@@ -567,8 +560,7 @@ html[dir="rtl"] .m-arrow { margin-right: 0; margin-left: -2px; }
             <li>5つの試験の練習問題260問</li>
             <li>すべての選択肢に解説と出典</li>
             <li>分野別に採点する時間制限付き試験モード</li>
-            <li>学習ガイド、電子書籍、Anki デッキ</li>
-            <li>CCAR-F 実践テスト</li>
+            <li>学習ガイド、電子書籍</li>
           </ul>
         </article>
         <article class="card card--plan is-featured span-4 start-9">
@@ -600,7 +592,7 @@ html[dir="rtl"] .m-arrow { margin-right: 0; margin-left: -2px; }
           <div class="faq__item"><h3>試験の形式と合格点は？</h3><p>どの試験も試験監督付きで、試験時間は120分です。スケールスコア1,000点中720点で合格となり、認定の有効期間は12か月です。</p></div>
           <div class="faq__item"><h3>Claude の認定試験に登録できるのは誰ですか？</h3><p>登録できるのは Claude Partner Network 加盟組織に所属する人だけで、パートナーのドメインの会社用メールアドレスが必要です。ネットワークへの参加は組織にとって無料です。</p></div>
           <div class="faq__item"><h3>最初に受けるべき試験はどれですか？</h3><p>文章作成、分析、業務運用に Claude を使うなら CCAO-F から。Claude を呼び出すコードを書くなら CCDV-F。チームや顧客のために Claude を中心にシステムを設計するなら CCAR-F。どの試験にも受験の前提条件はありません。</p></div>
-          <div class="faq__item"><h3>練習問題は無料ですか？</h3><p>はい。学習ガイド、260問の練習問題すべて、時間制限付きの模擬試験、電子書籍、Anki デッキは、<a href="https://github.com/paullarionov/claude-certified-architect/blob/main/LICENSE">CC BY-NC 4.0</a> ライセンスのもと GitHub で無料公開しています。登録も不要です。<a href="/practice/?lang=ja">Premium</a>は任意の買い切りアップグレードです。</p></div>
+          <div class="faq__item"><h3>練習問題は無料ですか？</h3><p>はい。学習ガイド、260問の練習問題すべて、時間制限付きの模擬試験、電子書籍は、<a href="https://github.com/paullarionov/claude-certified-architect/blob/main/LICENSE">CC BY-NC 4.0</a> ライセンスのもと GitHub で無料公開しています。登録も不要です。<a href="/practice/?lang=ja">Premium</a>は任意の買い切りアップグレードです。</p></div>
           <div class="faq__item"><h3>Claude の認定試験の受験料はいくらですか？</h3><p>2026年12月時点で、Associate – Foundations は $99、Developer または Architect の Foundations は $125、Professional の試験はそれぞれ $175 です。申し込み前に公式試験ガイドを確認してください。</p></div>
         </div>
       </div>
@@ -623,9 +615,9 @@ html[dir="rtl"] .m-arrow { margin-right: 0; margin-left: -2px; }
           <a class="nav__logo" href="/ja/"><img src="/favicon.svg" alt="" width="24" height="24" loading="lazy">Claude Guides</a>
           <p class="footer__lede">Claude 認定試験の練習問題と学習ガイド。</p>
         </div>
-        <div class="span-2 start-7 footer__col"><h3>練習</h3><ul><li><a href="/practice/?lang=ja">練習問題</a></li><li><a href="/practice/?lang=ja#/ccar-f-practical">実践テスト</a></li><li><a href="#premium">Premium</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>学習</h3><ul><li><a href="https://github.com/paullarionov/claude-certified-architect/blob/main/guide_ja.md">学習ガイド</a></li><li><a href="https://github.com/paullarionov/claude-certified-architect/releases/latest">電子書籍</a></li><li><a href="https://github.com/paullarionov/claude-certified-architect/tree/main/anki">Anki デッキ</a></li><li><a href="/blog/">ブログ</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>プロジェクト</h3><ul><li><a href="https://github.com/paullarionov/claude-certified-architect">GitHub</a></li><li><a href="https://www.linkedin.com/in/paullarionov/">LinkedIn</a></li><li><a href="https://x.com/paullarionov">X</a></li></ul></div>
+        <div class="span-2 start-7 footer__col"><h3>練習</h3><ul><li><a href="/practice/?lang=ja">練習問題</a></li><li><a href="#premium">Premium</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>学習</h3><ul><li><a href="https://github.com/paullarionov/claude-certified-architect/blob/main/guide_ja.md">学習ガイド</a></li><li><a href="https://github.com/paullarionov/claude-certified-architect/releases/latest">電子書籍</a></li><li><a href="/blog/">ブログ</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>プロジェクト</h3><ul><li><a href="/about.html">このサイトについて</a></li><li><a href="https://github.com/paullarionov/claude-certified-architect">GitHub</a></li><li><a href="https://www.linkedin.com/in/paullarionov/">LinkedIn</a></li><li><a href="https://x.com/paullarionov">X</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>© 2026 Claude Guides by Paul Larionov. 独立したコミュニティプロジェクトであり、Anthropic とは提携しておらず、承認も受けていません。</span>

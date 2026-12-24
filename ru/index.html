@@ -100,8 +100,7 @@
   "sameAs": [
     "https://www.linkedin.com/in/paullarionov/",
     "https://x.com/paullarionov",
-    "https://github.com/paullarionov/claude-certified-architect",
-    "https://t.me/prompt_design"
+    "https://github.com/paullarionov/claude-certified-architect"
   ]
 }
 </script>
@@ -139,7 +138,7 @@
       "name": "Тесты бесплатные?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Да. Учебник, все 260 тренировочных вопросов, экзамены на время, электронные книги и колоды Anki бесплатно доступны на GitHub по лицензии CC BY-NC 4.0. Без регистрации. Premium — необязательное разовое дополнение."
+        "text": "Да. Учебник, все 260 тренировочных вопросов, экзамены на время и электронные книги бесплатно доступны на GitHub по лицензии CC BY-NC 4.0. Без регистрации. Premium — необязательное разовое дополнение."
       }
     },
     {
@@ -187,7 +186,6 @@
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="/assets/moments/moments.js">
 <link rel="modulepreload" href="/assets/moments/lib.js">
-<link rel="modulepreload" href="/assets/moments/word-highlight/moment.js">
 <link rel="modulepreload" href="/assets/moments/iris-opens/moment.js">
 <!-- page CSS: what sits inside a visual (the trainer window, the review frame), the language menu and one --p-h per card group -->
 <style>
@@ -220,6 +218,7 @@
 .tw__exp { margin: 0; padding: 10px 12px; border-radius: 9px; background: #f6f2ec; font-size: 13px; }
 .tw__exp b { font-weight: 500; }
 .tw__src { font-size: 12px; color: #6b6661; }
+/* a long compound word (German "Geheimhaltungsvereinbarung") hyphenates instead of running past a phone screen */
 /* right to left: arrows point the way the line reads */
 html[dir="rtl"] .link::after { content: "\2190"; }
 html[dir="rtl"] :is(.btn--primary, .btn--secondary)::after, html[dir="rtl"] .m-arrow { transform: scaleX(-1); }
@@ -269,6 +268,8 @@ html[dir="rtl"] .m-arrow { margin-right: 0; margin-left: -2px; }
 .xw__rows li:first-child { border-top: 0; }
 .xw__code { grid-row: 1 / 3; font: 500 14px/1.4 var(--font-mono); color: var(--accent); }
 .xw__name { font-weight: 500; color: var(--u-ink); }
+a.xw__name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a.xw__name:hover { color: var(--accent); }
 .xw__fee { font-variant-numeric: tabular-nums; color: var(--u-ink); }
 .xw__rows .link { grid-column: 2 / 4; justify-self: start; font-size: var(--t-small); }
 @media (min-width: 1024px) {
@@ -301,7 +302,8 @@ html[dir="rtl"] .m-arrow { margin-right: 0; margin-left: -2px; }
 /* the guide's languages */
 #guide .panel { --p-h: 420px; }
 #guide .rows__value { display: flex; gap: var(--s-2); width: 72px; }
-@media (max-width: 639px) { #guide .panel { --p-h: 220px; } .hero .pill .muted { display: none; } }
+/* on a phone the badge keeps the proof: the stars, not the label */
+@media (max-width: 639px) { #guide .panel { --p-h: 220px; } .hero .pill > span:first-child { display: none; } .hero .pill .muted { color: inherit; } }
 /* the results screen beside the plans */
 #premium { --mo-gap: clamp(16px, 2vw, 24px); }
 #premium .grid > .stack-4 { display: flex; flex-direction: column; }
@@ -336,7 +338,7 @@ html[dir="rtl"] .m-arrow { margin-right: 0; margin-left: -2px; }
      close close-type, footer footer-statement, rhythm space, buttons arrow, mark the client's logo, ground painting
      palette: the client's own (Claude Guides cream, warm ink, terracotta) through start.mjs brand; type epilogue
      effect: painterly-landscape behind the hero window
-     moments: word-highlight (#source), iris-opens (#premium) -->
+     moments: iris-opens (#premium) -->
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Перейти к содержимому</a>
@@ -488,11 +490,11 @@ html[dir="rtl"] .m-arrow { margin-right: 0; margin-left: -2px; }
             <span class="ui-win__crumb"><img class="ui-brand" src="/favicon.svg" alt="" width="16" height="16" loading="lazy">Claude Guides <i>/</i> <b>Экзамены</b></span>
           </div>
           <ul class="xw__rows">
-              <li><span class="xw__code">CCAO-F</span><span class="xw__name">Associate – Foundations</span><span class="xw__fee">$99</span><a class="link" href="/practice/?lang=ru#/ccao-f">Тренировать 50 вопросов</a></li>
-              <li><span class="xw__code">CCDV-F</span><span class="xw__name">Developer – Foundations</span><span class="xw__fee">$125</span><a class="link" href="/practice/?lang=ru#/ccdv-f">Тренировать 50 вопросов</a></li>
-              <li><span class="xw__code">CCDV-P</span><span class="xw__name">Developer – Professional</span><span class="xw__fee">$175</span><a class="link" href="/practice/?lang=ru#/ccdv-p">Тренировать 50 вопросов</a></li>
-              <li><span class="xw__code">CCAR-F</span><span class="xw__name">Architect – Foundations</span><span class="xw__fee">$125</span><a class="link" href="/practice/?lang=ru#/ccar-f">Тренировать 60 вопросов</a></li>
-              <li><span class="xw__code">CCAR-P</span><span class="xw__name">Architect – Professional</span><span class="xw__fee">$175</span><a class="link" href="/practice/?lang=ru#/ccar-p">Тренировать 50 вопросов</a></li>
+              <li><span class="xw__code">CCAO-F</span><a class="xw__name" href="/exams/ccao-f/" hreflang="en">Associate – Foundations</a><span class="xw__fee">$99</span><a class="link" href="/practice/?lang=ru#/ccao-f">Тренировать 50 вопросов</a></li>
+              <li><span class="xw__code">CCDV-F</span><a class="xw__name" href="/exams/ccdv-f/" hreflang="en">Developer – Foundations</a><span class="xw__fee">$125</span><a class="link" href="/practice/?lang=ru#/ccdv-f">Тренировать 50 вопросов</a></li>
+              <li><span class="xw__code">CCDV-P</span><a class="xw__name" href="/exams/ccdv-p/" hreflang="en">Developer – Professional</a><span class="xw__fee">$175</span><a class="link" href="/practice/?lang=ru#/ccdv-p">Тренировать 50 вопросов</a></li>
+              <li><span class="xw__code">CCAR-F</span><a class="xw__name" href="/exams/ccar-f/" hreflang="en">Architect – Foundations</a><span class="xw__fee">$125</span><a class="link" href="/practice/?lang=ru#/ccar-f">Тренировать 60 вопросов</a></li>
+              <li><span class="xw__code">CCAR-P</span><a class="xw__name" href="/exams/ccar-p/" hreflang="en">Architect – Professional</a><span class="xw__fee">$175</span><a class="link" href="/practice/?lang=ru#/ccar-p">Тренировать 50 вопросов</a></li>
           </ul>
         </div>
       </div>
@@ -503,11 +505,9 @@ html[dir="rtl"] .m-arrow { margin-right: 0; margin-left: -2px; }
     <div class="wrap">
       <div class="grid">
         <div class="span-5 stack-5">
-          <h2 id="guide-h">Учебник на 18 языках и в четырёх форматах</h2>
+          <h2 id="guide-h">Учебник на 18 языках и в трёх форматах</h2>
           <ul class="rows">
             <li><span class="rows__name"><a class="link" href="https://github.com/paullarionov/claude-certified-architect/releases/latest">Электронные книги PDF и EPUB</a></span><p>Один zip-архив на каждый язык или все 18 сразу.</p><span class="rows__value"><img class="ic ic-32" src="/assets/icons/pdf.svg" alt="PDF" width="32" height="32" loading="lazy"> <img class="ic ic-32" src="/assets/icons/epub.svg" alt="EPUB" width="32" height="32" loading="lazy"></span></li>
-            <li><span class="rows__name"><a class="link" href="https://github.com/paullarionov/claude-certified-architect/tree/main/anki">Колоды карточек Anki</a></span><p>Практический тест в виде карточек для интервального повторения.</p><span class="rows__value"><img class="ic ic-32 ic-tall" src="/assets/icons/anki.svg" alt="Anki" width="25" height="32" loading="lazy"></span></li>
-            <li><span class="rows__name"><a class="link" href="/practice/?lang=ru#/ccar-f-practical">Практический тест CCAR-F</a></span><p>60 вопросов-сценариев на девяти языках с подсчётом результата в тренажёре.</p><span class="rows__value"><img class="ic ic-32" src="/favicon.svg" alt="Claude Guides" width="32" height="32" loading="lazy"></span></li>
             <li><span class="rows__name"><a class="link" href="https://github.com/paullarionov/claude-certified-architect">Исправления и переводы на GitHub</a></span><p>27 человек прислали исправления, переводы и инструменты. Сомневаетесь в вопросе? Откройте issue.</p><span class="rows__value"><img class="ic ic-32 ic-ink" src="/assets/icons/github.svg" alt="GitHub" width="32" height="31" loading="lazy"></span></li>
           </ul>
         </div>
@@ -540,13 +540,6 @@ html[dir="rtl"] .m-arrow { margin-right: 0; margin-left: -2px; }
     </div>
   </section>
 
-  <section class="section statement" id="source" data-moment="word-highlight" aria-label="Откуда берутся вопросы">
-    <div class="wrap">
-      <p class="t-label">Откуда берутся вопросы</p>
-      <p class="mo-wh__text">Каждый тренировочный вопрос составлен по открытой документации Anthropic и ссылается на страницу, из которой взят. Настоящие экзаменационные вопросы защищены соглашением о неразглашении, поэтому <strong>ни одного из них</strong> здесь нет.</p>
-    </div>
-  </section>
-
   <section class="section ground-inverse" id="premium" style="--hm: 2" data-moment="iris-opens" data-moment-opts='{"from": "base"}' aria-labelledby="premium-h">
     <div class="wrap">
       <div class="grid fill">
@@ -567,8 +560,7 @@ html[dir="rtl"] .m-arrow { margin-right: 0; margin-left: -2px; }
             <li>260 тренировочных вопросов по пяти экзаменам</li>
             <li>Объяснение и источник для каждого варианта</li>
             <li>Режим экзамена на время с баллами по разделам</li>
-            <li>Учебник, электронные книги и колоды Anki</li>
-            <li>Практический тест CCAR-F</li>
+            <li>Учебник и электронные книги</li>
           </ul>
         </article>
         <article class="card card--plan is-featured span-4 start-9">
@@ -600,7 +592,7 @@ html[dir="rtl"] .m-arrow { margin-right: 0; margin-left: -2px; }
           <div class="faq__item"><h3>Какой формат у экзамена и какой проходной балл?</h3><p>Каждый экзамен проходит под наблюдением проктора и длится 120 минут. Чтобы сдать, нужно набрать 720 из 1000 по шкалированной оценке; сертификат действует 12 месяцев.</p></div>
           <div class="faq__item"><h3>Кто может зарегистрироваться на сертификацию Claude?</h3><p>Только сотрудники организаций — участниц Claude Partner Network, с корпоративной почтой на домене партнёра. Для самой организации участие в сети бесплатное.</p></div>
           <div class="faq__item"><h3>С какого экзамена начать?</h3><p>Используете Claude для текстов, анализа или операционной работы — начните с CCAO-F. Пишете код, который вызывает Claude, — с CCDV-F. Проектируете системы на Claude для команды или клиента — с CCAR-F. Ни один экзамен не требует сдачи другого.</p></div>
-          <div class="faq__item"><h3>Тесты бесплатные?</h3><p>Да. Учебник, все 260 тренировочных вопросов, экзамены на время, электронные книги и колоды Anki бесплатно доступны на GitHub по лицензии <a href="https://github.com/paullarionov/claude-certified-architect/blob/main/LICENSE">CC BY-NC 4.0</a>. Без регистрации. <a href="/practice/?lang=ru">Premium</a> — необязательное разовое дополнение.</p></div>
+          <div class="faq__item"><h3>Тесты бесплатные?</h3><p>Да. Учебник, все 260 тренировочных вопросов, экзамены на время и электронные книги бесплатно доступны на GitHub по лицензии <a href="https://github.com/paullarionov/claude-certified-architect/blob/main/LICENSE">CC BY-NC 4.0</a>. Без регистрации. <a href="/practice/?lang=ru">Premium</a> — необязательное разовое дополнение.</p></div>
           <div class="faq__item"><h3>Сколько стоит экзамен на сертификацию Claude?</h3><p>На декабрь 2026 г.: $99 за Associate – Foundations, $125 за Developer или Architect – Foundations и $175 за каждый экзамен уровня Professional. Перед записью сверьтесь с официальным руководством к экзамену.</p></div>
         </div>
       </div>
@@ -623,9 +615,9 @@ html[dir="rtl"] .m-arrow { margin-right: 0; margin-left: -2px; }
           <a class="nav__logo" href="/ru/"><img src="/favicon.svg" alt="" width="24" height="24" loading="lazy">Claude Guides</a>
           <p class="footer__lede">Тесты и учебник для экзаменов Claude.</p>
         </div>
-        <div class="span-2 start-7 footer__col"><h3>Практика</h3><ul><li><a href="/practice/?lang=ru">Тренировочные тесты</a></li><li><a href="/practice/?lang=ru#/ccar-f-practical">Практический тест</a></li><li><a href="#premium">Premium</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Обучение</h3><ul><li><a href="https://github.com/paullarionov/claude-certified-architect/blob/main/guide_ru.md">Учебник</a></li><li><a href="https://github.com/paullarionov/claude-certified-architect/releases/latest">Электронные книги</a></li><li><a href="https://github.com/paullarionov/claude-certified-architect/tree/main/anki">Колоды Anki</a></li><li><a href="/blog/">Блог</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Проект</h3><ul><li><a href="https://github.com/paullarionov/claude-certified-architect">GitHub</a></li><li><a href="https://www.linkedin.com/in/paullarionov/">LinkedIn</a></li><li><a href="https://x.com/paullarionov">X</a></li></ul></div>
+        <div class="span-2 start-7 footer__col"><h3>Практика</h3><ul><li><a href="/practice/?lang=ru">Тренировочные тесты</a></li><li><a href="#premium">Premium</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Обучение</h3><ul><li><a href="https://github.com/paullarionov/claude-certified-architect/blob/main/guide_ru.md">Учебник</a></li><li><a href="https://github.com/paullarionov/claude-certified-architect/releases/latest">Электронные книги</a></li><li><a href="/blog/">Блог</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Проект</h3><ul><li><a href="/about.html">О сайте</a></li><li><a href="https://github.com/paullarionov/claude-certified-architect">GitHub</a></li><li><a href="https://www.linkedin.com/in/paullarionov/">LinkedIn</a></li><li><a href="https://x.com/paullarionov">X</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>© 2026 Claude Guides, автор — Paul Larionov. Независимый проект сообщества, не связан с Anthropic и не одобрен компанией.</span>

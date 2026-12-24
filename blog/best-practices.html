@@ -31,7 +31,7 @@
 
 <!-- Article Meta -->
 <meta property="article:published_time" content="2025-01-15T00:00:00Z">
-<meta property="article:modified_time" content="2025-04-03T00:00:00Z">
+<meta property="article:modified_time" content="2026-12-24T00:00:00Z">
 <meta property="article:section" content="Guide">
 <meta property="article:tag" content="Claude Code">
 <meta property="article:tag" content="Best Practices">
@@ -56,9 +56,9 @@
     --border:       #EDE6DC;
     --border-faint: #F4EFE8;
     --text:         #1C1917;
-    --text-2:       #7C6F65;
-    --text-3:       #B0A499;
-    --accent:       #C96442;
+    --text-2:       #57534E;
+    --text-3:       #76685D;
+    --accent:       #B4552F;
     --key-bg:       #F2EBE1;
     --key-border:   #E3D6C8;
   }
@@ -69,7 +69,7 @@
     font-family: "Epilogue", -apple-system, system-ui, sans-serif;
     background: var(--bg);
     color: var(--text);
-    font-size: 12px;
+    font-size: 16px;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
@@ -83,7 +83,7 @@
   }
 
   header h1 {
-    font-size: 28px;
+    font-size: 32px;
     font-weight: 700;
     letter-spacing: -0.6px;
     color: var(--text);
@@ -92,7 +92,7 @@
   }
 
   header p {
-    font-size: 13px;
+    font-size: 17px;
     color: var(--text-2);
     max-width: 640px;
     margin: 0 auto;
@@ -104,7 +104,7 @@
     color: var(--accent);
     text-decoration: none;
     font-weight: 500;
-    font-size: 11px;
+    font-size: 15px;
     transition: color 0.18s;
   }
 
@@ -127,7 +127,7 @@
   }
 
   h2 {
-    font-size: 20px;
+    font-size: 24px;
     font-weight: 700;
     color: var(--text);
     margin-top: 32px;
@@ -141,7 +141,7 @@
   }
 
   h3 {
-    font-size: 15px;
+    font-size: 20px;
     font-weight: 600;
     color: var(--text);
     margin-top: 24px;
@@ -171,7 +171,7 @@
     padding: 2px 6px;
     border-radius: 3px;
     font-family: 'SF Mono', 'Fira Code', ui-monospace, monospace;
-    font-size: 11px;
+    font-size: 15px;
     color: var(--text);
   }
 
@@ -193,7 +193,7 @@
     padding: 24px;
     border-top: 1px solid var(--border);
     margin-top: 40px;
-    font-size: 11px;
+    font-size: 15px;
     color: var(--text-2);
   }
 
@@ -208,9 +208,9 @@
 
   @media (max-width: 640px) {
     article { padding: 20px; }
-    h2 { font-size: 18px; }
-    h3 { font-size: 14px; }
-    header h1 { font-size: 20px; line-height: 1.3; }
+    h2 { font-size: 22px; }
+    h3 { font-size: 19px; }
+    header h1 { font-size: 24px; line-height: 1.3; }
   }
 
   /* ── Navigation ──────────────────────────────── */
@@ -326,7 +326,7 @@
 
     .logo {
       margin-right: 20px;
-      font-size: 14px;
+      font-size: 19px;
     }
 
     .nav-container {
@@ -339,7 +339,7 @@
 
     .dropdown-menu li a {
       padding: 6px 12px;
-      font-size: 14px;
+      font-size: 19px;
     }
   }
 
@@ -353,6 +353,10 @@
     outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
+
+  /* Phones: a wide table scrolls inside the column; long inline code and links wrap */
+  article table { display: block; max-width: 100%; overflow-x: auto; }
+  article :not(pre) > code, article a { overflow-wrap: anywhere; }
 </style>
 <script type="application/ld+json">
 {
@@ -375,7 +379,7 @@
     }
   },
   "datePublished": "2026-04-01",
-  "dateModified": "2026-04-01",
+  "dateModified": "2026-12-24",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://claude-guides.com/blog/best-practices.html"
@@ -454,16 +458,16 @@
 <ul>
   <li><code>Ctrl+C</code> (Mac: <code>⌃C</code>) — Cancel input or generation instantly</li>
   <li><code>Ctrl+G</code> (Mac: <code>⌃G</code>) — Open your prompt in an external editor for complex queries</li>
-  <li><code>Ctrl+L</code> (Mac: <code>⌃L</code>) — Clear the screen to reduce visual clutter</li>
+  <li><code>Ctrl+L</code> (Mac: <code>⌃L</code>) — Redraw the screen when the display gets garbled, keeping your input and history</li>
   <li><code>Alt+P</code> (Mac: <code>⌥P</code>) — Switch between AI models without restarting</li>
-  <li><code>Ctrl+F ×2</code> (Mac: <code>⌃F ×2</code>) — Finish all background agents at once</li>
+  <li><code>Ctrl+X Ctrl+K</code> (Mac: <code>⌃X ⌃K</code>), pressed twice within 3 seconds — Stop all running background subagents at once</li>
 </ul>
 <div class="tip"><strong>💡 Pro Tip:</strong> Memorize the shortcuts you use most frequently. Even 3-4 shortcuts can dramatically reduce typing and improve workflow speed.</div>
 
 <h2>2. Use Plan Mode for Complex Projects</h2>
 <p>When tackling multi-step tasks or architectural decisions, use plan mode to get a structured approach before diving into implementation:</p>
 <ul>
-  <li>Launch with <code>/launch-plan</code> to get a detailed implementation strategy</li>
+  <li>Run <code>/plan</code> (or press <code>Shift+Tab</code> until plan mode is on) to get a detailed implementation strategy</li>
   <li>Plan mode is read-only, so you can review the approach without committing to changes</li>
   <li>Perfect for understanding project structure before making large refactors</li>
   <li>Great for breaking down ambiguous requirements into clear action items</li>
@@ -472,21 +476,21 @@
 <h2>3. Leverage Agents for Parallel Work</h2>
 <p>Instead of handling everything sequentially, delegate to agents to work in parallel:</p>
 <ul>
-  <li>Use <code>/general</code> agent for complex multi-tool tasks</li>
-  <li>Use <code>/explore</code> agent for fast codebase exploration (Haiku-based, quick read-only)</li>
-  <li>Use <code>/plan</code> agent for research in plan mode without committing changes</li>
-  <li>Set maximum turns with <code>--max-agent-turns</code> to keep agents focused</li>
-  <li>Run in isolated worktrees with <code>--agent-worktree</code> for safe experimentation</li>
+  <li>Use the built-in <code>general-purpose</code> subagent for complex multi-tool tasks</li>
+  <li>Use the built-in <code>Explore</code> subagent for fast, read-only codebase exploration</li>
+  <li>The built-in <code>Plan</code> subagent does the research in plan mode without editing files</li>
+  <li>Set <code>maxTurns</code> in a custom subagent's frontmatter to keep it focused</li>
+  <li>Set <code>isolation: worktree</code> in a subagent's frontmatter to run it in an isolated git worktree for safe experimentation</li>
 </ul>
 <div class="tip"><strong>💡 Pro Tip:</strong> Use agents for parallel tasks like searching documentation while exploring code. This saves time by avoiding sequential bottlenecks.</div>
 
 <h2>4. Optimize Memory Management</h2>
 <p>Context window is precious. Use these strategies to keep your context window clean and efficient:</p>
 <ul>
-  <li><code>/remember</code> — Save important context that persists across sessions</li>
+  <li>Ask Claude to remember something ("remember that the API tests need Redis") — auto memory saves it across sessions</li>
   <li><code>/memory</code> — View and manage your persistent memory</li>
-  <li>Use <code>CLAUDE_CODE_EFFORT_LEVEL=med</code> for balanced thinking depth vs. speed</li>
-  <li>Auto-compact at ~95% capacity to prevent context overflow</li>
+  <li>Use <code>CLAUDE_CODE_EFFORT_LEVEL=medium</code> for balanced thinking depth vs. speed</li>
+  <li>Let auto-compact handle overflow: Claude Code compacts on its own as the conversation nears its limit, and <code>/autocompact</code> sets when that happens</li>
   <li>Use <code>MAX_THINKING_TOKENS=0</code> to disable extended thinking if not needed</li>
   <li>Archive old conversations to keep working context fresh</li>
 </ul>
@@ -494,9 +498,9 @@
 <h2>5. Master Slash Commands for Workflow Control</h2>
 <p>Slash commands are shortcuts to common workflows. Key ones to master:</p>
 <ul>
-  <li><code>/review</code> — Request code review with multiple agents in parallel</li>
-  <li><code>/debug</code> — Debug issues directly from error logs</li>
-  <li><code>/commit</code> — Create a git commit with your changes</li>
+  <li><code>/review</code> — Review the current diff, a PR, a branch or a path for correctness bugs</li>
+  <li><code>/debug</code> — Turn on debug logging and troubleshoot Claude Code itself from the session debug log</li>
+  <li><code>/commit-commands:commit</code> — Create a git commit with your changes (from the <code>commit-commands</code> plugin; without it, just ask Claude to commit)</li>
   <li><code>/help</code> — Get help on Claude Code features</li>
   <li><code>/fast</code> — Toggle fast mode for quicker responses</li>
   <li><code>/memory</code> — Manage persistent memory across sessions</li>
@@ -518,9 +522,9 @@
 <ul>
   <li><code>ANTHROPIC_API_KEY</code> — Set your API key securely</li>
   <li><code>ANTHROPIC_MODEL</code> — Default model (e.g., <code>claude-opus-4-6</code>)</li>
-  <li><code>CLAUDE_CODE_EFFORT_LEVEL</code> — Thinking effort (low/med/high)</li>
-  <li><code>MAX_THINKING_TOKENS</code> — Extended thinking budget (0=off, 1M=max)</li>
-  <li><code>CLAUDE_CODE_MAX_OUTPUT_TOKENS</code> — Response length (default 32K)</li>
+  <li><code>CLAUDE_CODE_EFFORT_LEVEL</code> — Thinking effort (low/medium/high/xhigh/max, depending on the model)</li>
+  <li><code>MAX_THINKING_TOKENS</code> — Fixed thinking budget on models without adaptive reasoning (0 turns thinking off where the model allows it)</li>
+  <li><code>CLAUDE_CODE_MAX_OUTPUT_TOKENS</code> — Response length (defaults and caps vary by model)</li>
 </ul>
 
 <h2>8. Use MCP Servers for Extended Capabilities</h2>
@@ -537,7 +541,7 @@
 <ul>
   <li><strong>Be specific:</strong> "Add pagination to the user list component" beats "improve the component"</li>
   <li><strong>Provide context:</strong> Include relevant file paths, error messages, or requirements</li>
-  <li><strong>Use multi-line mode:</strong> Press <code>Alt+Enter</code> (Mac: <code>⌥Enter</code>) to write longer prompts</li>
+  <li><strong>Use multi-line mode:</strong> Press <code>Shift+Enter</code>, or <code>\</code> then <code>Enter</code> in any terminal (Mac: <code>⌥Enter</code> with Option as Meta), to write longer prompts</li>
   <li><strong>Reference files:</strong> Use <code>@filename</code> to include file context automatically</li>
   <li><strong>Ask for the format:</strong> Specify JSON, markdown, or code format for structured responses</li>
 </ul>
@@ -545,9 +549,9 @@
 <h2>10. Git Integration and Version Control</h2>
 <p>Claude Code integrates seamlessly with git for safe development:</p>
 <ul>
-  <li>Use <code>/commit</code> to create semantic commits with clear messages</li>
-  <li>Claude Code respects your <code>.gitignore</code> — sensitive files are protected</li>
-  <li>Use worktrees (<code>--agent-worktree</code>) to sandbox experimental changes</li>
+  <li>Ask Claude to commit with clear, semantic messages (or install the <code>commit-commands</code> plugin)</li>
+  <li><code>.gitignore</code> only keeps files out of the <code>@</code> file picker; add <code>Read</code> deny rules such as <code>Read(./.env)</code> to protect sensitive files</li>
+  <li>Use worktrees (<code>claude --worktree</code>) to sandbox experimental changes</li>
   <li>Create feature branches before starting major work</li>
   <li>Use git hooks to enforce code quality standards</li>
 </ul>
@@ -556,10 +560,10 @@
 <p>Keep Claude Code running smoothly:</p>
 <ul>
   <li>Close unused windows and reduce background processes</li>
-  <li>Use <code>--bare</code> flag for minimal headless mode (no hooks/LSP)</li>
-  <li>Limit agent turns with <code>--max-agent-turns 3</code> to avoid endless loops</li>
-  <li>Use the <code>/explore</code> agent instead of <code>/general</code> for faster codebase searches</li>
-  <li>Cache frequently accessed data in persistent memory with <code>/remember</code></li>
+  <li>Use <code>--bare</code> flag for minimal headless mode (skips hooks, skills, MCP servers and CLAUDE.md)</li>
+  <li>Limit turns in print mode with <code>claude -p --max-turns 3</code> to avoid endless loops</li>
+  <li>Let the <code>Explore</code> subagent handle codebase searches instead of <code>general-purpose</code></li>
+  <li>Ask Claude to remember frequently needed facts so auto memory keeps them across sessions</li>
 </ul>
 
 <h2>12. Continuous Learning and Community</h2>
@@ -585,6 +589,8 @@
 <p>Claude Code is a powerful tool that rewards mastery. Start with keyboard shortcuts and plan mode, then gradually explore agents, memory management, and advanced configurations. The more you practice, the faster and more efficient your development workflow becomes.</p>
 <p>Remember: <strong>the best practices are the ones you actually use consistently</strong>. Pick 2-3 techniques that resonate with your workflow, master them, then gradually add more to your toolkit.</p>
 
+<p class="exam-link">Preparing for a Claude certification? See the <a href="/exams/ccdv-f/">CCDV-F exam page</a> for the format, domains and a study plan.</p>
+
 </article>
 </main>
 
@@ -592,7 +598,7 @@
 <footer class="site-footer">
   <span><a href="/">Certification</a> <a href="/practice/">Practice tests</a> <a href="/blog/">Blog</a> <a href="https://github.com/paullarionov/claude-certified-architect">GitHub</a> <a href="https://www.linkedin.com/in/paullarionov/">LinkedIn</a> <a href="https://x.com/paullarionov">X</a></span>
   <span>© 2026 Claude Guides by Paul Larionov. Independent community project, not affiliated with or endorsed by Anthropic.</span>
-  <span><a href="/privacy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="/refund.html">Refunds</a></span>
+  <span><a href="/about.html">About</a> <a href="/privacy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="/refund.html">Refunds</a></span>
 </footer>
 </body>
 </html>

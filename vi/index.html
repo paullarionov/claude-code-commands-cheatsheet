@@ -100,8 +100,7 @@
   "sameAs": [
     "https://www.linkedin.com/in/paullarionov/",
     "https://x.com/paullarionov",
-    "https://github.com/paullarionov/claude-certified-architect",
-    "https://t.me/prompt_design"
+    "https://github.com/paullarionov/claude-certified-architect"
   ]
 }
 </script>
@@ -139,7 +138,7 @@
       "name": "Đề luyện tập có miễn phí không?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Đúng vậy. Tài liệu ôn tập, toàn bộ 260 câu hỏi luyện tập, bài thi bấm giờ, ebook và bộ thẻ Anki đều miễn phí trên GitHub theo giấy phép CC BY-NC 4.0. Không cần đăng ký. Premium là gói nâng cấp tùy chọn, trả một lần."
+        "text": "Đúng vậy. Tài liệu ôn tập, toàn bộ 260 câu hỏi luyện tập, bài thi bấm giờ và ebook đều miễn phí trên GitHub theo giấy phép CC BY-NC 4.0. Không cần đăng ký. Premium là gói nâng cấp tùy chọn, trả một lần."
       }
     },
     {
@@ -187,7 +186,6 @@
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="/assets/moments/moments.js">
 <link rel="modulepreload" href="/assets/moments/lib.js">
-<link rel="modulepreload" href="/assets/moments/word-highlight/moment.js">
 <link rel="modulepreload" href="/assets/moments/iris-opens/moment.js">
 <!-- page CSS: what sits inside a visual (the trainer window, the review frame), the language menu and one --p-h per card group -->
 <style>
@@ -220,6 +218,7 @@
 .tw__exp { margin: 0; padding: 10px 12px; border-radius: 9px; background: #f6f2ec; font-size: 13px; }
 .tw__exp b { font-weight: 500; }
 .tw__src { font-size: 12px; color: #6b6661; }
+/* a long compound word (German "Geheimhaltungsvereinbarung") hyphenates instead of running past a phone screen */
 /* right to left: arrows point the way the line reads */
 html[dir="rtl"] .link::after { content: "\2190"; }
 html[dir="rtl"] :is(.btn--primary, .btn--secondary)::after, html[dir="rtl"] .m-arrow { transform: scaleX(-1); }
@@ -269,6 +268,8 @@ html[dir="rtl"] .m-arrow { margin-right: 0; margin-left: -2px; }
 .xw__rows li:first-child { border-top: 0; }
 .xw__code { grid-row: 1 / 3; font: 500 14px/1.4 var(--font-mono); color: var(--accent); }
 .xw__name { font-weight: 500; color: var(--u-ink); }
+a.xw__name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a.xw__name:hover { color: var(--accent); }
 .xw__fee { font-variant-numeric: tabular-nums; color: var(--u-ink); }
 .xw__rows .link { grid-column: 2 / 4; justify-self: start; font-size: var(--t-small); }
 @media (min-width: 1024px) {
@@ -301,7 +302,8 @@ html[dir="rtl"] .m-arrow { margin-right: 0; margin-left: -2px; }
 /* the guide's languages */
 #guide .panel { --p-h: 420px; }
 #guide .rows__value { display: flex; gap: var(--s-2); width: 72px; }
-@media (max-width: 639px) { #guide .panel { --p-h: 220px; } .hero .pill .muted { display: none; } }
+/* on a phone the badge keeps the proof: the stars, not the label */
+@media (max-width: 639px) { #guide .panel { --p-h: 220px; } .hero .pill > span:first-child { display: none; } .hero .pill .muted { color: inherit; } }
 /* the results screen beside the plans */
 #premium { --mo-gap: clamp(16px, 2vw, 24px); }
 #premium .grid > .stack-4 { display: flex; flex-direction: column; }
@@ -336,7 +338,7 @@ html[dir="rtl"] .m-arrow { margin-right: 0; margin-left: -2px; }
      close close-type, footer footer-statement, rhythm space, buttons arrow, mark the client's logo, ground painting
      palette: the client's own (Claude Guides cream, warm ink, terracotta) through start.mjs brand; type epilogue
      effect: painterly-landscape behind the hero window
-     moments: word-highlight (#source), iris-opens (#premium) -->
+     moments: iris-opens (#premium) -->
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Chuyển đến nội dung</a>
@@ -488,11 +490,11 @@ html[dir="rtl"] .m-arrow { margin-right: 0; margin-left: -2px; }
             <span class="ui-win__crumb"><img class="ui-brand" src="/favicon.svg" alt="" width="16" height="16" loading="lazy">Claude Guides <i>/</i> <b>Kỳ thi</b></span>
           </div>
           <ul class="xw__rows">
-              <li><span class="xw__code">CCAO-F</span><span class="xw__name">Associate – Foundations</span><span class="xw__fee">$99</span><a class="link" href="/practice/?lang=vi#/ccao-f">Luyện 50 câu hỏi</a></li>
-              <li><span class="xw__code">CCDV-F</span><span class="xw__name">Developer – Foundations</span><span class="xw__fee">$125</span><a class="link" href="/practice/?lang=vi#/ccdv-f">Luyện 50 câu hỏi</a></li>
-              <li><span class="xw__code">CCDV-P</span><span class="xw__name">Developer – Professional</span><span class="xw__fee">$175</span><a class="link" href="/practice/?lang=vi#/ccdv-p">Luyện 50 câu hỏi</a></li>
-              <li><span class="xw__code">CCAR-F</span><span class="xw__name">Architect – Foundations</span><span class="xw__fee">$125</span><a class="link" href="/practice/?lang=vi#/ccar-f">Luyện 60 câu hỏi</a></li>
-              <li><span class="xw__code">CCAR-P</span><span class="xw__name">Architect – Professional</span><span class="xw__fee">$175</span><a class="link" href="/practice/?lang=vi#/ccar-p">Luyện 50 câu hỏi</a></li>
+              <li><span class="xw__code">CCAO-F</span><a class="xw__name" href="/exams/ccao-f/" hreflang="en">Associate – Foundations</a><span class="xw__fee">$99</span><a class="link" href="/practice/?lang=vi#/ccao-f">Luyện 50 câu hỏi</a></li>
+              <li><span class="xw__code">CCDV-F</span><a class="xw__name" href="/exams/ccdv-f/" hreflang="en">Developer – Foundations</a><span class="xw__fee">$125</span><a class="link" href="/practice/?lang=vi#/ccdv-f">Luyện 50 câu hỏi</a></li>
+              <li><span class="xw__code">CCDV-P</span><a class="xw__name" href="/exams/ccdv-p/" hreflang="en">Developer – Professional</a><span class="xw__fee">$175</span><a class="link" href="/practice/?lang=vi#/ccdv-p">Luyện 50 câu hỏi</a></li>
+              <li><span class="xw__code">CCAR-F</span><a class="xw__name" href="/exams/ccar-f/" hreflang="en">Architect – Foundations</a><span class="xw__fee">$125</span><a class="link" href="/practice/?lang=vi#/ccar-f">Luyện 60 câu hỏi</a></li>
+              <li><span class="xw__code">CCAR-P</span><a class="xw__name" href="/exams/ccar-p/" hreflang="en">Architect – Professional</a><span class="xw__fee">$175</span><a class="link" href="/practice/?lang=vi#/ccar-p">Luyện 50 câu hỏi</a></li>
           </ul>
         </div>
       </div>
@@ -503,11 +505,9 @@ html[dir="rtl"] .m-arrow { margin-right: 0; margin-left: -2px; }
     <div class="wrap">
       <div class="grid">
         <div class="span-5 stack-5">
-          <h2 id="guide-h">Tài liệu ôn tập: 18 ngôn ngữ, bốn định dạng</h2>
+          <h2 id="guide-h">Tài liệu ôn tập: 18 ngôn ngữ, ba định dạng</h2>
           <ul class="rows">
             <li><span class="rows__name"><a class="link" href="https://github.com/paullarionov/claude-certified-architect/releases/latest">Ebook PDF và EPUB</a></span><p>Mỗi ngôn ngữ một file zip, hoặc tải cả 18 ngôn ngữ cùng lúc.</p><span class="rows__value"><img class="ic ic-32" src="/assets/icons/pdf.svg" alt="PDF" width="32" height="32" loading="lazy"> <img class="ic ic-32" src="/assets/icons/epub.svg" alt="EPUB" width="32" height="32" loading="lazy"></span></li>
-            <li><span class="rows__name"><a class="link" href="https://github.com/paullarionov/claude-certified-architect/tree/main/anki">Bộ thẻ flashcard Anki</a></span><p>Bài kiểm tra thực hành dưới dạng flashcard để ôn tập ngắt quãng.</p><span class="rows__value"><img class="ic ic-32 ic-tall" src="/assets/icons/anki.svg" alt="Anki" width="25" height="32" loading="lazy"></span></li>
-            <li><span class="rows__name"><a class="link" href="/practice/?lang=vi#/ccar-f-practical">Bài kiểm tra thực hành CCAR-F</a></span><p>60 câu hỏi tình huống bằng chín ngôn ngữ, chấm điểm trong công cụ luyện tập.</p><span class="rows__value"><img class="ic ic-32" src="/favicon.svg" alt="Claude Guides" width="32" height="32" loading="lazy"></span></li>
             <li><span class="rows__name"><a class="link" href="https://github.com/paullarionov/claude-certified-architect">Sửa lỗi và bản dịch trên GitHub</a></span><p>27 người đã gửi bản sửa lỗi, bản dịch và công cụ. Hãy mở issue cho bất kỳ câu hỏi nào bạn còn nghi ngờ.</p><span class="rows__value"><img class="ic ic-32 ic-ink" src="/assets/icons/github.svg" alt="GitHub" width="32" height="31" loading="lazy"></span></li>
           </ul>
         </div>
@@ -540,13 +540,6 @@ html[dir="rtl"] .m-arrow { margin-right: 0; margin-left: -2px; }
     </div>
   </section>
 
-  <section class="section statement" id="source" data-moment="word-highlight" aria-label="Câu hỏi đến từ đâu">
-    <div class="wrap">
-      <p class="t-label">Câu hỏi đến từ đâu</p>
-      <p class="mo-wh__text">Mọi câu hỏi luyện tập đều được viết dựa trên tài liệu công khai của Anthropic và dẫn link đến trang gốc. Câu hỏi thi thật được bảo vệ bởi thỏa thuận bảo mật, nên ở đây <strong>không có câu nào</strong>.</p>
-    </div>
-  </section>
-
   <section class="section ground-inverse" id="premium" style="--hm: 2" data-moment="iris-opens" data-moment-opts='{"from": "base"}' aria-labelledby="premium-h">
     <div class="wrap">
       <div class="grid fill">
@@ -567,8 +560,7 @@ html[dir="rtl"] .m-arrow { margin-right: 0; margin-left: -2px; }
             <li>260 câu hỏi luyện tập cho năm kỳ thi</li>
             <li>Giải thích và nguồn cho mọi phương án</li>
             <li>Chế độ thi bấm giờ, chấm điểm theo lĩnh vực</li>
-            <li>Tài liệu ôn tập, ebook và bộ thẻ Anki</li>
-            <li>Bài kiểm tra thực hành CCAR-F</li>
+            <li>Tài liệu ôn tập và ebook</li>
           </ul>
         </article>
         <article class="card card--plan is-featured span-4 start-9">
@@ -600,7 +592,7 @@ html[dir="rtl"] .m-arrow { margin-right: 0; margin-left: -2px; }
           <div class="faq__item"><h3>Hình thức thi và điểm đạt như thế nào?</h3><p>Mọi kỳ thi đều có giám sát và kéo dài 120 phút. Bạn đạt khi có điểm quy đổi 720 trên 1.000, và chứng chỉ có hiệu lực trong 12 tháng.</p></div>
           <div class="faq__item"><h3>Ai có thể đăng ký chứng chỉ Claude?</h3><p>Chỉ nhân sự của các tổ chức thuộc Claude Partner Network mới được đăng ký, bằng email công ty thuộc tên miền của đối tác. Tổ chức tham gia mạng lưới này miễn phí.</p></div>
           <div class="faq__item"><h3>Tôi nên thi kỳ nào trước?</h3><p>Dùng Claude cho viết lách, phân tích hoặc vận hành: bắt đầu với CCAO-F. Viết code gọi Claude: CCDV-F. Thiết kế hệ thống xoay quanh Claude cho nhóm hoặc khách hàng: CCAR-F. Không kỳ thi nào bắt buộc phải thi kỳ khác trước.</p></div>
-          <div class="faq__item"><h3>Đề luyện tập có miễn phí không?</h3><p>Đúng vậy. Tài liệu ôn tập, toàn bộ 260 câu hỏi luyện tập, bài thi bấm giờ, ebook và bộ thẻ Anki đều miễn phí trên GitHub theo giấy phép <a href="https://github.com/paullarionov/claude-certified-architect/blob/main/LICENSE">CC BY-NC 4.0</a>. Không cần đăng ký. <a href="/practice/?lang=vi">Premium</a> là gói nâng cấp tùy chọn, trả một lần.</p></div>
+          <div class="faq__item"><h3>Đề luyện tập có miễn phí không?</h3><p>Đúng vậy. Tài liệu ôn tập, toàn bộ 260 câu hỏi luyện tập, bài thi bấm giờ và ebook đều miễn phí trên GitHub theo giấy phép <a href="https://github.com/paullarionov/claude-certified-architect/blob/main/LICENSE">CC BY-NC 4.0</a>. Không cần đăng ký. <a href="/practice/?lang=vi">Premium</a> là gói nâng cấp tùy chọn, trả một lần.</p></div>
           <div class="faq__item"><h3>Lệ phí thi chứng chỉ Claude là bao nhiêu?</h3><p>Tính đến tháng 12 năm 2026: $99 cho Associate – Foundations, $125 cho Developer hoặc Architect – Foundations, và $175 cho mỗi kỳ thi Professional. Hãy kiểm tra hướng dẫn thi chính thức trước khi đăng ký.</p></div>
         </div>
       </div>
@@ -623,9 +615,9 @@ html[dir="rtl"] .m-arrow { margin-right: 0; margin-left: -2px; }
           <a class="nav__logo" href="/vi/"><img src="/favicon.svg" alt="" width="24" height="24" loading="lazy">Claude Guides</a>
           <p class="footer__lede">Đề luyện tập và tài liệu ôn tập cho các kỳ thi Claude.</p>
         </div>
-        <div class="span-2 start-7 footer__col"><h3>Luyện tập</h3><ul><li><a href="/practice/?lang=vi">Đề luyện tập</a></li><li><a href="/practice/?lang=vi#/ccar-f-practical">Bài thực hành</a></li><li><a href="#premium">Premium</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Học</h3><ul><li><a href="https://github.com/paullarionov/claude-certified-architect/blob/main/guide_vi.md">Tài liệu ôn tập</a></li><li><a href="https://github.com/paullarionov/claude-certified-architect/releases/latest">Ebook</a></li><li><a href="https://github.com/paullarionov/claude-certified-architect/tree/main/anki">Bộ thẻ Anki</a></li><li><a href="/blog/">Blog</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Dự án</h3><ul><li><a href="https://github.com/paullarionov/claude-certified-architect">GitHub</a></li><li><a href="https://www.linkedin.com/in/paullarionov/">LinkedIn</a></li><li><a href="https://x.com/paullarionov">X</a></li></ul></div>
+        <div class="span-2 start-7 footer__col"><h3>Luyện tập</h3><ul><li><a href="/practice/?lang=vi">Đề luyện tập</a></li><li><a href="#premium">Premium</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Học</h3><ul><li><a href="https://github.com/paullarionov/claude-certified-architect/blob/main/guide_vi.md">Tài liệu ôn tập</a></li><li><a href="https://github.com/paullarionov/claude-certified-architect/releases/latest">Ebook</a></li><li><a href="/blog/">Blog</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Dự án</h3><ul><li><a href="/about.html">Giới thiệu</a></li><li><a href="https://github.com/paullarionov/claude-certified-architect">GitHub</a></li><li><a href="https://www.linkedin.com/in/paullarionov/">LinkedIn</a></li><li><a href="https://x.com/paullarionov">X</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>© 2026 Claude Guides của Paul Larionov. Dự án cộng đồng độc lập, không liên kết với Anthropic và không được Anthropic bảo trợ.</span>

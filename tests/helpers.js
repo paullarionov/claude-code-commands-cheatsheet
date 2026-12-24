@@ -6,13 +6,20 @@ const ROOT = path.resolve(__dirname, '..');
 /** Fragments fetched and injected by JS — not standalone pages. */
 const PARTIALS = new Set(['navbar.html']);
 
+/** Retired addresses kept alive as instant redirects (no navbar, noindex). */
+const REDIRECTS = { 'cheatsheet.html': '/blog/35-claude-code-commands-tricks-workflows.html', 'cheatsheet-landing-page.html': '/blog/35-claude-code-commands-tricks-workflows.html' };
+
 /** Every HTML file the site ships, as repo-relative paths. */
 function htmlFiles() {
-  const root = fs.readdirSync(ROOT).filter((f) => f.endsWith('.html') && !PARTIALS.has(f));
+  const root = fs.readdirSync(ROOT).filter((f) => f.endsWith('.html') && !PARTIALS.has(f) && !(f in REDIRECTS));
   const blog = fs.readdirSync(path.join(ROOT, 'blog')).filter((f) => f.endsWith('.html'));
   // The home page in the other languages of the study guide: <lang>/index.html, built by scripts/build-home.mjs.
   const langs = fs.readdirSync(ROOT).filter((d) => /^[a-z]{2}(-[a-z]{2})?$/.test(d) && fs.existsSync(path.join(ROOT, d, 'index.html')));
-  return [...root, ...blog.map((f) => `blog/${f}`), ...langs.map((d) => `${d}/index.html`)];
+  // The exam pages, English only: exams/index.html and exams/<code>/index.html, built by scripts/build-exams.mjs.
+  const exams = fs.readdirSync(path.join(ROOT, 'exams'), { withFileTypes: true })
+    .filter((d) => d.isDirectory() && fs.existsSync(path.join(ROOT, 'exams', d.name, 'index.html')))
+    .map((d) => `exams/${d.name}/index.html`);
+  return [...root, ...blog.map((f) => `blog/${f}`), ...langs.map((d) => `${d}/index.html`), 'exams/index.html', ...exams];
 }
 
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
@@ -48,7 +55,7 @@ const exists = (rel) => fs.existsSync(path.join(ROOT, rel));
 
 /** Pages worth loading in a browser: the two entry points plus every blog page. */
 function pageUrls() {
-  return htmlFiles().map((f) => (f === 'blog/index.html' ? '/blog/' : `/${f}`));
+  return htmlFiles().map((f) => (f === 'blog/index.html' || f.startsWith('exams/') ? `/${f.replace(/index\.html$/, '')}` : `/${f}`));
 }
 
-module.exports = { ROOT, PARTIALS, htmlFiles, read, posts, resolveRef, refsIn, exists, pageUrls };
+module.exports = { ROOT, PARTIALS, REDIRECTS, htmlFiles, read, posts, resolveRef, refsIn, exists, pageUrls };

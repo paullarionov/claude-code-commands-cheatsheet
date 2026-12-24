@@ -31,7 +31,7 @@
 
 <!-- Article Meta -->
 <meta property="article:published_time" content="2025-04-04T00:00:00Z">
-<meta property="article:modified_time" content="2025-04-04T00:00:00Z">
+<meta property="article:modified_time" content="2026-12-24T00:00:00Z">
 <meta property="article:section" content="Guide">
 <meta property="article:tag" content="Claude Code">
 <meta property="article:tag" content="Workflows">
@@ -56,9 +56,9 @@
     --border:       #EDE6DC;
     --border-faint: #F4EFE8;
     --text:         #1C1917;
-    --text-2:       #7C6F65;
-    --text-3:       #B0A499;
-    --accent:       #C96442;
+    --text-2:       #57534E;
+    --text-3:       #76685D;
+    --accent:       #B4552F;
     --key-bg:       #F2EBE1;
     --key-border:   #E3D6C8;
   }
@@ -82,7 +82,7 @@
     font-family: "Epilogue", -apple-system, system-ui, sans-serif;
     background: var(--bg);
     color: var(--text);
-    font-size: 12px;
+    font-size: 16px;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
@@ -96,7 +96,7 @@
   }
 
   header h1 {
-    font-size: 28px;
+    font-size: 32px;
     font-weight: 700;
     letter-spacing: -0.6px;
     color: var(--text);
@@ -105,7 +105,7 @@
   }
 
   header p {
-    font-size: 13px;
+    font-size: 17px;
     color: var(--text-2);
     max-width: 640px;
     margin: 0 auto;
@@ -117,7 +117,7 @@
     color: var(--accent);
     text-decoration: none;
     font-weight: 500;
-    font-size: 11px;
+    font-size: 15px;
     transition: color 0.18s;
   }
 
@@ -140,7 +140,7 @@
   }
 
   h2 {
-    font-size: 20px;
+    font-size: 24px;
     font-weight: 700;
     color: var(--text);
     margin-top: 32px;
@@ -154,7 +154,7 @@
   }
 
   h3 {
-    font-size: 15px;
+    font-size: 20px;
     font-weight: 600;
     color: var(--text);
     margin-top: 24px;
@@ -182,7 +182,7 @@
     border: 1px solid var(--key-border);
     padding: 2px 6px;
     border-radius: 3px;
-    font-size: 11px;
+    font-size: 15px;
     font-family: 'Monaco', 'Courier New', monospace;
     color: var(--accent);
   }
@@ -193,7 +193,7 @@
     padding: 16px;
     margin: 20px 0;
     border-radius: 4px;
-    font-size: 12px;
+    font-size: 16px;
   }
 
   a {
@@ -211,15 +211,15 @@
     padding: 40px 24px;
     border-top: 1px solid var(--border);
     margin-top: 60px;
-    font-size: 11px;
+    font-size: 15px;
     color: var(--text-3);
   }
 
   @media (max-width: 640px) {
     article { padding: 20px; }
-    h2 { font-size: 18px; }
-    h3 { font-size: 14px; }
-    header h1 { font-size: 20px; line-height: 1.3; }
+    h2 { font-size: 22px; }
+    h3 { font-size: 19px; }
+    header h1 { font-size: 24px; line-height: 1.3; }
   }
 
   /* ── Navigation ──────────────────────────────── */
@@ -330,6 +330,10 @@
     .logo { margin-right: 20px; }
     .dropdown-menu { min-width: 150px; }
   }
+
+  /* Phones: a wide table scrolls inside the column; long inline code and links wrap */
+  article table { display: block; max-width: 100%; overflow-x: auto; }
+  article :not(pre) > code, article a { overflow-wrap: anywhere; }
 </style>
 <script type="application/ld+json">
 {
@@ -352,7 +356,7 @@
     }
   },
   "datePublished": "2026-04-03",
-  "dateModified": "2026-04-03",
+  "dateModified": "2026-12-24",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://claude-guides.com/blog/advanced-workflows.html"
@@ -451,12 +455,12 @@
 <h3>Setting Up Hooks</h3>
 <ul>
   <li>Edit your <code>settings.json</code> file to define hooks</li>
-  <li>Hooks execute before or after specific events (before git push, after tests fail, etc.)</li>
-  <li>Common hook events: <code>pre-commit</code>, <code>post-test</code>, <code>pre-push</code>, <code>on-error</code></li>
+  <li>Hooks run at points in Claude Code's lifecycle (before or after a tool call, when Claude stops, when a session starts, etc.)</li>
+  <li>Common hook events: <code>PreToolUse</code>, <code>PostToolUse</code>, <code>PostToolUseFailure</code>, <code>Stop</code></li>
 </ul>
 <h3>Practical Hook Examples</h3>
 <ul>
-  <li><strong>Auto-lint on save:</strong> Run linters automatically after you save files</li>
+  <li><strong>Auto-lint after edits:</strong> Run linters automatically after Claude edits or writes files</li>
   <li><strong>Pre-push validation:</strong> Ensure tests pass before allowing git push</li>
   <li><strong>Auto-format code:</strong> Format code using your project's standard automatically</li>
   <li><strong>Generate documentation:</strong> Update API docs whenever you modify function signatures</li>
@@ -469,7 +473,7 @@
 <h3>Scheduling Tasks</h3>
 <ul>
   <li><strong>Use the /schedule command:</strong> Set up recurring tasks that run automatically</li>
-  <li><strong>Monitor scheduled tasks:</strong> Check the task list with <code>⌃T</code> to see what's scheduled</li>
+  <li><strong>Monitor scheduled tasks:</strong> Run <code>/schedule</code> again to list, update or run your scheduled tasks</li>
   <li><strong>Common scheduled tasks:</strong> Daily backups, weekly code reviews, periodic security audits, regular dependency updates</li>
 </ul>
 <h3>Scheduling Best Practices</h3>
@@ -486,8 +490,8 @@
 <ul>
   <li><strong>Launch tasks:</strong> Press <code>⌃B</code> to run operations in the background</li>
   <li><strong>Continue working:</strong> You can keep coding while tests run, builds compile, or data processes</li>
-  <li><strong>Monitor progress:</strong> Check status anytime with <code>⌃T</code> to view the task list</li>
-  <li><strong>Finish all agents:</strong> Use <code>⌃F ×2</code> to wait for all background tasks to complete</li>
+  <li><strong>Monitor progress:</strong> Check status anytime with <code>/tasks</code> to see running shells and subagents</li>
+  <li><strong>Stop all agents:</strong> Press <code>⌃X ⌃K</code> twice within 3 seconds to stop all running background subagents</li>
 </ul>
 <h3>Ideal Background Tasks</h3>
 <ul>
@@ -503,7 +507,7 @@
 <p>Model Context Protocol (MCP) servers extend Claude Code's capabilities. Advanced MCP configuration enables powerful integrations.</p>
 <h3>MCP Setup Levels</h3>
 <ul>
-  <li><strong>Local scope:</strong> <code>.claude.json</code> in project root for project-specific MCP servers</li>
+  <li><strong>Local scope:</strong> stored in <code>~/.claude.json</code> under the current project, private to you in that project</li>
   <li><strong>Project scope:</strong> <code>.mcp.json</code> for shared team configurations</li>
   <li><strong>User scope:</strong> <code>~/.claude.json</code> for global, personal MCP servers</li>
 </ul>
@@ -538,11 +542,11 @@
 <h3>Example Workflow: Continuous Code Quality</h3>
 <ol>
   <li>Push code with <code>git push</code></li>
-  <li>Pre-push hook runs automated linting and tests</li>
-  <li>If tests fail, hook triggers automated debugging agent</li>
+  <li>A git pre-push hook runs automated linting and tests</li>
+  <li>If tests fail, the git hook runs <code>claude -p</code> to debug the failure</li>
   <li>Agent fixes issues and commits changes</li>
   <li>Tests pass, code is merged automatically</li>
-  <li>Post-merge hook runs security scanning in background</li>
+  <li>A git post-merge hook runs security scanning in background</li>
   <li>Documentation is auto-generated from code</li>
   <li>Deployment is triggered automatically</li>
 </ol>
@@ -558,17 +562,19 @@
 
 <h2>8. Automation Checklist</h2>
 <ul>
-  <li>✅ Configure project-specific MCP servers in <code>.claude.json</code></li>
+  <li>✅ Configure project-specific MCP servers in <code>.mcp.json</code></li>
   <li>✅ Set up hooks for common validation tasks in <code>settings.json</code></li>
   <li>✅ Use agents for complex, multi-step tasks</li>
   <li>✅ Run tests and builds in background with <code>⌃B</code></li>
   <li>✅ Schedule routine maintenance tasks with <code>/schedule</code></li>
-  <li>✅ Monitor tasks with <code>⌃T</code> (task list toggle)</li>
+  <li>✅ Monitor background tasks with <code>/tasks</code></li>
   <li>✅ Use worktrees for parallel development when agents explore</li>
   <li>✅ Document your automation setup for team consistency</li>
   <li>✅ Periodically review and optimize hooks to keep them fast</li>
   <li>✅ Leverage specialized agents (Plan, Explore) over general agents</li>
 </ul>
+
+<p class="exam-link">Preparing for a Claude certification? See the <a href="/exams/ccar-f/">CCAR-F exam page</a> for the format, domains and a study plan.</p>
 
 </article>
 </main>
@@ -587,7 +593,7 @@
 <footer class="site-footer">
   <span><a href="/">Certification</a> <a href="/practice/">Practice tests</a> <a href="/blog/">Blog</a> <a href="https://github.com/paullarionov/claude-certified-architect">GitHub</a> <a href="https://www.linkedin.com/in/paullarionov/">LinkedIn</a> <a href="https://x.com/paullarionov">X</a></span>
   <span>© 2026 Claude Guides by Paul Larionov. Independent community project, not affiliated with or endorsed by Anthropic.</span>
-  <span><a href="/privacy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="/refund.html">Refunds</a></span>
+  <span><a href="/about.html">About</a> <a href="/privacy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="/refund.html">Refunds</a></span>
 </footer>
 </body>
 </html>

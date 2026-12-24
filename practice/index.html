@@ -7,6 +7,8 @@
 <!-- License keys are typed here: the page may only talk to itself, the free banks and the license server. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://us-assets.i.posthog.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://paullarionov.github.io https://cert-prep-api.paul-larionov.workers.dev https://us.i.posthog.com https://us-assets.i.posthog.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- With scripts on, the static exam list in <main> is never painted: the app draws its own view in its place. -->
+<script>document.documentElement.classList.add('js');</script>
 <title>Claude Certification Practice Tests: Free and Premium Mock Exams</title>
 <meta name="description" content="Practice tests for all five Claude certification exams: 260 free questions with explained answers, plus Premium with 500 more scenario questions and full-length 70-question mock exams. Works offline.">
 <link rel="canonical" href="https://claude-guides.com/practice/">
@@ -26,6 +28,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap">
 <style>
+/* Arial sized to Epilogue's width and line metrics, so text keeps its line breaks when Epilogue arrives after the
+   first view is drawn (cached banks, slow font): no layout shift. Where Arial is missing the next font in --sans is used. */
+@font-face { font-family: "Epilogue Fallback"; font-weight: 100 500; src: local("Arial"), local("ArialMT"); size-adjust: 112%; ascent-override: 70.5%; descent-override: 21.4%; line-gap-override: 0%; }
+@font-face { font-family: "Epilogue Fallback"; font-weight: 600 900; src: local("Arial Bold"), local("Arial-BoldMT"); size-adjust: 108.4%; ascent-override: 72.9%; descent-override: 22.1%; line-gap-override: 0%; }
 :root {
   color-scheme: light dark;
   --bg: #faf9f5;
@@ -41,7 +47,7 @@
   --good-soft: #e6f4ec;
   --bad: #a32a1c;
   --bad-soft: #fbeae7;
-  --sans: "Epilogue", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --sans: "Epilogue", "Epilogue Fallback", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 }
 @media (prefers-color-scheme: dark) {
@@ -113,7 +119,8 @@ pre code { padding: 0; background: none; }
 .tag { display: inline-block; padding: .05rem .5rem; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); font-size: .8125rem; font-weight: 700; }
 .status-line { margin-top: 1rem; font-weight: 600; }
 
-main { padding-top: 1.75rem; padding-bottom: 3rem; min-height: 60vh; }
+/* At least a screen tall, so the footer starts below the fold and stays put while the banks load (no layout shift). */
+main { padding-top: 1.75rem; padding-bottom: 3rem; min-height: 100vh; }
 section { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
 .lede { font-size: 1.125rem; max-width: 38rem; }
 
@@ -144,6 +151,8 @@ section { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--l
 .exam-row .due { margin: 0.35rem 0 0; font-weight: 600; }
 .exam-row .due a { position: relative; color: var(--accent); }   /* above the row-wide link */
 .exam-row p { margin-top: .375rem; }
+.exam-row .about a { position: relative; }   /* above the row-wide link, like .due */
+.js .static-home { display: none; }
 
 .notice { margin-top: 1.5rem; padding: 1rem; border: 1px solid var(--accent); border-radius: .5rem; background: var(--accent-soft); }
 .notice p { margin: 0; }
@@ -296,7 +305,20 @@ dialog .row { justify-content: flex-end; }
 </nav>
 
 <main id="main" class="wrap" tabindex="-1">
-  <noscript><p>This practice quiz needs JavaScript to run.</p></noscript>
+  <!-- For crawlers and readers without scripts; the app replaces it on start (see .js .static-home). English only. -->
+  <div class="static-home">
+    <h1>Free practice questions for the five Claude certification exams</h1>
+    <p class="lede">260 free scenario questions written from public Claude documentation, with an explanation for every option and timed exams at the real pace. No sign-up.</p>
+    <noscript><p>The trainer needs JavaScript to run. Each exam page below describes the exam and links its free questions on GitHub.</p></noscript>
+    <ul class="exam-list">
+      <li class="exam-row"><h2><a href="/practice/#/ccao-f"><span class="code">CCAO-F</span> Claude Certified Associate – Foundations</a></h2><p class="muted">50 practice questions</p><p class="about"><a href="/exams/ccao-f/">About the exam</a></p></li>
+      <li class="exam-row"><h2><a href="/practice/#/ccdv-f"><span class="code">CCDV-F</span> Claude Certified Developer – Foundations</a></h2><p class="muted">50 practice questions</p><p class="about"><a href="/exams/ccdv-f/">About the exam</a></p></li>
+      <li class="exam-row"><h2><a href="/practice/#/ccdv-p"><span class="code">CCDV-P</span> Claude Certified Developer – Professional</a></h2><p class="muted">50 practice questions</p><p class="about"><a href="/exams/ccdv-p/">About the exam</a></p></li>
+      <li class="exam-row"><h2><a href="/practice/#/ccar-f"><span class="code">CCAR-F</span> Claude Certified Architect – Foundations</a></h2><p class="muted">60 practice questions</p><p class="about"><a href="/exams/ccar-f/">About the exam</a></p></li>
+      <li class="exam-row"><h2><a href="/practice/#/ccar-p"><span class="code">CCAR-P</span> Claude Certified Architect – Professional</a></h2><p class="muted">50 practice questions</p><p class="about"><a href="/exams/ccar-p/">About the exam</a></p></li>
+    </ul>
+    <p><a href="/exams/">Compare the five exams</a></p>
+  </div>
 </main>
 
 <footer class="site-foot">
@@ -356,15 +378,12 @@ dialog .row { justify-content: flex-end; }
   "home-title": "Practice questions for the Claude certification exams",
   "home-lede": "Scenario questions written from public documentation. Every answer links to the official source and shows the date it was checked. Works offline after your first visit.",
   "home-questions-english": "The questions and explanations are in English for now.",
-  "home-practical-test": "60 CCAR-F questions in {language}: practical test",
   "home-n-questions": { "one": "{n} practice question", "other": "{n} practice questions" },
   "home-no-questions": "No questions written yet",
   "home-exam-meta": "{questions}, exam guide dated {date}",
   "home-exam-meta-premium": "{questions} ({premium} Premium), exam guide dated {date}",
   "home-due": { "one": "{n} question due for review", "other": "{n} questions due for review" },
-  "practical-title": "Practical test",
-  "practical-meta": { "one": "{n} question in {language}", "other": "{n} questions in {language}" },
-  "practical-lede": { "one": "The study guide's practical test: {n} scenario question in {language}, with the reasoning behind each right answer.", "other": "The study guide's practical test: {n} scenario questions in {language}, with the reasoning behind each right answer." },
+  "home-about-exam": "About the exam",
 
   "resume-exam": "Unfinished exam-mode session for {code}: question {n} of {total}, {time} left on the clock.",
   "resume-practice": "Unfinished practice session for {code}: question {n} of {total}.",
@@ -427,7 +446,6 @@ dialog .row { justify-content: flex-end; }
   "exam-title": "Exam mode",
   "exam-lede-weighted": "Timed at the real exam's pace ({full} questions in 120 minutes), with no feedback until you submit. Questions are sampled in proportion to the domain weights.",
   "exam-lede-even": "Timed at the real exam's pace ({full} questions in 120 minutes), with no feedback until you submit. Questions are spread evenly across the domains, because no weights are known.",
-  "exam-lede-practical": "Timed at the real exam's pace ({full} questions in 120 minutes), with no feedback until you submit. Questions are drawn at random from the set.",
   "exam-length-all": { "one": "All {n} question", "other": "All {n} questions" },
   "exam-full-length": "{count}, full length",
   "exam-minutes": { "one": "{n} min", "other": "{n} min" },
@@ -437,7 +455,6 @@ dialog .row { justify-content: flex-end; }
 
   "practice-title": "Practice",
   "practice-lede": "See the answer, the reasoning and the sources after every question.",
-  "practice-lede-practical": "See the answer and the reasoning after every question.",
   "practice-so-far": "So far you answered {seen} of {total}; {missed} missed on the last try.",
   "practice-start": { "one": "Start practice ({n} question)", "other": "Start practice ({n} questions)" },
   "practice-empty-set": "No questions in this set",
@@ -544,8 +561,6 @@ dialog .row { justify-content: flex-end; }
   "offer-title": "Ready for a harder {code} set?",
   "offer-body-count": "You have tried {tried} of the {free} free {code} questions. Premium adds {extra} harder ones and full-length mock exams: {full} questions in 120 minutes, drawn fresh each time. {price} once covers all five exams, with a 10-day money-back guarantee.",
   "offer-body": "You have tried {tried} of the {free} free {code} questions. Premium adds harder ones and full-length mock exams: {full} questions in 120 minutes, drawn fresh each time. {price} once covers all five exams, with a 10-day money-back guarantee.",
-  "offer-body-practical-count": "You have tried {tried} of the {free} practical test questions. Premium adds {extra} harder ones and full-length mock exams: {full} questions in 120 minutes, drawn fresh each time. {price} once covers all five exams, with a 10-day money-back guarantee.",
-  "offer-body-practical": "You have tried {tried} of the {free} practical test questions. Premium adds harder ones and full-length mock exams: {full} questions in 120 minutes, drawn fresh each time. {price} once covers all five exams, with a 10-day money-back guarantee.",
 
   "share-title": "Share this result",
   "share-save": "Save image",
@@ -645,9 +660,6 @@ const LANG_NAMES = {
   vi: 'Tiếng Việt', zh: '简体中文', 'zh-tw': '繁體中文',
 };
 const LANG_STORE = 'claude-guides:lang';   // shared with the rest of the site, and outside STORE so a progress reset keeps it
-// The study guide's 60-question CCAR-F practical test exists in these languages; others get it in English.
-const PRACTICAL_LANGS = ['en', 'es', 'fr', 'ja', 'ko', 'pt-br', 'ru', 'uk', 'zh'];
-const practicalLang = () => (PRACTICAL_LANGS.includes(lang) ? lang : 'en');
 // English is inline, so it needs no request and is the per-key fallback for every other language.
 const EN = JSON.parse(document.getElementById('i18n-en').textContent);
 
@@ -717,12 +729,6 @@ async function setLanguage(code, save) {
   showNavLang();
   // Every language has its own home page: the logo and Certification lead back to it.
   for (const link of document.querySelectorAll('.navbar .logo, .navbar a[data-i18n="nav-certification"]')) link.href = lang === 'en' ? '/' : `/${lang}/`;
-  // The practical test follows the language; on the first load loadAll fetches it once the language is known.
-  if (!loading && practical && practical.lang !== practicalLang()) {
-    const next = await loadPractical(practicalLang());
-    if (wantedLang !== code) return;
-    swapPractical(next);
-  }
   render();
 }
 
@@ -792,14 +798,13 @@ function translateStatic() {
 /* ---------- Data ---------- */
 
 let exams = [];        // one entry per code, in CODES order; a bank that did not load has failed: true
-let practical = null;  // the CCAR-F practical test, a set of its own in the reader's language
 let loading = true;
 const questionsById = new Map();
-// key names a set in saved sessions and in the address; code is what the reader sees ("CCAR-F" for both CCAR-F sets).
+// key names a set in saved sessions and in the address; code is what the reader sees.
 const slug = exam => exam.key.toLowerCase();
-const allSets = () => (practical ? exams.concat(practical) : exams);
-const findExam = name => allSets().find(exam => slug(exam) === (name || '').toLowerCase());
-const PRACTICAL_KEY = 'CCAR-F-PRACTICAL';
+const findExam = name => exams.find(exam => slug(exam) === (name || '').toLowerCase());
+// Sets that were retired, and the set an old link to them now opens.
+const RETIRED = { 'ccar-f-practical': 'ccar-f' };
 
 async function loadBank(code) {
   try {
@@ -822,58 +827,13 @@ async function loadBank(code) {
   }
 }
 
-// The practical test has no domains, sources or per-option explanations: one explanation for the right answer.
-// It becomes a set with a single unnamed domain, so sampling, history and spaced repetition work unchanged,
-// and its explanation sits under the right option. A missing translation falls back to English.
-async function loadPractical(code) {
-  const isObject = value => !!value && typeof value === 'object';
-  for (const bankLang of code === 'en' ? ['en'] : [code, 'en']) {
-    try {
-      const response = await fetch(`${FREE_BANKS}/ccar-f/practical/questions.${bankLang}.json`);
-      if (!response.ok) throw new Error('HTTP ' + response.status);
-      const bank = await response.json();
-      const questions = (Array.isArray(bank.questions) ? bank.questions : [])
-        .filter(q => isObject(q) && typeof q.id === 'string' && typeof q.question === 'string' && isObject(q.options) && has(q.options, q.answer))
-        .map(q => ({
-          id: q.id, lang: bankLang, domain: 'all', topic: typeof q.topic === 'string' ? q.topic : '', scenario: q.scenario, question: q.question,
-          options: q.options, answer: q.answer, explanations: typeof q.explanation === 'string' ? { [q.answer]: q.explanation } : {}, sources: [],
-        }));
-      if (!questions.length) throw new Error('Empty bank');
-      return { key: PRACTICAL_KEY, code: 'CCAR-F', practical: true, lang: bankLang, blueprint: null, domains: [{ id: 'all', name: '', weight: null }], questions };
-    } catch (err) { /* try English, then give up */ }
-  }
-  return { key: PRACTICAL_KEY, code: 'CCAR-F', practical: true, lang: 'en', failed: true, domains: [], questions: [] };
-}
-
-// Puts a newly loaded practical test in place of the old one. Ids are the same in every language, so history,
-// saved questions and sessions carry over; only a pick on a question whose right letter moved is translated.
-function swapPractical(next) {
-  const before = practical;
-  if (before) for (const q of before.questions) questionsById.delete(q.id);
-  practical = next;
-  for (const q of next.questions) questionsById.set(q.id, q);
-  if (!before) return;
-  const answerIn = (set, id) => { const q = set.questions.find(x => x.id === id); return q && q.answer; };
-  for (const name of ['session', 'result']) {
-    const run = saved[name];
-    if (!run || run.exam !== PRACTICAL_KEY) continue;
-    for (const item of run.items) {
-      const was = answerIn(before, item.id), now = answerIn(next, item.id);
-      if (item.pick == null || !was || !now || was === now) continue;
-      item.pick = item.pick === was ? now : item.pick === now ? was : item.pick;   // right stays right, wrong stays wrong
-    }
-    saved[name] = stillValid(run, name === 'session');
-    persist(name);
-  }
-}
-
 async function loadAll() {
   await claimFromUrl();
   premium.ids.clear();
   questionsById.clear();
   if (premiumOn() && !license) loadCatalog();   // counts for the offer; the page does not wait for them
-  [exams, practical] = await Promise.all([Promise.all(CODES.map(loadBank)), langReady.then(() => loadPractical(practicalLang()))]);
-  for (const exam of allSets()) for (const q of exam.questions) questionsById.set(q.id, q);
+  [exams] = await Promise.all([Promise.all(CODES.map(loadBank)), langReady]);   // the first real view is drawn in the reader's language
+  for (const exam of exams) for (const q of exam.questions) questionsById.set(q.id, q);
   loadSaved();
   loading = false;
   render();
@@ -1067,7 +1027,7 @@ function persist(name) {
 
 // A stored session or result can outlive the question bank it was made from; drop what no longer matches.
 function stillValid(run, isSession) {
-  if (!run || !Array.isArray(run.items) || !allSets().some(e => e.key === run.exam)) return null;
+  if (!run || !Array.isArray(run.items) || !exams.some(e => e.key === run.exam)) return null;
   if (run.mode !== 'practice' && run.mode !== 'exam') return null;
   if (isSession && run.mode === 'exam' && !Number.isFinite(run.endsAt)) return null;
   run.items = run.items.filter(item => {
@@ -1436,13 +1396,11 @@ function examTitle(exam) {
   return [h('span', { cls: 'code' }, exam.code), examName(exam) ? ' ' + examName(exam) : null];
 }
 
-// The practical test is named in the reader's language; the exams keep the title their bank gives.
-const examName = exam => (exam.practical ? t('practical-title') : exam.name);
-// The set as plain text, for page titles: "CCAR-F" alone would not tell the practical test from the exam.
-const setLabel = exam => (exam.practical ? `${exam.code} ${examName(exam)}` : exam.code);
-// The set as a node: the exams by their code, the practical test by its full name.
-const setName = exam => (exam.practical ? examTitle(exam) : h('span', { cls: 'code' }, exam.code));
-// Only a set with several domains has anything to say per domain; the practical test has one, unnamed.
+// The exams keep the title their bank gives.
+const examName = exam => exam.name;
+// The set as a node, by its code.
+const setName = exam => h('span', { cls: 'code' }, exam.code);
+// Only a set with several domains has anything to say per domain.
 const byDomain = exam => exam.domains.length > 1;
 
 function resumeNotice() {
@@ -1543,11 +1501,14 @@ function premiumStrip() {
 
 function viewHome() {
   const row = exam => (exam.failed
-    ? h('li', { cls: 'exam-row' }, h('h2', null, examTitle(exam)), h('p', { cls: 'muted' }, t('error-bank-failed')))
+    ? h('li', { cls: 'exam-row' }, h('h2', null, examTitle(exam)), h('p', { cls: 'muted' }, t('error-bank-failed')), about(exam))
     : h('li', { cls: 'exam-row' },
         h('h2', null, h('a', { href: '#/' + slug(exam) }, examTitle(exam))),
         h('p', { cls: 'muted' }, examMeta(exam)),
-        dueCount(exam) ? h('p', { cls: 'due' }, h('a', { href: '#/' + slug(exam) }, tp('home-due', dueCount(exam)))) : null));
+        dueCount(exam) ? h('p', { cls: 'due' }, h('a', { href: '#/' + slug(exam) }, tp('home-due', dueCount(exam)))) : null,
+        about(exam)));
+  // The exam's own page on the site (format, domains, courses); English only.
+  const about = exam => h('p', { cls: 'about' }, h('a', { href: examPageUrl(exam), hreflang: 'en' }, t('home-about-exam')));
   return {
     title: t('site-title'),
     nodes: [
@@ -1557,20 +1518,10 @@ function viewHome() {
       premiumNotice(),
       resumeNotice(),
       license ? premiumPanel() : premiumStrip(),
-      h('ul', { cls: 'exam-list' }, exams.map(row), practicalRow()),
+      h('ul', { cls: 'exam-list' }, exams.map(row)),
       license ? null : premiumPanel(),
     ],
   };
-}
-
-// The practical test sits right after the exams, as a set of its own; if it could not be loaded it is left out.
-function practicalRow() {
-  if (!practical || practical.failed) return null;
-  const n = practical.questions.length, due = dueCount(practical);
-  return h('li', { cls: 'exam-row practical-row' },
-    h('h2', null, h('a', { href: '#/' + slug(practical) }, examTitle(practical))),
-    h('p', { cls: 'muted' }, tp('practical-meta', n, { language: LANG_NAMES[practical.lang] })),
-    due ? h('p', { cls: 'due' }, h('a', { href: '#/' + slug(practical) }, tp('home-due', due))) : null);
 }
 
 function examMeta(exam) {
@@ -1582,12 +1533,10 @@ function examMeta(exam) {
   return premiumCount(exam) ? t('home-exam-meta-premium', vars) : t('home-exam-meta', vars);
 }
 
-// The questions are English only for now; say so, and point to the practical test where the study guide has it translated.
+// The questions are English only for now; say so.
 function languageNote() {
   if (lang === 'en') return null;
-  const inYours = practical && !practical.failed && practical.lang === lang;
-  return h('p', { cls: 'muted' }, t('home-questions-english'),
-    inYours ? [' ', h('a', { href: '#/' + slug(practical) }, t('home-practical-test', { language: LANG_NAMES[lang] }))] : null);
+  return h('p', { cls: 'muted' }, t('home-questions-english'));
 }
 
 function practiceForm(exam) {
@@ -1608,7 +1557,7 @@ function practiceForm(exam) {
   const toggle = h('button', { type: 'button', cls: 'linkish', onclick: () => { setAll(picked().length < domains.length); sync(); } });
   const form = h('form', { cls: 'panel', onchange: sync, onsubmit: submit },
     h('h3', null, t('practice-title')),
-    h('p', null, exam.practical ? t('practice-lede-practical') : t('practice-lede')),   // the practical test has no sources
+    h('p', null, t('practice-lede')),
     byDomain(exam) && h('fieldset', null,
       h('legend', null, t('form-domains')),
       domains.map(d => h('label', { cls: 'check' },
@@ -1659,7 +1608,7 @@ function examForm(exam) {
   }
   return h('form', { cls: 'panel', onsubmit: submit },
     h('h3', null, t('exam-title')),
-    h('p', null, exam.practical ? t('exam-lede-practical', { full }) : weighted ? t('exam-lede-weighted', { full }) : t('exam-lede-even', { full })),
+    h('p', null, weighted ? t('exam-lede-weighted', { full }) : t('exam-lede-even', { full })),
     h('fieldset', null,
       h('legend', null, t('form-length')),
       lengths.map(n => {
@@ -1752,7 +1701,7 @@ function premiumExamNotice(exam, n) {
 }
 
 function viewExam(exam) {
-  const title = t('exam-page-title', { code: setLabel(exam), site: t('site-title') });
+  const title = t('exam-page-title', { code: exam.code, site: t('site-title') });
   if (exam.failed) {
     return { title, nodes: [h('h1', H1, examTitle(exam)), h('p', null, t('error-bank-failed')), h('p', null, h('a', { cls: 'tap', href: '#/' }, t('exam-all-exams')))] };
   }
@@ -1761,9 +1710,8 @@ function viewExam(exam) {
     title,
     nodes: [
       h('h1', H1, examTitle(exam)),
-      n ? h('p', { cls: 'lede' }, exam.practical ? tp('practical-lede', n, { language: LANG_NAMES[exam.lang] })
-        : premiumCount(exam) ? tp('exam-lede-premium', n, { premium: premiumCount(exam) }) : tp('exam-lede', n)) : null,
-      premiumOn() && !license && n && !exam.practical ? premiumExamNotice(exam, n) : null,   // Premium adds nothing to the practical test itself
+      n ? h('p', { cls: 'lede' }, premiumCount(exam) ? tp('exam-lede-premium', n, { premium: premiumCount(exam) }) : tp('exam-lede', n)) : null,
+      premiumOn() && !license && n ? premiumExamNotice(exam, n) : null,
       resumeNotice(),
       n ? readinessSection(exam) : null,
       n ? h('div', { cls: 'start' }, practiceForm(exam), examForm(exam))
@@ -1819,7 +1767,7 @@ function answerReview(q, item) {
   };
   const reportUrl = `${REPO}/issues/new?template=wrong-answer.yml&title=` + encodeURIComponent('Wrong answer: ' + q.id)
     + '&question=' + encodeURIComponent(q.id);
-  // The practical test has neither sources nor a check date: those lines are left out, not shown empty.
+  // A question without a check date leaves that line out rather than showing it empty.
   const checked = !q.verified_on ? null
     : q.status === 'verified' ? t('review-checked-person', { date: isoDate(q.verified_on) }) : t('review-checked-ai', { date: isoDate(q.verified_on) });
   return h('div', { cls: 'review' },
@@ -1881,7 +1829,7 @@ function viewSession(exam) {
   const s = saved.session, item = current(), q = questionsById.get(item.id);
   const isExam = s.mode === 'exam';
   return {
-    title: t('session-title', { n: s.pos + 1, total: s.items.length, code: setLabel(exam) }),
+    title: t('session-title', { n: s.pos + 1, total: s.items.length, code: exam.code }),
     nodes: [
       h('div', { cls: 'session-bar' },
         h('p', { cls: 'session-name' }, isExam ? tn('session-name-exam', { code: setName(exam) }) : tn('session-name-practice', { code: setName(exam) })),
@@ -1907,8 +1855,8 @@ function viewSession(exam) {
 
 /* ---------- Results ---------- */
 
-// What a question is filed under: its topic in the practical test, its domain in the exams.
-const questionLabel = (exam, q) => q.topic || (exam.domains.find(d => d.id === q.domain) || { name: q.domain }).name;
+// What a question is filed under: its domain.
+const questionLabel = (exam, q) => (exam.domains.find(d => d.id === q.domain) || { name: q.domain }).name;
 
 function summarize(exam, result) {
   const rows = result.items.map((item, i) => ({ item, number: i + 1, q: questionsById.get(item.id), ok: isRight(item) }));
@@ -1923,7 +1871,9 @@ function summarize(exam, result) {
   };
 }
 
-const siteUrl = () => location.origin + location.pathname.replace(/index\.html$/, '');
+// The result card and the shared text point to the exam's page, which links back here to practise.
+const examPageUrl = exam => `/exams/${slug(exam)}/`;
+const shareUrl = exam => location.origin + examPageUrl(exam);
 
 function resultText(exam, sum) {
   return [
@@ -1931,7 +1881,7 @@ function resultText(exam, sum) {
     t('share-text-score', { percent: percent(sum), correct: sum.correct, total: sum.total, mode: sum.modeInline, date: sum.date }),
     ...sum.domains.map(d => t('share-text-domain', { name: d.name, correct: d.correct, total: d.total })),
     t('share-text-note'),
-    siteUrl(),
+    shareUrl(exam),
   ].join('\n');
 }
 
@@ -2000,7 +1950,7 @@ function drawCard(canvas, exam, sum) {
 
   rule(footY);
   c.font = font(600, 26);
-  put(fit(c, siteUrl().replace(/^https?:\/\//, '').replace(/\/$/, ''), W - 2 * P), P, footY + 56, font(600, 26), INK);
+  put(fit(c, shareUrl(exam).replace(/^https?:\/\//, '').replace(/\/$/, ''), W - 2 * P), P, footY + 56, font(600, 26), INK);
   put(t('card-note'), P, footY + 98, font(400, 23), MUTED);
 }
 
@@ -2050,7 +2000,7 @@ async function copyText(text, button) {
 }
 
 function shareSection(exam, sum) {
-  const canvas = h('canvas', { role: 'img', 'aria-label': t('share-card-label', { code: setLabel(exam), percent: percent(sum), correct: sum.correct, total: sum.total, date: sum.date }) });
+  const canvas = h('canvas', { role: 'img', 'aria-label': t('share-card-label', { code: exam.code, percent: percent(sum), correct: sum.correct, total: sum.total, date: sum.date }) });
   drawCard(canvas, exam, sum);
   const fileName = `${slug(exam)}-practice-result.png`;
   const text = resultText(exam, sum);
@@ -2069,13 +2019,11 @@ function shareSection(exam, sum) {
 function resultsOffer(exam) {
   if (!premiumOn() || license) return null;
   const free = exam.questions.length, tried = exam.questions.filter(q => saved.history[q.id]).length;
-  const extra = premium.counts && premium.counts[exam.code.toLowerCase()];   // the practical test offers the CCAR-F Premium set
+  const extra = premium.counts && premium.counts[exam.code.toLowerCase()];
   const vars = { code: exam.code, tried, free, extra, full: fullLength(exam), price: PREMIUM.price };
   return h('section', { cls: 'panel premium offer' },
     h('h2', null, t('offer-title', { code: exam.code })),
-    h('p', null, exam.practical   // the practical test is not the free exam bank
-      ? (extra ? t('offer-body-practical-count', vars) : t('offer-body-practical', vars))
-      : (extra ? t('offer-body-count', vars) : t('offer-body', vars))),
+    h('p', null, extra ? t('offer-body-count', vars) : t('offer-body', vars)),
     h('div', { cls: 'row' }, buyLink('results', t('premium-buy', { price: PREMIUM.price }), { cls: 'btn primary' })));
 }
 
@@ -2084,7 +2032,7 @@ function viewResults(exam) {
   const score = { percent: percent(sum), correct: sum.correct, total: sum.total };
   const retry = () => startFresh(t('dialog-start-retry'), () => begin(exam, 'practice', shuffle(sum.missed.map(row => row.q))));
   return {
-    title: t('results-title', { percent: percent(sum), code: setLabel(exam) }),
+    title: t('results-title', { percent: percent(sum), code: exam.code }),
     announce: result.timedOut ? t('announce-result-timeout', score) : t('announce-result', score),
     nodes: [
       h('p', { cls: 'muted' }, examTitle(exam)),
@@ -2117,6 +2065,7 @@ function viewResults(exam) {
 /* ---------- Routing and rendering ---------- */
 
 function route() {
+  retiredRedirect();
   if (loading) return viewLoading();
   if (exams.every(exam => exam.failed)) return viewUnavailable();
   const [name, sub] = location.hash.replace(/^#\/?/, '').split('/');
@@ -2126,6 +2075,12 @@ function route() {
   if (sub === 'results' && saved.result && saved.result.exam === exam.key) return viewResults(exam);
   if (sub) history.replaceState(null, '', '#/' + slug(exam));   // nothing to resume or show: fall back to the exam page
   return viewExam(exam);
+}
+
+// An old link to a retired set opens the set that replaced it. The address is rewritten in place, so Back skips it.
+function retiredRedirect() {
+  const name = location.hash.replace(/^#\/?/, '').split('/')[0].toLowerCase();
+  if (has(RETIRED, name)) history.replaceState(null, '', '#/' + RETIRED[name]);
 }
 
 // how.top: a new page or question, so scroll up and move focus to its heading.
