@@ -119,7 +119,7 @@
 .subscribe button:hover { background: #9a4626; }
 .subscribe button:focus-visible { outline: 2px solid #b4552f; outline-offset: 2px; }
 .subscribe button:disabled { opacity: .6; cursor: progress; }
-.subscribe .hp { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); opacity: 0; pointer-events: none; }   /* clipped in place: pushed off one side, it scrolls right-to-left pages sideways */
+.subscribe .hp { position: absolute; width: 1px; height: 1px; min-width: 0; min-height: 0; margin: -1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); opacity: 0; pointer-events: none; }   /* clipped in place: pushed off one side, it scrolls right-to-left pages sideways */
 .subscribe__status { margin: 12px 0 0; font-weight: 500; }
 .subscribe__status.is-bad { color: #b42318; }
 .subscribe__status.is-good { color: #1a7f37; }`;

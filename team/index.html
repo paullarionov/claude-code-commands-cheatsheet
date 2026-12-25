@@ -44,7 +44,7 @@
   .ask button { margin-top: 18px; min-height: 48px; padding: 0 22px; border: 0; border-radius: 10px; background: var(--action); color: #fff; font: 600 17px/1 inherit; font-family: inherit; cursor: pointer; }
   .ask button:disabled { opacity: .6; cursor: progress; }
   .ask .hint { font-size: 15px; color: var(--text-2); margin: 12px 0 0; }
-  .ask .hp { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); opacity: 0; pointer-events: none; }   /* clipped in place: pushed off one side, it scrolls right-to-left pages sideways */
+  .ask .hp { position: absolute; width: 1px; height: 1px; min-width: 0; min-height: 0; margin: -1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); opacity: 0; pointer-events: none; }   /* clipped in place: pushed off one side, it scrolls right-to-left pages sideways */
   .status { margin: 14px 0 0; font-weight: 500; }
   .status.is-bad { color: #b42318; }
   .status.is-good { color: #1a7f37; }
