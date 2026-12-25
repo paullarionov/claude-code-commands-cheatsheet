@@ -88,5 +88,8 @@
   "lang-switch-label": "Dil",
   "lang-suggest": "Bu sayfanın Türkçesi de var.",
   "lang-suggest-go": "Türkçeye geç",
-  "lang-suggest-close": "Hayır, teşekkürler"
+  "lang-suggest-close": "Hayır, teşekkürler",
+  "footer-team": "Ekipler için",
+  "footer-contributors": "Katkıda bulunanlar",
+  "footer-changelog": "Değişiklikler"
 }

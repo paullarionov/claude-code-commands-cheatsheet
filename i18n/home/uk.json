@@ -88,5 +88,8 @@
   "lang-switch-label": "Мова",
   "lang-suggest": "Ця сторінка доступна українською.",
   "lang-suggest-go": "Відкрити",
-  "lang-suggest-close": "Ні, дякую"
+  "lang-suggest-close": "Ні, дякую",
+  "footer-team": "Для команд",
+  "footer-contributors": "Учасники",
+  "footer-changelog": "Зміни"
 }

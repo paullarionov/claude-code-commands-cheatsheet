@@ -104,6 +104,7 @@
 <link rel="stylesheet" href="/css/site.css">
 <script src="/js/analytics.js" defer></script>
 <script src="/js/ny-promo.js" defer></script>
+<script src="/js/subscribe.js" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -131,8 +132,10 @@
   <div class="nav-container">
     <a href="/" class="logo"><img src="/favicon.svg" alt="Claude Code logo" class="logo-img" width="24" height="24">Claude Guides</a>
     <ul class="nav-menu">
-      <li><a href="/">Certification</a></li>
       <li><a href="/practice/">Practice</a></li>
+      <li><a href="/exams/" aria-current="page">Exams</a></li>
+      <li class="nav-guide"><a href="https://github.com/paullarionov/claude-certified-architect#study-guide" target="_blank" rel="noopener">Guide&nbsp;<span aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a></li>
+      <li><a href="/practice/#premium">Premium</a></li>
       <li><a href="/blog/">Blog</a></li>
     </ul>
     <!-- nav-lang: written by scripts/build-nav-lang.mjs and scripts/build-home.mjs -->
@@ -198,6 +201,7 @@
 
 <h2>Practise</h2>
 <p>The <a href="/practice/">trainer</a> keeps your progress in your browser, brings missed questions back and runs timed exams at the real pace. It is free and needs no sign-up.</p>
+<div class="subscribe" data-subscribe="exam"></div>
 </main>
 <script src="/js/navbar-loader.js" defer></script>
 <footer class="site-footer">

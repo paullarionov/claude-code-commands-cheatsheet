@@ -88,5 +88,8 @@
   "lang-switch-label": "言語",
   "lang-suggest": "このページは日本語でもご覧いただけます。",
   "lang-suggest-go": "日本語で表示",
-  "lang-suggest-close": "いいえ、結構です"
+  "lang-suggest-close": "いいえ、結構です",
+  "footer-team": "チーム向け",
+  "footer-contributors": "コントリビューター",
+  "footer-changelog": "変更履歴"
 }

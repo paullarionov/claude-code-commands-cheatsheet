@@ -1,0 +1,554 @@
+{
+  "repo": "paullarionov/claude-certified-architect",
+  "fetched": "2026-12-25",
+  "contributors": [
+    {
+      "login": "paullarionov",
+      "avatar_url": "https://avatars.githubusercontent.com/u/2877572?v=4",
+      "html_url": "https://github.com/paullarionov",
+      "contributions": 128
+    },
+    {
+      "login": "emanuelemuzio",
+      "avatar_url": "https://avatars.githubusercontent.com/u/51747721?v=4",
+      "html_url": "https://github.com/emanuelemuzio",
+      "contributions": 12
+    },
+    {
+      "login": "achanu",
+      "avatar_url": "https://avatars.githubusercontent.com/u/25978001?v=4",
+      "html_url": "https://github.com/achanu",
+      "contributions": 8
+    },
+    {
+      "login": "qkdxorjs1002",
+      "avatar_url": "https://avatars.githubusercontent.com/u/3241479?v=4",
+      "html_url": "https://github.com/qkdxorjs1002",
+      "contributions": 5
+    },
+    {
+      "login": "juanmartincoma-collab",
+      "avatar_url": "https://avatars.githubusercontent.com/u/270538490?v=4",
+      "html_url": "https://github.com/juanmartincoma-collab",
+      "contributions": 4
+    },
+    {
+      "login": "maksymsierov",
+      "avatar_url": "https://avatars.githubusercontent.com/u/160933934?v=4",
+      "html_url": "https://github.com/maksymsierov",
+      "contributions": 4
+    },
+    {
+      "login": "fahadkhn52",
+      "avatar_url": "https://avatars.githubusercontent.com/u/47293624?v=4",
+      "html_url": "https://github.com/fahadkhn52",
+      "contributions": 3
+    },
+    {
+      "login": "mashharuki",
+      "avatar_url": "https://avatars.githubusercontent.com/u/44923695?v=4",
+      "html_url": "https://github.com/mashharuki",
+      "contributions": 3
+    },
+    {
+      "login": "yogggoy",
+      "avatar_url": "https://avatars.githubusercontent.com/u/29843377?v=4",
+      "html_url": "https://github.com/yogggoy",
+      "contributions": 2
+    },
+    {
+      "login": "AbdulazizAlghoraibi",
+      "avatar_url": "https://avatars.githubusercontent.com/u/122462482?v=4",
+      "html_url": "https://github.com/AbdulazizAlghoraibi",
+      "contributions": 1
+    },
+    {
+      "login": "EgzonArifi",
+      "avatar_url": "https://avatars.githubusercontent.com/u/7537706?v=4",
+      "html_url": "https://github.com/EgzonArifi",
+      "contributions": 1
+    },
+    {
+      "login": "h1431532403240",
+      "avatar_url": "https://avatars.githubusercontent.com/u/32169628?v=4",
+      "html_url": "https://github.com/h1431532403240",
+      "contributions": 1
+    },
+    {
+      "login": "htar",
+      "avatar_url": "https://avatars.githubusercontent.com/u/4822479?v=4",
+      "html_url": "https://github.com/htar",
+      "contributions": 1
+    },
+    {
+      "login": "maksymk3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/219509449?v=4",
+      "html_url": "https://github.com/maksymk3",
+      "contributions": 1
+    },
+    {
+      "login": "MarySaphpir15",
+      "avatar_url": "https://avatars.githubusercontent.com/u/66466138?v=4",
+      "html_url": "https://github.com/MarySaphpir15",
+      "contributions": 1
+    },
+    {
+      "login": "Menesahin",
+      "avatar_url": "https://avatars.githubusercontent.com/u/85044971?v=4",
+      "html_url": "https://github.com/Menesahin",
+      "contributions": 1
+    },
+    {
+      "login": "msmobileapps",
+      "avatar_url": "https://avatars.githubusercontent.com/u/7420148?v=4",
+      "html_url": "https://github.com/msmobileapps",
+      "contributions": 1
+    },
+    {
+      "login": "mtolaru",
+      "avatar_url": "https://avatars.githubusercontent.com/u/92463441?v=4",
+      "html_url": "https://github.com/mtolaru",
+      "contributions": 1
+    },
+    {
+      "login": "nrv-96",
+      "avatar_url": "https://avatars.githubusercontent.com/u/62826272?v=4",
+      "html_url": "https://github.com/nrv-96",
+      "contributions": 1
+    },
+    {
+      "login": "R4z0R88",
+      "avatar_url": "https://avatars.githubusercontent.com/u/112584758?v=4",
+      "html_url": "https://github.com/R4z0R88",
+      "contributions": 1
+    },
+    {
+      "login": "thyagoluciano",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1057471?v=4",
+      "html_url": "https://github.com/thyagoluciano",
+      "contributions": 1
+    },
+    {
+      "login": "usm4nhafeez",
+      "avatar_url": "https://avatars.githubusercontent.com/u/154317430?v=4",
+      "html_url": "https://github.com/usm4nhafeez",
+      "contributions": 1
+    },
+    {
+      "login": "YassineZribi",
+      "avatar_url": "https://avatars.githubusercontent.com/u/64506625?v=4",
+      "html_url": "https://github.com/YassineZribi",
+      "contributions": 1
+    }
+  ],
+  "reports": [
+    {
+      "number": 46,
+      "title": "In guide_en.md, Question 36 has A answer as CORRECTED, while in guide_en.PDF has C answer as CORRECTED.",
+      "url": "https://github.com/paullarionov/claude-certified-architect/issues/46",
+      "state": "closed",
+      "status": "fixed",
+      "created": "2026-08-13",
+      "closed": "2026-08-19",
+      "labels": [],
+      "resolution": "The maintainer corrected it and closed the report.",
+      "resolution_url": null,
+      "duplicate_of": null
+    },
+    {
+      "number": 41,
+      "title": "The answer to question 36 is wrong",
+      "url": "https://github.com/paullarionov/claude-certified-architect/issues/41",
+      "state": "closed",
+      "status": "fixed",
+      "created": "2026-07-29",
+      "closed": "2026-07-31",
+      "labels": [],
+      "resolution": "Fixed in commit 8e6c2d0: The answer to question 36 is wrong.",
+      "resolution_url": "https://github.com/paullarionov/claude-certified-architect/commit/8e6c2d076a98ab8fc2e9cb782f74aa1de9a406ea",
+      "duplicate_of": null
+    },
+    {
+      "number": 20,
+      "title": "Q36 - wrong correct answer (C should be A) and broken explanation",
+      "url": "https://github.com/paullarionov/claude-certified-architect/issues/20",
+      "state": "closed",
+      "status": "fixed",
+      "created": "2026-06-02",
+      "closed": "2026-06-02",
+      "labels": [],
+      "resolution": "Closed as a duplicate of #6.",
+      "resolution_url": "https://github.com/paullarionov/claude-certified-architect/issues/6",
+      "duplicate_of": 6
+    },
+    {
+      "number": 6,
+      "title": "Incorrect answer to question 36",
+      "url": "https://github.com/paullarionov/claude-certified-architect/issues/6",
+      "state": "closed",
+      "status": "fixed",
+      "created": "2026-04-08",
+      "closed": "2026-04-09",
+      "labels": [],
+      "resolution": "Fixed in pull request #8: Fix Question 36: Correct skill precedence hierarchy.",
+      "resolution_url": "https://github.com/paullarionov/claude-certified-architect/pull/8",
+      "duplicate_of": null
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-24",
+      "sha": "a06d19a",
+      "subject": "Study guide: all 17 translations brought in line with the English guide",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/a06d19aeac8ddd71b49d76b6071d5576d7ad9201"
+    },
+    {
+      "date": "2026-12-24",
+      "sha": "31bff54",
+      "subject": "CCAO-F and CCDV-F study guides, CCAR-F question translations in five languages, item format matches the official exam guides",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/31bff544e0bff2cac4bbaf97c2967d643a14a2d0"
+    },
+    {
+      "date": "2026-12-24",
+      "sha": "1c5fc9d",
+      "subject": "CCAR-F exam guide 1.2, practical test and Anki retired, current API and Claude Code docs",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/1c5fc9d521a985295320ee30e1a12abb05588579"
+    },
+    {
+      "date": "2026-12-22",
+      "sha": "ecdfdfe",
+      "subject": "Send readers to claude-guides.com: README rebuilt around the online trainer and the 18 language pages",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/ecdfdfe34d36cafbec66bda0b2d726f1c50cf4e4"
+    },
+    {
+      "date": "2026-12-22",
+      "sha": "340bd05",
+      "subject": "README: one clear call to practise on claude-guides.com, shorter top, exam table links to each exam's practice",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/340bd0553ec5442b04de4884c3139303dc76568a"
+    },
+    {
+      "date": "2026-12-22",
+      "sha": "40a86eb",
+      "subject": "ccdv-p-021: count tokens from anthropic.model_request spans, as the docs now say",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/40a86eb87240d03af2815d24b4a88f8f0fdb5e84"
+    },
+    {
+      "date": "2026-12-21",
+      "sha": "be9905b",
+      "subject": "Practice exams moved to claude-guides.com/practice",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/be9905b49258ae8158599fc93cda6995733c0a6b"
+    },
+    {
+      "date": "2026-12-21",
+      "sha": "bae96be",
+      "subject": "Point structured-outputs citations at the split doc pages",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/bae96be757522951bdffe18002475d3b05ae0a90"
+    },
+    {
+      "date": "2026-12-14",
+      "sha": "b146caa",
+      "subject": "Check sections on support.claude.com, stop accepting card titles and code comments as sections",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/b146caa358523d7681f9a2648504a9549412e05e"
+    },
+    {
+      "date": "2026-12-14",
+      "sha": "1ae0c2b",
+      "subject": "Add in-browser practice, a page on what a certificate gives, and a wrong-answer template",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/1ae0c2b6c4c2e3e920f078603a52a1777c54f7bf"
+    },
+    {
+      "date": "2026-12-14",
+      "sha": "b0769bd",
+      "subject": "Complete the exam questions in the Hebrew, Arabic and Portuguese guides",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/b0769bdf0fef17e9f22af01a0a844ac9b1423bb3"
+    },
+    {
+      "date": "2026-12-14",
+      "sha": "cab20e3",
+      "subject": "Link the practical test from the Arabic guide",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/cab20e3660d3c498b50a5dc737f4c668d6a71ec5"
+    },
+    {
+      "date": "2026-12-14",
+      "sha": "1553bd0",
+      "subject": "Link the practical tests to their GitHub Pages copies",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/1553bd0a52114e2da3f9422d44a2068c120de316"
+    },
+    {
+      "date": "2026-12-14",
+      "sha": "d92a46f",
+      "subject": "Translate the missing exam questions in the Spanish and Urdu guides",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/d92a46f12efb741a0326153178c35b8b06e7c1cd"
+    },
+    {
+      "date": "2026-12-14",
+      "sha": "9f536c9",
+      "subject": "Rebuild the Spanish guide from its two interleaved translations",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/9f536c91535743f4f742ee05255b533efdbb5835"
+    },
+    {
+      "date": "2026-12-14",
+      "sha": "0293044",
+      "subject": "Remove the duplicated older translation from the Urdu guide",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/0293044ca5e43af95e0c8eaf32ea3e948075d5db"
+    },
+    {
+      "date": "2026-12-14",
+      "sha": "bc7d47d",
+      "subject": "Stop asking readers to share real exam questions",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/bc7d47d8dd3467d48d3da0aab75d35a521b9f4e5"
+    },
+    {
+      "date": "2026-12-14",
+      "sha": "21e11b7",
+      "subject": "Fix PDF title and practical test links",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/21e11b72701a54baf7ca34a77d1e2b6949b74479"
+    },
+    {
+      "date": "2026-12-13",
+      "sha": "9b626ab",
+      "subject": "Organize the repository by exam",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/9b626ab60feb806d843c9a80499d2891e2127610"
+    },
+    {
+      "date": "2026-12-13",
+      "sha": "787962f",
+      "subject": "Explain why each correct answer is right, citing the documentation",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/787962f341adfb453641bd0d9317bb00930ad079"
+    },
+    {
+      "date": "2026-12-13",
+      "sha": "997a8fc",
+      "subject": "Fix EPUB language, RTL direction and broken chapters",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/997a8fcbf3b76eca21af25a4a6b3934a9630375c"
+    },
+    {
+      "date": "2026-12-13",
+      "sha": "ae7b6ae",
+      "subject": "Move practice questions into per-exam folders under exams/",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/ae7b6aeecf581d34f3cd7b427bf41c04c17cf789"
+    },
+    {
+      "date": "2026-12-04",
+      "sha": "7533b67",
+      "subject": "Add German translation",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/7533b67474537e80c84b12feb030233bb5e71331"
+    },
+    {
+      "date": "2026-12-02",
+      "sha": "d4cbde9",
+      "subject": "Add files via upload",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/d4cbde952070e39211f376fffb86f3fe66bbf107"
+    },
+    {
+      "date": "2026-11-25",
+      "sha": "9133087",
+      "subject": "Add Ukrainian (uk) practical test and wire up the Ukrainian guide",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/9133087036e20c6df58f64896888a34fe95a360d"
+    },
+    {
+      "date": "2026-11-02",
+      "sha": "0b04a4f",
+      "subject": "Add Message Batches size limit to Chapter 7.1",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/0b04a4facde9b11d7a7c0a0f7742901a5a06712a"
+    },
+    {
+      "date": "2026-09-09",
+      "sha": "946cd28",
+      "subject": "Fix Q36: correct answer is C (personal skill shadows project skill)",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/946cd28e67392cf645fb4e797b853ecadafafa60"
+    },
+    {
+      "date": "2026-07-31",
+      "sha": "8e6c2d0",
+      "subject": "The answer to question 36 is wrong",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/8e6c2d076a98ab8fc2e9cb782f74aa1de9a406ea"
+    },
+    {
+      "date": "2026-07-24",
+      "sha": "256984f",
+      "subject": "feat: add Brazilian Portuguese (pt-BR) translation and practical test",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/256984fe3e0fba40b3c2fc9a17c1f9ee96aa4dbf"
+    },
+    {
+      "date": "2026-07-23",
+      "sha": "988193b",
+      "subject": "Fix issue #39",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/988193bd022c5f3e5f7a15c9eea437db63e44da2"
+    },
+    {
+      "date": "2026-06-29",
+      "sha": "38882a1",
+      "subject": "Fix paths",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/38882a1d5ee254de179cfd24a5e58c2bed05ed05"
+    },
+    {
+      "date": "2026-06-24",
+      "sha": "54f8c7a",
+      "subject": "feat: add Turkish (tr) study guide translation",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/54f8c7a6f8837f0b6765350af7b9b30194ee1741"
+    },
+    {
+      "date": "2026-06-20",
+      "sha": "a402c80",
+      "subject": "feature: add Vietnamese (vi) language support",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/a402c801e26b74b52313e85ef47723b8a57874ba"
+    },
+    {
+      "date": "2026-06-14",
+      "sha": "b698b1e",
+      "subject": "feature: add Traditional Chinese (Taiwan) (zh-tw) language support",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/b698b1e969659680eec27fd69c3f7644ff125511"
+    },
+    {
+      "date": "2026-06-03",
+      "sha": "d2e9354",
+      "subject": "polish and removed mdbook github action",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/d2e9354615f67c39f9a71889363f01398a10ca09"
+    },
+    {
+      "date": "2026-06-03",
+      "sha": "1b44237",
+      "subject": "linting and polishing",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/1b44237747c6af8febfa46d07aae45ba69572283"
+    },
+    {
+      "date": "2026-06-03",
+      "sha": "769e3e6",
+      "subject": "Rename guide_it.MD to guide_it.md",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/769e3e6908e10cae9bfe13113e16250e229e1463"
+    },
+    {
+      "date": "2026-05-29",
+      "sha": "1468328",
+      "subject": "Add French translation of the guide and practical test",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/1468328ff95d0f63896ef8f48efef76f3049d3d8"
+    },
+    {
+      "date": "2026-05-12",
+      "sha": "b8dd5d3",
+      "subject": "Add Hebrew study guide (guide_he.md)",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/b8dd5d3269858b91d53d8c391e28cc829c746a7c"
+    },
+    {
+      "date": "2026-05-11",
+      "sha": "6bd1a03",
+      "subject": "Polish Korean translation readability",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/6bd1a0373a0d462f1182bd4f2054a4c278cb9d15"
+    },
+    {
+      "date": "2026-05-08",
+      "sha": "dfbc174",
+      "subject": "Translate Korean guide and practical test",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/dfbc1748ea609622d3bf096c4f6d2738d2d264b7"
+    },
+    {
+      "date": "2026-05-08",
+      "sha": "7496289",
+      "subject": "Add Korean guide",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/7496289679e1346c26641da5d365af2a1214ac33"
+    },
+    {
+      "date": "2026-04-24",
+      "sha": "6ad3479",
+      "subject": "Fix scenario count to 8 across all language files",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/6ad34792f05deb6b1b4a0702d864d00b1fb154ca"
+    },
+    {
+      "date": "2026-04-24",
+      "sha": "e96fcf7",
+      "subject": "Add Scenario 8 placeholder with community call-to-action (all languages)",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/e96fcf76dcedd00bb096b49fbf4f3d98b1e9d492"
+    },
+    {
+      "date": "2026-04-24",
+      "sha": "0e19b2a",
+      "subject": "Add Scenario 7: Conversational AI Architecture Patterns (Q61–76)",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/0e19b2a5b5a5eed5dcc9056c131a5e31d873c473"
+    },
+    {
+      "date": "2026-04-14",
+      "sha": "eb2fe0f",
+      "subject": "Add Urdu translation of Claude Certified Architect guide",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/eb2fe0f1e9f66201e1254f8fbdbb3495b505f739"
+    },
+    {
+      "date": "2026-04-10",
+      "sha": "1e26227",
+      "subject": "add remark in guide_ files regarding practival test html",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/1e26227889b4b9a8d24ee3b2194c5b70100bdf6b"
+    },
+    {
+      "date": "2026-04-09",
+      "sha": "6f9d5b7",
+      "subject": "Finalize Spanish translation with verified complete content",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/6f9d5b7897a2deefdf6bdbc5a36fee862fcb2de6"
+    },
+    {
+      "date": "2026-04-09",
+      "sha": "8c80102",
+      "subject": "Add remaining sections to Spanish translation",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/8c801020add5d71c5b0eefc41a8071c5eaf22cf6"
+    },
+    {
+      "date": "2026-04-09",
+      "sha": "26533ea",
+      "subject": "Complete Spanish translation of Claude Certified Architect guide",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/26533eac894da695707da89b2b99d7101c2ea4dc"
+    },
+    {
+      "date": "2026-04-09",
+      "sha": "f9b5a18",
+      "subject": "Add Spanish translation of Claude Certified Architect guide",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/f9b5a185f208c1e901e2e4a892dedc3344457659"
+    },
+    {
+      "date": "2026-04-09",
+      "sha": "709496a",
+      "subject": "Fix issue #7: Move fork_session section from Chapter 3 to Chapter 5",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/709496ab4043562050de4a964aff597451f4a81a"
+    },
+    {
+      "date": "2026-04-09",
+      "sha": "679c679",
+      "subject": "Fix Question 36 in all translations: Correct skill precedence hierarchy",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/679c679fbff37bbce64ecd561fd2f6329c0c836f"
+    },
+    {
+      "date": "2026-03-22",
+      "sha": "78466f7",
+      "subject": "Complete Chinese translation - add missing final preparation tip",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/78466f7b46667eb224a58a7ec659c593d37908dc"
+    },
+    {
+      "date": "2026-03-22",
+      "sha": "553d6c7",
+      "subject": "Complete Chinese translation of guide_zh.md",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/553d6c7490fea7240a4bf57f3bf85c1d86490fad"
+    },
+    {
+      "date": "2026-03-22",
+      "sha": "7d31959",
+      "subject": "Extend Chinese (Simplified) study guide translation",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/7d319592774c813b141876d1a961045fee847275"
+    },
+    {
+      "date": "2026-03-21",
+      "sha": "9870906",
+      "subject": "Add Chinese (Simplified) study guide and PDF",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/9870906450fd0de1138adb5297076818539fdefa"
+    },
+    {
+      "date": "2026-03-17",
+      "sha": "c2b92f5",
+      "subject": "Update guide_ja.md",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/c2b92f5e09c0150ae947fc06a65d9fcdc15b4bee"
+    },
+    {
+      "date": "2026-03-16",
+      "sha": "0297377",
+      "subject": "Create guide_ja.md",
+      "url": "https://github.com/paullarionov/claude-certified-architect/commit/02973773f2f33f72a20df505a1adebc5bddbf951"
+    }
+  ]
+}

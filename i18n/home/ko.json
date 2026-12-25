@@ -88,5 +88,8 @@
   "lang-switch-label": "언어",
   "lang-suggest": "이 페이지는 한국어로도 볼 수 있습니다.",
   "lang-suggest-go": "한국어로 보기",
-  "lang-suggest-close": "아니요, 괜찮습니다"
+  "lang-suggest-close": "아니요, 괜찮습니다",
+  "footer-team": "팀용",
+  "footer-contributors": "기여자",
+  "footer-changelog": "변경 기록"
 }

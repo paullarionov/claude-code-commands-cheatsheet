@@ -88,5 +88,8 @@
   "lang-switch-label": "语言",
   "lang-suggest": "此页面提供简体中文版。",
   "lang-suggest-go": "切换",
-  "lang-suggest-close": "不用了，谢谢"
+  "lang-suggest-close": "不用了，谢谢",
+  "footer-team": "团队版",
+  "footer-contributors": "贡献者",
+  "footer-changelog": "更新记录"
 }

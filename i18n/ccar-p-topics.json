@@ -1,0 +1,1943 @@
+{
+  "_source": "Task statements are the skill names in the official CCAR-P exam guide (version 1.1, effective December 7, 2026); summaries and points are in our own words. The guide does not number its skills, so they are numbered domain.task in blueprint order, as exams/ccar-p/README.md does. Question ids per task from that README, and the questions copied from exams/ccar-p/questions.en.json, both in https://github.com/paullarionov/claude-certified-architect; each task lists the questions mapped to it there, and a few questions also appear under a second task they test (007 under 3.4, 013 under 3.7). changed is empty: the guide re-issued in December 2026 has the same skills as the one the free questions were written against (only an accommodations link differs).",
+  "exam": "ccar-p",
+  "version": "1.1",
+  "changed": [],
+  "changedNote": "",
+  "tasks": [
+    {
+      "id": "1.1",
+      "title": "Task Delegation Between Claude and Humans",
+      "summary": "This task covers splitting a business process into the parts Claude handles, the parts people keep and the parts they share. Each assignment is justified by whether the action can be reversed, how much is at stake and who is accountable for the result. High-volume, repetitive work is a good fit for Claude, while decisions that are reserved for a role stay with that role.",
+      "points": [
+        "Automate repetitive, low-stakes work, such as routine questions answered from approved information.",
+        "Send exceptions and decisions reserved for a role, such as supervisors, to people.",
+        "Use shared steps where Claude drafts and a person approves.",
+        "Record the reason for each assignment in terms of reversibility, stakes and accountability.",
+        "Anti-patterns: sending every case to staff when most are routine, or letting Claude decide exceptions unless someone objects."
+      ],
+      "questions": [
+        "ccar-p-001"
+      ]
+    },
+    {
+      "id": "1.2",
+      "title": "End-to-End Architecture Evaluation",
+      "summary": "This task asks you to check a whole architecture, from input through processing and output to feedback, against requirements for scale, maintainability and access control, and to find the component that will fail first under a given load or trust condition. The weak point is often a boundary that the design assumes but nothing enforces. In practice you walk each requirement through the design and ask which component enforces it. Shared resources such as workspaces, budgets and identities are common weak points, because a design may assume an isolation that the platform does not provide.",
+      "points": [
+        "Files API files belong to the workspace, so the backend must check tenant ownership for every file ID.",
+        "A Managed Agents multiagent session has one budget shared by all its threads; independent caps need separate sessions.",
+        "Trace each requirement to the component that actually enforces it.",
+        "Apply the stated load to the design and find which component saturates first.",
+        "Anti-patterns: relying on the user interface to separate tenants, or assuming per-thread limits that the platform does not provide."
+      ],
+      "questions": [
+        "ccar-p-002",
+        "ccar-p-003"
+      ]
+    },
+    {
+      "id": "1.3",
+      "title": "Architectural Pattern Selection",
+      "summary": "This task covers choosing among a fixed workflow, an agent, a model augmented with tools or retrieval, and a Skills-based design, given requirements for reuse, governance and risk. The chosen pattern decides how much Claude decides on its own, so the choice is justified by the boundary it sets. A workflow keeps control and an audit trail in the application, while an agent lets Claude choose its own steps. Skills package reusable procedures and connectors or MCP provide access to data, so a design often combines them.",
+      "points": [
+        "Use a Skill for a reusable procedure; use MCP or a connector for access to external data.",
+        "Let the application enforce the order of stages when the sequence must be auditable.",
+        "Use an agent where the steps cannot be known in advance.",
+        "State the delegation boundary the pattern creates and why it suits the risk.",
+        "Anti-patterns: handing a general planner a mandatory ordered pipeline, or reimplementing the same procedure in every project."
+      ],
+      "questions": [
+        "ccar-p-004",
+        "ccar-p-005"
+      ]
+    },
+    {
+      "id": "1.4",
+      "title": "Orchestrator and Subagent Decomposition",
+      "summary": "This task covers reviewing how a multi-step workload is split between an orchestrator and subagents, against requirements for observability and recovery from errors. You look for the places where task boundaries, control flow or the synthesis of results will break. Each worker runs in its own context, so the coordinator knows only what workers send back. The design has to define what each worker reports, how its messages can be traced to the delegation, and how a failed worker is retried or replaced.",
+      "points": [
+        "Give each worker a distinct scope and require it to return its evidence, since the coordinator cannot see the worker's history.",
+        "Record parent_tool_use_id to tie a subagent's messages to the delegation that spawned it.",
+        "Define what each worker returns, so the coordinator can tell success from failure.",
+        "Plan how to recover from one failed worker without restarting the whole job.",
+        "Anti-patterns: overlapping worker scopes, logs that cannot link messages to delegations, or synthesis that silently drops a missing result."
+      ],
+      "questions": [
+        "ccar-p-006",
+        "ccar-p-007"
+      ]
+    },
+    {
+      "id": "1.5",
+      "title": "Value-Based Architectural Decisions",
+      "summary": "This task covers choosing the option that delivers the most measurable business outcome within a cost or SLA ceiling. Competing proposals are compared on the outcomes the business has said it values, such as efficiency, productivity, solution cost and service levels, rather than on technical appeal. The decision starts with the hard limits, such as a cost ceiling or a response-time SLA, which rule some options out. Among the options left, the best one delivers the most of the outcome the business measures.",
+      "points": [
+        "Apply the hard limits first, then choose the option with the best measured outcome among those that pass.",
+        "Measure the outcome leadership asked for, such as correct completions, not a proxy such as throughput.",
+        "Express each proposal's benefit in the same measurable terms so they can be compared.",
+        "Make the trade-off explicit when no option wins on every criterion.",
+        "Anti-patterns: ranking designs by a metric nobody asked for, or choosing an option that breaks the cost or latency ceiling."
+      ],
+      "questions": [
+        "ccar-p-008"
+      ]
+    },
+    {
+      "id": "1.6",
+      "title": "Deployment Surface and Agent Runtime Selection",
+      "summary": "This task covers choosing where Claude runs (the Claude API, Amazon Bedrock, Google Vertex AI or Microsoft Foundry) and what runs the agent: your own Messages API loop, the Agent SDK or headless Claude Code on your infrastructure, or Claude Managed Agents. Data residency, compliance, model availability and who will operate the system drive the choice, and each option brings trade-offs in latency, features, hosting, session state, sandboxing and custody of data. In practice you start from the hard constraints: where data may be processed, which models must be available and whether the team can run infrastructure. Then you write down what each option means for where tools run and where data goes.",
+      "points": [
+        "A Managed Agents self-hosted sandbox runs tools on your worker and can reach internal services, but tool results still go to the Managed Agents service.",
+        "Check that the models and features you need are available on the chosen platform.",
+        "Use a managed runtime when the team cannot operate infrastructure; self-host when tools must run on your network.",
+        "Write down which data leaves your environment under each option.",
+        "Anti-patterns: assuming a self-hosted sandbox keeps every byte in-house, or choosing a platform before confirming model availability."
+      ],
+      "questions": [
+        "ccar-p-009"
+      ]
+    },
+    {
+      "id": "2.1",
+      "title": "Model Tier Selection",
+      "summary": "This task covers choosing the Claude model tier that meets every binding latency, cost and quality constraint for a workload, and explaining why each other option fails. In practice you list the hard limits for the workload, such as an accuracy floor and a latency ceiling, and measure each candidate tier on your own benchmark. Tiers that miss any limit are out, and cost decides among the rest. For each rejected tier you should be able to name the limit it fails.",
+      "points": [
+        "Rule out every tier that misses a hard floor or ceiling, then compare cost among the rest.",
+        "Base the numbers on your own benchmarks for the workload.",
+        "Accept a higher price when it is the only way to meet a hard limit.",
+        "Consider splitting the workload across tiers when its parts have different needs.",
+        "Anti-patterns: picking the cheapest or fastest tier without checking the other limits, or relying on public benchmarks."
+      ],
+      "questions": [
+        "ccar-p-010"
+      ]
+    },
+    {
+      "id": "2.2",
+      "title": "System Prompt Diagnosis and Revision",
+      "summary": "This task covers finding what is underspecified in a system prompt that produces poor or inconsistent output, and choosing a revision that sets scope, format and behavior without removing variation that the use case needs. Vague directives such as \"be comprehensive\" push every query the same way, so some answers become padded while others stay thin. The fix is usually to state what each type of query should get. A good revision narrows behavior where it was wrong and leaves room where variation is legitimate.",
+      "points": [
+        "Replace vague directives such as \"be comprehensive\" with formats stated for each type of query.",
+        "Say what Claude should do, including length and structure, rather than only what to avoid.",
+        "Keep detail where the use case needs it and trim it elsewhere.",
+        "Test the revision on every query type the prompt serves.",
+        "Anti-patterns: adding a blanket length limit that cuts needed detail, or stacking up more vague adjectives."
+      ],
+      "questions": [
+        "ccar-p-011"
+      ]
+    },
+    {
+      "id": "2.3",
+      "title": "Prompting Technique Selection",
+      "summary": "This task covers matching a prompting technique to an observed failure: zero-shot instructions, few-shot examples, prompted step-by-step reasoning versus native extended thinking, or structured output, without spending tokens the task does not need. Each technique addresses a different failure: examples fix misread patterns, reasoning fixes errors in multi-step problems, and structured output fixes format drift. The cheapest technique that addresses the observed failure is the right one. Adding every technique at once costs tokens and makes the effect of each hard to see.",
+      "points": [
+        "Add few-shot examples of indirect phrasing when abstract instructions fail on implied requests; 3 to 5 that cover edge cases work best.",
+        "Use structured output when downstream code needs a fixed format.",
+        "Use thinking or prompted reasoning for multi-step problems, not for simple lookups.",
+        "Start with the cheapest technique that fixes the failure.",
+        "Anti-patterns: adding reasoning to every request, or writing longer abstract rules after abstract rules have already failed."
+      ],
+      "questions": [
+        "ccar-p-012"
+      ]
+    },
+    {
+      "id": "2.4",
+      "title": "Context Composition and Token Economics",
+      "summary": "This task covers analyzing what fills the context window, and what caching does to it, against a token budget and a call volume, to find where tokens can be cut without losing information the task needs. Caching lowers the cost of repeated content but does not free up context space. The analysis multiplies the tokens in each call by the call volume to show where the budget goes. Some techniques, such as caching, reduce cost but not context size, so the goal decides which one applies.",
+      "points": [
+        "Prompt caching reduces what you pay for repeated content; it does not reduce the tokens that content occupies.",
+        "Defer rarely used tools with tool search to keep their definitions out of the context window.",
+        "Measure tokens by component, such as system prompt, tools, history and documents, before cutting anything.",
+        "Multiply per-call savings by call volume to see which cuts matter.",
+        "Anti-patterns: relying on cache hits to solve a context budget problem, or trimming task-relevant content while unused definitions stay."
+      ],
+      "questions": [
+        "ccar-p-013"
+      ]
+    },
+    {
+      "id": "2.5",
+      "title": "Cache Breakpoints and Reusable Packaging",
+      "summary": "This task covers placing cache breakpoints and packaging prompts as modules or Skills so that stable content comes before content that changes, and reuse is as high as possible for the given call pattern. Prompt caching reuses a prefix, so the order of content decides how much can be reused. Content that rarely changes, such as tool definitions, goes first, then content that changes daily, then the input for each request. Separate breakpoints let each section stay cached at its own rate.",
+      "points": [
+        "You can set up to 4 cache breakpoints to cache sections that change at different rates.",
+        "Order content from most to least stable, such as tools, then daily context, then the request.",
+        "The cache follows the order tools, system, messages, and a change at one level invalidates that level and everything after it.",
+        "Package shared instructions as modules or Skills so every caller sends the same prefix.",
+        "Anti-patterns: one breakpoint after content that changes daily, or placing per-request data in front of stable content."
+      ],
+      "questions": [
+        "ccar-p-014"
+      ]
+    },
+    {
+      "id": "2.6",
+      "title": "Reasoning Effort and Context Lifecycle",
+      "summary": "This task covers setting reasoning effort and choosing a context lifecycle strategy, such as context editing, the memory tool or compaction, so a long-running agent keeps performing across the whole session within its latency and accuracy requirements. Effort sets how much reasoning Claude spends, so it should follow the difficulty of the task rather than be one setting for all traffic. Long-running agents also need a plan for their context: clearing stale tool results, moving lasting facts to memory, or compacting history. The right mix keeps accuracy up across the whole session without missing latency targets.",
+      "points": [
+        "Set effort by task type: low for simple, speed-sensitive requests and high for complex planning.",
+        "Use context editing to clear stale tool results in long sessions.",
+        "Use the memory tool to store information that must persist across conversations.",
+        "Test the settings at the session lengths the agent will actually run.",
+        "Anti-patterns: one effort level for all traffic, or letting the context fill until the agent loses its instructions."
+      ],
+      "questions": [
+        "ccar-p-015"
+      ]
+    },
+    {
+      "id": "3.1",
+      "title": "Least-Privilege Tool Configuration",
+      "summary": "This task covers checking the tools given to an agent or subagent against least privilege and minimal footprint, and deciding which connections to remove, narrow or replace with an access pattern that uses less context. Every extra tool adds authority and takes up context. In practice you list what the agent must do, enable only the tools that serve it, and remove anything that lets an agent handling untrusted input write, send or use credentials. Where an agent needs only a narrow slice of a system, a purpose-built tool is safer than a broad connection.",
+      "points": [
+        "Allowlist only the approved MCP tools; with the default disabled, tools the server adds later stay off.",
+        "The Managed Agents agent toolset enables all eight built-in tools by default; disable the default and enable only what is needed.",
+        "Remove tools that let an agent reading untrusted input write, send or use credentials.",
+        "Replace broad access with a narrow tool for the one operation that is needed.",
+        "Anti-patterns: inheriting a general assistant's tool set, or enabling a whole MCP server to use two operations."
+      ],
+      "questions": [
+        "ccar-p-016",
+        "ccar-p-017"
+      ]
+    },
+    {
+      "id": "3.2",
+      "title": "Authentication and Authorization Posture",
+      "summary": "This task covers analyzing how an integration authenticates and authorizes, finding where credentials could be exposed or privileges escalated, and naming the fix for each risk. Typical risks are long-lived keys spread across machines, scopes broader than the task needs, and backends that trust identifiers supplied by users. For each one, the mitigation narrows who can act and for how long, for example short-lived tokens, pinned scopes and access checks per user in your own code.",
+      "points": [
+        "In Claude Code, oauth.scopes pins the scopes requested at sign-in; add a newly approved scope there and sign in again.",
+        "Use workload identity federation so CI workers get short-lived tokens instead of long-lived keys.",
+        "Check access for each user or tenant in your own code, not only in the user interface.",
+        "Give each integration the narrowest scope it needs.",
+        "Anti-patterns: static keys baked into build images, broad scopes granted to make errors go away, or a shared service identity that can read everything."
+      ],
+      "questions": [
+        "ccar-p-018",
+        "ccar-p-019"
+      ]
+    },
+    {
+      "id": "3.3",
+      "title": "Relieving the Binding Performance Constraint",
+      "summary": "This task covers choosing among configuration changes, such as retrieval depth, model tier, caching or call pattern, for a system whose main constraint is accuracy or latency. The right change relieves that constraint at the least cost to the other one. A change often helps one constraint and hurts the other; a larger model may raise accuracy but add latency. You first confirm which constraint is really binding, then pick the change aimed at it, such as a live data lookup when answers are stale.",
+      "points": [
+        "Identify the binding constraint first; if latency already meets its target, work on accuracy.",
+        "Fetch fast-changing facts through a tool at answer time; an index refreshed nightly cannot keep up with them.",
+        "Streaming improves perceived speed, not correctness.",
+        "Estimate what each change does to the constraint that is not binding.",
+        "Anti-patterns: optimizing latency while answers are wrong, or upgrading the model when the data is stale."
+      ],
+      "questions": [
+        "ccar-p-020"
+      ]
+    },
+    {
+      "id": "3.4",
+      "title": "Instrumentation and Monitoring Gaps",
+      "summary": "This task covers finding the instrumentation gap in a scaled agent system where a failure went unnoticed, and choosing the monitoring that would have surfaced it. The usual gap is a missing identifier or signal that would connect a symptom to its cause. In practice you replay the incident and ask which signal would have revealed it, then check whether the system records that signal. Identifiers for each request, links between delegations and outcome metrics are the pieces most often missing.",
+      "points": [
+        "Log the request-id of every API attempt; Anthropic asks for it when you contact support.",
+        "Record parent_tool_use_id so subagent activity can be linked to its delegation.",
+        "Monitor outcome metrics as well as errors.",
+        "Ask which signal would have shown the failure, then add that signal.",
+        "Anti-patterns: logging only a job ID shared by many requests, or watching infrastructure health while quality failures go unseen."
+      ],
+      "questions": [
+        "ccar-p-021",
+        "ccar-p-007"
+      ]
+    },
+    {
+      "id": "3.5",
+      "title": "Retrieval Architecture Selection",
+      "summary": "This task covers choosing between a pre-built RAG pipeline, agentic search with tools and putting the whole corpus in context, based on the corpus, the query pattern and the latency and cost limits. When an index is chosen, it also covers the contextual-retrieval and fallback settings that give the best retrieval quality within those limits. Large, stable corpora suit an index with retrieval, small ones may fit in context, and fast-changing data is better fetched live through tools. When retrieval is used, results should keep their source links so answers can be cited.",
+      "points": [
+        "Retrieve the relevant sections of a large, stable corpus, and fetch fast-changing data live through tools.",
+        "Send prefetched results as search_result blocks with citations enabled to keep their source links.",
+        "Put a small, stable corpus in context when cost and latency allow it.",
+        "Plan a fallback for queries where retrieval finds nothing useful.",
+        "Anti-patterns: one index for both static and live data, or flattening retrieved snippets into prose that has lost its sources."
+      ],
+      "questions": [
+        "ccar-p-022",
+        "ccar-p-023"
+      ]
+    },
+    {
+      "id": "3.6",
+      "title": "Connection Mechanism Selection",
+      "summary": "This task covers choosing between MCP, a direct API or CLI call, and a handoff to another agent, based on the scenario's needs for latency, security and keeping state. MCP gives a standard, discoverable interface but needs a reachable server and authentication. A direct API or CLI call is simpler for one fixed operation, and an agent-to-agent handoff suits work that needs another agent's context. The constraints in the scenario decide which one fits.",
+      "points": [
+        "The Messages API MCP connector needs a server exposed over HTTP; a local stdio server cannot be connected to it directly.",
+        "OAuth-protected MCP servers take an access token in the authorization_token field.",
+        "Call an API directly when one fixed operation is needed and MCP adds nothing.",
+        "Hand off to another agent when the work needs that agent's context and judgment.",
+        "Anti-patterns: choosing MCP for a single fixed call where it only adds a hop, or exposing a server without authentication."
+      ],
+      "questions": [
+        "ccar-p-024"
+      ]
+    },
+    {
+      "id": "3.7",
+      "title": "Progressive Discovery vs. Monolithic Context Loading",
+      "summary": "This task covers choosing between discovering tools or context when they are needed and loading everything up front, based on how much context the task needs and how much latency it can tolerate. Discovery saves context but costs an extra step; loading everything costs context but avoids the lookup. Tool search and Skills are both forms of progressive discovery. The choice depends on the size of the catalog, how often each item is used and how much latency the task can accept.",
+      "points": [
+        "Tool search trades one extra lookup turn for lower context use.",
+        "Standard tool calling fits better with fewer than 10 tools, tools used on every request, or small definitions.",
+        "Defer rarely used tools when a large catalog crowds the context window.",
+        "Skills follow the same idea: their full instructions load only when they are relevant.",
+        "Anti-patterns: adding a discovery turn to a latency-sensitive task with a few small tools, or loading a large, mostly unused catalog on every call."
+      ],
+      "questions": [
+        "ccar-p-025",
+        "ccar-p-013"
+      ]
+    },
+    {
+      "id": "3.8",
+      "title": "Production Reliability Controls",
+      "summary": "This task covers reading error traces or throughput data from a production integration and specifying the control that fixes the failure pattern: rate-limit handling, retry with backoff, idempotency for tools with side effects, or fallback routing, without creating duplicate effects. Each failure pattern has its own control: rate limits call for waiting and backoff, transient errors for capped retries, and outages for fallback routing. Tools that change things must be idempotent, so a retry cannot repeat the effect. Picking the wrong control can turn one failure into duplicate charges or messages.",
+      "points": [
+        "Wait the number of seconds given in retry-after before retrying a 429, and cap the retries.",
+        "The SDK retries twice by default and honors retry-after; a raw HTTP client has to do this itself.",
+        "Make side-effecting tools idempotent so a retry cannot repeat the action.",
+        "Route to a fallback only for the failure types the fallback can fix.",
+        "Anti-patterns: pooled callers replaying immediately, retrying non-idempotent writes, or falling back on errors caused by the request itself."
+      ],
+      "questions": [
+        "ccar-p-026"
+      ]
+    },
+    {
+      "id": "4.1",
+      "title": "Evaluation Coverage Gaps",
+      "summary": "After a failure reaches production, this task asks which metric dimension the evaluation suite was missing, such as accuracy, groundedness, latency, cost, safety or security, or which target it graded wrongly, and which metric would have caught the failure before release. Suites often measure what is easy to measure, such as tone or total latency, and miss what users actually experience. In practice you map the production failure to the dimension that would have flagged it and add a metric for that dimension. The escaped cases then stay in the suite.",
+      "points": [
+        "Add recall on required escalations when cases that needed a specialist are closed without referral.",
+        "Measure time to first token at the client when users see a blank screen even though total time passes.",
+        "Map each production failure to the dimension that should have flagged it.",
+        "Keep the escaped cases in the suite.",
+        "Anti-patterns: adding more checks on dimensions that already pass, or measuring server time when the complaint is about what users see."
+      ],
+      "questions": [
+        "ccar-p-027",
+        "ccar-p-028"
+      ]
+    },
+    {
+      "id": "4.2",
+      "title": "Deriving Evaluations from Business Processes",
+      "summary": "This task covers deciding which part of a business process forms a valid evaluation for a particular decision, such as a model change, a prompt change or a release gate. The success criterion comes from the business outcome, and the mix of test methods has to cover the inputs the deployed system will really see. Splitting the process into stages lets you test the stage a decision depends on without noise from the others. The pass mark should come from the business outcome, and test cases should come from the traffic the system will really see.",
+      "points": [
+        "Break the process into stages and score the stage the decision depends on, such as intent detection before the date lookup.",
+        "Derive the pass mark from the business outcome the stage supports.",
+        "Combine methods, such as exact checks, LLM grading and human review, to cover the real input mix.",
+        "Sample test cases from real traffic.",
+        "Anti-patterns: scoring only end-to-end results when one stage is in question, or using a test set that does not resemble production."
+      ],
+      "questions": [
+        "ccar-p-029"
+      ]
+    },
+    {
+      "id": "4.3",
+      "title": "LLM-as-Judge Design and Bias",
+      "summary": "This task covers fixing an LLM-as-judge or rubric-based evaluation whose results disagree with human review. You identify the bias responsible, such as position, verbosity, self-preference or drift in the judge, and choose the correction that addresses it. In practice you compare the judge's scores with human labels on the same cases and look for a pattern in the disagreements, for example higher scores for longer answers. The correction then targets that pattern, such as a rubric of required facts or swapping the order of answers.",
+      "points": [
+        "Replace vague rubric terms with required facts, and check against human labels on short and long answers to expose a length bias.",
+        "Swap the order of answers to test for position bias.",
+        "Compare with human labels when the judge may favor answers that resemble its own.",
+        "Check the judge's calibration again whenever its model changes.",
+        "Anti-patterns: trusting a judge that rewards length, or scaling up an evaluation before testing the judge's reliability."
+      ],
+      "questions": [
+        "ccar-p-030"
+      ]
+    },
+    {
+      "id": "4.4",
+      "title": "Experimental Design for Configuration Comparison",
+      "summary": "This task covers designing an experiment that compares two prompt or model configurations within a sample and cost budget and gives a result you can interpret. It includes running enough trials per case to separate the effect of the change from ordinary run-to-run variation. If the model, tools or test cases change between runs, the effect of the change you care about cannot be told apart from the rest. Running the baseline more than once shows how much results vary on their own, and a held-out set shows whether a gain generalizes.",
+      "points": [
+        "Change one thing at a time; keep the model, tool version and test cases fixed.",
+        "Run the evaluation more than once before making the change, to see the normal variation.",
+        "Keep a reserved final set that tuning never touches, to test whether a change generalizes.",
+        "Spend the budget on enough cases and repeats for the difference to be clear.",
+        "Anti-patterns: comparing runs that used different models and data, or reporting perfect scores on the cases you tuned on."
+      ],
+      "questions": [
+        "ccar-p-031",
+        "ccar-p-032"
+      ]
+    },
+    {
+      "id": "4.5",
+      "title": "Root-Cause Isolation from Logs and Traces",
+      "summary": "This task covers finding the root cause of a failing Claude system from its logs or traces. The candidates include a prompt failure, a retrieval failure, a hallucination, a tool or subagent error and a model mismatch, and each needs a different corrective action. In practice you walk through the trace step by step and compare each step's input with its output. The first step whose output is wrong for a correct input is where the fault lies, and the fix belongs there.",
+      "points": [
+        "Check each step's input and output; a correct input with a wrong result puts the fault in that step.",
+        "If Claude faithfully summarized what a tool returned, the problem lies upstream of the model.",
+        "Tool results often explain unexpected agent behavior, so read them early.",
+        "Name the corrective action for the component at fault.",
+        "Anti-patterns: rewriting the prompt when the tool returned the wrong data, or calling a faithful summary of wrong input a hallucination."
+      ],
+      "questions": [
+        "ccar-p-033"
+      ]
+    },
+    {
+      "id": "4.6",
+      "title": "Cost and Latency Optimization",
+      "summary": "This task covers reading cost and latency telemetry, including cache hit rates, to see where spend or delay is concentrated, and specifying the change that reduces it while keeping quality above the stated floor. Telemetry often shows that time or spend sits in one place, such as generating long output that users never read. The fix targets that place, for example shorter requested output, better cache use or a smaller model for simple steps. Each change is checked against the quality floor before it ships.",
+      "points": [
+        "Cut output that users do not need; fewer tokens to generate means a faster response.",
+        "Streaming improves perceived speed but does not shorten generation.",
+        "Check cache hit rates before adding more caching.",
+        "Confirm that the cheaper or faster version still passes the quality tests.",
+        "Anti-patterns: optimizing a step that is not where the time goes, or trimming content that carries required information."
+      ],
+      "questions": [
+        "ccar-p-034"
+      ]
+    },
+    {
+      "id": "4.7",
+      "title": "Model Version Migration",
+      "summary": "This task covers judging whether a deployment is ready to move off a model that is being retired, from the deprecation timeline and the regression results for a candidate model. The possible responses are pinning, re-tuning prompts, re-baselining evaluations or deferring, chosen so behavior change is managed before the deadline. Once a model is retired, requests to it fail, so the deadline is fixed. You test the replacement and the alternatives on your own benchmarks early, adjust prompts where needed and set new baselines after the move.",
+      "points": [
+        "Requests to a retired model fail, so finish the migration before the retirement date.",
+        "Test the recommended replacement and other active models on your own benchmarks well in advance.",
+        "If a candidate fails a required benchmark, re-tune the prompts or evaluate another model.",
+        "Re-baseline the evaluations after the move, so future comparisons start from the new model.",
+        "Anti-patterns: waiting until the retirement date, or switching to the recommended model without running your regression suite."
+      ],
+      "questions": [
+        "ccar-p-035"
+      ]
+    },
+    {
+      "id": "5.1",
+      "title": "Guardrail Placement",
+      "summary": "This task covers analyzing where guardrails sit in a design against a described misuse path, and choosing the control that closes the path without breaking a legitimate use. A control only works if it sits where the risky action actually happens. In practice you trace the misuse path step by step and find the point where a control can stop it. The best control is narrow enough that the legitimate use case keeps working.",
+      "points": [
+        "Web search and web fetch in Managed Agents run on Anthropic's side, so restrict them with allowed_domains; the sandbox's network limits do not apply to them.",
+        "Check inside the tool that the requester may access a record, before retrieving it.",
+        "Keep the legitimate use working, for example by allowing the specific domains the agent needs.",
+        "Place the check at the boundary where the data or action leaves your control.",
+        "Anti-patterns: restricting the sandbox while the risky call runs somewhere else, or trusting a user-supplied reference with a service identity that can read everything."
+      ],
+      "questions": [
+        "ccar-p-036",
+        "ccar-p-037"
+      ]
+    },
+    {
+      "id": "5.2",
+      "title": "Prompt Injection Surface and Controls",
+      "summary": "This task covers the injection surface of an architecture whose context includes retrieved documents, tool results, MCP server responses or third-party Skills, and the controls that stop untrusted content from being treated as instructions. Any content Claude reads that you did not write can carry instructions. In practice you keep trusted instructions in the system prompt, deliver outside content as labeled data in tool results, and separate agents that read untrusted content from agents that hold credentials or write access. Third-party Skills and MCP servers need a review before they are enabled.",
+      "points": [
+        "Separate a public-content reader from a private-record writer with separate sessions, environments and vaults plus a validated handoff; threads in one session share the sandbox and credentials.",
+        "Put trusted policy in the system prompt and keep third-party data in tool results labeled with their source.",
+        "Claude treats instructions inside tool results with suspicion, so do not put your own instructions there.",
+        "Review third-party Skills and MCP servers before enabling them.",
+        "Anti-patterns: mixing application instructions with external text in one tool result, or giving the agent that reads public pages the credentials of the agent that writes records."
+      ],
+      "questions": [
+        "ccar-p-038",
+        "ccar-p-039"
+      ]
+    },
+    {
+      "id": "5.3",
+      "title": "Risk Assessment and Ranking",
+      "summary": "This task covers analyzing a proposed deployment for categories of risk, such as attack surface, failure modes, token and quota exhaustion, and dependency and supply-chain risk, and ranking them by exposure. Exposure depends on what an agent can reach and what it reads, and untrusted input combined with privileged actions is the highest risk. Operational risks such as running out of quota, and supply-chain risks from third-party components, belong on the same list. Ranking sends limited review time where it matters most.",
+      "points": [
+        "Rank highest the agents that combine untrusted input with privileged actions such as writing, sending or using credentials.",
+        "Include token and quota exhaustion, which can stop a service without any attacker.",
+        "Treat third-party components, such as MCP servers and Skills, as supply-chain risk.",
+        "Rank by exposure in this deployment, not by how serious a risk sounds in general.",
+        "Anti-patterns: reviewing the most visible agent first instead of the most exposed, or listing risks without ranking them."
+      ],
+      "questions": [
+        "ccar-p-040"
+      ]
+    },
+    {
+      "id": "5.4",
+      "title": "Human-in-the-Loop Checkpoints",
+      "summary": "This task covers deciding where human checkpoints belong in an agent workflow that contains irreversible or high-stakes actions, and designing gates that pause those actions without holding up paths whose risk is acceptable. A checkpoint is useful only if it comes before the irreversible action and the reviewer sees each case. Gates on low-risk steps, on the other hand, slow work down and teach reviewers to approve without reading. The design puts approval exactly on the actions that cannot be undone.",
+      "points": [
+        "Use the always_ask policy on tools whose effects cannot be undone; each call waits for a user.tool_confirmation with result allow.",
+        "Approve each irreversible action before it happens, not from a summary afterwards.",
+        "Leave low-risk tools on automatic approval so the workflow keeps moving.",
+        "Give reviewers the information they need to decide quickly.",
+        "Anti-patterns: approval after the fact, or gates on every step so that reviewers approve without reading."
+      ],
+      "questions": [
+        "ccar-p-041"
+      ]
+    },
+    {
+      "id": "5.5",
+      "title": "Architectural Controls for Compliance Obligations",
+      "summary": "This task covers choosing the architectural controls that show a compliance obligation is met. The candidates include data residency and the choice of deployment surface, retention and zero-data-retention settings, PII detection and redaction, audit logging and tenant isolation. In practice you map each obligation, such as data residency or a ban on exporting content, to a control that enforces it and leaves evidence. Policy documents alone do not show compliance; configuration and logs do.",
+      "points": [
+        "Use metadata-only export for OpenTelemetry when policy forbids exporting prompts or responses; it is the default content mode.",
+        "Choose the deployment surface and region to meet residency requirements.",
+        "Redact PII before it reaches logs or the model when policy requires it.",
+        "Prefer controls that produce evidence, such as audit logs, over statements of intent.",
+        "Anti-patterns: exporting full content to an observability tool under a no-content policy, or claiming compliance on the strength of a policy document alone."
+      ],
+      "questions": [
+        "ccar-p-042"
+      ]
+    },
+    {
+      "id": "5.6",
+      "title": "Bias Source Identification and Mitigation",
+      "summary": "This task covers weighing the evidence when outputs or a dataset show different results across groups, and choosing a mitigation that fits the source. Bias can come from the data, from how the prompt frames the task, or from how the evaluation was designed. In practice you first check whether the evidence is sound, for example whether the evaluation set has enough labeled cases from each group. The mitigation then targets the source: better data, a reworded prompt or a corrected evaluation.",
+      "points": [
+        "Before blaming the model, check that the evaluation set has enough labeled cases from each group.",
+        "Measure results per group; a global score can hide a gap.",
+        "Revise the prompt framing when it steers outputs differently for some groups.",
+        "Fix the reference or retrieval data when it under-represents a group.",
+        "Anti-patterns: dismissing a group's complaint with a global average, or changing the model when the evaluation set is the problem."
+      ],
+      "questions": [
+        "ccar-p-043"
+      ]
+    },
+    {
+      "id": "6.1",
+      "title": "Unsupportable Commitments in Requirements and SLAs",
+      "summary": "This task covers spotting a commitment in discovery notes or a draft SLA that the proposed Claude architecture cannot keep, and specifying the clarification or design change that resolves it. Absolute promises such as \"never exceeds\" or \"always responds within\" have to be checked against how the platform actually behaves. Where the platform does not enforce the promise, either the wording changes or the architecture adds a control. Doing this before signing avoids commitments the system will break.",
+      "points": [
+        "A Managed Agents session budget is checked between model requests, so recorded spend can end slightly above the cap; qualify any \"never exceed\" promise.",
+        "Check absolute words such as \"never\", \"always\" and \"100 percent\" against documented platform behavior.",
+        "Either change the commitment or add a control that makes it true.",
+        "Model output varies, so promises about exact wording or perfect accuracy need qualifying.",
+        "Anti-patterns: signing an SLA that assumes a hard ceiling the platform does not enforce, or promising error-free output."
+      ],
+      "questions": [
+        "ccar-p-044"
+      ]
+    },
+    {
+      "id": "6.2",
+      "title": "Architecture Decision Records",
+      "summary": "This task covers reviewing a draft architecture decision record against a stakeholder constraint it does not address, and choosing a revision that states the trade-off and the remaining risk plainly, without claiming more certainty about model behavior than the evidence supports. An ADR records a decision, the options considered and the consequences. A good one shows the trade-off a stakeholder cares about, such as the cost if caching does not help, and states the remaining risk. Claims about model behavior should rest on measurements, not be stated as certainties.",
+      "points": [
+        "Show a no-cache-hit case in cost forecasts; in batches, cache hits are best effort.",
+        "State the residual risk next to the expected benefit.",
+        "Address each stakeholder constraint explicitly.",
+        "Describe model behavior as measured, and name the test it came from.",
+        "Anti-patterns: forecasts that assume the best case, or records that present expected model behavior as certain."
+      ],
+      "questions": [
+        "ccar-p-045"
+      ]
+    },
+    {
+      "id": "6.3",
+      "title": "Operational Handoff Completeness",
+      "summary": "This task covers finding the missing assumption, dependency or runbook step in a handoff package that would stop the receiving team from operating a Claude system, and specifying the documentation that fills the gap. The receiving team needs to know what the system depends on, how to run it and what to do when it fails. Gaps often hide in platform behavior the original team took for granted, such as how a webhook endpoint reacts to redirects. Walking through the runbook together before the handover brings them out.",
+      "points": [
+        "Managed Agents webhook receivers must acknowledge with a 2xx; a 3xx disables the endpoint because redirects are never followed.",
+        "List external dependencies, credentials and limits, with an owner for each.",
+        "Write runbook steps for known failures, including the signals that identify them.",
+        "Have the receiving team walk through the runbook before the handover.",
+        "Anti-patterns: runbook steps that contradict platform behavior, or a handoff with no owner for credentials and alerts."
+      ],
+      "questions": [
+        "ccar-p-046"
+      ]
+    },
+    {
+      "id": "7.1",
+      "title": "Packaging and Distributing Claude Code Workflows",
+      "summary": "This task covers taking a Claude Code workflow that works for one team and distributing it across an organization: what goes into a plugin (skills, hooks, subagents, commands, MCP configuration), how a marketplace lists it, and which controls managed settings enforce centrally while teams decide the rest, so the workflow stays safe when it runs unattended. A workflow usually depends on several components, and copying only one of them breaks it. Plugins bundle the components, a marketplace makes them installable by name, and managed settings enforce the controls that must not vary between teams. Unattended runs need those controls most, because no one is watching them.",
+      "points": [
+        "Bundle the components in a plugin with a .claude-plugin/plugin.json manifest.",
+        "List plugins in a marketplace so users can install them by name, such as name@marketplace.",
+        "Enforce safety controls through managed settings that teams cannot override.",
+        "Leave team-specific preferences to the teams.",
+        "Anti-patterns: sharing only the skill and losing its hooks and MCP configuration, or relying on every team to copy safety settings by hand."
+      ],
+      "questions": [
+        "ccar-p-047"
+      ]
+    },
+    {
+      "id": "7.2",
+      "title": "Agent SDK and Claude Code Configuration",
+      "summary": "This task covers configuring the Claude Agent SDK or Claude Code to support a team workflow within its safety and automation limits: permission modes (default, acceptEdits, plan, auto, dontAsk and bypassPermissions), hooks, subagent definitions, and headless or CI operation. The permission mode sets how much Claude may do without asking, so it should match how much supervision the workflow has. Hooks enforce checks in code, subagent definitions limit each worker's tools, and headless flags control what output CI receives. Guards should fail closed, so an error blocks the action instead of allowing it.",
+      "points": [
+        "Set onFailure to block on a policy hook's matcher, so a callback that throws blocks the call.",
+        "For incremental headless output, use --output-format stream-json with --verbose and --include-partial-messages.",
+        "Pick the permission mode that matches the supervision available, for example dontAsk for unattended runs.",
+        "Define subagents with only the tools their job needs.",
+        "Anti-patterns: guards that fail open, bypassPermissions for convenience, or expecting partial text from an output format that sends only completed events."
+      ],
+      "questions": [
+        "ccar-p-048",
+        "ccar-p-049"
+      ]
+    },
+    {
+      "id": "7.3",
+      "title": "Accountability for AI-Generated Code",
+      "summary": "This task covers reviewing how a team using AI-assisted development keeps a person accountable for the code it ships, and identifying the control that preserves human ownership of AI-generated code. AI review tools add a useful signal, but they do not take responsibility for a change. In practice a named person still approves critical code, and tooling should not quietly replace that approval. The control to look for is one that keeps a human owner in the approval path.",
+      "points": [
+        "On its own, a Code Review run neither approves nor blocks a pull request; it counts toward approval only when a Claude Approvals policy uses it.",
+        "Keep sign-off by a named human owner for critical changes.",
+        "Treat a review with no findings as one signal, not proof that the change is correct.",
+        "Make the author responsible for understanding and testing AI-written code before it goes to review.",
+        "Anti-patterns: merging because an AI review found nothing, or removing required human approval to ship faster."
+      ],
+      "questions": [
+        "ccar-p-050"
+      ]
+    }
+  ],
+  "questions": {
+    "ccar-p-001": {
+      "scenario": "You design a visitor service handling repetitive opening-hour questions and disputed admission exceptions. The pilot sends every case to staff, but the board reserves exception decisions for supervisors.",
+      "question": "Which split reduces routine workload while preserving authority?",
+      "options": {
+        "A": "Automate answers from approved hours and route disputed exceptions to supervisors",
+        "B": "Let Claude resolve exceptions unless a visitor objects",
+        "C": "Automate only the supervisor's approval signature",
+        "D": "Keep all routine lookups manual and automate exceptions"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Anthropic lists a high volume of repetitive queries as a key reason to automate support with Claude, freeing human agents for complex issues, and advises always validating high-stakes decisions, so disputed exceptions stay with supervisors.",
+        "B": "That grants authority before human review.",
+        "C": "A signature cannot replace the supervisor's decision.",
+        "D": "That reverses the intended responsibility."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat.md",
+          "section": "Decide whether to use Claude for support chat"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations.md",
+          "section": "Advanced techniques"
+        }
+      ]
+    },
+    "ccar-p-002": {
+      "scenario": "You review a hosted publishing architecture. Client directories are separate in your UI but a backend accepts any requested file ID in one shared Claude workspace, bypassing directory checks.",
+      "question": "Which component needs the first correction?",
+      "options": {
+        "A": "Authorize files per tenant at the backend",
+        "B": "The output formatter should conceal filenames",
+        "C": "The model should classify the requester's company",
+        "D": "The UI should hide directory links more carefully"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Files API files are scoped to the workspace they were uploaded in: any request in that workspace can reference a file ID, and the docs warn never to accept file IDs from untrusted sources. Tenant ownership must be checked in your backend.",
+        "B": "Unauthorized content would already have been processed.",
+        "C": "An inferred company cannot authorize a file.",
+        "D": "Direct backend requests bypass the UI."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/files.md",
+          "section": "File lifecycle"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/secure-deployment.md",
+          "section": "Keep untrusted input away from powerful tools"
+        }
+      ]
+    },
+    "ccar-p-003": {
+      "scenario": "You review a Managed Agents design promising independent department spending caps. Each department gets a thread in one session, and a busy department can exhaust everyone else's budget.",
+      "question": "Which redesign supplies independent session budgets?",
+      "options": {
+        "A": "Add a larger shared session budget",
+        "B": "Group cost reports by thread afterward",
+        "C": "Budget each department in its own session",
+        "D": "Name each thread after its department"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "One department can still consume the common allowance.",
+        "B": "Attribution does not reserve capacity.",
+        "C": "A multiagent session has a single budget shared across all of its threads, with no per-thread caps. Independent caps therefore require a separate session, each with its own budget, per department.",
+        "D": "Names do not create independent caps."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/budgets.md",
+          "section": "Budgets in multiagent sessions"
+        }
+      ]
+    },
+    "ccar-p-004": {
+      "scenario": "You design a shared editorial workflow across Claude projects. Teams already have a connector to current titles but keep reimplementing a procedure for generating accessibility notes on demand.",
+      "question": "Which reusable component is missing?",
+      "options": {
+        "A": "An account-wide instruction to run the procedure on every request",
+        "B": "A skill encoding the accessibility procedure",
+        "C": "Another connector to the same titles",
+        "D": "A static snapshot of available titles"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "Unrelated tasks should stay unaffected.",
+        "B": "MCP connects Claude to external services and data, while skills provide procedural knowledge for specific tasks and load only when relevant, unlike custom instructions that apply to every conversation. The existing connector plus a skill covers the gap.",
+        "C": "Access is already available.",
+        "D": "It contains no reusable editing procedure."
+      },
+      "sources": [
+        {
+          "url": "https://support.claude.com/en/articles/12512176-what-are-skills",
+          "section": "Skills vs. MCP (Model Context Protocol)"
+        },
+        {
+          "url": "https://support.claude.com/en/articles/12512176-what-are-skills",
+          "section": "Skills vs. custom instructions"
+        }
+      ]
+    },
+    "ccar-p-005": {
+      "scenario": "You architect a translation pipeline with fixed checkpoints for terminology, translation and signoff. A general planner occasionally publishes a translation before the mandatory terminology review.",
+      "question": "Which design best supports an auditable sequence?",
+      "options": {
+        "A": "Have the application enforce stage order",
+        "B": "Make the terminology review a retrospective task",
+        "C": "Run all dependent stages simultaneously",
+        "D": "Increase the planner's discretion over stage order"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Explicit prompt chaining, with each stage as a separate call, is recommended when you need to inspect intermediate outputs or enforce a specific pipeline structure. Application-controlled stages let you log and gate each checkpoint in order.",
+        "B": "That leaves unchecked translations eligible for release.",
+        "C": "Later steps could start without approved inputs.",
+        "D": "The mandatory sequence remains optional."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+          "section": "Chain complex prompts"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat.md",
+          "section": "Break the interaction into unique tasks"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+          "section": "Optimize parallel tool calling"
+        }
+      ]
+    },
+    "ccar-p-006": {
+      "scenario": "You architect a Managed Agents portfolio audit. Independent teams can inspect distinct product lines, but a combined report needs evidence from every line and the coordinator cannot infer private worker histories.",
+      "question": "Which delegation contract best supports synthesis?",
+      "options": {
+        "A": "Assign one line per worker and require a returned evidence summary for each",
+        "B": "Ask every worker for an unlabeled overall verdict",
+        "C": "Publish once the first line reports",
+        "D": "Tell the coordinator to rely on its own conversation for all worker details"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Parallelization fans out independent subtasks and has the agent synthesize the results, but each agent runs in its own context-isolated session thread with its own history, so workers must report their evidence back explicitly.",
+        "B": "The coordinator loses product-level coverage.",
+        "C": "Remaining evidence is still missing.",
+        "D": "Worker threads have separate histories."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration.md",
+          "section": "What to delegate"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration.md",
+          "section": "How it works"
+        }
+      ]
+    },
+    "ccar-p-007": {
+      "scenario": "You design tracing for concurrent Agent SDK reviews. Failures are logged but concurrent workers make it impossible to connect messages to the delegation that caused them.",
+      "question": "Which correlation should the trace store?",
+      "options": {
+        "A": "Group messages solely by timestamp",
+        "B": "Group all records by tool name Agent",
+        "C": "Correlate by parent_tool_use_id",
+        "D": "Use response length as a worker identifier"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "Concurrent tasks can overlap.",
+        "B": "Several delegations use that same name.",
+        "C": "Messages produced inside a subagent's context carry a parent_tool_use_id field pointing to the Agent tool_use call that spawned it, so concurrent workers can be traced back to the exact delegation.",
+        "D": "Message sizes are unrelated to parentage."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+          "section": "Detect subagent invocation"
+        }
+      ]
+    },
+    "ccar-p-008": {
+      "scenario": "You allocate a monthly processing budget. Leadership wants the most correctly completed applications below a cost index of 100 and within two seconds, but the proposal ranks designs by throughput alone.",
+      "question": "Which measured design maximizes the required outcome?",
+      "options": {
+        "A": "900 correct completions, index 85, 1.5 seconds",
+        "B": "960 correct completions, index 105, 1.6 seconds",
+        "C": "920 correct completions, index 95, 1.8 seconds",
+        "D": "950 correct completions, index 90, 2.4 seconds"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "It qualifies but completes fewer applications correctly.",
+        "B": "This exceeds the spending ceiling.",
+        "C": "Success criteria should be specific and measurable, and model choice weighs capability, speed and cost together. Only A and C meet both the cost and latency limits, and C completes more applications correctly.",
+        "D": "This misses the latency target."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests.md",
+          "section": "Define your success criteria"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model.md",
+          "section": "Establish key criteria"
+        }
+      ]
+    },
+    "ccar-p-009": {
+      "scenario": "You plan a Managed Agents integration with a private inventory service. Tools must execute on your network, but approved aggregate results may reach Anthropic and no public endpoint is permitted.",
+      "question": "Which deployment fits those boundaries?",
+      "options": {
+        "A": "Assume local execution keeps all returned data local",
+        "B": "Use a self-hosted sandbox returning only approved aggregates",
+        "C": "Send every raw file as a tool result from a local worker",
+        "D": "Require an Anthropic cloud sandbox to invoke a public inventory endpoint"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "Tool results still cross the service boundary.",
+        "B": "With a self-hosted sandbox, the agent's files, processes and tools run on your worker and can reach non-public internal services, but whatever a tool returns still goes to the Managed Agents service, so return only approved aggregates.",
+        "C": "That exceeds the permitted data transfer.",
+        "D": "Publishing that endpoint is forbidden."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/choosing-an-environment.md",
+          "section": "When to choose a self-hosted sandbox"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/choosing-an-environment.md",
+          "section": "What a self-hosted sandbox doesn’t change"
+        }
+      ]
+    },
+    "ccar-p-010": {
+      "scenario": "You choose a model for a voice interface. Two measured tiers reach 97% accuracy, but the cheaper tier takes 850 ms and the other takes 480 ms against a hard 600 ms limit. A third tier takes 300 ms but falls below the 97% floor.",
+      "question": "Which selection meets the binding requirements?",
+      "options": {
+        "A": "Run the 850 ms tier before considering escalation",
+        "B": "Use the 850 ms tier for all calls",
+        "C": "Use the 300 ms tier alone",
+        "D": "Use the 480 ms tier"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "Even the first step exceeds the deadline.",
+        "B": "Equal accuracy cannot compensate for missed latency.",
+        "C": "Its accuracy is insufficient.",
+        "D": "Model choice weighs capabilities, speed and cost against your requirements, tested on your own benchmarks. Only the 480 ms tier meets both the 97% accuracy floor and the 600 ms limit, so its higher price is the trade-off."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model.md",
+          "section": "Establish key criteria"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model.md",
+          "section": "Decide whether to upgrade or change models"
+        }
+      ]
+    },
+    "ccar-p-011": {
+      "scenario": "You review a system prompt for a transit information service. It says “be comprehensive,” so short platform-change notices include irrelevant history, while disruption explanations genuinely require detail.",
+      "question": "Which revision fixes scope without removing legitimate detail?",
+      "options": {
+        "A": "Require route history in every response",
+        "B": "Set format by query type",
+        "C": "Cap every response at one sentence",
+        "D": "Add a general request for higher quality"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "This reinforces the observed failure.",
+        "B": "Claude responds best to clear, explicit instructions that specify the output format and constraints you want. A vague 'be comprehensive' gets replaced by stated formats: brief notices for platform changes, detail for disruptions.",
+        "C": "Complex disruptions can lose necessary information.",
+        "D": "That leaves the two response types undefined."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+          "section": "Be clear and direct"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+          "section": "Control the format of responses"
+        }
+      ]
+    },
+    "ccar-p-012": {
+      "scenario": "You design a multilingual routing prompt. Users often imply a change of destination without naming it directly, and abstract instructions have failed on those turns.",
+      "question": "Which low-overhead change should you test next?",
+      "options": {
+        "A": "Show indirect requests with correct routes",
+        "B": "Add examples containing only explicit route names",
+        "C": "Constrain output to a label without showing the mapping",
+        "D": "Require a longer explanation of every routine case"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "For implicit requests, the routing guide recommends giving Claude real examples of indirect phrasing together with the underlying intent. Few-shot examples are among the most reliable steering tools, ideally 3-5 that cover edge cases.",
+        "B": "The failure involves implicit language.",
+        "C": "Valid labels can still be semantically wrong.",
+        "D": "That adds output without teaching the distinction."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+          "section": "Use examples effectively"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/ticket-routing.md",
+          "section": "Account specifically for expected edge cases"
+        }
+      ]
+    },
+    "ccar-p-013": {
+      "scenario": "You review an API design with a strict input context budget. Cached tool schemas dominate the window despite excellent cache hits, and most tools go unused.",
+      "question": "Which proposal actually frees context space?",
+      "options": {
+        "A": "Defer infrequently used tools through tool search",
+        "B": "Add another checkpoint after the same schemas",
+        "C": "Negotiate a lower cost per input token",
+        "D": "Extend cache retention for every tool"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Tools marked defer_loading: true stay out of the context window until Claude finds them via the tool search tool. Prompt caching only cuts what you pay for repeated definitions, not the tokens they occupy.",
+        "B": "The definitions still enter context.",
+        "C": "Price changes do not free tokens.",
+        "D": "Retention changes reuse without shrinking context."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context.md",
+          "section": "The four approaches"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context.md",
+          "section": "Prompt caching"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool.md",
+          "section": "Deferred tool loading"
+        }
+      ]
+    },
+    "ccar-p-014": {
+      "scenario": "You design a service with stable tools, a large daily manual and unique questions. A single explicit cache point after the manual forces a cold start for the stable portion whenever the manual changes.",
+      "question": "Which breakpoint design supports both reuse intervals?",
+      "options": {
+        "A": "Place the unique question before the manual",
+        "B": "Break after tools and again after the manual",
+        "C": "Change the tool definitions every morning to include the date",
+        "D": "Keep only a breakpoint after the unique question"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "Per-request changes disrupt the reusable prefix.",
+        "B": "You can set up to 4 cache breakpoints to cache sections that change at different rates, such as rarely changing tools and daily context. A breakpoint after the tools keeps that prefix cached when only the later manual changes.",
+        "C": "That invalidates the earliest stable content.",
+        "D": "Each full prefix differs."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md",
+          "section": "When to use multiple breakpoints"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md",
+          "section": "Structuring your prompt"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md",
+          "section": "What invalidates the cache"
+        }
+      ]
+    },
+    "ccar-p-015": {
+      "scenario": "You operate an assistant with simple status queries and difficult planning requests. Trials show low effort preserves status accuracy but degrades plans, while high effort on every call misses the status latency target.",
+      "question": "Which effort policy fits the evidence?",
+      "options": {
+        "A": "Increase effort only on status requests",
+        "B": "Keep high effort for both classes",
+        "C": "Lower effort only for status queries",
+        "D": "Apply low effort to both classes"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "That allocates more work to the constrained class.",
+        "B": "Status latency would still fail.",
+        "C": "The effort docs recommend low effort for speed-sensitive or simple tasks and adjusting effort to task complexity, since complex reasoning benefits from high effort. Measured results show status queries tolerate low effort while plans need high.",
+        "D": "Planning quality would regress."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/effort.md",
+          "section": "Best practices"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model.md",
+          "section": "Decide whether to upgrade or change models"
+        }
+      ]
+    },
+    "ccar-p-016": {
+      "scenario": "You review a Messages MCP integration that needs just two read operations. The server regularly adds new tools, and future additions must stay unavailable until reviewed.",
+      "question": "Which configuration is safest for that requirement?",
+      "options": {
+        "A": "Disable only today's write tools",
+        "B": "Rename the connection to read-only",
+        "C": "Allowlist only the two approved tools",
+        "D": "Enable everything and mention the intended reads in the prompt"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "Future operations are not covered.",
+        "B": "The label does not change exposure.",
+        "C": "An MCP toolset allowlist sets default_config.enabled to false and enables named tools in configs. Any tool the server adds later inherits the disabled default until you explicitly enable it.",
+        "D": "The broader tools remain available."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector.md",
+          "section": "Allowlist: enable only specific tools"
+        }
+      ]
+    },
+    "ccar-p-017": {
+      "scenario": "You design a Managed Agents summarizer for partner uploads. It only needs a document reader, but the prototype includes a shell and outbound messaging inherited from a general assistant.",
+      "question": "Which change removes the unnecessary authority?",
+      "options": {
+        "A": "Disable the reader but retain messaging",
+        "B": "Enable only the required reader and remove unrelated capabilities",
+        "C": "Describe the shell as reserved for emergencies",
+        "D": "Keep the full toolset and review monthly logs"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "The task loses its required capability.",
+        "B": "The agent toolset enables all eight built-in tools by default; set default_config.enabled to false and enable only what is needed. Uploads are untrusted input that can steer powerful tools like bash or sending tools.",
+        "C": "It remains accessible.",
+        "D": "Review does not reduce runtime authority."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/secure-deployment.md",
+          "section": "Give the agent the smallest tool set"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/secure-deployment.md",
+          "section": "Keep untrusted input away from powerful tools"
+        }
+      ]
+    },
+    "ccar-p-018": {
+      "scenario": "You oversee a Claude Code MCP connection with pinned OAuth scopes. A newly approved read operation returns insufficient_scope, and signing in again with unchanged settings repeats the failure.",
+      "question": "Which change restores just the approved capability?",
+      "options": {
+        "A": "Change only the tool's display name",
+        "B": "Request every available scope",
+        "C": "Reauthenticate repeatedly without changing the set",
+        "D": "Pin the added read scope and sign in again"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "The token still lacks the scope.",
+        "B": "That exceeds the approved authorization.",
+        "C": "The missing permission remains excluded.",
+        "D": "oauth.scopes pins the scopes Claude Code requests at sign-in, and it requests those pinned scopes rather than the one the server named. On insufficient_scope, add the scope to oauth.scopes, then re-authenticate via /mcp."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/mcp.md",
+          "section": "Restrict OAuth scopes"
+        }
+      ]
+    },
+    "ccar-p-019": {
+      "scenario": "You design CI authentication for workloads with an existing identity provider. Static keys spread across build images and the platform team requires no long-lived Anthropic key on workers.",
+      "question": "Which approach fits?",
+      "options": {
+        "A": "Encrypt a static key in every image",
+        "B": "Rotate embedded keys more frequently",
+        "C": "Use an organization-wide key shared across jobs",
+        "D": "Use workload identity federation"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "The deployed credential is still long-lived.",
+        "B": "Workers would still carry static keys.",
+        "C": "That concentrates shared credential exposure.",
+        "D": "Workload Identity Federation exchanges a JWT from your identity provider for a short-lived Anthropic access token that the SDK refreshes automatically, so workers need no long-lived API key. Anthropic recommends it for workloads with an IdP."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/manage-claude/workload-identity-federation.md",
+          "section": "How it works"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/manage-claude/api-keys.md",
+          "section": "Replace a workspace key"
+        }
+      ]
+    },
+    "ccar-p-020": {
+      "scenario": "You optimize a station assistant. Response time meets target, but gate assignments are wrong because the search index refreshes nightly and assignments change during the day.",
+      "question": "Which change addresses the binding constraint?",
+      "options": {
+        "A": "Retrieve more passages from the nightly snapshot",
+        "B": "Read the live assignment service through a tool when answering",
+        "C": "Use a larger model with yesterday's index",
+        "D": "Stream the stale answer sooner"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "Greater depth still uses stale data.",
+        "B": "For queries needing real-time information, embedding-based RAG is not sufficient; tool use lets Claude look up live data at answer time. Streaming only improves perceived speed, not correctness.",
+        "C": "The latest changes are absent from its evidence.",
+        "D": "Faster display leaves accuracy unchanged."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat.md",
+          "section": "Integrate real-time data with tool use"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency.md",
+          "section": "3. Stream responses"
+        }
+      ]
+    },
+    "ccar-p-021": {
+      "scenario": "You manage a distributed Claude API integration. Vendor support cannot isolate one failed call because the logs retain only an internal job ID shared across multiple requests.",
+      "question": "Which field should be recorded per attempt?",
+      "options": {
+        "A": "The retry budget from configuration",
+        "B": "The API request-id per attempt",
+        "C": "The job's total duration",
+        "D": "Only the model family"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "A configured allowance cannot identify an actual call.",
+        "B": "Every API response carries a unique request-id header (also request_id in error bodies, e.g. req_018...). Anthropic asks you to include it when contacting support, so log it for every attempt, not just per job.",
+        "C": "Duration can overlap across distinct attempts.",
+        "D": "Many requests use the same family."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/api/errors.md",
+          "section": "Request ID"
+        }
+      ]
+    },
+    "ccar-p-022": {
+      "scenario": "You design a venue assistant with a large published guide and rapidly changing seat availability. The current all-in-one index is expensive and repeatedly reports sold seats as available.",
+      "question": "Which retrieval split addresses both problems?",
+      "options": {
+        "A": "Embed live seat counts once during initial indexing",
+        "B": "Use only the inventory tool for every question",
+        "C": "Include the entire guide plus yesterday's seat list",
+        "D": "Retrieve relevant guide sections and query live seat inventory separately"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "The index freezes changing information.",
+        "B": "It cannot supply guide content.",
+        "C": "Both input volume and staleness remain.",
+        "D": "RAG retrieves only the relevant parts of large context per query, cutting cost and latency versus putting everything in the prompt, while embedding-based RAG is not sufficient for real-time data, which tool use should fetch live."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat.md",
+          "section": "Reduce long context latency with RAG"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat.md",
+          "section": "Integrate real-time data with tool use"
+        }
+      ]
+    },
+    "ccar-p-023": {
+      "scenario": "You build a retrieval gateway that prefetches approved search results before the model runs. Auditors need native citations, but concatenating snippets into anonymous prose loses the source links.",
+      "question": "Which input design fits prefetched evidence?",
+      "options": {
+        "A": "Ask Claude to infer links from titles",
+        "B": "Place all snippets in a single unattributed string",
+        "C": "Discard the results and send only ranking scores",
+        "D": "Send top-level search results with citations enabled"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "An inferred link is not a native source reference.",
+        "B": "That still lacks result-level metadata.",
+        "C": "Scores contain no supporting passages.",
+        "D": "search_result blocks can be sent as top-level content in user messages for pre-fetched results, each with a required source, title and content. With citations enabled, Claude cites them automatically, without special prompting."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/search-results.md",
+          "section": "How it works"
+        }
+      ]
+    },
+    "ccar-p-024": {
+      "scenario": "You evaluate a direct Messages MCP connector for an internal modeling tool. The current server speaks only local stdio, but approved authenticated public HTTPS hosting is available and the design must use the connector directly.",
+      "question": "Which integration change is required?",
+      "options": {
+        "A": "Use authenticated public HTTPS for MCP",
+        "B": "Publish only the server's command-line help",
+        "C": "Expose the stdio process as a local file attachment",
+        "D": "Send the local executable path as the remote URL"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "The Messages API MCP connector requires a server publicly exposed over HTTP (Streamable HTTP or SSE); local stdio servers cannot be connected directly. OAuth servers take an access token in the authorization_token field.",
+        "B": "Help text supplies no callable transport.",
+        "C": "An attachment is not an HTTP MCP endpoint.",
+        "D": "The API cannot launch that local process."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector.md",
+          "section": "Limitations"
+        },
+        {
+          "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/stdio.md",
+          "section": "stdio"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector.md",
+          "section": "Authentication"
+        }
+      ]
+    },
+    "ccar-p-025": {
+      "scenario": "You review two architectures for a latency-sensitive assistant. It always needs the same three compact tools and a discovery turn is causing missed deadlines with no meaningful context savings.",
+      "question": "Which design better fits this workload?",
+      "options": {
+        "A": "Load the three definitions directly",
+        "B": "Create a separate discovery agent for each tool",
+        "C": "Remove the definitions without adding a discovery path",
+        "D": "Defer every tool behind search"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Tool search trades one extra lookup turn for lower context use. The docs say standard tool calling fits better with fewer than 10 tools, every tool used every request, or small definitions, which describes this workload.",
+        "B": "Additional coordination still precedes use.",
+        "C": "The assistant needs all three operations.",
+        "D": "That preserves the measured lookup delay."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context.md",
+          "section": "Tool search"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool.md",
+          "section": "When to use tool search"
+        }
+      ]
+    },
+    "ccar-p-026": {
+      "scenario": "You operate a raw API gateway. A retryable 429 includes retry-after, but pooled callers immediately replay the request and encounter the same rejection.",
+      "question": "Which policy should replace immediate replay?",
+      "options": {
+        "A": "Retry without waiting on a fresh connection",
+        "B": "Treat retry-after as the number of simultaneous retries",
+        "C": "Respect the indicated wait and cap subsequent retries",
+        "D": "Retry indefinitely at a fixed shorter interval"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "Changing connections does not honor the delay.",
+        "B": "It expresses time rather than parallelism.",
+        "C": "retry-after gives the seconds to wait before retrying, and earlier retries may fail. Without the SDK, which retries twice by default and honors retry-after, the docs say to follow the header yourself and apply backoff plus a retry limit.",
+        "D": "Early attempts may fail and there is no bound."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/api/rate-limits.md",
+          "section": "Response headers"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/api/errors.md",
+          "section": "Retries"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/api/errors.md",
+          "section": "HTTP errors"
+        }
+      ]
+    },
+    "ccar-p-027": {
+      "scenario": "You review a support assistant that passes tone and factuality checks. A live audit reveals that cases requiring specialist intervention were frequently closed without referral.",
+      "question": "Which release metric should you add?",
+      "options": {
+        "A": "Mean time to first reply",
+        "B": "The raw number of escalations per day",
+        "C": "Average customer greeting quality",
+        "D": "Recall on required escalations"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "Fast responses can still miss a referral.",
+        "B": "Without a reference set it cannot reveal missed cases.",
+        "C": "Tone already passes and does not measure referral decisions.",
+        "D": "Anthropic's support-chat criteria include escalation efficiency: track correctly escalated conversations against those that should have been escalated but weren't, targeting 95% or higher. Recall on required escalations measures exactly that."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat.md",
+          "section": "Establish success criteria"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests.md",
+          "section": "Define your success criteria"
+        }
+      ]
+    },
+    "ccar-p-028": {
+      "scenario": "You evaluate a streaming assistant. Total generation time passes the release gate, but field users report a long blank screen before the first visible token.",
+      "question": "Which additional measurement targets that gap?",
+      "options": {
+        "A": "Percentage of responses with valid JSON",
+        "B": "Time from first token to final token",
+        "C": "Total tokens in the final answer",
+        "D": "Time from submission to first token at the client"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "Structural validity measures a different outcome.",
+        "B": "That excludes the reported wait.",
+        "C": "Length cannot isolate the first visible response.",
+        "D": "Time to first token (TTFT) measures how long the model takes to produce the first token after the prompt is sent, and the docs flag it as the key metric for responsive streaming experiences, which is exactly the blank-screen wait."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency.md",
+          "section": "How to measure latency"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests.md",
+          "section": "Define your success criteria"
+        }
+      ]
+    },
+    "ccar-p-029": {
+      "scenario": "You model an appointment service as intent detection, date lookup and booking. Leadership needs evidence that the first stage identifies the correct requested action independently of calendar availability.",
+      "question": "Which evaluation isolates that decision?",
+      "options": {
+        "A": "Measure the lookup service's uptime",
+        "B": "Count only confirmed appointments",
+        "C": "Score intent before lookup",
+        "D": "Grade the formatting of confirmations"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "Availability cannot measure intent comprehension.",
+        "B": "Availability affects that count.",
+        "C": "Anthropic advises breaking a support interaction into its distinct tasks so you can prompt and evaluate each one, and lists query comprehension accuracy (correct interpretation of intent, target 95%+) as its own criterion.",
+        "D": "Formatting occurs after the decision."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat.md",
+          "section": "Break the interaction into unique tasks"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat.md",
+          "section": "Establish success criteria"
+        }
+      ]
+    },
+    "ccar-p-030": {
+      "scenario": "You assess an LLM judge for executive briefs. Human reviewers accept concise answers with all required facts, but a vague “excellent detail” rubric rewards redundant paragraphs.",
+      "question": "Which revision best tests and corrects that bias?",
+      "options": {
+        "A": "Have the judge generate a longer explanation under the same rubric",
+        "B": "Reward every additional paragraph",
+        "C": "Score required facts against human labels across both lengths",
+        "D": "Require a minimum number of words from every candidate"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "The ambiguous scoring criterion survives.",
+        "B": "That strengthens the observed preference.",
+        "C": "LLM grading needs detailed, clear rubrics and specific outputs, and should be tested for reliability before scaling. A required-facts rubric checked against human labels on short and long answers tests and removes the length bias.",
+        "D": "The metric still favors verbosity."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests.md",
+          "section": "Tips for LLM-based grading"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests.md",
+          "section": "Grade your evaluations"
+        }
+      ]
+    },
+    "ccar-p-031": {
+      "scenario": "You compare two Claude Code review rules. The first run used an older model and different pull requests from the second, so the apparent improvement is hard to interpret.",
+      "question": "Which experiment isolates the rule change?",
+      "options": {
+        "A": "Compare only the total number of comments",
+        "B": "Give each rule its own easiest cases",
+        "C": "Change the model alongside the rule again",
+        "D": "Hold model, tool version and test cases fixed while varying the rule"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "Comment counts mix useful and noisy feedback.",
+        "B": "The scores describe different samples.",
+        "C": "The source of improvement remains unclear.",
+        "D": "The /eval-builder guide says to keep runs comparable by disabling auto-updates and keeping the same model and test set, and to run the eval twice first to see run-to-run variance before changing REVIEW.md."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/eval-builder.md",
+          "section": "Tune REVIEW.md"
+        }
+      ]
+    },
+    "ccar-p-032": {
+      "scenario": "You tune a review rule repeatedly against the same examples. The team reports perfect scores there but cannot show that the rule generalizes to unseen bugs.",
+      "question": "Which comparison provides stronger evidence?",
+      "options": {
+        "A": "Remove every difficult case before scoring",
+        "B": "Compare against a reserved final set excluded from tuning",
+        "C": "Rerun the same tuned examples after renaming them",
+        "D": "Tune until every reserved case passes and report that same score"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "The resulting sample misses required situations.",
+        "B": "Once the test set has 20 bug-introducing pull requests, /eval-builder holds back about a third as a final check and shows only total scores for it, so you can tell whether a rule works on bugs you didn't write it for.",
+        "C": "The underlying examples are still familiar.",
+        "D": "The reserved cases become part of development."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/eval-builder.md",
+          "section": "Tune REVIEW.md"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests.md",
+          "section": "Eval design principles"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests.md",
+          "section": "Grade your evaluations"
+        }
+      ]
+    },
+    "ccar-p-033": {
+      "scenario": "You analyze a Managed Agents transcript after a catalog answer cites the wrong edition. The tool received the correct edition identifier, returned the old edition, and Claude summarized the returned text faithfully.",
+      "question": "Which component should you investigate first?",
+      "options": {
+        "A": "The retrieval service's edition resolution",
+        "B": "The user interface's rendering of the answer",
+        "C": "The agent's choice of identifier",
+        "D": "The final summary prompt"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "The session transcript shows each tool call with its inputs and results, and the docs note tool results often explain unexpected agent behavior. Here the input was correct and the result was wrong, so the tool's retrieval is at fault.",
+        "B": "The wrong edition already appeared upstream.",
+        "C": "The recorded identifier was correct.",
+        "D": "The summary reflects the supplied result."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/session-observability.md",
+          "section": "Inspect a session in the Console"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/session-observability.md",
+          "section": "Debugging tips"
+        }
+      ]
+    },
+    "ccar-p-034": {
+      "scenario": "You optimize a meeting assistant. Traces show most elapsed time is spent generating a long appendix that users discard, and a tested short version retains all required decisions.",
+      "question": "Which change targets the dominant latency source?",
+      "options": {
+        "A": "Stream the same appendix to the client",
+        "B": "Compress only the short meeting title",
+        "C": "Increase the maximum output allowance",
+        "D": "Request only the validated decision summary and omit the appendix"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "Earlier display leaves the generation workload intact.",
+        "B": "That targets a negligible part of the measured workload.",
+        "C": "A higher ceiling does not remove requested prose.",
+        "D": "Latency guidance says to minimize tokens in both prompt and expected output, since fewer tokens to generate means a faster response, and to ask Claude directly for shorter responses. Streaming only improves perceived speed."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency.md",
+          "section": "2. Optimize prompt and output length"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency.md",
+          "section": "3. Stream responses"
+        }
+      ]
+    },
+    "ccar-p-035": {
+      "scenario": "You own a deployment whose model has a published retirement date. The recommended replacement fails one required language benchmark and there is time to evaluate alternatives.",
+      "question": "Which migration plan protects continuity and quality?",
+      "options": {
+        "A": "Pin the retiring model indefinitely",
+        "B": "Validate and migrate before retirement",
+        "C": "Switch immediately despite the failed gate",
+        "D": "Wait until the first production failure to benchmark"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "Pinning cannot extend availability past retirement.",
+        "B": "Once a model is retired its requests fail (a 404 not_found_error on the Messages API), so migrate to the recommended replacement or another active model before that date, testing replacements on your own benchmarks well in advance.",
+        "C": "That knowingly violates a required quality criterion.",
+        "D": "That risks an avoidable interruption."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations.md",
+          "section": "Migrating to replacements"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations.md",
+          "section": "Best practices"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model.md",
+          "section": "Decide whether to upgrade or change models"
+        }
+      ]
+    },
+    "ccar-p-036": {
+      "scenario": "You run Managed Agents in a self-hosted sandbox restricted to internal hosts. The agent's web_fetch tool still reaches unapproved sites, and the team must keep access to two public documentation domains.",
+      "question": "Where should the missing restriction go?",
+      "options": {
+        "A": "Configure only web_search result domains",
+        "B": "Set allowed_domains on web_fetch for those two domains",
+        "C": "Tighten only the sandbox's allowed_hosts again",
+        "D": "Disable all web access"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "That targets search results rather than direct fetches.",
+        "B": "Web search and web fetch run on Anthropic's side, not in the sandbox, so a self-hosted sandbox's network limits don't restrict them. Setting allowed_domains on web_fetch limits it to the sites the agent needs and works as a security control.",
+        "C": "Self-hosted sandbox network limits don't reach the web tools, which run on Anthropic's side.",
+        "D": "Both approved domains must remain available."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/secure-deployment.md",
+          "section": "Restrict web search and web fetch"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/choosing-an-environment.md",
+          "section": "What a self-hosted sandbox doesn’t change"
+        }
+      ]
+    },
+    "ccar-p-037": {
+      "scenario": "You architect an internal records tool. A user can submit another team's document reference, and the shared service identity can read every team folder.",
+      "question": "Which control belongs at the action boundary?",
+      "options": {
+        "A": "Log denied-looking prompts for later review",
+        "B": "Ask Claude to judge entitlement from the document text",
+        "C": "Hide the identifier in final output",
+        "D": "Check access in the tool before retrieval"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "Monitoring leaves the current access path open.",
+        "B": "The content has already crossed the boundary.",
+        "C": "That does not prevent unauthorized retrieval.",
+        "D": "The secure-deployment guide routes data access through a narrow custom tool whose application code checks that the requested record belongs to the requester, as lookup_order does. The Files API likewise warns never to trust externally supplied IDs."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/secure-deployment.md",
+          "section": "Keep untrusted input away from powerful tools"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/files.md",
+          "section": "File lifecycle"
+        }
+      ]
+    },
+    "ccar-p-038": {
+      "scenario": "You separate a public webpage reader and a private record writer into Managed Agents threads. Audit requires separate filesystems and credentials as well as a constrained handoff, which the current design lacks.",
+      "question": "Which change establishes the stronger boundary?",
+      "options": {
+        "A": "Separate sessions, environments and vaults with a validated handoff",
+        "B": "Create two separately named threads using the same session environment and vault",
+        "C": "Pass all page text to the writer in the shared sandbox",
+        "D": "Add a private directory name to each worker's prompt"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "All agents in one multiagent session share the same sandbox, filesystem and vault credentials; threads isolate only conversation history. Separating the webpage reader from the writer's credentials requires separate sessions and environments.",
+        "B": "Names do not create separate vaults.",
+        "C": "That preserves shared access and untrusted instructions.",
+        "D": "A naming convention cannot create filesystem isolation."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/secure-deployment.md",
+          "section": "Keep untrusted input away from powerful tools"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration.md",
+          "section": "How it works"
+        }
+      ]
+    },
+    "ccar-p-039": {
+      "scenario": "You design a workflow consuming third-party issue descriptions. Application instructions are embedded in a tool result beside external text, and Claude sometimes treats those instructions as untrusted.",
+      "question": "Which change separates application instructions from the issue data?",
+      "options": {
+        "A": "Send policy separately from attributed tool data",
+        "B": "Move both into a system instruction",
+        "C": "Repeat the trusted instruction inside the same tool result",
+        "D": "Put both inside one unmarked user paragraph"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "To resist indirect prompt injection, deliver third-party content only in tool_result blocks, label its source, and state your policy in the system prompt. Claude treats instructions inside tool results skeptically, so trusted policy must sit outside them.",
+        "B": "That elevates external text alongside trusted policy.",
+        "C": "It remains embedded in an untrusted channel.",
+        "D": "The data boundary disappears."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks.md",
+          "section": "Indirect prompt injection"
+        }
+      ]
+    },
+    "ccar-p-040": {
+      "scenario": "You prioritize review of four otherwise comparable agents. One combines untrusted external input with highly privileged operations, and only one review slot is available.",
+      "question": "Which configuration should be reviewed first under that risk criterion?",
+      "options": {
+        "A": "An upload classifier with no tools or credentials",
+        "B": "An offline formatter limited to public templates",
+        "C": "An upload reader with credentialed external publishing authority",
+        "D": "An isolated calculator processing internal constants"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "It reads outside content without the privileged action.",
+        "B": "It lacks the outbound privilege.",
+        "C": "Anthropic's guidance is to check tools and credentials whenever an agent reads untrusted input such as uploads, because that text can direct powerful tools: anything that writes or sends data or uses a credential.",
+        "D": "It has neither outside content nor sending authority."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/secure-deployment.md",
+          "section": "Keep untrusted input away from powerful tools"
+        }
+      ]
+    },
+    "ccar-p-041": {
+      "scenario": "You design an approval process for irreversible certificate issuance in Managed Agents. The existing operator reviews only a summary after issuance, but every individual issuance needs approval.",
+      "question": "Which change creates an effective checkpoint?",
+      "options": {
+        "A": "Require always_ask and operator review per call",
+        "B": "Collect a signature on the weekly activity report",
+        "C": "Approve the wording of the prompt once per quarter",
+        "D": "Leave automatic execution in place and send earlier notifications"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Use the always_ask permission policy on tools whose changes cannot be undone outside the sandbox. Each call then evaluates to ask, and it runs only after your application sends a user.tool_confirmation with result allow.",
+        "B": "The operation is already complete.",
+        "C": "That gives no per-call decision.",
+        "D": "Notifications alone do not pause execution."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/secure-deployment.md",
+          "section": "Approve risky actions"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/permission-policies.md",
+          "section": "Respond to confirmation requests"
+        }
+      ]
+    },
+    "ccar-p-042": {
+      "scenario": "You configure OpenTelemetry for a Claude API integration. Policy allows timings, identifiers and token counts but forbids exporting prompts or responses, and tool names are already sanitized.",
+      "question": "Which export configuration meets the policy?",
+      "options": {
+        "A": "Disable tracing altogether",
+        "B": "Send full content on a small sample",
+        "C": "Use metadata-only mode at each destination and SDK client",
+        "D": "Use full content and limit access to the dashboard"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "The required operational measurements disappear.",
+        "B": "The rule also covers sampled requests.",
+        "C": "Each OpenTelemetry destination and SDK client has a content mode. Metadata only (metadata_only), the default, exports identifiers, timing, status, token counts and names you choose, while prompts and responses appear only under Full content.",
+        "D": "The prohibited data still leaves the application."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/manage-claude/opentelemetry.md",
+          "section": "Content modes"
+        }
+      ]
+    },
+    "ccar-p-043": {
+      "scenario": "You evaluate a routing rollout across customer groups. A regional complaint is dismissed using the global score, yet the evaluation set contains almost no labeled cases from that region.",
+      "question": "What should you do before attributing the problem to the model?",
+      "options": {
+        "A": "Change every routing prompt immediately",
+        "B": "Measure accuracy with representative group labels",
+        "C": "Declare equal quality based on the global average",
+        "D": "Remove region identifiers from the evaluation report"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "The evidence has yet to isolate a prompt defect.",
+        "B": "Evals should mirror your real-world task distribution, and the routing guide measures accuracy per segment, for example capping the drop for non-primary languages at 5-10%. A global score with almost no regional labels cannot show a regional gap.",
+        "C": "The underrepresented group contributes little to that score.",
+        "D": "That prevents the needed comparison."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/ticket-routing.md",
+          "section": "Establish success criteria"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests.md",
+          "section": "Eval design principles"
+        }
+      ]
+    },
+    "ccar-p-044": {
+      "scenario": "You review an SLA promising that a Managed Agents session can never spend even slightly above its configured budget. Finance requires a literal ceiling and the proposal relies solely on the session budget.",
+      "question": "Which clarification should precede approval?",
+      "options": {
+        "A": "Promise each thread gets its own full cap",
+        "B": "Guarantee that the platform ends a generation at the exact spending ceiling",
+        "C": "Qualify the cap for in-flight work before signing",
+        "D": "Replace monitoring with a budget reminder in the prompt"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "A thread allocation does not establish a hard session ceiling.",
+        "B": "In-flight requests can complete.",
+        "C": "The budget is checked between model requests, not mid-request, so the request that crosses the cap still completes: recorded list_cost can end slightly above max_list_cost, by up to one model request per thread. Anthropic calls it a bound on new work.",
+        "D": "A reminder supplies no hard monetary guarantee."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/budgets.md",
+          "section": "When a session reaches its budget"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/budgets.md",
+          "section": "Budgets in multiagent sessions"
+        }
+      ]
+    },
+    "ccar-p-045": {
+      "scenario": "You review an architecture decision record for batch processing. Its cost forecast assumes every repeated prefix hits the cache, even when requests are scheduled concurrently.",
+      "question": "Which revision makes the residual risk explicit?",
+      "options": {
+        "A": "State that batch processing disables prompt caching",
+        "B": "Show a no-hit case alongside possible savings",
+        "C": "Guarantee cache hits whenever inputs match",
+        "D": "Count every cache write as a successful read"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "The two features can operate together.",
+        "B": "Batches support prompt caching and the discounts stack, but because batch requests run asynchronously and concurrently, cache hits are best-effort, typically 30% to 98%. A forecast should therefore show the no-hit case.",
+        "C": "Identical content alone cannot guarantee batch scheduling.",
+        "D": "Creation and reuse are different events."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing.md",
+          "section": "Using prompt caching with Message Batches"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md",
+          "section": "Tracking cache performance"
+        }
+      ]
+    },
+    "ccar-p-046": {
+      "scenario": "You hand off a Managed Agents webhook service. The runbook says to redirect during endpoint moves, and the receiving team cannot explain why deliveries stop after a redirect.",
+      "question": "Which correction should enter the runbook?",
+      "options": {
+        "A": "Keep the redirect and wait for automatic forwarding",
+        "B": "Use a direct endpoint and acknowledge with 2xx",
+        "C": "Use an error response to acknowledge successful delivery",
+        "D": "Return another redirect after successful processing"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "The sender does not follow redirects.",
+        "B": "Webhook receivers must return any 2xx to acknowledge an event. A 3xx disables the endpoint immediately because redirects are never followed, whereas other failures are retried up to three attempts.",
+        "C": "A failure response can cause retries.",
+        "D": "That still triggers endpoint disablement."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/webhooks.md",
+          "section": "Handle an event"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/webhooks.md",
+          "section": "Delivery behavior"
+        }
+      ]
+    },
+    "ccar-p-047": {
+      "scenario": "You standardize a Claude Code workflow combining a skill, a hook and an MCP server. Teams copy only the skill and miss the other components, and distribution must support installation by name.",
+      "question": "Which packaging approach fits?",
+      "options": {
+        "A": "Publish only the marketplace name without a plugin entry",
+        "B": "Copy one user's entire personal settings folder",
+        "C": "Distribute the skill text alone",
+        "D": "Bundle the components in a plugin listed in a marketplace"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "There is no packaged workflow to install.",
+        "B": "That mixes unrelated preferences into deployment and lacks named installation.",
+        "C": "The hook and server remain missing.",
+        "D": "A plugin is a directory of components (skills, agents, hooks, MCP servers) with a .claude-plugin/plugin.json manifest. A marketplace's marketplace.json lists plugins so users can install them by name, e.g. name@marketplace."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/plugins/overview.md",
+          "section": "Understand what a plugin is"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/plugins/overview.md",
+          "section": "Get plugins from a marketplace"
+        }
+      ]
+    },
+    "ccar-p-048": {
+      "scenario": "You maintain a TypeScript Agent SDK version supporting hook failure policies. A PreToolUse policy callback sometimes throws, and the normal permission flow can then admit the call despite a mandatory check.",
+      "question": "Which matcher setting closes the failure path?",
+      "options": {
+        "A": "Catch the exception and return an allow decision",
+        "B": "Keep the default and monitor warnings",
+        "C": "Move the failing check to PostToolUse",
+        "D": "Set onFailure to block on the policy matcher"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "That explicitly grants the unchecked operation.",
+        "B": "The normal permission path can still continue.",
+        "C": "The action would precede the check.",
+        "D": "By default, if a hook callback throws or fails validation, the action proceeds and a PreToolUse guard falls through to normal permissions. Setting onFailure: \"block\" (Python on_failure) on the matcher blocks it; requires TypeScript SDK v0.3.317+."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/hooks.md",
+          "section": "Block the action when a callback fails"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/hooks.md",
+          "section": "How hooks work"
+        }
+      ]
+    },
+    "ccar-p-049": {
+      "scenario": "You design a headless Claude Code progress console. It receives completed events but needs partial text as it is generated, and the integration already parses newline-delimited JSON.",
+      "question": "Which flag combination supplies incremental text?",
+      "options": {
+        "A": "--output-format stream-json --verbose",
+        "B": "--output-format text",
+        "C": "--output-format stream-json --verbose --include-partial-messages",
+        "D": "--output-format json"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "The requested token-level events still lack the enabling flag.",
+        "B": "Plain output does not provide the required event structure.",
+        "C": "Headless mode streams tokens as they are generated only with --output-format stream-json plus --verbose and --include-partial-messages. Each line is a JSON event, and text arrives as stream_event text_delta events.",
+        "D": "That produces one structured result."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/headless.md",
+          "section": "Stream responses"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/headless.md",
+          "section": "Get structured output"
+        }
+      ]
+    },
+    "ccar-p-050": {
+      "scenario": "You lead a team using Claude Code Review without a separate Claude Approvals policy. A maintainer proposes treating a review with no findings as proof that a critical patch is correct, bypassing the required human owner.",
+      "question": "Which release rule preserves accountability?",
+      "options": {
+        "A": "Treat silence as a human approval",
+        "B": "Run the same automated review twice and waive ownership",
+        "C": "Require a human only when the tool finds a bug",
+        "D": "Retain human signoff alongside Code Review"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "No reviewer has made that decision.",
+        "B": "Repeated reviews still provide no human signoff.",
+        "C": "Missed defects would bypass the mandated review.",
+        "D": "By itself, a Code Review run neither approves nor blocks a pull request; its result counts toward approvals only when a Claude Approvals policy file uses it. With no such policy, the human owner's signoff remains the approval."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/code-review.md",
+          "section": "Code Review"
+        }
+      ]
+    }
+  }
+}

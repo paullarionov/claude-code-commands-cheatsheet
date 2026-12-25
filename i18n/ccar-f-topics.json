@@ -1,11 +1,13 @@
 {
   "_source": "Task statements from the official CCAR-F exam guide v1.2, condensed in our own words. Question ids per task from exams/ccar-f/README.md, and the questions copied from exams/ccar-f/questions.en.json, both in https://github.com/paullarionov/claude-certified-architect. scripts/build-exams.mjs builds /exams/ccar-f/topics/<id>/ from this file. changed lists the tasks that guide 1.2 extended, as the exam README notes; no free question tests the added points yet.",
   "exam": "ccar-f",
+  "version": "1.2",
   "changed": [
     "3.1",
     "3.6",
     "5.1"
   ],
+  "changedNote": "Exam guide 1.2 added points to this task. The free questions below test the points that were already in version 1.1.",
   "tasks": [
     {
       "id": "1.1",

@@ -363,7 +363,7 @@ test.describe('journeys: a Russian visitor', () => {
     });
 
     await test.step('the navbar leads back to the Russian home page', async () => {
-      await page.locator('nav.navbar').getByRole('link', { name: 'Сертификация' }).click();
+      await page.locator('nav.navbar .logo').click();   // the logo leads to the home page in the trainer's language
       await expect(page).toHaveURL(/\/ru\/$/);
     });
 
@@ -415,7 +415,7 @@ test.describe('journeys: an Arabic visitor on a phone', () => {
       await page.locator('#lang-select').selectOption('en');
       await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
       await expect(page.locator('.score')).toHaveText(/^(0|10)% correct$/);
-      await page.locator('nav.navbar').getByRole('link', { name: 'Certification' }).click();
+      await page.locator('nav.navbar .logo').click();   // the logo leads to the home page in the trainer's language
       await expect(page).toHaveURL(new RegExp(`^${baseURL}/$`));
     });
 

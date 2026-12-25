@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Why agent loops exit early, never stop or ignore approvals: stop_reason handling, tool_result formatting, retry limits, max_turns and budgets, and real approval gates.">
+<meta name="author" content="Claude Guides">
+<meta name="robots" content="index, follow">
+<link rel="alternate" type="application/rss+xml" title="Claude Guides Blog RSS" href="https://claude-guides.com/blog/feed.xml">
+<link rel="canonical" href="https://claude-guides.com/blog/agentic-loop-stop-reason-human-approval.html">
+
+<!-- Open Graph / Social -->
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://claude-guides.com/blog/agentic-loop-stop-reason-human-approval.html">
+<meta property="og:title" content="Agentic Loops in Production: stop_reason, Human Approval and Runaway Loops">
+<meta property="og:description" content="Why agent loops exit early, never stop or ignore approvals: stop_reason handling, tool_result formatting, retry limits, max_turns and budgets, and real approval gates.">
+<meta property="og:image" content="https://claude-guides.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:site_name" content="Claude Guides">
+<meta property="og:locale" content="en_US">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://claude-guides.com/blog/agentic-loop-stop-reason-human-approval.html">
+<meta name="twitter:title" content="Agentic Loops in Production: stop_reason, Human Approval and Runaway Loops">
+<meta name="twitter:description" content="Why agent loops exit early, never stop or ignore approvals: stop_reason handling, tool_result formatting, retry limits, max_turns and budgets, and real approval gates.">
+<meta name="twitter:image" content="https://claude-guides.com/og-image.png">
+<meta name="twitter:image:alt" content="Agentic Loops in Production: stop_reason, Human Approval and Runaway Loops">
+
+<!-- Article Meta -->
+<meta property="article:published_time" content="2026-12-25T00:00:00Z">
+<meta property="article:modified_time" content="2026-12-25T00:00:00Z">
+<meta property="article:section" content="Blog">
+<meta property="article:tag" content="Agents">
+<meta property="article:tag" content="Tool Use">
+<meta property="article:tag" content="Agent SDK">
+<meta property="article:tag" content="Exam Prep">
+
+<title>Agentic Loops in Production: stop_reason, Human Approval and Runaway Loops</title>
+
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Agentic Loops in Production: stop_reason, Human Approval and Runaway Loops",
+  "description": "Why agent loops exit early, never stop or ignore approvals: stop_reason handling, tool_result formatting, retry limits, max_turns and budgets, and real approval gates.",
+  "image": "https://claude-guides.com/og-image.png",
+  "author": {
+    "@type": "Person",
+    "name": "Claude Guides"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Claude Guides",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://claude-guides.com/favicon.svg"
+    }
+  },
+  "datePublished": "2026-12-25T00:00:00Z",
+  "dateModified": "2026-12-25T00:00:00Z",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://claude-guides.com/blog/agentic-loop-stop-reason-human-approval.html"
+  },
+  "wordCount": 1500,
+  "keywords": [
+    "Agents",
+    "Tool Use",
+    "Agent SDK",
+    "Exam Prep"
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://claude-guides.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://claude-guides.com/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Agentic Loops in Production",
+      "item": "https://claude-guides.com/blog/agentic-loop-stop-reason-human-approval.html"
+    }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What should an agent loop do when stop_reason is tool_use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Run each tool, add the response content unchanged as the assistant message, then send one tool_result per tool_use block, matched by tool_use_id, with the same tools. Repeat while the stop reason is tool_use."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the Claude Agent SDK limit turns by default?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. max_turns and max_budget_usd both default to no limit. When either is reached, the SDK returns a ResultMessage with the subtype error_max_turns or error_max_budget_usd."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I require human approval before a tool runs in the Agent SDK?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pass a canUseTool callback, show the request to a person and return allow or deny; the call waits for the callback. Use a PreToolUse hook for calls that earlier permission rules would settle first."
+      }
+    }
+  ]
+}
+</script>
+
+<link rel="preload" href="/fonts/epilogue-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/fonts.css">
+<style>
+
+  :root {
+    --bg:           #FAF8F5;
+    --surface:      #FFFFFF;
+    --border:       #EDE6DC;
+    --border-faint: #F4EFE8;
+    --text:         #1C1917;
+    --text-2:       #57534E;
+    --text-3:       #76685D;
+    --accent:       #B4552F;
+    --key-bg:       #F2EBE1;
+    --key-border:   #E3D6C8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: "Epilogue", -apple-system, system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  header {
+    text-align: center;
+    padding: 28px 24px 18px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 28px;
+  }
+
+  header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.6px;
+    color: var(--text);
+    line-height: 1.15;
+    margin-bottom: 10px;
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  header p.lede {
+    font-size: 17px;
+    color: var(--text-2);
+    max-width: 640px;
+    margin: 0 auto 10px;
+  }
+
+  .post-meta {
+    font-size: 15px;
+    color: var(--text-3);
+    margin-top: 8px;
+  }
+
+  .post-meta span + span { margin-inline-start: 10px; }
+
+  .back-link {
+    display: inline-block;
+    margin: 16px 0 0 24px;
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 15px;
+    transition: color 0.18s;
+  }
+
+  .back-link:hover { color: var(--text); }
+
+  main {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 24px 40px;
+  }
+
+  article {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 32px;
+  }
+
+  .tldr {
+    background: rgba(201, 100, 66, 0.06);
+    border: 1px solid var(--key-border);
+    border-radius: 6px;
+    padding: 14px 16px;
+    margin-bottom: 28px;
+  }
+
+  .tldr strong { color: var(--accent); display: block; margin-bottom: 6px; font-size: 15px; letter-spacing: 0.5px; text-transform: uppercase; }
+  .tldr p { margin: 0; font-size: 16px; color: var(--text); }
+
+  h2 {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text);
+    margin-top: 32px;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--border-faint);
+  }
+
+  h2:first-child { margin-top: 0; }
+
+  h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text);
+    margin-top: 24px;
+    margin-bottom: 12px;
+  }
+
+  p {
+    margin-bottom: 14px;
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  ul, ol {
+    margin: 16px 0 16px 20px;
+    padding: 0;
+  }
+
+  li {
+    margin-bottom: 10px;
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  code {
+    background: var(--key-bg);
+    border: 1px solid var(--key-border);
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-family: 'SF Mono', 'Fira Code', ui-monospace, monospace;
+    font-size: 15px;
+    color: var(--text);
+  }
+
+  pre {
+    background: var(--key-bg);
+    border: 1px solid var(--key-border);
+    border-radius: 6px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    margin: 16px 0;
+  }
+
+  pre code {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .tip {
+    background: rgba(201, 100, 66, 0.08);
+    border-left: 4px solid var(--accent);
+    padding: 16px;
+    margin: 20px 0;
+    border-radius: 4px;
+  }
+
+  .tip strong { color: var(--accent); }
+
+  .cta {
+    margin-top: 32px;
+    padding: 20px;
+    background: var(--key-bg);
+    border: 1px solid var(--key-border);
+    border-radius: 6px;
+    text-align: center;
+  }
+
+  .cta a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .cta a:hover { text-decoration: underline; }
+
+  .related {
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-faint);
+  }
+
+  .related h3 { margin-top: 0; }
+  .related ul { margin-left: 18px; }
+  .related a { color: var(--accent); text-decoration: none; }
+  .related a:hover { text-decoration: underline; }
+
+  footer {
+    padding: 24px;
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+    font-size: 15px;
+    color: var(--text-2);
+  }
+
+  footer a { color: var(--accent); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  @media (max-width: 640px) {
+    article { padding: 20px; }
+    h2 { font-size: 22px; }
+    h3 { font-size: 19px; }
+    header h1 { font-size: 24px; line-height: 1.3; }
+  }
+
+  /* Navbar */
+  .navbar {
+    position: fixed; top: 0; left: 0; right: 0;
+    background: var(--surface);
+    border-bottom: 1px solid var(--accent);
+    z-index: 1000;
+    padding: 0;
+  }
+  .nav-container {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 20px;
+  }
+  .logo {
+    font-weight: 600; color: var(--text); text-decoration: none;
+    margin-right: 40px; display: flex; align-items: center; gap: 8px;
+  }
+  .logo-img { height: 24px; width: 24px; }
+  .nav-menu {
+    list-style: none; display: flex; gap: 30px;
+    margin: 0; padding: 0; align-items: center;
+  }
+  .nav-menu a { color: var(--text); text-decoration: none; font-weight: 500; transition: color 0.2s; }
+  .nav-menu a:hover { color: var(--accent); }
+  .nav-menu a[aria-current="page"] {
+    color: var(--accent);
+    box-shadow: inset 0 -2px 0 var(--accent);
+  }
+  .dropdown { position: relative; }
+  .dropdown-toggle { cursor: pointer; }
+  .dropdown-menu {
+    display: none; position: absolute; top: 100%; left: 0;
+    background: var(--surface); border: 1px solid var(--accent);
+    border-radius: 4px; list-style: none; margin: 8px 0 0 0;
+    padding: 8px 0; min-width: 200px;
+  }
+  .dropdown:hover .dropdown-menu { display: block; }
+  .dropdown-menu li a { display: block; padding: 8px 16px; color: var(--text); }
+  .dropdown-menu li a:hover { background: rgba(201, 100, 66, 0.1); color: var(--accent); }
+
+  main, [role="main"] { padding-top: 50px; }
+  body > header, body > section { padding-top: 50px; }
+
+  @media (max-width: 768px) {
+    .nav-menu { gap: 15px; }
+    .logo { margin-right: 20px; font-size: 19px; }
+    .nav-container { padding: 10px 16px; }
+    .dropdown-menu { min-width: 150px; }
+    .dropdown-menu li a { padding: 6px 12px; font-size: 19px; }
+  }
+
+  .nav-menu a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .dropdown-menu li a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 15px; }
+  th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--key-bg); font-weight: 600; }
+  .sources { font-size: 15px; color: var(--text-2); }
+  .sources a { color: var(--accent); }
+  article a { color: var(--accent); }
+
+  /* Phones: a wide table scrolls inside the column; long inline code and links wrap */
+  article table { display: block; max-width: 100%; overflow-x: auto; }
+  article :not(pre) > code, article a { overflow-wrap: anywhere; }
+
+  details.answer { margin: 4px 0 24px; }
+  details.answer summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+  details.answer[open] summary { margin-bottom: 8px; }
+  .cta p { margin: 0 0 8px; }
+  .cta p:last-child { margin-bottom: 0; }
+  .fm-label { font-weight: 600; }
+</style>
+<link rel="stylesheet" href="/css/site.css">
+<script src="/js/analytics.js" defer></script>
+<script src="/js/ny-promo.js" defer></script>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="/" class="logo"><img src="/favicon.svg" alt="Claude Code logo" class="logo-img" width="24" height="24">Claude Guides</a>
+    <ul class="nav-menu">
+      <li><a href="/practice/">Practice</a></li>
+      <li><a href="/exams/">Exams</a></li>
+      <li class="nav-guide"><a href="https://github.com/paullarionov/claude-certified-architect#study-guide" target="_blank" rel="noopener">Guide&nbsp;<span aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a></li>
+      <li><a href="/practice/#premium">Premium</a></li>
+      <li><a href="/blog/" aria-current="page">Blog</a></li>
+    </ul>
+    <!-- nav-lang: written by scripts/build-nav-lang.mjs and scripts/build-home.mjs -->
+    <button type="button" class="nav-lang" popovertarget="nav-lang-menu" aria-label="Language: English"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="6.3"/><path d="M1.7 8h12.6M8 1.7c1.8 1.9 2.6 4 2.6 6.3S9.8 12.4 8 14.3C6.2 12.4 5.4 10.3 5.4 8S6.2 3.6 8 1.7z"/></svg><span class="nav-lang-name">English</span></button>
+    <div id="nav-lang-menu" class="nav-lang-menu" popover aria-label="Language"><ul><li><a href="/" lang="en" data-lang="en" aria-current="true">English</a></li><li><a href="/ar/" lang="ar" data-lang="ar"><span dir="rtl">العربية</span></a></li><li><a href="/de/" lang="de" data-lang="de">Deutsch</a></li><li><a href="/es/" lang="es" data-lang="es">Español</a></li><li><a href="/fr/" lang="fr" data-lang="fr">Français</a></li><li><a href="/he/" lang="he" data-lang="he"><span dir="rtl">עברית</span></a></li><li><a href="/hi/" lang="hi" data-lang="hi">हिन्दी</a></li><li><a href="/it/" lang="it" data-lang="it">Italiano</a></li><li><a href="/ja/" lang="ja" data-lang="ja">日本語</a></li><li><a href="/ko/" lang="ko" data-lang="ko">한국어</a></li><li><a href="/pt-br/" lang="pt-BR" data-lang="pt-br">Português (Brasil)</a></li><li><a href="/ru/" lang="ru" data-lang="ru">Русский</a></li><li><a href="/tr/" lang="tr" data-lang="tr">Türkçe</a></li><li><a href="/uk/" lang="uk" data-lang="uk">Українська</a></li><li><a href="/ur/" lang="ur" data-lang="ur"><span dir="rtl">اردو</span></a></li><li><a href="/vi/" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="/zh/" lang="zh-Hans" data-lang="zh">简体中文</a></li><li><a href="/zh-tw/" lang="zh-Hant" data-lang="zh-tw">繁體中文</a></li></ul></div>
+    <script>document.getElementById('nav-lang-menu').addEventListener('click', function (e) { var a = e.target.closest('a[data-lang]'); if (a) try { localStorage.setItem('claude-guides:lang', a.dataset.lang); } catch (err) {} });</script>
+    <!-- /nav-lang -->
+  </div>
+</nav>
+
+<a href="/blog/" class="back-link">← All posts</a>
+
+<header>
+  <h1>Agentic Loops in Production: stop_reason, Human Approval and Runaway Loops</h1>
+  <p class="lede">Eight ways agent loops fail in production, covering stop reasons, tool results, runaway loops and human approval, with fixes from the Claude API and Agent SDK docs.</p>
+  <div class="post-meta">
+    <span>December 25, 2026</span>
+    <span>7 min read</span>
+    <span>Engineering</span>
+  </div>
+</header>
+
+<main>
+<article>
+
+<div class="tldr">
+  <strong>Quick answer</strong>
+  <p>Branch on <code>stop_reason</code>, never on whether the response has text, and give every stop reason its own branch. Return one <code>tool_result</code> per call in a single user message. Limit retries after <code>is_error</code>, set <code>max_turns</code> and <code>max_budget_usd</code> (no limit by default in the Agent SDK), and make approval a gate that answers before the tool runs.</p>
+</div>
+
+<p>An agent loop is a few lines: send the request, run the tools Claude asks for, send the results, repeat. Production loops fail at the edges. The loop exits when Claude writes a sentence before its tool call, stores a refusal as an answer because the status was 200, retries a failing tool until the host times out, or "approves" a call by logging it and letting it run. The <a href="https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons" target="_blank" rel="noopener">stop reasons</a> and <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls" target="_blank" rel="noopener">handle tool calls</a> pages, plus the Agent SDK docs, cover the fixes.</p>
+
+<h2>What breaks: eight failure modes</h2>
+
+<h3>1. Exiting on text instead of stop_reason</h3>
+
+<p><span class="fm-label">Symptom:</span> Claude says "I'll look that up" and the loop shows that sentence as the answer.</p>
+<p><span class="fm-label">Cause:</span> A response can contain text and a <code>tool_use</code> block together. The loop checked for text, not for <code>stop_reason</code>.</p>
+<p><span class="fm-label">Fix:</span> Branch on <code>stop_reason</code>. On <code>tool_use</code>, run each tool, add the response content unchanged as the assistant message, send one <code>tool_result</code> per <code>tool_use</code> block matched by <code>tool_use_id</code>, with the same <code>tools</code>, and repeat while the stop reason stays <code>tool_use</code>.</p>
+
+
+<h3>2. Malformed tool results</h3>
+
+<p><span class="fm-label">Symptom:</span> 400 errors such as "tool_use ids were found without tool_result blocks immediately after", or Claude stops making parallel calls.</p>
+<p><span class="fm-label">Cause:</span> Results must immediately follow the assistant turn, come first in the user message, and cover every <code>tool_use</code>. Per the <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use" target="_blank" rel="noopener">parallel tool use</a> page, separate result messages teach Claude to avoid parallel calls.</p>
+<p><span class="fm-label">Fix:</span> Return all results in one user message, text after them. For a call you chose not to run, return <code>is_error: true</code> with a short reason.</p>
+
+
+<h3>3. Treating HTTP 200 as a finished answer</h3>
+
+<p><span class="fm-label">Symptom:</span> Empty or half-finished answers are stored as complete.</p>
+<p><span class="fm-label">Cause:</span> <code>refusal</code> is a normal 200. <code>max_tokens</code> and <code>model_context_window_exceeded</code> mean cut-off output. <code>pause_turn</code> means a server-tool loop hit its limit (10 iterations by default). <code>schema_enforcement_failed</code> means output missed your schema.</p>
+<p><span class="fm-label">Fix:</span> Handle every value in the <a href="https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#quick-reference" target="_blank" rel="noopener">quick reference</a>. On <code>pause_turn</code>, send the content back unchanged as the assistant message with the same tools and no new user message. On <code>schema_enforcement_failed</code>, discard the response and do not run its tool calls.</p>
+
+
+<h3>4. Retry storms on failing tools</h3>
+
+<p><span class="fm-label">Symptom:</span> A dependency is down; Claude calls the same tool again and again until the host times out.</p>
+<p><span class="fm-label">Cause:</span> After a <code>tool_result</code> with <code>is_error: true</code>, Claude might call the tool again. The docs tell you to limit how many retries your loop allows.</p>
+<p><span class="fm-label">Fix:</span> Cap retries per tool, write instructive error messages, and report the failure instead of looping.</p>
+
+
+<h3>5. No ceiling on turns or spend</h3>
+
+<p><span class="fm-label">Symptom:</span> An open-ended prompt runs for hours and the cost surprises everyone.</p>
+<p><span class="fm-label">Cause:</span> In the <a href="https://code.claude.com/docs/en/agent-sdk/agent-loop" target="_blank" rel="noopener">Agent SDK</a>, both <code>max_turns</code> and <code>max_budget_usd</code> default to no limit. The docs call a budget a good default for production agents.</p>
+<p><span class="fm-label">Fix:</span> Set both. <code>max_turns</code> counts each turn with tool calls plus one for the final text-only response; without that extra turn the run ends with <code>error_max_turns</code> and no final answer. <code>max_budget_usd</code> is checked after each response arrives, so spend can pass the cap by up to one response plus running subagents: leave headroom.</p>
+
+
+<h3>6. Reading the result without checking its subtype</h3>
+
+<p><span class="fm-label">Symptom:</span> A failed sign-in or rate limit is shown to the user as the agent's answer.</p>
+<p><span class="fm-label">Cause:</span> <code>result</code> exists only on the <code>success</code> subtype, and a loop that ends on a failed API request still reports <code>success</code>, with <code>is_error: true</code> and the error text in <code>result</code>.</p>
+<p><span class="fm-label">Fix:</span> Check <code>subtype</code> and <code>is_error</code> before reading <code>result</code>, and check <code>stop_reason</code> for <code>refusal</code>.</p>
+
+
+<h3>7. Approval that does not gate anything</h3>
+
+<p><span class="fm-label">Symptom:</span> A console shows pending tool calls, but the calls run whether or not anyone responds, or the operator is notified after execution.</p>
+<p><span class="fm-label">Cause:</span> In the Agent SDK, <code>canUseTool</code> fires for calls nothing earlier in the permission flow approved, and the call waits for your callback. Deny rules, the permission mode and allow rules run first, so some calls never reach it.</p>
+<p><span class="fm-label">Fix:</span> Route the <a href="https://code.claude.com/docs/en/agent-sdk/user-input" target="_blank" rel="noopener">canUseTool callback</a> to the person and return allow or deny. Use a <code>PreToolUse</code> hook for calls that bypass it. If a person may take longer than the process can live, return the hook's <code>defer</code> decision; the turn ends with <code>tool_deferred</code> and resumes later.</p>
+
+
+<h3>8. Approval policies that are too broad or too loose</h3>
+
+<p><span class="fm-label">Symptom:</span> Every preview tool waits for a click, or an irreversible action runs under an automatic policy.</p>
+<p><span class="fm-label">Cause:</span> In <a href="https://platform.claude.com/docs/en/managed-agents/permission-policies" target="_blank" rel="noopener">Claude Managed Agents</a>, <code>auto</code> lets the server allow, deny or ask, so it can run a call without approval. The agent toolset and custom tools default to <code>always_allow</code>; MCP toolsets default to <code>always_ask</code>.</p>
+<p><span class="fm-label">Fix:</span> Override only the irreversible tool to <code>always_ask</code> in <code>configs</code>, and answer each pending call with its own <code>user.tool_confirmation</code> carrying that call's event ID.</p>
+
+
+<h2>Checklist for a loop you can leave running</h2>
+
+<pre><code>- [ ] Loop branches on stop_reason, never on the presence of text
+- [ ] One tool_result per tool_use, all in one user message, results before text
+- [ ] Skipped calls get is_error: true results
+- [ ] refusal, max_tokens, model_context_window_exceeded, pause_turn and schema_enforcement_failed each have a branch
+- [ ] Per-tool retry limit after is_error results
+- [ ] max_turns and max_budget_usd set, with budget headroom
+- [ ] Result subtype and is_error checked before using result
+- [ ] Approval decision returns before the tool runs; nothing auto-accepts
+- [ ] Irreversible tools require approval; read-only tools do not</code></pre>
+
+
+<h2>How the exams test this</h2>
+
+<p>Items describe a loop that ends early, never ends or ignores a human, and ask for the fix.</p>
+
+<table>
+<tr><th>Exam</th><th>Domain (blueprint weight)</th></tr>
+<tr><td>CCAR-F</td><td>Domain 1, Agentic Architecture &amp; Orchestration (27%)</td></tr>
+<tr><td>CCDV-F</td><td>Domain 1, Agents and Workflows (17%); Domain 4, Eval, Testing, and Debugging (10%)</td></tr>
+<tr><td>CCDV-P</td><td>Domain 1, Advanced Agent Architecture and Orchestration (17%); Domain 7, Runtime Guardrails and Production Security (11%)</td></tr>
+<tr><td>CCAR-P</td><td>Domain 5, Governance, Safety, and Risk Management (16%)</td></tr>
+</table>
+
+<p>Distractors add time or logging where the right answer bounds or gates execution. The questions come from the free CCAR-F and CCDV-F banks.</p>
+
+
+<h2>Try two exam-style questions</h2>
+
+<h3>Practice question 1 (ccar-f-001)</h3>
+
+<p>You build a theater seat finder with the Messages API. A response contains friendly prose and a client tool request, but the loop displays the prose and exits. Which change lets the lookup finish?</p>
+
+<ol type="A">
+<li>Resend the original question unchanged</li>
+<li>Wait for a second HTTP response without sending results</li>
+<li>Exit whenever any text exists</li>
+<li>Branch on tool_use and return the matching tool result</li>
+</ol>
+
+<details class="answer"><summary>Show answer</summary>
+<p><strong>Answer: D.</strong> A stop_reason of tool_use means Claude is waiting on a client tool: run it, append the response unchanged as the assistant turn, then send a user message with one tool_result per tool_use block, matched by tool_use_id. Source: <a href="https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons" target="_blank" rel="noopener">Handling stop reasons: tool_use</a>, <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls" target="_blank" rel="noopener">Handle tool calls: Handling results from client tools</a>.</p>
+<p>From the free <a href="/practice/#/ccar-f">CCAR-F bank</a>, <code>ccar-f-001</code>.</p>
+</details>
+
+<h3>Practice question 2 (ccdv-f-008)</h3>
+
+<p>You operate a custom API loop. A failed lookup returns is_error and Claude repeatedly requests the same unavailable service until the host times out. Which guard should you add?</p>
+
+<ol type="A">
+<li>Increase the host timeout without bounding retries</li>
+<li>Bound retries and report failure</li>
+<li>Strip the error flag and return empty data</li>
+<li>Repeat the error message twice per attempt</li>
+</ol>
+
+<details class="answer"><summary>Show answer</summary>
+<p><strong>Answer: B.</strong> After a tool_result with <code>is_error: true</code>, Claude might call the tool again with a new tool_use block, so the docs tell you to limit how many retries your loop allows; then report the failure instead of looping. Source: <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls" target="_blank" rel="noopener">Handle tool calls: Handling errors with is_error</a>.</p>
+<p>From the free <a href="/practice/#/ccdv-f">CCDV-F bank</a>, <code>ccdv-f-008</code>.</p>
+</details>
+
+
+<h2>FAQ</h2>
+
+<h3>What should an agent loop do when stop_reason is tool_use?</h3>
+<p>Run each tool, add the response content unchanged as the assistant message, then send one tool_result per tool_use block, matched by tool_use_id, with the same tools. Repeat while the stop reason is tool_use.</p>
+
+<h3>Does the Claude Agent SDK limit turns by default?</h3>
+<p>No. max_turns and max_budget_usd both default to no limit. When either is reached, the SDK returns a ResultMessage with the subtype error_max_turns or error_max_budget_usd.</p>
+
+<h3>How do I require human approval before a tool runs in the Agent SDK?</h3>
+<p>Pass a canUseTool callback, show the request to a person and return allow or deny; the call waits for the callback. Use a PreToolUse hook for calls that earlier permission rules would settle first.</p>
+
+<h2>Sources</h2>
+
+<p class="sources">Checked on December 25, 2026:
+<a href="https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons" target="_blank" rel="noopener">Stop reasons and fallback</a>,
+<a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls" target="_blank" rel="noopener">Handle tool calls</a>,
+<a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use" target="_blank" rel="noopener">Parallel tool use</a>,
+<a href="https://code.claude.com/docs/en/agent-sdk/agent-loop" target="_blank" rel="noopener">Agent SDK: How the agent loop works</a>,
+<a href="https://code.claude.com/docs/en/agent-sdk/user-input" target="_blank" rel="noopener">Agent SDK: Handle approvals and user input</a>,
+<a href="https://platform.claude.com/docs/en/managed-agents/permission-policies" target="_blank" rel="noopener">Managed Agents permission policies</a>,
+<a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools" target="_blank" rel="noopener">MCP specification: Tools</a>.</p>
+
+<div class="cta">
+<p><strong>Agentic architecture is the heaviest CCAR-F domain at 27%.</strong> Practice it with the free CCAR-F and CCDV-F banks.</p>
+<p><a href="/practice/#/ccar-f">Start the CCAR-F practice test →</a> · <a href="/practice/#/ccdv-f">CCDV-F practice test</a> · <a href="/exams/ccar-f/">CCAR-F exam page</a> · <a href="/exams/ccdv-f/">CCDV-F exam page</a></p>
+</div>
+
+<div class="related">
+  <h3>Related reading</h3>
+  <ul>
+    <li><a href="/blog/structured-outputs-validation-retries-idempotency.html">Structured Outputs in Production: Schema Validation, Retries and Idempotency</a></li>
+    <li><a href="/blog/claude-managed-agents-playbook.html">Claude Managed Agents: A Practical Playbook</a></li>
+    <li><a href="/blog/claude-code-headless-mode-ci-guide.html">Claude Code Headless Mode: claude -p in Scripts and CI</a></li>
+  </ul>
+</div>
+
+</article>
+</main>
+
+<div class="subscribe" data-subscribe="blog"></div>
+
+<footer class="site-footer">
+  <span><a href="/">Certification</a> <a href="/practice/">Practice tests</a> <a href="/blog/">Blog</a> <a href="https://github.com/paullarionov/claude-certified-architect">GitHub</a></span>
+  <span>© 2026 Claude Guides. Independent community project, not affiliated with or endorsed by Anthropic.</span>
+  <span><a href="/about.html">About</a> <a href="/privacy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="/refund.html">Refunds</a></span>
+</footer>
+<script src="/js/subscribe.js" defer></script>
+</body>
+</html>

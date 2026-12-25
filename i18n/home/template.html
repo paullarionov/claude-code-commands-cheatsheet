@@ -107,7 +107,7 @@
 <link rel="stylesheet" href="/assets/ui/window/fragment.css">
 <link rel="stylesheet" href="/assets/ui/doc/fragment.css">
 <link rel="stylesheet" href="/assets/ui/files/fragment.css">
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>if(matchMedia('(min-width: 640px)').matches){document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)}</script>
 <script src="/assets/backgrounds/backgrounds.js"></script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="/assets/moments/moments.js">
@@ -224,7 +224,7 @@ a.xw__name:hover { color: var(--accent); }
 /* on a phone the track diagram's labels shrink to a few pixels; the exam list under it says the same */
 @media (max-width: 639px) { #exams .tracks { display: none; } }
 /* a narrow phone keeps the logo's mark and drops its name, so the bar holds the main button and the menu */
-@media (max-width: 399px) { .nav__logo { font-size: 0; gap: 0; } }
+@media (max-width: 479px) { .nav__logo { font-size: 0; gap: 0; } }
 /* the link to the project's issues, with GitHub's mark */
 .faq__ask { display: inline-flex; align-items: center; gap: var(--s-2); }
 /* the guide's languages */
@@ -237,6 +237,15 @@ a.xw__name:hover { color: var(--accent); }
 #premium .grid > .stack-4 { display: flex; flex-direction: column; }
 #premium .frame { flex: 1 1 0; min-height: 200px; margin-top: var(--s-6); }
 #premium .frame__img { object-fit: cover; object-position: left top; }
+#premium .plan__refund { margin-top: calc(var(--s-2) * -1); font-size: var(--t-small); }
+/* on a phone the paid plan comes right after the heading, then the free one, then the results screen */
+@media (max-width: 1023px) {
+  #premium .grid > .stack-4 { display: contents; }
+  #premium .grid > .stack-4 > * { grid-column: 1 / -1; }   /* now grid items themselves: full width, like the cards */
+  #premium .card--plan.is-featured { order: 1; }
+  #premium .card--plan:not(.is-featured) { order: 2; }
+  #premium .frame { order: 3; margin-top: 0; }
+}
 /* the language menu in the bar: a button and a popover with every language */
 .nav .nav-lang { display: inline-flex; align-items: center; gap: 6px; height: var(--btn-h-sm); padding: 0 12px; border: 1px solid var(--line); border-radius: var(--r-sm);
   background: transparent; color: var(--ink); font: 500 var(--t-small)/1 var(--font-text); cursor: pointer; transition: border-color var(--dur) var(--ease), color var(--dur) var(--ease); }
@@ -251,6 +260,9 @@ a.xw__name:hover { color: var(--accent); }
 .nav-lang-menu a:hover { background: var(--surface); }
 .nav-lang-menu a[aria-current] { color: var(--accent); font-weight: 500; }
 .footer__legal a + a { margin-inline-start: var(--s-4); }
+.subscribe--footer { margin-block: var(--s-6) 0; padding: 0; border: 0; }
+.subscribe--footer h2 { font-size: var(--t-body, 1rem); }
+.subscribe--footer .subscribe__lede { font-size: var(--t-small); }
 /* the offer to switch language: a note at the reading end of the window's foot */
 .lang-suggest { position: fixed; z-index: 60; inset-block-end: 16px; inset-inline-end: 16px; max-width: min(420px, calc(100vw - 32px));
   display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--r-md);
@@ -260,6 +272,7 @@ a.xw__name:hover { color: var(--accent); }
 </style>
 <script src="/js/analytics.js" defer></script>
 <script src="/js/ny-promo.js" defer></script>
+<script src="/js/subscribe.js" defer></script>
 </head>
 <body>
 <!-- type: software
@@ -471,7 +484,6 @@ a.xw__name:hover { color: var(--accent); }
         <div class="span-4 stack-4">
           <h2 id="premium-h">{{pricing-h2}}</h2>
           <p>{{pricing-p}}</p>
-          <p><a class="link" href="/refund.html">{{pricing-link}}</a></p>
           <div class="frame frame--photo">
             <img class="frame__img" src="/img/certification/practice-results.webp" width="1400" height="967" loading="lazy" alt="{{action-shot-2-alt}}" data-source="client" data-subject="the trainer's results screen">
           </div>
@@ -491,8 +503,9 @@ a.xw__name:hover { color: var(--accent); }
         <article class="card card--plan is-featured span-4 start-9">
           <h3>{{plan-premium-name}}</h3>
           <p class="muted">{{plan-premium-for}}</p>
-          <p class="price"><span class="t-stat">$29</span><span class="muted">{{plan-premium-once}}</span></p>
-          <a class="btn btn--primary" href="{{@practice}}#premium">{{plan-premium-cta}}</a>
+          <p class="price"><span class="t-stat" data-premium-price>$29</span><span class="muted">{{plan-premium-once}}</span></p>
+          <a class="btn btn--primary" href="{{@practice}}#premium" data-premium-cta>{{plan-premium-cta}}</a>
+          <p class="plan__refund"><a class="link" href="/refund.html">{{pricing-link}}</a></p>
           <ul class="checks">
             <li>{{plan-premium-1}}</li>
             <li>{{plan-premium-2}}</li>
@@ -539,10 +552,11 @@ a.xw__name:hover { color: var(--accent); }
         <div class="span-4 stack-4">
           <a class="nav__logo" href="{{@home}}"><img src="/favicon.svg" alt="" width="24" height="24" loading="lazy">Claude Guides</a>
           <p class="footer__lede">{{footer-lede}}</p>
+          <div class="subscribe subscribe--footer" data-subscribe="home"></div>
         </div>
-        <div class="span-2 start-7 footer__col"><h3>{{footer-col-practice}}</h3><ul><li><a href="{{@practice}}">{{footer-trainer}}</a></li><li><a href="#premium">{{nav-premium}}</a></li></ul></div>
+        <div class="span-2 start-7 footer__col"><h3>{{footer-col-practice}}</h3><ul><li><a href="{{@practice}}">{{footer-trainer}}</a></li><li><a href="#premium">{{nav-premium}}</a></li><li><a href="/team/">{{footer-team}}</a></li></ul></div>
         <div class="span-2 footer__col"><h3>{{footer-col-learn}}</h3><ul><li><a href="{{@guide}}">{{footer-guide}}</a></li><li><a href="https://github.com/paullarionov/claude-certified-architect/releases/latest">{{footer-ebooks}}</a></li><li><a href="/blog/">{{nav-blog}}</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>{{footer-col-project}}</h3><ul><li><a href="/about.html">{{footer-about}}</a></li><li><a href="https://github.com/paullarionov/claude-certified-architect">GitHub</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>{{footer-col-project}}</h3><ul><li><a href="/about.html">{{footer-about}}</a></li><li><a href="/contributors/">{{footer-contributors}}</a></li><li><a href="/changelog/">{{footer-changelog}}</a></li><li><a href="https://github.com/paullarionov/claude-certified-architect">GitHub</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>{{footer-copyright}}</span>

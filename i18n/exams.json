@@ -36,7 +36,7 @@
       "level": "Foundations",
       "audience": "Knowledge workers using Claude in day-to-day work",
       "who": "For knowledge workers outside engineering (operations, marketing, project management, education, HR and similar) who turn business goals into well-specified Claude tasks, check Claude's output, choose the right capability and model, build repeatable team workflows and handle data responsibly.",
-      "source": "From the official exam guide (blueprint of December 7, 2026). Check the guide before booking: Anthropic may change these details.",
+      "source": "From the official exam guide (blueprint of December 7, 2026). The file was re-issued at a new address in December 2026; checked on December 25, 2026, only its accommodations link changed. Check the guide before booking: Anthropic may change these details.",
       "format": {
         "Items": "70 (60 scored, 10 unscored)",
         "Item format": "Scenario-based multiple choice; each item states how many responses to select",
@@ -48,8 +48,8 @@
         "Prerequisites": "None. Regular hands-on use of Claude at work is recommended."
       },
       "fullLength": 70,
-      "guide": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
-      "samples": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf#page=9",
+      "guide": "https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161305/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "samples": "https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161305/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf#page=9",
       "domains": [
         { "name": "Task Definition and Prompting", "weight": 15, "questions": 8, "courses": ["ai-fluency-framework-foundations"],
           "tests": "Building prompts, breaking a task into ordered steps, and diagnosing and iterating on a prompt that does not work." },
@@ -73,7 +73,7 @@
       "level": "Foundations",
       "audience": "Developers building on the Claude API, Agent SDK and Claude Code",
       "who": "For developers who integrate Claude through the Messages API and SDKs, build agents with the Claude Agent SDK, use Claude Code on real codebases, write tools and MCP servers, pick models for cost and latency, debug failures and build securely.",
-      "source": "From the official exam guide (blueprint of December 7, 2026). Check the guide before booking: Anthropic may change these details.",
+      "source": "From the official exam guide (blueprint of December 7, 2026). The file was re-issued at a new address in December 2026; checked on December 25, 2026, only its accommodations link changed. Check the guide before booking: Anthropic may change these details.",
       "format": {
         "Items": "70 (60 scored, 10 unscored)",
         "Item format": "Scenario-based multiple choice; each item states how many responses to select",
@@ -86,8 +86,8 @@
       },
       "fullLength": 70,
       "studyGuide": "Much of the free study guide, written for CCAR-F, also prepares you for CCDV-F: API basics, tool use, agentic loops, MCP, Claude Code, prompt engineering, context management and reliability. It is available in 18 languages.",
-      "guide": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
-      "samples": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf#page=9",
+      "guide": "https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161303/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "samples": "https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161303/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf#page=9",
       "domains": [
         { "name": "Agents and Workflows", "weight": 17, "questions": 9, "courses": ["building-with-the-claude-api", "introduction-to-subagents"],
           "tests": "Choosing an architecture and runtime, building agents with the Agent SDK and its hooks, and diagnosing agent patterns." },
@@ -115,7 +115,7 @@
       "level": "Professional",
       "audience": "Engineers running Claude systems in production",
       "who": "For experienced engineers who answer for the reliability, quality, cost and safety of live Claude systems, and who direct fleets of coding agents doing engineering work under their supervision.",
-      "source": "From the official exam guide (blueprint of November 2026). Check the guide before booking: Anthropic may change these details.",
+      "source": "From the official exam guide (blueprint of November 2026). The file was re-issued at a new address in December 2026; checked on December 25, 2026, only its accommodations link changed. Check the guide before booking: Anthropic may change these details.",
       "format": {
         "Items": "70 (60 scored, 10 unscored)",
         "Item format": "Scenario-based multiple choice and multiple response; each item states how many responses to select",
@@ -128,8 +128,8 @@
       },
       "recommended": "ccdv-f",
       "fullLength": 70,
-      "guide": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794947325/Claude_Certified_Developer-Professional_Exam_Guide.pdf",
-      "samples": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794947325/Claude_Certified_Developer-Professional_Exam_Guide.pdf#page=9",
+      "guide": "https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161300/Claude_Certified_Developer-Professional_Exam_Guide.pdf",
+      "samples": "https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161300/Claude_Certified_Developer-Professional_Exam_Guide.pdf#page=9",
       "domains": [
         { "name": "Advanced Agent Architecture and Orchestration", "weight": 17, "questions": 9, "courses": ["building-with-the-claude-api", "introduction-to-subagents"],
           "tests": "Multi-agent orchestration, durable execution and state management, choosing an architecture at scale, and context and memory architecture." },
@@ -157,7 +157,7 @@
       "level": "Foundations",
       "audience": "Solution architects designing Claude applications",
       "who": "For solution architects who design and ship production applications with Claude: agentic systems on the Claude Agent SDK, Claude Code in team and CI/CD workflows, MCP integrations, structured extraction and the trade-offs between them.",
-      "source": "From the official exam guide (version 1.2, effective December 2026). Check the guide before booking: Anthropic may change these details.",
+      "source": "From the official exam guide (version 1.2, effective December 2026). The version 1.2 file was re-issued at a new address in December 2026; checked on December 25, 2026, only its printed accommodations address changed. Check the guide before booking: Anthropic may change these details.",
       "format": {
         "Items": "60",
         "Item format": "Scenario-based multiple choice; 4 scenarios drawn from a bank of 6",
@@ -170,8 +170,8 @@
       },
       "fullLength": 60,
       "studyGuide": "The free study guide was written for CCAR-F: API basics, tool use, agentic loops, MCP, Claude Code, prompt engineering, context management and reliability. It is available in 18 languages, on GitHub and as PDF or EPUB.",
-      "guide": "https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1796944047/Claude+Certified+Architect+-+Foundations+Exam+Guide+%28v1.2%29.pdf",
-      "samples": "https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1796944047/Claude+Certified+Architect+-+Foundations+Exam+Guide+%28v1.2%29.pdf#page=28",
+      "guide": "https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161298/Claude_Certified_Architect_-_Foundations_Exam_Guide_v1.2.pdf",
+      "samples": "https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161298/Claude_Certified_Architect_-_Foundations_Exam_Guide_v1.2.pdf#page=28",
       "changes": [
         "All items are now scenario-based multiple choice. Version 1.1 also listed multiple-response items, where each item said how many answers to pick.",
         "Item count, time limit, passing score, fee, domain weights and the six scenarios are the same as in 1.1.",
@@ -203,7 +203,7 @@
       "level": "Professional",
       "audience": "Technical leads who own Claude solutions end to end",
       "who": "For experienced technical leads who own a Claude solution end to end: choosing models, architectures and deployment surfaces, engineering prompts and context, integrating with enterprise systems, evaluating and monitoring quality, and building in security, compliance and governance.",
-      "source": "From the official exam guide (blueprint of December 7, 2026). Check the guide before booking: Anthropic may change these details.",
+      "source": "From the official exam guide (blueprint of December 7, 2026). The file was re-issued at a new address in December 2026; checked on December 25, 2026, only its accommodations link changed. Check the guide before booking: Anthropic may change these details.",
       "format": {
         "Items": "70 (60 scored, 10 unscored)",
         "Item format": "Scenario-based multiple choice; each item states how many responses to select",
@@ -216,8 +216,8 @@
       },
       "recommended": "ccar-f",
       "fullLength": 70,
-      "guide": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
-      "samples": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf#page=11",
+      "guide": "https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161304/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+      "samples": "https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161304/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf#page=11",
       "domains": [
         { "name": "Solution Design and Architecture", "weight": 18, "questions": 9, "courses": ["building-with-the-claude-api", "introduction-to-subagents"],
           "tests": "Splitting tasks between Claude and humans, evaluating end-to-end architectures, choosing architectural patterns, orchestrator and subagent decomposition, value-based decisions, and choosing a deployment surface and agent runtime." },

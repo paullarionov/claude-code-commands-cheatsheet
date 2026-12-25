@@ -1,10 +1,11 @@
 const { test, expect } = require('@playwright/test');
 const { CHECKOUT, mockNetwork, withPremium, storeLicense } = require('./helpers/practice-mocks');
 
-// js/ny-promo.js: 10% off Premium with NEWYEAR10 from 25 Dec 2026 to 10 Jan 2027, 20 minutes per visitor.
-test.use({ storageState: { cookies: [], origins: [] } });   // the config marks the offer as used up for every other test
+// js/ny-promo.js: 10% off Premium with NEWYEAR10 from 25 Dec 2026 to 10 Jan 2027, one deadline for everyone.
+test.use({ storageState: { cookies: [], origins: [] } });   // the config switches the offer off for every other test
 
 const IN_WINDOW = new Date('2026-12-28T10:00:00Z');
+const TO_DEADLINE = Date.parse('2027-01-10T23:00:00Z') - IN_WINDOW.getTime();   // 13 days 13 hours
 const banner = page => page.locator('aside.nyp');
 const promoCode = page => page.evaluate(() => window.claudeGuidesPromo.code());
 
@@ -19,26 +20,32 @@ test.describe('New Year offer', () => {
     });
   }
 
-  test('a visitor gets 20 minutes: countdown, then the banner and the code go for good', async ({ page }) => {
+  test('one deadline for everyone: days and hours to 10 January, the same on every page, then the strip goes', async ({ page }) => {
     const errors = [];
     page.on('console', msg => msg.type() === 'error' && errors.push(msg.text()));
     await page.clock.install({ time: IN_WINDOW });
     await page.goto('/');
     await expect(banner(page)).toBeVisible();
     await expect(banner(page)).toContainText('−10% Premium New Year offer, applied at checkout. Ends in');
-    await expect(banner(page).getByRole('timer')).toHaveText(/^(20:00|19:[45]\d)$/);   // the fake clock runs while the page loads
+    await expect(banner(page).getByRole('timer')).toHaveText('13d 13:00');
     await expect(banner(page).getByRole('link', { name: 'Get Premium' })).toHaveAttribute('href', '/practice/');
     expect(await promoCode(page)).toBe('NEWYEAR10');
 
-    await page.clock.fastForward('05:00');
-    await expect(banner(page).getByRole('timer')).toHaveText(/^1[45]:\d\d$/);
+    // The price on the Premium card: the old one struck through, the new one next to it, read as one phrase.
+    const price = page.locator('[data-premium-price]').first();
+    await expect(price.locator('s.nyp-was')).toHaveText('$29');
+    await expect(price.locator('.nyp-now')).toHaveText('$26.10');
+    await expect(price).toHaveAttribute('aria-label', '$26.10, was $29');
 
-    // Another page keeps the same deadline instead of starting over.
+    await page.clock.fastForward('05:00');
+    await expect(banner(page).getByRole('timer')).toHaveText('13d 12:55');
+
+    // A new visitor, or another page, counts down to the same moment instead of starting over.
     await page.goto('/ru/');
     await expect(banner(page)).toContainText('Новогоднее предложение, применится при оплате');
-    await expect(banner(page).getByRole('timer')).toHaveText(/^1[45]:\d\d$/);
+    await expect(banner(page).getByRole('timer')).toHaveText(/^13\D+12:5\d$/);
 
-    await page.clock.fastForward('15:01');
+    await page.clock.fastForward(TO_DEADLINE - 5 * 60000 + 1000);
     await expect(banner(page)).toContainText('Новогоднее предложение закончилось');
     expect(await promoCode(page)).toBe('');
     await page.clock.fastForward('00:05');
@@ -49,10 +56,11 @@ test.describe('New Year offer', () => {
     await expect(page.locator('h1').first()).toBeVisible();
     await expect(banner(page)).toHaveCount(0);
     expect(await promoCode(page)).toBe('');
+    await expect(page.locator('[data-premium-price]').first()).toHaveText('$29');
     expect(errors).toEqual([]);
   });
 
-  test('closing the banner hides it on every page, the code still applies while the minutes last', async ({ page }) => {
+  test('closing the banner hides it on every page, the code still applies until the deadline', async ({ page }) => {
     await page.clock.install({ time: IN_WINDOW });
     await page.goto('/');
     await banner(page).getByRole('button', { name: 'Close' }).click();
@@ -82,7 +90,7 @@ test.describe('New Year offer', () => {
     await cta.click();
     expect(new URL(await cta.getAttribute('href')).searchParams.get('discountCode')).toBe('NEWYEAR10');
 
-    await page.clock.fastForward('20:01');
+    await page.clock.fastForward(TO_DEADLINE + 1000);
     expect(await promoCode(page)).toBe('');
     url = new URL(await page.evaluate(() => window.claudeGuidesCheckout()));
     expect(url.searchParams.has('discountCode')).toBe(false);
@@ -115,7 +123,7 @@ test.describe('New Year offer', () => {
     await page.goto('/');
     await expect(banner(page)).toBeVisible();
     await page.evaluate(() => localStorage.setItem('claude-cert-practice:license', '{"key":"K","instance":"i","sig":"s"}'));
-    await page.clock.fastForward('00:02');
+    await page.clock.fastForward('00:15');   // the strip checks every 15 seconds
     await page.clock.fastForward('00:01');
     await expect(banner(page)).toHaveCount(0);
   });

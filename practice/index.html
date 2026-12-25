@@ -12,6 +12,26 @@
 <title>Claude Certification Practice Tests: Free and Premium Mock Exams</title>
 <meta name="description" content="Practice tests for all five Claude certification exams: 260 free questions with explained answers, plus Premium with 500 more scenario questions and full-length mock exams. Works offline.">
 <link rel="canonical" href="https://claude-guides.com/practice/">
+<!-- The trainer in each interface language: ?lang= picks it (the same codes as the home pages). -->
+<link rel="alternate" hreflang="en" href="https://claude-guides.com/practice/?lang=en">
+<link rel="alternate" hreflang="ar" href="https://claude-guides.com/practice/?lang=ar">
+<link rel="alternate" hreflang="de" href="https://claude-guides.com/practice/?lang=de">
+<link rel="alternate" hreflang="es" href="https://claude-guides.com/practice/?lang=es">
+<link rel="alternate" hreflang="fr" href="https://claude-guides.com/practice/?lang=fr">
+<link rel="alternate" hreflang="he" href="https://claude-guides.com/practice/?lang=he">
+<link rel="alternate" hreflang="hi" href="https://claude-guides.com/practice/?lang=hi">
+<link rel="alternate" hreflang="it" href="https://claude-guides.com/practice/?lang=it">
+<link rel="alternate" hreflang="ja" href="https://claude-guides.com/practice/?lang=ja">
+<link rel="alternate" hreflang="ko" href="https://claude-guides.com/practice/?lang=ko">
+<link rel="alternate" hreflang="pt-BR" href="https://claude-guides.com/practice/?lang=pt-br">
+<link rel="alternate" hreflang="ru" href="https://claude-guides.com/practice/?lang=ru">
+<link rel="alternate" hreflang="tr" href="https://claude-guides.com/practice/?lang=tr">
+<link rel="alternate" hreflang="uk" href="https://claude-guides.com/practice/?lang=uk">
+<link rel="alternate" hreflang="ur" href="https://claude-guides.com/practice/?lang=ur">
+<link rel="alternate" hreflang="vi" href="https://claude-guides.com/practice/?lang=vi">
+<link rel="alternate" hreflang="zh-Hans" href="https://claude-guides.com/practice/?lang=zh">
+<link rel="alternate" hreflang="zh-Hant" href="https://claude-guides.com/practice/?lang=zh-tw">
+<link rel="alternate" hreflang="x-default" href="https://claude-guides.com/practice/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://claude-guides.com/practice/">
 <meta property="og:title" content="Claude Certification Practice Tests">
@@ -216,7 +236,7 @@ th + th, td { padding-inline-start: 1rem; text-align: end; white-space: nowrap; 
 .scenario { margin-top: 1rem; white-space: pre-line; max-width: 40rem; }
 .translate { margin: .75rem 0 0; }
 .translate .btn { white-space: normal; text-align: start; }   /* a long language name wraps on a phone */
-.translate-note { margin: .75rem 0 0; }
+.translate-note, .english-note { margin: .75rem 0 0; }
 /* Same box for the question before and after the answer is shown, so nothing jumps. */
 .question, .options legend { margin: 0; padding: 0; font-size: 1.125rem; font-weight: 700; line-height: 1.4; text-wrap: balance; }
 .question, .options { margin-top: 1.25rem; }
@@ -308,6 +328,28 @@ dialog .row { justify-content: flex-end; }
 .site-foot .row { align-items: center; column-gap: 1.5rem; margin-top: .5rem; }
 .site-foot select { min-height: 2.75rem; padding: .375rem .5rem; border: 1px solid var(--line-strong); border-radius: .5rem; background: var(--surface); color: var(--ink); font: inherit; }
 
+/* Domain gap snapshot, question sets, files to keep or send, the renewal reminder */
+.panel.snapshot { margin-top: 1.25rem; }
+.panel.snapshot .btn { width: auto; }
+.status { display: inline-block; margin-inline-end: .5rem; padding: 0 .5rem; border: 1px solid currentColor; border-radius: 999px; font-size: .8125rem; font-weight: 700; white-space: nowrap; }
+.status.is-strong { color: var(--good); }
+.status.is-check { color: var(--accent); }
+.status.is-weak { color: var(--bad); }
+.status.is-untried { color: var(--muted); }
+.plan { margin: .75rem 0 0; padding-inline-start: 1.5rem; }
+.plan li { margin-top: .75rem; }
+.plan .btn { margin-top: .375rem; white-space: normal; text-align: start; }
+.tools h3 { margin-top: 1.5rem; }
+.tools .row { margin-top: .75rem; }
+.tools .btn { white-space: normal; text-align: start; }
+.renewal { margin-top: 1rem; }
+.renewal summary { min-height: 2.75rem; padding-block: .625rem; color: var(--accent); font-weight: 600; cursor: pointer; }
+.renewal label { display: block; margin-top: .75rem; }
+.renewal input { min-height: 2.75rem; padding: .375rem .5rem; border: 1px solid var(--line-strong); border-radius: .5rem; background: var(--surface); color: var(--ink); font: inherit; }
+.renewal .btn { width: auto; margin-top: 0; }
+.proof-ask { margin-top: 1.5rem; }
+.snapshot-result h3 { margin-top: 1.5rem; }
+
 @media (min-width: 46rem) {
   body { font-size: 1.0625rem; }
   h1 { font-size: 2.125rem; }
@@ -321,6 +363,8 @@ dialog .row { justify-content: flex-end; }
 /* site.css fixes the navbar to the top; here it scrolls away so the session bar can stick at top: 0. */
 .navbar { position: static; --surface: var(--bg); --text: var(--ink); --border: var(--line); --key-bg: var(--accent-soft);
   background: var(--bg); border-bottom-color: var(--line); }   /* the page's own colours, so the header follows a dark system theme too */
+/* Five links and the language button: on a narrow phone, or in a language with long words, the links wrap instead of overflowing. */
+.navbar .nav-menu { flex-wrap: wrap; justify-content: flex-end; row-gap: 4px; }
 </style>
 <script src="/js/analytics.js" defer></script>
 <script src="/js/ny-promo.js" defer></script>
@@ -332,8 +376,10 @@ dialog .row { justify-content: flex-end; }
   <div class="nav-container">
     <a href="/" class="logo"><img src="/favicon.svg" alt="Claude Code logo" data-i18n-alt="nav-logo-alt" class="logo-img" width="24" height="24">Claude Guides</a>
     <ul class="nav-menu">
-      <li><a href="/" data-i18n="nav-certification">Certification</a></li>
       <li><a href="/practice/" aria-current="page" data-i18n="nav-practice">Practice</a></li>
+      <li><a href="/exams/" data-i18n="nav-exams">Exams</a></li>
+      <li><a href="https://github.com/paullarionov/claude-certified-architect#study-guide" target="_blank" rel="noopener"><span data-i18n="nav-guide">Guide</span>&nbsp;<span aria-hidden="true">↗</span><span class="vh" data-i18n="link-new-tab"> (opens in a new tab)</span></a></li>
+      <li><a href="#premium" data-i18n="nav-premium">Premium</a></li>
       <li><a href="/blog/" data-i18n="nav-blog">Blog</a></li>
     </ul>
     <!-- nav-lang: written by scripts/build-nav-lang.mjs and scripts/build-home.mjs -->
@@ -388,8 +434,10 @@ dialog .row { justify-content: flex-end; }
   "site-title": "Claude certification practice",
   "skip-link": "Skip to content",
   "nav-logo-alt": "Claude Code logo",
-  "nav-certification": "Certification",
   "nav-practice": "Practice",
+  "nav-exams": "Exams",
+  "nav-guide": "Guide",
+  "nav-premium": "Premium",
   "nav-blog": "Blog",
 
   "footer-independent": "This is an independent community project and is not affiliated with Anthropic.",
@@ -706,7 +754,71 @@ dialog .row { justify-content: flex-end; }
   "n-saved-questions": { "one": "{n} saved question", "other": "{n} saved questions" },
   "announce-premium-active": "Premium is already active on this device.",
   "announce-reset": "Your progress was reset.",
-  "announce-exported": "Your progress was saved to a file."
+  "announce-exported": "Your progress was saved to a file.",
+
+  "questions-english-toggle": "The questions are in English, like the real exam. The button above shows a machine translation.",
+  "set-changed": "Changed since my exam on {date}",
+
+  "snapshot-title": "Domain gap snapshot",
+  "snapshot-lede": { "one": "{n} free question from each domain, {count} in all, about {minutes} min with no timer. The result marks every domain strong, check or weak and gives you a short plan, weakest first.", "other": "{n} free questions from each domain, {count} in all, about {minutes} min with no timer. The result marks every domain strong, check or weak and gives you a short plan, weakest first." },
+  "snapshot-start": "Start the domain check",
+  "snapshot-name": "{code}: Domain gap snapshot",
+  "snapshot-result-title": "Your domain gaps",
+  "snapshot-key": "Strong: every answer right. Check: at least half right. Weak: less than half right. Two or three questions per domain are a rough signal, not an official score.",
+  "snapshot-strong": "Strong",
+  "snapshot-check": "Check",
+  "snapshot-weak": "Weak",
+  "snapshot-plan-title": "Your plan",
+  "snapshot-plan-lede": "Weakest domains first. Drill each one, then take the check again.",
+  "snapshot-plan-none": "Every domain came out strong. Try a timed session in exam mode next.",
+  "snapshot-drill": "Drill {domain}",
+  "snapshot-exam-page": "What each domain covers: the {code} exam page",
+  "snapshot-again": "Take the check again",
+
+  "set-title": "Question set",
+  "set-lede": "{count} from the free {code} questions, picked by whoever shared this link. You see the answer and the reasoning after each one, and your result at the end.",
+  "set-skipped": { "one": "{n} question in the link could not be used and is left out.", "other": "{n} questions in the link could not be used and are left out." },
+  "set-empty": "None of the questions in this link were found. They may have been renamed or removed.",
+  "set-start": "Start the set",
+  "set-name": "{code}: Question set",
+  "sets-title": "Question sets to share",
+  "sets-interview": "Interview set: a fixed pick of {count}, up to three from every domain. The link opens exactly these questions, so you can send the same set to every candidate or new hire.",
+  "sets-copy": "Copy link",
+  "sets-open": "Open the set",
+  "sets-saved": { "one": "Your {n} saved free question can go in a set link too.", "other": "Your {n} saved free questions can go in a set link too." },
+  "sets-limit": "A link holds up to {max} questions.",
+  "sets-copy-saved": "Copy as a set link",
+  "announce-link-copied": "Link copied.",
+
+  "tools-title": "Files to keep or send",
+  "tools-lede": "Made in this browser and saved to your device. Nothing is uploaded.",
+  "report-download": "Download report",
+  "team-access": "Team access",
+  "report-title": "{code} practice report",
+  "report-made": "Made on {date} with the free trainer at claude-guides.com.",
+  "report-answered": "Questions answered: {n} of {total}",
+  "report-readiness": "Readiness, weighted by domain: {percent}%",
+  "report-missed": "Missed on the last try: {n}",
+  "report-session": "Latest session: {percent}% correct ({correct} of {total}), {mode}, {date}",
+  "report-score": "Correct",
+  "report-link": "Practise and see the latest figures: {url}",
+  "cheatsheet-md": "Mistakes cheat sheet (Markdown)",
+  "cheatsheet-html": "Mistakes cheat sheet (printable)",
+  "cheatsheet-title": "{code} mistakes cheat sheet",
+  "cheatsheet-lede": { "one": "{n} question you missed on your last try or saved for review, with the correct answer, why it is right and the docs.", "other": "{n} questions you missed on your last try or saved for review, with the correct answer, why it is right and the docs." },
+  "cheatsheet-answer": "Correct answer: {answer}",
+  "cheatsheet-why": "Why",
+
+  "renewal-summary": "Passed the exam? Add a renewal reminder",
+  "renewal-lede": "Claude certifications are valid for 12 months. Pick the day you passed: the calendar file sets a reminder 11 months later, with an alert two weeks before it.",
+  "renewal-label": "Day you passed {code}",
+  "renewal-download": "Download reminder (.ics)",
+  "renewal-event": "Renew your {code} Claude certification",
+  "renewal-event-body": "Your {code} certificate is valid for 12 months from {date}.",
+  "renewal-rules": "Retake and renewal rules: {url}",
+  "renewal-exam-page": "Exam page: {url}",
+
+  "results-passed-ask": "Passed your exam? Tell others how you prepared"
 }
 </script>
 <script>
@@ -817,8 +929,8 @@ async function setLanguage(code, save) {
   document.documentElement.dir = RTL.includes(lang) ? 'rtl' : 'ltr';
   translateStatic();
   showNavLang();
-  // Every language has its own home page: the logo and Certification lead back to it.
-  for (const link of document.querySelectorAll('.navbar .logo, .navbar a[data-i18n="nav-certification"]')) link.href = lang === 'en' ? '/' : `/${lang}/`;
+  // Every language has its own home page: the logo leads back to it.
+  for (const link of document.querySelectorAll('.navbar .logo')) link.href = lang === 'en' ? '/' : `/${lang}/`;
   render();
 }
 
@@ -1330,6 +1442,9 @@ function loadSaved() {
   saved.stars = isMap(stars) ? stars : {};
   // A date that has passed is dropped: the field would hold a value below its minimum and say nothing.
   saved.dates = isMap(dates) ? Object.fromEntries(Object.entries(dates).filter(([, d]) => typeof d === 'string' && d >= todayIso())) : {};
+  // The day each exam was passed, for the renewal reminder and the "changed since my exam" set: a past date only.
+  const passed = read('passed');
+  saved.passed = isMap(passed) ? Object.fromEntries(Object.entries(passed).filter(([, d]) => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d) && d <= todayIso())) : {};
   lastLeft = Infinity;
 }
 
@@ -1358,7 +1473,7 @@ function stillValid(run, isSession) {
   return run;
 }
 
-const saved = { session: null, result: null, history: {}, stars: {}, dates: {}, license: null };   // filled by loadAll once the banks are in
+const saved = { session: null, result: null, history: {}, stars: {}, dates: {}, passed: {}, license: null };   // filled by loadAll once the banks are in
 
 /* ---------- Small helpers ---------- */
 
@@ -1516,10 +1631,12 @@ function startReview(exam) {
   startFresh(t('dialog-start-review'), () => begin(exam, 'practice', shuffle(exam.questions.filter(isDue))));
 }
 
-function begin(exam, mode, questions) {
+// kind: 'snapshot' (the domain gap check) or 'set' (a shared question set); left out for every other session.
+function begin(exam, mode, questions, kind) {
   saved.session = {
     exam: exam.key,
     mode,
+    kind: kind || undefined,
     pos: 0,
     items: questions.map(q => ({ id: q.id, pick: null })),   // pick is the option letter
   };
@@ -1621,12 +1738,14 @@ function finish(timedOut) {
   persist('history');
   if (!items.length) return go('#/' + slug(exam));
   saved.result = {
-    exam: s.exam, mode: s.mode, at: timedOut ? s.endsAt : Date.now(), timedOut: !!timedOut,   // a late auto-submit is dated at its deadline
+    exam: s.exam, mode: s.mode, kind: s.kind, at: timedOut ? s.endsAt : Date.now(), timedOut: !!timedOut,   // a late auto-submit is dated at its deadline
     items: items.map(({ id, pick }) => ({ id, pick })),
   };
   persist('result');
   const correct = items.filter(item => { const q = questionsById.get(item.id); return q && item.pick === q.answer; }).length;
-  track('session_finished', { exam: slug(exam), mode: s.mode, answered: items.length, percent: Math.round(100 * correct / items.length), timed_out: !!timedOut, premium: !!license, lang });
+  const share = Math.round(100 * correct / items.length);
+  track('session_finished', { exam: slug(exam), mode: s.mode, answered: items.length, percent: share, timed_out: !!timedOut, premium: !!license, lang });
+  if (s.kind === 'snapshot') track('snapshot_finished', { exam: slug(exam), answered: items.length, percent: share, weak: snapshotRows(exam, summarize(exam, saved.result)).filter(d => d.status === 'weak').length, lang });
   go(`#/${slug(exam)}/results`);
 }
 
@@ -1742,6 +1861,9 @@ function premiumNotice() {
   return h('p', { cls: 'status-line ' + (premium.notice.bad ? 'bad' : 'good'), id: 'premium-status', role: 'status', tabindex: '-1' }, premium.notice.text());
 }
 
+// The Premium price as its own element: js/ny-promo.js finds [data-premium-price] and shows an offer price there while one runs.
+const priceTag = () => h('span', { 'data-premium-price': true }, PREMIUM.price);
+
 // "$29" over five exams: "$6". Falls back to the plain price if it is not a dollar amount.
 function perExam() {
   const amount = parseFloat(PREMIUM.price.replace(/[^0-9.]/g, ''));
@@ -1769,12 +1891,12 @@ function premiumPanel() {
     render({ focusId: 'premium-status' });
   };
   return h('section', { cls: 'panel premium', 'aria-labelledby': 'premium-title' },
-    h('h2', { id: 'premium-title', tabindex: '-1' }, t('premium-title'), h('span', { cls: 'price' }, t('premium-price-once', { price: PREMIUM.price }))),
+    h('h2', { id: 'premium-title', tabindex: '-1' }, t('premium-title'), h('span', { cls: 'price' }, tn('premium-price-once', { price: priceTag() }))),
     h('ul', null,
       h('li', null, total ? tp('premium-li-questions-count', total) : t('premium-li-questions')),
       h('li', null, t('premium-li-mock', { format: t('premium-format') })),
       h('li', null, t('premium-li-value', { per: perExam() }))),
-    h('div', { cls: 'row' }, buyLink('offer', t('premium-buy', { price: PREMIUM.price }), { cls: 'btn primary', id: 'buy' })),
+    h('div', { cls: 'row' }, buyLink('offer', tn('premium-buy', { price: priceTag() }), { cls: 'btn primary', id: 'buy' })),
     h('p', { cls: 'muted small fine' }, t('premium-li-devices'), ' ', t('premium-price-note')),
     h('p', { cls: 'proof small' }, tn('premium-proof', {
       source: h('a', { href: 'https://github.com/paullarionov/claude-certified-architect/issues/51' }, t('premium-proof-source', { name: 'michaeljune0' })),
@@ -1823,13 +1945,13 @@ function showPremium(open) {
 function premiumStrip() {
   if (!premiumOn() || license) return null;
   const total = premium.counts ? Object.values(premium.counts).reduce((sum, n) => sum + (n | 0), 0) : 0;
-  const vars = { tag: h('span', { cls: 'tag' }, t('premium-tag')), price: PREMIUM.price };
+  const vars = { tag: h('span', { cls: 'tag' }, t('premium-tag')), price: priceTag() };
   offerSeen('strip');
   const more = () => { track('premium_details_opened', { from: 'strip' }); showPremium(false); };
   return h('div', { cls: 'notice premium-strip' },
     h('p', null, total ? tn('premium-strip-line-count', vars, total) : tn('premium-strip-line', vars)),
     h('div', { cls: 'row' },
-      buyLink('strip', t('premium-buy', { price: PREMIUM.price }), { cls: 'btn primary' }),
+      buyLink('strip', tn('premium-buy', { price: priceTag() }), { cls: 'btn primary' }),
       h('button', { type: 'button', cls: 'linkish', onclick: more }, t('premium-strip-more'))));
 }
 
@@ -1888,6 +2010,12 @@ function practiceForm(exam) {
     { value: 'saved', label: t('set-saved'), size: savedQs.length, test: q => isSaved(q.id) },
     { value: 'random', label: t('set-random'), size: exam.questions.length },
   ];
+  // Only once the reader has said when they passed (the renewal reminder): what to look at again before renewing.
+  const passedOn = saved.passed[exam.key];
+  if (passedOn) {
+    const test = q => changedSince(exam, q, passedOn);
+    SETS.push({ value: 'changed', label: t('set-changed', { date: isoDate(passedOn) }), size: exam.questions.filter(test).length, test });
+  }
   const start = h('button', { type: 'submit', cls: 'btn primary' });
   const toggle = h('button', { type: 'button', cls: 'linkish', onclick: () => { setAll(picked().length < domains.length); sync(); } });
   const form = h('form', { cls: 'panel', onchange: sync, onsubmit: submit },
@@ -1955,7 +2083,7 @@ function examForm(exam) {
       }),
       premiumOn() && !license && available < full ? h('label', { cls: 'check locked' },
         h('input', { type: 'radio', name: 'size', value: full, disabled: true }),
-        h('span', null, tn('exam-locked', { count: tp('n-questions', full), buy: buyLink('locked_exam', t('exam-locked-buy-price', { price: PREMIUM.price })) })),
+        h('span', null, tn('exam-locked', { count: tp('n-questions', full), buy: buyLink('locked_exam', tn('exam-locked-buy-price', { price: priceTag() })) })),
         h('span', { cls: 'num' }, tp('exam-minutes', 120))) : null),
     h('button', { type: 'submit', cls: 'btn primary' }, t('exam-start')));
 }
@@ -2003,8 +2131,7 @@ function readinessSection(exam) {
   const r = readiness(exam);
   if (!r.answered) return null;
   const due = dueCount(exam);
-  const drill = () => startFresh(t('dialog-start-drill'), () => begin(exam, 'practice',
-    dueAndUnseenFirst(shuffle(exam.questions.filter(q => q.domain === r.weakest.id)))));
+  const drill = () => drillDomain(exam, r.weakest.id);
   return h('section', { cls: 'readiness', 'aria-labelledby': 'ready-title' },
     h('h2', { id: 'ready-title' }, t('ready-title')),
     r.answered < READY_MIN
@@ -2020,7 +2147,13 @@ function readinessSection(exam) {
     h('p', { cls: 'muted small' }, due ? tp('ready-due', due, { spacing: t('ready-spacing') }) : t('ready-none-due', { spacing: t('ready-spacing') })),
     h('div', { cls: 'row' },
       due ? h('button', { type: 'button', cls: 'btn primary', id: 'review-due', onclick: () => startReview(exam) }, tp('ready-review', due)) : null,
-      byDomain(exam) ? h('button', { type: 'button', cls: 'btn', onclick: drill }, t('ready-drill', { domain: r.weakest.name })) : null));
+      byDomain(exam) ? h('button', { type: 'button', cls: 'btn', onclick: drill }, t('ready-drill', { domain: r.weakest.name })) : null),
+    h('div', { cls: 'tools' }, toolsBlock(exam, null, 'readiness')));
+}
+
+// Practice on one domain: due reviews and unseen questions first. From the readiness panel and the snapshot plan.
+function drillDomain(exam, domainId) {
+  startFresh(t('dialog-start-drill'), () => begin(exam, 'practice', dueAndUnseenFirst(shuffle(exam.questions.filter(q => q.domain === domainId)))));
 }
 
 const todayIso = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
@@ -2062,10 +2195,10 @@ function premiumExamNotice(exam, n) {
   return h('div', { cls: 'notice premium-pitch' },
     h('p', null, n < fullLength(exam) ? t('premium-exam-pitch-short', vars) : t('premium-exam-pitch-full', vars)),
     h('div', { cls: 'row' },
-      buyLink('exam_page', t('premium-buy', { price: PREMIUM.price }), { cls: 'btn primary' }),
+      buyLink('exam_page', tn('premium-buy', { price: priceTag() }), { cls: 'btn primary' }),
       sample && !saved.history[sample.id] ? h('button', { type: 'button', cls: 'btn', onclick: () => startSample(exam, sample) }, t('premium-sample-try')) : null,
       h('button', { type: 'button', cls: 'linkish', onclick: () => showPremium(true) }, t('premium-have-key-button'))),
-    h('p', { cls: 'muted small fine' }, t('premium-trust', { price: PREMIUM.price })));
+    h('p', { cls: 'muted small fine' }, tn('premium-trust', { price: priceTag() })));
 }
 
 // The free sample runs as a one-question practice session, so it looks and is scored like any other.
@@ -2089,11 +2222,15 @@ function viewExam(exam) {
       n ? h('p', { cls: 'lede' }, premiumCount(exam) ? tp('exam-lede-premium', n, { premium: premiumCount(exam) }) : tp('exam-lede', n)) : null,
       premiumOn() && !license && n ? premiumExamNotice(exam, n) : null,
       resumeNotice(),
+      languageNote(),
       n ? readinessSection(exam) : null,
       n ? examDateField(exam) : null,
+      n && !readiness(exam).answered ? renewalBlock(exam) : null,   // with answers it sits in the readiness panel
+      n ? snapshotPanel(exam, 'exam_page') : null,
       n ? h('div', { cls: 'start' }, practiceForm(exam), examForm(exam))
         : h('div', { cls: 'notice' }, h('p', null, t('exam-none'))),
       saved.session && n ? h('p', { cls: 'muted small' }, t('exam-replaces')) : null,
+      n ? setsSection(exam) : null,
       blueprintSection(exam),
       license ? null : updatesPanel('exam_page'),
     ],
@@ -2214,7 +2351,9 @@ function viewSession(exam) {
     title: t('session-title', { n: s.pos + 1, total: s.items.length, code: exam.code }),
     nodes: [
       h('div', { cls: 'session-bar' },
-        h('p', { cls: 'session-name' }, isExam ? tn('session-name-exam', { code: setName(exam) }) : tn('session-name-practice', { code: setName(exam) })),
+        h('p', { cls: 'session-name' }, isExam ? tn('session-name-exam', { code: setName(exam) })
+          : s.kind === 'snapshot' ? tn('snapshot-name', { code: setName(exam) })
+          : s.kind === 'set' ? tn('set-name', { code: setName(exam) }) : tn('session-name-practice', { code: setName(exam) })),
         isExam ? h('p', { cls: secondsLeft(s) <= 60 ? 'clock low' : 'clock', role: 'timer', 'aria-label': t('session-time-left-label') },
           tn('session-clock', { time: h('span', { id: 'clock' }, clock(secondsLeft(s))) })) : null,
         h('button', { type: 'button', cls: 'btn', id: 'end', onclick: isExam ? confirmSubmit : confirmFinish }, isExam ? t('session-submit') : t('session-finish'))),
@@ -2224,6 +2363,8 @@ function viewSession(exam) {
         isPremium(q) ? h('p', null, h('span', { cls: 'tag' }, t('premium-tag'))) : null,
         (isExam ? item.flag : isSaved(item.id)) ? h('p', { cls: 'flagged' }, icon('flag'), isExam ? t('session-flagged') : t('session-saved-for-review')) : null),
       tr ? translateToggle(exam) : null,
+      // The interface may be in another language; the question is not, unless the reader turned the translation on.
+      lang !== 'en' && shown === q ? h('p', { cls: 'muted small english-note' }, tr ? t('questions-english-toggle') : t('home-questions-english')) : null,
       isExam || !item.done
         ? [shown.scenario ? h('p', { cls: 'scenario', ...inBankLang(shown) }, rich(shown.scenario)) : null, optionGroup(shown, item), note]
         : [questionText(shown, 'p'), note,
@@ -2246,7 +2387,7 @@ function summarize(exam, result) {
   const tally = list => ({ total: list.length, correct: list.filter(row => row.ok).length });
   return {
     ...tally(rows),
-    domains: byDomain(exam) ? exam.domains.map(d => ({ name: d.name, ...tally(rows.filter(row => row.q.domain === d.id)) })).filter(d => d.total) : [],
+    domains: byDomain(exam) ? exam.domains.map(d => ({ id: d.id, name: d.name, ...tally(rows.filter(row => row.q.domain === d.id)) })).filter(d => d.total) : [],
     missed: rows.filter(row => !row.ok),
     mode: result.mode === 'exam' ? t('mode-exam') : t('mode-practice'),
     modeInline: result.mode === 'exam' ? t('mode-exam-inline') : t('mode-practice-inline'),   // inside a sentence
@@ -2363,7 +2504,8 @@ function shareImage(canvas, file, fileName, text) {
   });
 }
 
-async function copyText(text, button) {
+// label: the button's own text, back after the "Copied" note; told: what a screen reader hears when it worked.
+async function copyText(text, button, label, told) {
   let done = false;
   try {
     await navigator.clipboard.writeText(text);
@@ -2378,8 +2520,8 @@ async function copyText(text, button) {
     button.focus();
   }
   button.textContent = done ? t('share-copied') : t('share-copy-unavailable');
-  announce(done ? t('announce-copied') : t('announce-copy-unavailable'));
-  setTimeout(() => { button.textContent = t('share-copy'); }, 2500);
+  announce(done ? told || t('announce-copied') : t('announce-copy-unavailable'));
+  setTimeout(() => { button.textContent = label || t('share-copy'); }, 2500);
 }
 
 // One question, asked once per browser: who pays for the exam. The answer tells whether team access is worth building.
@@ -2460,8 +2602,8 @@ function resultsOffer(exam, result) {
   return h('section', { cls: 'panel premium offer', 'aria-labelledby': 'offer-title' },
     h('h2', { id: 'offer-title' }, text[0]),
     h('p', null, days ? [h('strong', null, tp('offer-days', days)), ' '] : null, text[1]),
-    h('div', { cls: 'row' }, buyLink('results', t('premium-buy', { price: PREMIUM.price }), { cls: 'btn primary' }, { offer: offer.kind })),
-    h('p', { cls: 'muted small fine' }, t('premium-trust', { price: PREMIUM.price })),
+    h('div', { cls: 'row' }, buyLink('results', tn('premium-buy', { price: priceTag() }), { cls: 'btn primary' }, { offer: offer.kind })),
+    h('p', { cls: 'muted small fine' }, tn('premium-trust', { price: priceTag() })),
     h('p', { cls: 'small team-line' }, h('button', { type: 'button', cls: 'linkish', onclick: () => openTeam('results') }, t('team-summary'))));
 }
 
@@ -2481,7 +2623,7 @@ function viewResults(exam) {
       h('div', { cls: 'row' },
         sum.missed.length ? h('button', { type: 'button', cls: 'btn primary', onclick: retry }, t('results-retry', { n: sum.missed.length })) : null,
         h('a', { cls: 'btn', href: '#/' + slug(exam) }, t('results-another'))),
-      sum.domains.length ? h('section', null,
+      result.kind === 'snapshot' && byDomain(exam) ? snapshotResult(exam, sum) : sum.domains.length ? h('section', null,
         h('h2', null, t('results-by-domain')),
         h('ul', { cls: 'domain-list' }, sum.domains.map(d => h('li', null,
           h('div', null, h('span', null, d.name), h('span', { cls: 'num' }, domainScore(d))),
@@ -2489,6 +2631,8 @@ function viewResults(exam) {
       resultsOffer(exam, result),
       payerSection(exam, result),
       shareSection(exam, sum),
+      h('section', { cls: 'tools', 'aria-labelledby': 'tools-title' }, toolsBlock(exam, result, 'results')),
+      h('p', { cls: 'proof-ask' }, outLink(t('results-passed-ask'), 'https://github.com/paullarionov/claude-certified-architect/discussions', 'tap')),
       h('section', null,
         h('h2', null, sum.missed.length ? t('results-missed-count', { n: sum.missed.length }) : t('results-missed')),
         sum.missed.length ? null : h('p', null, t('results-none-missed')),
@@ -2501,15 +2645,344 @@ function viewResults(exam) {
   };
 }
 
+/* ---------- Domain gap snapshot: a few free questions from every domain, then a plan ---------- */
+
+const snapshotPer = exam => (exam.domains.length < 5 ? 3 : 2);
+const freeIn = (exam, domainId) => exam.questions.filter(q => q.domain === domainId && !isPremium(q));
+const snapshotCount = exam => exam.domains.reduce((sum, d) => sum + Math.min(snapshotPer(exam), freeIn(exam, d.id).length), 0);
+
+// Unseen questions first in each domain, so a second check is not a memory test.
+function snapshotQuestions(exam) {
+  return shuffle(exam.domains.flatMap(d => shuffle(freeIn(exam, d.id))
+    .sort((a, b) => !!saved.history[a.id] - !!saved.history[b.id]).slice(0, snapshotPer(exam))));
+}
+
+function snapshotLede(exam) {
+  const n = snapshotCount(exam);
+  return tp('snapshot-lede', snapshotPer(exam), { count: tp('n-questions', n), minutes: Math.max(5, Math.round(n * 0.75 / 5) * 5) });
+}
+
+// from: where it was started, for the analytics ('exam_page' or 'link', the #/<code>/check address).
+function startSnapshot(exam, from) {
+  startFresh(t('snapshot-start'), () => {
+    const questions = snapshotQuestions(exam);
+    track('snapshot_started', { exam: slug(exam), questions: questions.length, from, lang });
+    begin(exam, 'practice', questions, 'snapshot');
+  });
+}
+
+function snapshotPanel(exam) {
+  if (!snapshotCount(exam) || !byDomain(exam)) return null;
+  return h('section', { cls: 'panel snapshot', 'aria-labelledby': 'snapshot-title' },
+    h('h3', { id: 'snapshot-title' }, t('snapshot-title')),
+    h('p', null, snapshotLede(exam)),
+    h('button', { type: 'button', cls: 'btn primary', id: 'snapshot-start', onclick: () => startSnapshot(exam, 'exam_page') }, t('snapshot-start')));
+}
+
+// #/<code>/check: other pages link here, so it says what the check is before it starts.
+function viewSnapshot(exam) {
+  const n = snapshotCount(exam);
+  return {
+    title: t('exam-page-title', { code: `${exam.code}: ${t('snapshot-title')}`, site: t('site-title') }),
+    nodes: [
+      h('p', { cls: 'muted' }, h('a', { href: '#/' + slug(exam) }, examTitle(exam))),
+      h('h1', H1, t('snapshot-title')),
+      n ? [h('p', { cls: 'lede' }, snapshotLede(exam)), languageNote(), resumeNotice(),
+           h('div', { cls: 'row' }, h('button', { type: 'button', cls: 'btn primary', id: 'snapshot-start', onclick: () => startSnapshot(exam, 'link') }, t('snapshot-start')))]
+        : h('p', null, t('exam-none')),
+    ],
+  };
+}
+
+// Every domain of the exam with its status from this check: weak, untried, check, strong (the order of the plan).
+function snapshotRows(exam, sum) {
+  const got = new Map(sum.domains.map(d => [d.id, d]));
+  const rank = { weak: 0, untried: 1, check: 2, strong: 3 };
+  return exam.domains.filter(d => exam.questions.some(q => q.domain === d.id)).map(d => {
+    const s = got.get(d.id);
+    const status = !s ? 'untried' : percent(s) >= 80 ? 'strong' : percent(s) >= 50 ? 'check' : 'weak';
+    return { id: d.id, name: d.name, weight: d.weight, total: s ? s.total : 0, correct: s ? s.correct : 0, status, rank: rank[status] };
+  });
+}
+
+function snapshotResult(exam, sum) {
+  const rows = snapshotRows(exam, sum);
+  const label = { strong: t('snapshot-strong'), check: t('snapshot-check'), weak: t('snapshot-weak'), untried: t('domain-not-tried') };
+  const status = d => h('span', { cls: 'status is-' + d.status }, label[d.status]);
+  const plan = rows.filter(d => d.status !== 'strong').sort((a, b) => a.rank - b.rank || (b.weight || 0) - (a.weight || 0));
+  return h('section', { cls: 'snapshot-result', 'aria-labelledby': 'snapshot-result-title' },
+    h('h2', { id: 'snapshot-result-title' }, t('snapshot-result-title')),
+    h('p', { cls: 'muted small' }, t('snapshot-key')),
+    h('ul', { cls: 'domain-list' }, rows.map(d => h('li', null,
+      h('div', null, h('span', null, d.name), h('span', { cls: 'num' }, status(d), d.total ? domainScore(d) : null)),
+      h('span', { cls: 'bar' }, h('i', { style: `width:${d.total ? percent(d) : 0}%` }))))),
+    h('h3', null, t('snapshot-plan-title')),
+    plan.length
+      ? [h('p', null, t('snapshot-plan-lede')),
+         h('ol', { cls: 'plan' }, plan.map(d => h('li', null, h('strong', null, d.name), ' ', status(d),
+           h('div', null, h('button', { type: 'button', cls: 'btn', onclick: () => drillDomain(exam, d.id) }, t('snapshot-drill', { domain: d.name }))))))]
+      : h('p', null, t('snapshot-plan-none')),
+    h('p', null, h('a', { cls: 'tap', href: examPageUrl(exam) + '#task-statements', hreflang: 'en' }, t('snapshot-exam-page', { code: exam.code }))),
+    h('div', { cls: 'row' }, h('a', { cls: 'btn', href: `#/${slug(exam)}/check` }, t('snapshot-again'))));
+}
+
+/* ---------- Question sets: #/<code>/set/<id>,<id>,... runs exactly those free questions ---------- */
+
+const SET_MAX = 20;
+// FNV-1a: a fixed order for the interview set that does not depend on the order of the bank.
+const idHash = id => { let x = 2166136261; for (let i = 0; i < id.length; i++) x = Math.imul(x ^ id.charCodeAt(i), 16777619) >>> 0; return x; };
+
+// Up to three free questions from every domain, taken a round at a time, so a cap of 20 still covers each domain.
+function interviewSet(exam) {
+  const pools = exam.domains.map(d => freeIn(exam, d.id).sort((a, b) => idHash(a.id) - idHash(b.id) || (a.id < b.id ? -1 : 1)));
+  const picked = [];
+  for (let round = 0; round < 3; round++) for (const pool of pools) if (pool[round] && picked.length < SET_MAX) picked.push(pool[round]);
+  return picked;
+}
+
+const setHash = (exam, questions) => `#/${slug(exam)}/set/${questions.map(q => q.id).join(',')}`;
+const setUrl = (exam, questions) => location.origin + '/practice/' + setHash(exam, questions);
+
+// Only free questions of this exam, each once, at most SET_MAX; anything else in the link is left out.
+function setFromLink(exam, arg) {
+  let asked = [];
+  try { asked = decodeURIComponent(arg || '').split(','); } catch (err) { /* a mangled link: nothing in it is used */ }
+  asked = [...new Set(asked.map(id => id.trim().toLowerCase()).filter(Boolean))];
+  const free = new Map(exam.questions.filter(q => !isPremium(q)).map(q => [q.id.toLowerCase(), q]));
+  const questions = asked.map(id => free.get(id)).filter(Boolean).slice(0, SET_MAX);
+  return { questions, skipped: asked.length - questions.length };
+}
+
+function viewSet(exam, arg) {
+  const { questions, skipped } = setFromLink(exam, arg);
+  const start = () => startFresh(t('set-start'), () => begin(exam, 'practice', questions, 'set'));
+  return {
+    title: t('exam-page-title', { code: `${exam.code}: ${t('set-title')}`, site: t('site-title') }),
+    nodes: [
+      h('p', { cls: 'muted' }, h('a', { href: '#/' + slug(exam) }, examTitle(exam))),
+      h('h1', H1, t('set-title')),
+      questions.length
+        ? [h('p', { cls: 'lede' }, t('set-lede', { count: tp('n-questions', questions.length), code: exam.code })),
+           skipped ? h('p', { cls: 'muted' }, tp('set-skipped', skipped)) : null,
+           languageNote(), resumeNotice(),
+           h('div', { cls: 'row' }, h('button', { type: 'button', cls: 'btn primary', id: 'set-start', onclick: start }, t('set-start')))]
+        : h('p', null, t('set-empty')),
+    ],
+  };
+}
+
+function setsSection(exam) {
+  const picks = interviewSet(exam);
+  if (!picks.length) return null;
+  const mine = exam.questions.filter(q => isSaved(q.id) && !isPremium(q));
+  const copy = (id, label, questions, described) => h('button', {
+    type: 'button', cls: 'btn', id, 'aria-describedby': described,
+    onclick: event => copyText(setUrl(exam, questions), event.currentTarget, label, t('announce-link-copied')),
+  }, label);
+  return h('section', { cls: 'sets', 'aria-labelledby': 'sets-title' },
+    h('h2', { id: 'sets-title' }, t('sets-title')),
+    h('p', { id: 'sets-interview' }, t('sets-interview', { count: tp('n-questions', picks.length) })),
+    h('div', { cls: 'row' }, copy('copy-interview', t('sets-copy'), picks, 'sets-interview'), h('a', { cls: 'btn', href: setHash(exam, picks) }, t('sets-open'))),
+    mine.length ? [
+      h('p', { id: 'sets-saved' }, tp('sets-saved', mine.length), mine.length > SET_MAX ? ' ' + t('sets-limit', { max: SET_MAX }) : null),
+      h('div', { cls: 'row' }, copy('copy-saved', t('sets-copy-saved'), mine.slice(0, SET_MAX), 'sets-saved')),
+    ] : null);
+}
+
+/* ---------- Files to keep or send: a domain report, a cheat sheet of mistakes, a renewal reminder ---------- */
+
+const SITE = 'https://claude-guides.com';
+const RENEWAL_POST = SITE + '/blog/claude-certification-retake-renewal-passing-score.html';
+
+// A question to look at again before renewing: the exam guide (or the question's own blueprint date) is newer than
+// the day the reader passed, or its answer depends on facts that change often and was re-checked since.
+const changedSince = (exam, q, day) => (q.version || exam.blueprint.version || '') > day || (q.volatile === true && (q.verified_on || '') > day);
+
+// The cheat sheet: what was missed on the last try or saved for review.
+const cheatQuestions = exam => exam.questions.filter(q => isSaved(q.id) || (saved.history[q.id] && !saved.history[q.id].ok));
+
+// The files are built as text; everything from the banks and dictionaries is escaped first.
+const esc = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+function richHtml(text) {
+  const parts = String(text).split('`');
+  return parts.length % 2 === 0 ? esc(text) : parts.map((part, i) => (i % 2 ? `<code>${esc(part)}</code>` : esc(part))).join('');
+}
+// A dictionary line made with {url} as \u0000, which becomes the link.
+const linkLine = (text, url) => esc(text).replace('\u0000', `<a href="${esc(url)}">${esc(url)}</a>`);
+const docLinks = q => q.sources.map(src => { const url = humanUrl(src.url); return url && /^https?:$/.test(url.protocol) ? { title: src.section || url.href, url: url.href } : null; }).filter(Boolean);
+
+const PRINT_CSS = 'body{max-width:46rem;margin:2rem auto;padding:0 1.25rem;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1c1917;background:#fff}'
+  + 'h1{font-size:1.75rem;line-height:1.2;margin:0}h2{font-size:1.2rem;line-height:1.3;margin:2rem 0 0}p,ul{margin:.6rem 0 0}.muted{color:#57534e}a{color:#a8492a}'
+  + 'table{width:100%;border-collapse:collapse;margin-top:.75rem}th,td{padding:.5rem 0;border-bottom:1px solid #e2ded6;text-align:start;vertical-align:top;font-weight:400}'
+  + 'thead th{color:#57534e;font-size:.875rem}th+th,td{padding-inline-start:1rem;text-align:end;white-space:nowrap}'
+  + '.note{padding:.75rem 1rem;border:1px solid #a8492a;border-radius:.5rem}article{margin-top:1.5rem;padding-top:.5rem;border-top:1px solid #e2ded6;break-inside:avoid}'
+  + 'code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}@media print{body{margin:0;max-width:none}a{color:inherit}}';
+
+function printable(title, body) {
+  return `<!doctype html>\n<html lang="${lang}" dir="${RTL.includes(lang) ? 'rtl' : 'ltr'}">\n<head>\n<meta charset="utf-8">\n`
+    + `<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>${esc(title)}</title>\n<style>${PRINT_CSS}</style>\n</head>\n<body>\n${body}\n</body>\n</html>\n`;
+}
+
+// For a team lead: the readiness figures from this browser, and the session just finished when there is one.
+function reportHtml(exam, result) {
+  const r = readiness(exam), sum = result && summarize(exam, result);
+  const missed = exam.questions.filter(q => saved.history[q.id] && !saved.history[q.id].ok).length;
+  const title = t('report-title', { code: exam.code });
+  const facts = [
+    t('report-answered', { n: r.answered, total: exam.questions.length }),
+    r.answered >= READY_MIN ? t('report-readiness', { percent: r.score }) : t('ready-min', { min: READY_MIN, n: r.answered }),
+    t('report-missed', { n: missed }),
+    sum ? t('report-session', { percent: percent(sum), correct: sum.correct, total: sum.total, mode: sum.modeInline, date: sum.date }) : null,
+  ].filter(Boolean);
+  const rows = r.domains.map(d => `<tr><th scope="row">${esc(d.name)}</th><td>${esc(d.weight == null ? t('blueprint-weight-unknown') : t('percent', { n: d.weight }))}</td>`
+    + `<td>${esc(d.total ? domainScore(d) : t('domain-not-tried'))}</td></tr>`);
+  return printable(title, [
+    `<h1>${esc(title)}</h1>`,
+    `<p class="muted">${esc(examName(exam))}</p>`,
+    `<p>${esc(t('report-made', { date: longDate(new Date()) }))}</p>`,
+    `<p class="note"><strong>${esc(t('share-text-note'))}</strong> ${esc(t('results-scale-note'))}</p>`,
+    `<ul>${facts.map(fact => `<li>${esc(fact)}</li>`).join('')}</ul>`,
+    `<h2>${esc(t('results-by-domain'))}</h2>`,
+    `<table><thead><tr><th scope="col">${esc(t('blueprint-domain'))}</th><th scope="col">${esc(t('blueprint-weight'))}</th><th scope="col">${esc(t('report-score'))}</th></tr></thead>`,
+    `<tbody>\n${rows.join('\n')}\n</tbody></table>`,
+    `<p>${linkLine(t('report-link', { url: '\u0000' }), `${SITE}/practice/#/${slug(exam)}`)}</p>`,
+  ].join('\n'));
+}
+
+function cheatsheetMarkdown(exam, questions) {
+  const lines = [`# ${t('cheatsheet-title', { code: exam.code })}`, '', `${examName(exam)}. ${t('report-made', { date: longDate(new Date()) })}`, '', tp('cheatsheet-lede', questions.length), ''];
+  questions.forEach((q, i) => {
+    const links = docLinks(q);
+    lines.push(`## ${i + 1}. ${questionLabel(exam, q)} (${q.id})`, '');
+    if (q.scenario) lines.push(q.scenario, '');
+    lines.push(`**${q.question}**`, '', `**${t('cheatsheet-answer', { answer: q.answer })}.** ${q.options[q.answer]}`, '');
+    if (q.explanations[q.answer]) lines.push(`*${t('cheatsheet-why')}:* ${q.explanations[q.answer]}`, '');
+    if (links.length) lines.push(`${t('review-sources')}: ${links.map(link => `[${link.title}](${link.url})`).join(', ')}`, '');
+  });
+  lines.push('---', '', `${t('share-text-note')} ${SITE}/practice/#/${slug(exam)}`, '');
+  return lines.join('\n');
+}
+
+function cheatsheetHtml(exam, questions) {
+  const title = t('cheatsheet-title', { code: exam.code });
+  const en = q => `lang="${esc(q.lang || 'en')}" dir="ltr"`;   // the question's own language, as on the page
+  return printable(title, [
+    `<h1>${esc(title)}</h1>`,
+    `<p class="muted">${esc(examName(exam))}. ${esc(t('report-made', { date: longDate(new Date()) }))}</p>`,
+    `<p>${esc(tp('cheatsheet-lede', questions.length))}</p>`,
+    ...questions.map((q, i) => {
+      const links = docLinks(q);
+      return [`<article>`,
+        `<h2>${i + 1}. ${esc(questionLabel(exam, q))} <span class="muted">(${esc(q.id)})</span></h2>`,
+        q.scenario ? `<p ${en(q)}>${richHtml(q.scenario)}</p>` : '',
+        `<p ${en(q)}><strong>${richHtml(q.question)}</strong></p>`,
+        `<p><strong>${esc(t('cheatsheet-answer', { answer: q.answer }))}.</strong> <span ${en(q)}>${richHtml(q.options[q.answer])}</span></p>`,
+        q.explanations[q.answer] ? `<p><em>${esc(t('cheatsheet-why'))}:</em> <span ${en(q)}>${richHtml(q.explanations[q.answer])}</span></p>` : '',
+        links.length ? `<p>${esc(t('review-sources'))}: ${links.map(link => `<a href="${esc(link.url)}">${esc(link.title)}</a>`).join(', ')}</p>` : '',
+        `</article>`].filter(Boolean).join('\n');
+    }),
+    `<p class="muted">${esc(t('share-text-note'))} <a href="${esc(`${SITE}/practice/#/${slug(exam)}`)}">${esc(`${SITE}/practice/#/${slug(exam)}`)}</a></p>`,
+  ].join('\n'));
+}
+
+// iCalendar lines are at most 75 bytes; a longer one goes on in lines that start with a space.
+const utf8 = new TextEncoder();
+function foldLine(line) {
+  const parts = [];
+  let part = '', size = 0;
+  for (const ch of line) {
+    const n = utf8.encode(ch).length;
+    if (size + n > 75) { parts.push(part); part = ' '; size = 1; }
+    part += ch;
+    size += n;
+  }
+  return parts.concat(part).join('\r\n');
+}
+
+// An all-day event 11 months after the day the exam was passed (the certificate lasts 12), with an alert 14 days before.
+function icsFile(exam, day) {
+  const [y, m, d] = day.split('-').map(Number);
+  const after = (months, plusDays) => {   // 31 March + 11 months is the last day of February, not 3 March
+    const last = new Date(Date.UTC(y, m - 1 + months + 1, 0)).getUTCDate();
+    return new Date(Date.UTC(y, m - 1 + months, Math.min(d, last) + plusDays));
+  };
+  const ymd = date => date.toISOString().slice(0, 10).replace(/-/g, '');
+  const text = value => String(value).replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/[,;]/g, '\\$&');
+  const examUrl = SITE + examPageUrl(exam);
+  const summary = t('renewal-event', { code: exam.code });
+  const body = [t('renewal-event-body', { code: exam.code, date: isoDate(day) }), t('renewal-rules', { url: RENEWAL_POST }), t('renewal-exam-page', { url: examUrl })].join('\n');
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Claude Guides//Practice trainer//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+    'BEGIN:VEVENT', `UID:${slug(exam)}-renewal-${day}@claude-guides.com`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '')}`,
+    `DTSTART;VALUE=DATE:${ymd(after(11, 0))}`, `DTEND;VALUE=DATE:${ymd(after(11, 1))}`,
+    `SUMMARY:${text(summary)}`, `DESCRIPTION:${text(body)}`, `URL:${examUrl}`,
+    'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${text(summary)}`, 'TRIGGER:-P14D', 'END:VALARM',
+    'END:VEVENT', 'END:VCALENDAR'].map(foldLine).join('\r\n') + '\r\n';
+}
+
+function downloadReport(exam, result, from) {
+  download(new Blob([reportHtml(exam, result)], { type: 'text/html;charset=utf-8' }), `${slug(exam)}-practice-report-${todayIso()}.html`);
+  track('report_downloaded', { exam: slug(exam), from, lang });
+}
+
+function downloadCheatsheet(exam, format, from) {
+  const questions = cheatQuestions(exam), md = format === 'md';
+  download(new Blob([md ? cheatsheetMarkdown(exam, questions) : cheatsheetHtml(exam, questions)], { type: md ? 'text/markdown;charset=utf-8' : 'text/html;charset=utf-8' }),
+    `${slug(exam)}-mistakes-cheat-sheet-${todayIso()}.${md ? 'md' : 'html'}`);
+  track('cheatsheet_downloaded', { exam: slug(exam), format, questions: questions.length, from, lang });
+}
+
+function downloadReminder(exam) {
+  const day = saved.passed[exam.key];
+  if (!day) return;
+  download(new Blob([icsFile(exam, day)], { type: 'text/calendar;charset=utf-8' }), `${slug(exam)}-renewal-reminder.ics`);
+  track('renewal_reminder_downloaded', { exam: slug(exam), lang });
+  render({ focusId: 'renewal-download' });   // the practice form now offers the questions changed since that day
+}
+
+let renewalOpen = false;
+function renewalBlock(exam) {
+  const button = h('button', { type: 'button', cls: 'btn', id: 'renewal-download', disabled: !saved.passed[exam.key], onclick: () => downloadReminder(exam) }, t('renewal-download'));
+  const input = h('input', { type: 'date', id: 'passed-date', max: todayIso(), value: saved.passed[exam.key] || null, onchange: event => {
+    const value = event.currentTarget.value;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(value) && value <= todayIso()) saved.passed[exam.key] = value;
+    else delete saved.passed[exam.key];
+    persist('passed');
+    button.disabled = !saved.passed[exam.key];   // in place, so a date being typed is not redrawn under the cursor
+  } });
+  return h('details', { cls: 'renewal', open: renewalOpen, ontoggle: event => { renewalOpen = event.currentTarget.open; } },
+    h('summary', null, t('renewal-summary')),
+    h('p', { cls: 'muted small' }, t('renewal-lede')),
+    h('label', { for: 'passed-date' }, t('renewal-label', { code: exam.code })),
+    h('div', { cls: 'row' }, input, button));
+}
+
+// On the results screen (from 'results', with the session) and in the readiness panel (from 'readiness').
+function toolsBlock(exam, result, from) {
+  const notes = cheatQuestions(exam).length;
+  const button = (id, label, onclick) => h('button', { type: 'button', cls: 'btn', id, onclick }, label);
+  return [
+    h(from === 'results' ? 'h2' : 'h3', { id: from === 'results' ? 'tools-title' : null }, t('tools-title')),
+    h('p', { cls: 'muted small' }, t('tools-lede')),
+    h('div', { cls: 'row' },
+      button('report-download', t('report-download'), () => downloadReport(exam, result, from)),
+      notes ? button('cheatsheet-md', t('cheatsheet-md'), () => downloadCheatsheet(exam, 'md', from)) : null,
+      notes ? button('cheatsheet-html', t('cheatsheet-html'), () => downloadCheatsheet(exam, 'html', from)) : null),
+    h('p', null, h('a', { cls: 'tap', href: '/team/' }, t('team-access'))),
+    renewalBlock(exam),
+  ];
+}
+
 /* ---------- Routing and rendering ---------- */
 
 function route() {
   retiredRedirect();
   if (loading) return viewLoading();
   if (exams.every(exam => exam.failed)) return viewUnavailable();
-  const [name, sub] = location.hash.replace(/^#\/?/, '').split('/');
+  const [name, sub, arg] = location.hash.replace(/^#\/?/, '').split('/');
   const exam = findExam(name);
   if (!exam) return viewHome();
+  if (!exam.failed && sub === 'check') return viewSnapshot(exam);
+  if (!exam.failed && sub === 'set') return viewSet(exam, arg);
   if (sub === 'session' && saved.session && saved.session.exam === exam.key) return viewSession(exam);
   if (sub === 'results' && saved.result && saved.result.exam === exam.key) return viewResults(exam);
   if (sub) history.replaceState(null, '', '#/' + slug(exam));   // nothing to resume or show: fall back to the exam page
@@ -2627,6 +3100,7 @@ async function importProgress(event) {
 
 document.getElementById('export').addEventListener('click', exportProgress);
 document.getElementById('have-key').hidden = !premiumOn();
+document.querySelector('.navbar a[href="#premium"]').parentElement.hidden = !premiumOn();
 document.getElementById('have-key').addEventListener('click', () => showPremium(true));
 document.getElementById('import').addEventListener('click', () => document.getElementById('import-file').click());
 document.getElementById('import-file').addEventListener('change', importProgress);

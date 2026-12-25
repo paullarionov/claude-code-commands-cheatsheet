@@ -34,10 +34,16 @@ test.describe('exam pages', () => {
         await expect(rows.nth(i)).toHaveText(`${i + 1}${d.name}${d.weight}%${d.questions}`);
       }
 
-      const ld = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
-      expect(ld['@type']).toBe('BreadcrumbList');
+      const lds = (await page.locator('script[type="application/ld+json"]').allTextContents()).map(text => JSON.parse(text));
+      expect(lds.map(x => x['@type']).sort()).toEqual(['BreadcrumbList', 'Course', 'FAQPage']);
+      const ld = lds.find(x => x['@type'] === 'BreadcrumbList');
       expect(ld.itemListElement.map(item => item.item)).toEqual([`${SITE}/`, `${SITE}/exams/`, `${SITE}${url}`]);
-      expect(await page.locator('script[type="application/ld+json"]').count()).toBe(1);   // no FAQPage: the page has no FAQ
+      // FAQPage data is allowed only for questions the page shows: each one is a heading under "Frequently asked questions".
+      const faq = lds.find(x => x['@type'] === 'FAQPage').mainEntity;
+      const shown = page.locator('h2:text-is("Frequently asked questions") ~ h3');
+      await expect(shown).toHaveText(faq.map(q => q.name));
+      for (const q of faq) await expect(page.locator(`h3:text-is("${q.name}") + p`)).toHaveText(q.acceptedAnswer.text);
+      expect(lds.find(x => x['@type'] === 'Course').offers.price).toBe('0');
 
       const text = await page.locator('body').innerText();
       expect(text).not.toContain('·');

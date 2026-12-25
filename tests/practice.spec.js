@@ -674,7 +674,7 @@ test.describe('practice page languages', () => {
     await expect(page.locator('#export')).toHaveText('Сохранить прогресс в файл');
     await expect(page.locator('#lang-select')).toHaveValue('ru');
     await expect(page.locator('.navbar .logo')).toHaveAttribute('href', '/ru/');
-    await expect(page.locator('.navbar a[data-i18n="nav-certification"]')).toHaveAttribute('href', '/ru/');
+    await expect(page.locator('.navbar a[data-i18n="nav-exams"]')).toHaveAttribute('href', '/exams/');   // the exam pages are English only
     await expect(page.locator('main a[href*="practical"]')).toHaveCount(0);   // the retired practical test is not offered
     await expect(page.getByText('The questions and explanations are in English for now.')).toBeVisible();
     const url = new URL(page.url());

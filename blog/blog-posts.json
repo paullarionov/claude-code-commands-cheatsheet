@@ -1,6 +1,76 @@
 {
   "posts": [
     {
+      "url": "/blog/mcp-production-failures.html",
+      "title": "MCP in Production: What Breaks and How to Fix It",
+      "excerpt": "Eight ways MCP servers fail in production, from vague tool descriptions and the wrong error channel to stdout logging, expiring OAuth tokens, missing timeouts and too many tools, each with the fix from the MCP spec and Anthropic docs, a checklist and two practice questions.",
+      "date": "2026-12-25",
+      "readTime": 7,
+      "category": "Engineering",
+      "tags": [
+        "MCP",
+        "Tool Use",
+        "Production",
+        "Exam Prep"
+      ]
+    },
+    {
+      "url": "/blog/tool-choice-forced-tool-use.html",
+      "title": "tool_choice and Forced Tool Use: When to Force a Tool and When Not To",
+      "excerpt": "What tool_choice auto, any, tool and none actually do, the models that return a 400 for forced tool use, why a forced call skips explanation and thinking, why forcing does not fix malformed arguments, and when strict tool use or structured outputs are the right tool. Checklist and two practice questions.",
+      "date": "2026-12-25",
+      "readTime": 7,
+      "category": "Engineering",
+      "tags": [
+        "Tool Use",
+        "tool_choice",
+        "Structured Outputs",
+        "Exam Prep"
+      ]
+    },
+    {
+      "url": "/blog/context-window-prompt-caching-budget.html",
+      "title": "Context Window and Prompt Caching: What Silently Costs Money or Quality",
+      "excerpt": "Eight context and prompt caching mistakes that never raise an error: breakpoints on changing content, early-prefix edits, prompts below the cache minimum, expiring entries, the 20-block lookback, caching mistaken for context savings, context rot and wrong token estimates. Checklist and two practice questions.",
+      "date": "2026-12-25",
+      "readTime": 7,
+      "category": "Cost Optimization",
+      "tags": [
+        "Prompt Caching",
+        "Context Window",
+        "Cost",
+        "Exam Prep"
+      ]
+    },
+    {
+      "url": "/blog/agentic-loop-stop-reason-human-approval.html",
+      "title": "Agentic Loops in Production: stop_reason, Human Approval and Runaway Loops",
+      "excerpt": "Eight ways agent loops fail in production: exiting on text instead of stop_reason, malformed tool results, treating HTTP 200 as done, retry storms, no turn or budget ceiling, unchecked result subtypes, and approval steps that do not gate. With the documented fixes, a checklist and two practice questions.",
+      "date": "2026-12-25",
+      "readTime": 7,
+      "category": "Engineering",
+      "tags": [
+        "Agents",
+        "Tool Use",
+        "Agent SDK",
+        "Exam Prep"
+      ]
+    },
+    {
+      "url": "/blog/structured-outputs-validation-retries-idempotency.html",
+      "title": "Structured Outputs in Production: Schema Validation, Retries and Idempotency",
+      "excerpt": "Eight reliability failures around structured outputs: prompt-only schemas, parsing before checking stop_reason, repaired truncated JSON, schema_enforcement_failed, unenforced constraints, retrying the wrong errors, retries that repeat side effects, and streaming pitfalls. Checklist and two practice questions.",
+      "date": "2026-12-25",
+      "readTime": 7,
+      "category": "Engineering",
+      "tags": [
+        "Structured Outputs",
+        "Reliability",
+        "Error Handling",
+        "Exam Prep"
+      ]
+    },
+    {
       "url": "/blog/free-claude-certification-exam-global-premier.html",
       "title": "Free Claude Certification Exams for Global Premier Partners: Book by December 31",
       "excerpt": "The 100% exam discount for Global Premier members of the Claude Partner Network ends on December 31, 2026. Who qualifies, the five exam fees before and after, how to book, why rescheduling keeps a $0 price and cancelling does not, and what to do if checkout shows full price.",

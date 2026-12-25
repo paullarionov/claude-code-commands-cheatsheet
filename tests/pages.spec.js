@@ -35,7 +35,8 @@ test.describe('every page', () => {
       await expect(header.locator('a[href="/blog/"], a[href$="/blog/"]')).toHaveCount(1);
       // Home pages in other languages link the trainer in their own language: /practice/?lang=xx.
       const lang = /^\/([a-z]{2}(?:-[a-z]{2})?)\/index\.html$/.exec(url);
-      const practice = header.locator('a[href^="/practice/"]');
+      // The trainer link itself; Premium points into the trainer too (/practice/#premium).
+      const practice = header.locator('a[href^="/practice/"]:not([href*="#"])');
       await expect(practice).toHaveCount(1);
       if (lang) await expect(practice).toHaveAttribute('href', `/practice/?lang=${lang[1]}`);
       else await expect(practice).toHaveText(url === '/index.html' ? 'Start practicing' : 'Practice');

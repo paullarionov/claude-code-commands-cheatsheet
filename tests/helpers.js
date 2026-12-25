@@ -16,7 +16,13 @@ const REDIRECTS = {
   'blog/advanced-workflows.html': '/blog/claude-code-architectural-patterns.html',
   'blog/prompt-engineering.html': '/blog/prompt-engineering-complete-guide.html',
   'blog/token-usage.html': '/blog/performance-optimization.html',
+  // Addresses people type for the plans (25 December 2026).
+  'pricing/index.html': '/#premium',
+  'premium/index.html': '/practice/#premium',
 };
+
+/** Pages that live in a folder of their own at the site root: /<name>/index.html. */
+const SECTIONS = ['team', 'contributors', 'changelog'];
 
 /** Every HTML file the site ships, as repo-relative paths. */
 function htmlFiles() {
@@ -37,7 +43,8 @@ function htmlFiles() {
       .map((d) => `${path.dirname(page)}/topics/${d.name}/index.html`);
   });
   exams.push(...topics);
-  return [...root, ...blog.map((f) => `blog/${f}`), ...langs.map((d) => `${d}/index.html`), 'exams/index.html', ...exams];
+  const sections = SECTIONS.filter((d) => fs.existsSync(path.join(ROOT, d, 'index.html'))).map((d) => `${d}/index.html`);
+  return [...root, ...blog.map((f) => `blog/${f}`), ...langs.map((d) => `${d}/index.html`), 'exams/index.html', ...exams, ...sections];
 }
 
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
@@ -73,7 +80,7 @@ const exists = (rel) => fs.existsSync(path.join(ROOT, rel));
 
 /** Pages worth loading in a browser: the two entry points plus every blog page. */
 function pageUrls() {
-  return htmlFiles().map((f) => (f === 'blog/index.html' || f.startsWith('exams/') ? `/${f.replace(/index\.html$/, '')}` : `/${f}`));
+  return htmlFiles().map((f) => (f === 'blog/index.html' || f.startsWith('exams/') || SECTIONS.includes(path.dirname(f)) ? `/${f.replace(/index\.html$/, '')}` : `/${f}`));
 }
 
 module.exports = { ROOT, PARTIALS, REDIRECTS, htmlFiles, read, posts, resolveRef, refsIn, exists, pageUrls };

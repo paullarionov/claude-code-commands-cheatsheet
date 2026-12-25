@@ -88,5 +88,8 @@
   "lang-switch-label": "Lingua",
   "lang-suggest": "Questa pagina è disponibile anche in italiano.",
   "lang-suggest-go": "Apri",
-  "lang-suggest-close": "No, grazie"
+  "lang-suggest-close": "No, grazie",
+  "footer-team": "Per i team",
+  "footer-contributors": "Contributori",
+  "footer-changelog": "Novità"
 }

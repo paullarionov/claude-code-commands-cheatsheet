@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Builds the exam pages, English only: exams/index.html and exams/<code>/index.html from i18n/exams.json, and the CCAR-F
-// task statement pages exams/ccar-f/topics/<id>/index.html from i18n/ccar-f-topics.json.
+// Builds the exam pages, English only: exams/index.html and exams/<code>/index.html from i18n/exams.json, and the
+// task statement pages exams/<code>/topics/<id>/index.html from i18n/<code>-topics.json, for every exam that has one.
 //
 //   node scripts/build-exams.mjs          write the pages
 //   node scripts/build-exams.mjs --check  fail if a page is out of date
@@ -17,14 +17,23 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://claude-guides.com';
 const data = JSON.parse(readFileSync(join(ROOT, 'i18n/exams.json'), 'utf8'));
 const { exams, courses, repo } = data;
-// One page per task statement of one exam, at /exams/<exam>/topics/<id>/, from i18n/<exam>-topics.json.
-const topics = JSON.parse(readFileSync(join(ROOT, 'i18n/ccar-f-topics.json'), 'utf8'));
+// One page per task statement, at /exams/<exam>/topics/<id>/, from i18n/<exam>-topics.json where that file exists.
+const topicSets = Object.fromEntries(exams
+  .map(e => [e.slug, join(ROOT, `i18n/${e.slug}-topics.json`)])
+  .filter(([, file]) => existsSync(file))
+  .map(([slug, file]) => [slug, JSON.parse(readFileSync(file, 'utf8'))]));
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const examUrl = e => `/exams/${e.slug}/`;
 const practiceUrl = e => `/practice/#/${e.slug}`;
+// The trainer's 10-minute check: two free questions from every domain, then a plan (practice/index.html, #/<code>/check).
+const checkUrl = e => `/practice/#/${e.slug}/check`;
+// The Open Graph card of each exam page, rendered by scripts/generate-og-image.mjs.
+const ogImage = e => `/img/og/${e.slug}.png`;
 // The trainer's paid add-on, as practice/index.html and the home page describe it.
 const PREMIUM = { perExam: 100, price: '$29' };
+// js/ny-promo.js shows the old and the new price on this element while an offer runs.
+const price = () => `<span data-premium-price>${PREMIUM.price}</span>`;
 const course = id => `https://academy.claude.com/courses/${id}`;
 const total = e => e.domains.reduce((n, d) => n + d.questions, 0);
 const list = items => items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
@@ -142,7 +151,7 @@ const STYLE = `<style>
   }
 </style>`;
 
-function page({ path, title, description, crumbs, body, head = '' }) {
+function page({ path, title, description, crumbs, body, head = '', image = '/og-image.png' }) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -155,7 +164,7 @@ function page({ path, title, description, crumbs, body, head = '' }) {
 <meta property="og:url" content="${SITE}${path}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
-<meta property="og:image" content="${SITE}/og-image.png">
+<meta property="og:image" content="${SITE}${image}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:site_name" content="Claude Guides">
@@ -163,7 +172,7 @@ function page({ path, title, description, crumbs, body, head = '' }) {
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
-<meta name="twitter:image" content="${SITE}/og-image.png">
+<meta name="twitter:image" content="${SITE}${image}">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -173,6 +182,7 @@ ${STYLE}
 <link rel="stylesheet" href="/css/site.css">
 <script src="/js/analytics.js" defer></script>
 <script src="/js/ny-promo.js" defer></script>
+<script src="/js/subscribe.js" defer></script>
 ${head}${breadcrumbs(crumbs)}
 </head>
 <body>
@@ -181,8 +191,10 @@ ${head}${breadcrumbs(crumbs)}
   <div class="nav-container">
     <a href="/" class="logo"><img src="/favicon.svg" alt="Claude Code logo" class="logo-img" width="24" height="24">Claude Guides</a>
     <ul class="nav-menu">
-      <li><a href="/">Certification</a></li>
       <li><a href="/practice/">Practice</a></li>
+      <li><a href="/exams/" aria-current="page">Exams</a></li>
+      <li class="nav-guide"><a href="https://github.com/paullarionov/claude-certified-architect#study-guide" target="_blank" rel="noopener">Guide&nbsp;<span aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a></li>
+      <li><a href="/practice/#premium">Premium</a></li>
       <li><a href="/blog/">Blog</a></li>
     </ul>
     ${navLang({ current: 'en', href: homePath, label: 'Language' })}
@@ -193,6 +205,7 @@ ${head}${breadcrumbs(crumbs)}
     ? `<li><span aria-current="page">${esc(name)}</span></li>`
     : `<li><a href="${href}">${esc(name)}</a></li>`)).join('')}</ol></nav>
 ${body.trim()}
+<div class="subscribe" data-subscribe="exam"></div>
 </main>
 <script src="/js/navbar-loader.js" defer></script>
 <footer class="site-footer">
@@ -238,9 +251,11 @@ function examPage(e) {
 <p class="lede">${esc(e.who)}</p>
 <div class="actions">
 <a class="btn primary" href="${practiceUrl(e)}">Practise ${e.code} questions</a>
+<a class="btn" href="${checkUrl(e)}">10-minute domain check</a>
 <a class="btn" href="${esc(quizUrl(e))}" rel="noopener" target="_blank">Quiz me with Claude</a>
 </div>
-<p class="note">Premium adds ${PREMIUM.perExam} harder ${e.code} questions and full-length mock exams of ${e.fullLength} questions in 120 minutes: ${PREMIUM.price} once for all five exams, with a 10-day money-back guarantee. <a href="${practiceUrl(e)}">Try one Premium question free</a> or <a href="/practice/#premium">see what Premium includes</a>.</p>
+<p class="note">Not sure where to start? The <a href="${checkUrl(e)}">domain check</a> asks two free questions from each of the ${e.domains.length} domains and tells you which ones to study first.</p>
+<p class="note">Premium adds ${PREMIUM.perExam} harder ${e.code} questions and full-length mock exams of ${e.fullLength} questions in 120 minutes: ${price()} once for all five exams, with a 10-day money-back guarantee. <a href="${practiceUrl(e)}">Try one Premium question free</a> or <a href="/practice/#premium">see what Premium includes</a>. Preparing a team? See <a href="/team/">team options</a>.</p>
 <ul class="links">
 <li><a href="${esc(e.guide)}" rel="noopener">Official exam guide (PDF)</a></li>
 <li><a href="${esc(e.samples)}" rel="noopener">Official sample questions</a></li>
@@ -277,7 +292,7 @@ ${e.domains.map((d, i) => `<div class="domain">
 <p>${esc(d.tests)}</p>
 </div>`).join('\n')}
 
-${e.slug === topics.exam ? topicIndex(e) : ''}<h2>Free Claude Academy courses</h2>
+${topicSets[e.slug] ? topicIndex(e) : ''}<h2>Free Claude Academy courses</h2>
 <p>Anthropic's free courses on academy.claude.com that match the ${e.code} domains:</p>
 <ul>
 ${courseItems}
@@ -316,6 +331,9 @@ ${e.domains.map((d, i) => `<div class="field">
 <pre>${esc(quizPrompt(e))}</pre>
 </details>
 
+<h2>Frequently asked questions</h2>
+${examFaq(e).map(([q, a]) => `<h3>${esc(q)}</h3>\n<p>${esc(a)}</p>`).join('\n')}
+
 <h2>Other Claude certification exams</h2>
 <ul>
 ${other.map(x => `<li><a href="${examUrl(x)}">${x.code}: ${esc(x.name)}</a></li>`).join('\n')}
@@ -328,9 +346,44 @@ ${other.map(x => `<li><a href="${examUrl(x)}">${x.code}: ${esc(x.name)}</a></li>
     title: `${h1} | Claude Guides`,
     description: `${e.code} (${e.name}): ${f.Items.replace(/ \(.*/, '')} items in 120 minutes, pass at 720, ${f.Fee.replace(' USD', '')}. The ${e.domains.length} domains and their weights, free Claude Academy courses, a study plan and ${total(e)} free practice questions.`,
     crumbs: [['Certification', '/'], ['Exams', '/exams/'], [e.code, examUrl(e)]],
-    head: '<script src="/js/retake-plan.js" defer></script>\n',
+    head: `<script src="/js/retake-plan.js" defer></script>\n${examData(e)}\n`,
+    image: ogImage(e),
     body,
   });
+}
+
+// The facts people search for, from the exam guide: shown on the page and repeated in its FAQPage data.
+function examFaq(e) {
+  const f = e.format;
+  return [
+    [`How much does the ${e.code} exam cost?`, `${f.Fee}. ${f.Delivery}.`],
+    [`How long is the ${e.code} exam and how many questions does it have?`, `${f['Time limit']}, ${f.Items} items. ${f['Item format']}.`],
+    [`What is the passing score for ${e.code}?`, `${f['Passing score']}.`],
+    [`How long is the ${e.code} certification valid?`, `${f.Validity}.`],
+    [`Are there prerequisites for ${e.code}?`, f.Prerequisites],
+    [`Who is the ${e.code} exam for?`, e.who],
+  ];
+}
+
+// Course and FAQPage data for an exam page: what the exam is, and the questions its FAQ section answers.
+function examData(e) {
+  const faq = examFaq(e);
+  return [jsonLd({
+    '@context': 'https://schema.org', '@type': 'Course',
+    name: `${e.code}: ${e.name} exam preparation`,
+    description: e.who,
+    url: SITE + examUrl(e),
+    inLanguage: 'en',
+    isAccessibleForFree: true,
+    educationalLevel: e.level,
+    teaches: e.domains.map(d => d.name),
+    provider: { '@type': 'Organization', name: 'Claude Guides', url: `${SITE}/` },
+    hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'online', courseWorkload: 'P4W' },
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', category: 'Free', url: SITE + practiceUrl(e) },
+  }), jsonLd({
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  })].join('\n');
 }
 
 function indexPage() {
@@ -374,9 +427,9 @@ ${data.which.map(w => `<li>${esc(w)}</li>`).join('\n')}
 }
 
 // Task statement pages. The questions are shown with their options; the answer sits in a <details>, so no script is needed.
-const topicExam = exams.find(e => e.slug === topics.exam);
-const topicUrl = t => `/exams/${topics.exam}/topics/${t.id.replace('.', '-')}/`;
-const taskDomain = t => topicExam.domains[Number(t.id.split('.')[0]) - 1];
+const examOf = slug => exams.find(e => e.slug === slug);
+const topicUrl = (slug, t) => `/exams/${slug}/topics/${t.id.replace('.', '-')}/`;
+const taskDomain = (e, t) => e.domains[Number(t.id.split('.')[0]) - 1];
 // The banks cite the Markdown copies of the docs; readers get the HTML page, as the trainer links them.
 const DOC_HOSTS = ['platform.claude.com', 'docs.claude.com', 'code.claude.com', 'modelcontextprotocol.io'];
 const docUrl = url => { const u = new URL(url); if (DOC_HOSTS.includes(u.hostname)) u.pathname = u.pathname.replace(/\.md$/, ''); return u.href; };
@@ -403,17 +456,18 @@ const TOPIC_STYLE = `<style>
 `;
 
 function topicIndex(e) {
+  const topics = topicSets[e.slug];
   return `<h2 id="task-statements">The ${topics.tasks.length} task statements</h2>
 <p>The official exam guide lists ${topics.tasks.length} task statements, and the exam items are written against them. Each one has a page here with what it covers, the key points and the free practice questions written for it.</p>
 ${e.domains.map((d, i) => `<h3>${i + 1}. ${esc(d.name)}</h3>
 <ul>
-${topics.tasks.filter(t => taskDomain(t) === d).map(t => `<li><a href="${topicUrl(t)}">${t.id} ${esc(t.title)}</a></li>`).join('\n')}
+${topics.tasks.filter(t => taskDomain(e, t) === d).map(t => `<li><a href="${topicUrl(e.slug, t)}">${t.id} ${esc(t.title)}</a></li>`).join('\n')}
 </ul>`).join('\n')}
 
 `;
 }
 
-function questionBlock(id, n) {
+function questionBlock(topics, id, n) {
   const q = topics.questions[id];
   const others = Object.keys(q.options).filter(k => k !== q.answer);
   return `<section class="q" aria-labelledby="${id}">
@@ -435,8 +489,9 @@ ${others.map(k => `<li>${k}: ${esc(q.explanations[k])}</li>`).join('\n')}
 </section>`;
 }
 
-function topicPage(t, i) {
-  const e = topicExam, d = taskDomain(t), no = e.domains.indexOf(d) + 1;
+function topicPage(topics, t, i) {
+  const e = examOf(topics.exam), d = taskDomain(e, t), no = e.domains.indexOf(d) + 1;
+  const topicUrl_ = x => topicUrl(e.slug, x);
   const prev = topics.tasks[i - 1], next = topics.tasks[i + 1];
   const h1 = `${e.code} task ${t.id}: ${t.title}`;
   // Each documentation page once, with the sections the questions cite.
@@ -447,20 +502,21 @@ function topicPage(t, i) {
   }
   const questions = t.questions.length
     ? `<p>${t.questions.length === 1 ? 'The free question' : `The ${t.questions.length} free questions`} written for task ${t.id}. Pick an answer, then open "Show answer" for the explanation of every option.</p>
-${t.questions.map((id, k) => questionBlock(id, k + 1)).join('\n')}
+${t.questions.map((id, k) => questionBlock(topics, id, k + 1)).join('\n')}
 <p>The <a href="${practiceUrl(e)}">trainer</a> has all ${total(e)} free ${e.code} questions, with progress saved in your browser and timed exams.</p>`
     : `<p>Practice questions for this task are in the <a href="${practiceUrl(e)}">trainer</a>.</p>`;
   const body = `
 <h1>${esc(h1)}</h1>
-<p class="lede">Domain ${no} of the ${e.code} exam: ${esc(d.name)} (${d.weight}% of the exam). One of the ${topics.tasks.length} task statements in the <a href="${esc(e.guide)}" rel="noopener">official exam guide</a>, version 1.2.</p>
+<p class="lede">Domain ${no} of the ${e.code} exam: ${esc(d.name)} (${d.weight}% of the exam). One of the ${topics.tasks.length} task statements in the <a href="${esc(e.guide)}" rel="noopener">official exam guide</a>${topics.version ? `, version ${esc(topics.version)}` : ''}.</p>
 <div class="actions">
 <a class="btn primary" href="${practiceUrl(e)}">Practise ${e.code} questions</a>
+<a class="btn" href="${checkUrl(e)}">10-minute domain check</a>
 <a class="btn" href="${examUrl(e)}">${e.code} exam page</a>
 </div>
 
 <h2>What this task covers</h2>
 <p>${esc(t.summary)}</p>
-${topics.changed.includes(t.id) ? `<p class="note">Exam guide 1.2 added points to this task. The free questions below test the points that were already in version 1.1.</p>\n` : ''}
+${(topics.changed || []).includes(t.id) ? `<p class="note">${esc(topics.changedNote)}</p>\n` : ''}
 <h2>Key points</h2>
 <ul>
 ${t.points.map(p => `<li>${esc(p)}</li>`).join('\n')}
@@ -477,23 +533,24 @@ ${[...docs].map(([href, sections]) => `<li><a href="${esc(href)}" rel="noopener"
 ` : ''}
 <h2>More ${e.code} task statements</h2>
 <ul class="pager">
-${prev ? `<li><a href="${topicUrl(prev)}" rel="prev"><span class="dir">Previous: task ${prev.id}</span>${esc(prev.title)}</a></li>` : ''}
-${next ? `<li><a class="next" href="${topicUrl(next)}" rel="next"><span class="dir">Next: task ${next.id}</span>${esc(next.title)}</a></li>` : ''}
+${prev ? `<li><a href="${topicUrl_(prev)}" rel="prev"><span class="dir">Previous: task ${prev.id}</span>${esc(prev.title)}</a></li>` : ''}
+${next ? `<li><a class="next" href="${topicUrl_(next)}" rel="next"><span class="dir">Next: task ${next.id}</span>${esc(next.title)}</a></li>` : ''}
 </ul>
 <p><a href="${examUrl(e)}#task-statements">All ${topics.tasks.length} ${e.code} task statements</a> on the <a href="${examUrl(e)}">${e.code} exam page</a>, and <a href="${practiceUrl(e)}">practise ${e.code} in the trainer</a>.</p>
 `;
   return page({
-    path: topicUrl(t),
+    path: topicUrl_(t),
     title: `${h1} | Claude Guides`,
     description: `What ${e.code} task statement ${t.id} covers, from the official exam guide: ${t.title.charAt(0).toLowerCase() + t.title.slice(1)}. Key points and ${t.questions.length ? `${t.questions.length} free practice question${t.questions.length > 1 ? 's' : ''} with answers` : 'a link to the free practice questions'}.`,
-    crumbs: [['Certification', '/'], ['Exams', '/exams/'], [e.code, examUrl(e)], [`Task ${t.id}`, topicUrl(t)]],
+    crumbs: [['Certification', '/'], ['Exams', '/exams/'], [e.code, examUrl(e)], [`Task ${t.id}`, topicUrl_(t)]],
     head: TOPIC_STYLE,
+    image: ogImage(e),
     body,
   });
 }
 
 const targets = [['exams/index.html', indexPage()], ...exams.map(e => [`exams/${e.slug}/index.html`, examPage(e)]),
-  ...topics.tasks.map((t, i) => [`${topicUrl(t).slice(1)}index.html`, topicPage(t, i)])];
+  ...Object.values(topicSets).flatMap(topics => topics.tasks.map((t, i) => [`${topicUrl(topics.exam, t).slice(1)}index.html`, topicPage(topics, t, i)]))];
 for (const [, html] of targets) if (html.includes('·')) throw new Error('A middle dot slipped into the exam pages');
 
 if (process.argv.includes('--check')) {

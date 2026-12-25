@@ -88,5 +88,8 @@
   "lang-switch-label": "שפה",
   "lang-suggest": "הדף הזה זמין גם בעברית.",
   "lang-suggest-go": "למעבר",
-  "lang-suggest-close": "לא, תודה"
+  "lang-suggest-close": "לא, תודה",
+  "footer-team": "לצוותים",
+  "footer-contributors": "תורמים",
+  "footer-changelog": "יומן שינויים"
 }

@@ -1,9 +1,10 @@
 /**
- * Renders the site's Open Graph card to og-image.png (1200x630).
- * Run after changing branding: npm run og
+ * Renders the site's Open Graph card to og-image.png (1200x630), and one card per exam to img/og/<exam>.png
+ * (the exam pages and their task statement pages use it), from i18n/exams.json.
+ * Run after changing branding or exam facts: npm run og
  */
 import { chromium } from 'playwright-core';
-import { readFileSync } from 'node:fs';
+import { readFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 
@@ -39,5 +40,20 @@ const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
 await page.setContent(html, { waitUntil: 'load' });
 await page.screenshot({ path: resolve(root, 'og-image.png') });
-await browser.close();
 console.log('wrote og-image.png (1200x630)');
+
+// One card per exam: the code large, the name, and the facts a searcher compares (fee, items, domains).
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const { exams } = JSON.parse(readFileSync(resolve(root, 'i18n/exams.json'), 'utf8'));
+mkdirSync(resolve(root, 'img/og'), { recursive: true });
+for (const e of exams) {
+  const facts = [e.format.Fee.replace(' USD', ''), `${e.format.Items.replace(/ \(.*/, '')} items`, '120 minutes', `${e.domains.length} domains`];
+  const card = html
+    .replace(/<h1>[\s\S]*?<\/h1>/, `<h1><em>${esc(e.code)}</em> ${esc(e.name.replace(/^Claude Certified /, ''))}</h1>`)
+    .replace(/<p>[\s\S]*?<\/p>/, `<p>${facts.map(f => esc(f).replace(/ /g, '&nbsp;')).join(' / ')}<br>Free practice questions and a study plan.</p>`)
+    .replace('<div class="url">claude-guides.com</div>', `<div class="url">claude-guides.com/exams/${e.slug}/</div>`);
+  await page.setContent(card, { waitUntil: 'load' });
+  await page.screenshot({ path: resolve(root, `img/og/${e.slug}.png`) });
+  console.log(`wrote img/og/${e.slug}.png`);
+}
+await browser.close();

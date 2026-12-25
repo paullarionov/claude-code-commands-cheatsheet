@@ -88,5 +88,8 @@
   "lang-switch-label": "語言",
   "lang-suggest": "此頁面提供繁體中文版。",
   "lang-suggest-go": "切換",
-  "lang-suggest-close": "不用了，謝謝"
+  "lang-suggest-close": "不用了，謝謝",
+  "footer-team": "團隊方案",
+  "footer-contributors": "貢獻者",
+  "footer-changelog": "更新紀錄"
 }

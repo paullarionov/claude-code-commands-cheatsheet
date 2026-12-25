@@ -87,6 +87,8 @@ function langSuggest(lang, dicts) {
   close.addEventListener('click', function () { try { localStorage.setItem(KEY, page); } catch (e) {} bar.remove(); });
   bar.append(text, ' ', go, ' ', close);
   document.body.append(bar);
+  function away() { if (window.scrollY > window.innerHeight * 0.6) { bar.remove(); window.removeEventListener('scroll', away); } }
+  window.addEventListener('scroll', away, { passive: true });
 })();
 </script>`;
 }

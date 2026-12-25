@@ -88,5 +88,8 @@
   "lang-switch-label": "Ngôn ngữ",
   "lang-suggest": "Trang này có bản tiếng Việt.",
   "lang-suggest-go": "Mở",
-  "lang-suggest-close": "Không, cảm ơn"
+  "lang-suggest-close": "Không, cảm ơn",
+  "footer-team": "Cho nhóm",
+  "footer-contributors": "Người đóng góp",
+  "footer-changelog": "Nhật ký thay đổi"
 }

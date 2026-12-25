@@ -1,0 +1,1614 @@
+{
+  "_source": "Task statements are the skill names in the official CCAO-F exam guide (version 1.1, effective December 7, 2026); summaries and points are in our own words. The guide does not number its skills, so they are numbered domain.task in blueprint order, as exams/ccao-f/README.md does. Question ids per task from that README, and the questions copied from exams/ccao-f/questions.en.json, both in https://github.com/paullarionov/claude-certified-architect; each task lists the questions mapped to it there, and a few questions also appear under a second task they test (041 under 5.3). changed is empty: the guide re-issued in December 2026 has the same skills as the one the free questions were written against (only an accommodations link differs).",
+  "exam": "ccao-f",
+  "version": "1.1",
+  "changed": [],
+  "changedNote": "",
+  "tasks": [
+    {
+      "id": "1.1",
+      "title": "Prompt Construction",
+      "summary": "This task is about writing a request that gets a usable first answer. A good prompt says who the output is for, what it must contain, what limits apply and what format to return. It also supplies the background Claude cannot know on its own, such as the purpose of the work, the source material and house rules. Anthropic's prompting guidance suggests treating Claude like a capable new colleague who has none of your context. When a prompt mixes instructions, examples and live material, giving each its own labeled section helps Claude tell them apart.",
+      "points": [
+        "Name the audience, the deliverable and the constraints, such as reading level, length and tone.",
+        "Give the context Claude lacks: why the work is needed, the source material and any house conventions.",
+        "Explain the reason behind a rule; a reason helps Claude apply it to cases the rule does not spell out.",
+        "Separate instructions, examples and working material, for example with XML-style tags, so example content is not read as live input.",
+        "Anti-patterns: asking for a \"professional\" or \"short\" result without naming the audience, relying on a word count alone, or adding background (such as an author's biography) that still does not say who the output is for."
+      ],
+      "questions": [
+        "ccao-f-001",
+        "ccao-f-002",
+        "ccao-f-003"
+      ]
+    },
+    {
+      "id": "1.2",
+      "title": "Task Decomposition and Sequencing",
+      "summary": "Some deliverables are too large or have too many parts for one request. This task covers splitting such work into ordered steps, where each request does one job and its output feeds the next. Splitting the work also creates review points: a person can check an intermediate result, such as a list of room assignments or a set of extracted quotations, before the next step builds on it. The best split depends on the kind of work, and different steps may need different prompting approaches.",
+      "points": [
+        "Use staged requests (prompt chaining) when someone needs to inspect or approve an intermediate result before work continues.",
+        "Place a validation checkpoint wherever a later step would hide errors made in an earlier one.",
+        "Extract the evidence first, such as word-for-word quotes, and write from it afterwards, so the draft rests on the actual source.",
+        "Keep the shared files and instructions for a multi-step piece of work in a Project, so every step uses the same material.",
+        "Anti-patterns: asking for the whole deliverable in one request when part of it needs sign-off first, or polishing the final text before anyone has checked the facts it depends on."
+      ],
+      "questions": [
+        "ccao-f-004",
+        "ccao-f-005"
+      ]
+    },
+    {
+      "id": "1.3",
+      "title": "Prompt Diagnosis and Iteration",
+      "summary": "When a prompt gives a poor result, this task asks you to find the gap in the request instead of rewording it at random. Typical causes are missing context, an instruction that can be read two ways, a constraint that was never stated, or a strategy that does not suit the task, such as prose rules where examples would work better. Once the cause is clear, you decide whether to edit the prompt, start a fresh conversation or change the approach.",
+      "points": [
+        "Trace each defect in the output to a specific gap in the prompt before changing anything.",
+        "When prose rules keep failing on unusual cases, show a few relevant, varied examples; Anthropic suggests 3 to 5.",
+        "Say what you want rather than only what to avoid, for example \"short spoken paragraphs\" instead of \"no bullets\".",
+        "If a required field may have no answer in the source, allow Claude to say so (for example \"not stated\") instead of guessing.",
+        "Anti-patterns: repeating the same instruction more forcefully, adding another ban after a ban already failed, or carrying on in a long conversation that has drifted when a fresh start with a corrected prompt would serve better."
+      ],
+      "questions": [
+        "ccao-f-006",
+        "ccao-f-007",
+        "ccao-f-008"
+      ]
+    },
+    {
+      "id": "2.1",
+      "title": "Output Evaluation and Fitness for Purpose",
+      "summary": "This task covers checking a Claude output against what it was meant to do before anyone uses it. You compare it with the brief, the source material and the relevant professional standard, looking at accuracy, completeness, relevance and whether it suits its audience. The check ends in a decision: use it as it is, send it back for revision, or have a person correct it. Fluent writing is not evidence of quality; the test is whether the output meets the stated requirements.",
+      "points": [
+        "Turn the brief into specific, checkable criteria and test the output against each one.",
+        "A missing required element fails the output even when everything else is good.",
+        "Where a value must not change, such as an ID or code, compare it exactly with the source rather than reading for fluency.",
+        "Check tone and terminology against the audience, for example by expanding internal abbreviations for public readers.",
+        "Anti-patterns: approving a draft because it reads well, checking only what is present instead of what is missing, or letting reviewers skim fixed values that must match the source."
+      ],
+      "questions": [
+        "ccao-f-009",
+        "ccao-f-010",
+        "ccao-f-011"
+      ]
+    },
+    {
+      "id": "2.2",
+      "title": "Hallucination Detection and Verification",
+      "summary": "Claude can produce content that sounds right but is not supported: invented citations, precise figures with no source, quotations nobody said, or details that change from one draft to the next. This task is about spotting those signals and verifying claims before the output is used. Verifying means going back to the source, confirming that a cited passage really says what the output claims, or checking with an independent authority. Asking Claude whether its own output is correct is not independent confirmation.",
+      "points": [
+        "Check precise numbers, named citations and attributed quotations first.",
+        "A real source is not enough: find the passage and confirm it states the same figure for the same period.",
+        "Disagreement between repeated drafts is a warning sign; settle it with the original record.",
+        "When the work must rest on supplied documents only, remove any claim that none of them supports.",
+        "Anti-patterns: trusting a claim because it has a footnote, asking Claude to vouch for its own figures, or deleting every specific detail instead of finding out which ones are supported."
+      ],
+      "questions": [
+        "ccao-f-012",
+        "ccao-f-013",
+        "ccao-f-014"
+      ]
+    },
+    {
+      "id": "2.3",
+      "title": "Review Depth and Escalation",
+      "summary": "Not every output needs the same amount of checking. This task asks you to set the depth of review from the risk: what happens if the output is wrong, who will see it and who answers for it. An internal draft can get a lighter review than material sent to a client or published, and details that are costly or hard to reverse need independent checking or sign-off by the person responsible. You remain responsible for the work Claude does on your behalf, including content it publishes.",
+      "points": [
+        "Rank details by the cost of an error and check the expensive ones first, such as delivery addresses, amounts and dates.",
+        "Hold external or published material to a stricter standard than internal drafts.",
+        "Send decisions that belong to a named role, such as certifying award winners, to that person before release.",
+        "Anthropic notes that its techniques reduce hallucinations without removing them, so critical facts still need validation.",
+        "Anti-patterns: spending review time on wording while a high-stakes detail goes unchecked, or letting an automated task publish content that policy says a person must approve."
+      ],
+      "questions": [
+        "ccao-f-015",
+        "ccao-f-016"
+      ]
+    },
+    {
+      "id": "2.4",
+      "title": "Output Adaptation and Format Selection",
+      "summary": "A raw Claude response often needs reshaping before it fits where it is going. This task covers editing and choosing the right form for the output: an inline answer, an artifact for a document you will keep revising, structured data, a document produced by a Skill, or results computed by code. Calculations that must be exact, such as totals from a spreadsheet, belong in code execution, which gives a result you can rerun and check. When most of a long document is already approved, targeted edits leave the approved parts alone.",
+      "points": [
+        "Use code-executed analysis for counts, totals and groupings that must be exact and reproducible.",
+        "Keep substantial documents in an artifact; highlight a passage and use Edit with Claude to change only that part.",
+        "Match the form to the channel and audience, for example plain paragraphs for text that will be read aloud.",
+        "Use a Skill when a team needs the same kind of document produced the same way every time.",
+        "Anti-patterns: taking totals from a prose summary, regenerating a whole document for a one-paragraph change, or sending a raw response to an audience it was not written for."
+      ],
+      "questions": [
+        "ccao-f-017",
+        "ccao-f-018"
+      ]
+    },
+    {
+      "id": "3.1",
+      "title": "Capability Selection",
+      "summary": "Claude offers several capabilities: chat, Projects, Artifacts, web search, Research, code-executed analysis, Skills, connectors and memory. This task is about matching a piece of work to the right one, or the right combination. A quick factual lookup that needs current information suits web search, while a broad question that needs many sources, including connected internal ones, and a cited report suits Research. Recurring work with shared files suits a Project, and a reusable procedure suits a Skill.",
+      "points": [
+        "Web search fits narrow, up-to-date lookups that one or two searches can answer.",
+        "Research fits thorough gathering across the web and connected sources, and returns a report with citations.",
+        "Code-executed analysis fits work on data files where the results must be calculated.",
+        "Projects hold shared knowledge and instructions for one body of work; Skills hold procedures that load only when relevant.",
+        "Anti-patterns: running a full Research task for a single fact, relying on Claude's built-in knowledge for information that changes often, or using chat alone when the task needs connected sources."
+      ],
+      "questions": [
+        "ccao-f-019",
+        "ccao-f-020"
+      ]
+    },
+    {
+      "id": "3.2",
+      "title": "Model and Effort Selection",
+      "summary": "This task covers choosing a model tier and an effort level for a task, trading quality against speed and cost. Higher effort takes longer and uses more of your usage, so it pays off on complex, multi-step problems and is wasted on routine work. If tests show that a lower setting meets the same acceptance standard, the lower setting is the better choice. When a hard task fails at the default setting, raising effort or turning on extended thinking and then retesting is a sensible first step.",
+      "points": [
+        "Match the tier and effort level to the complexity and stakes of the task, not to habit.",
+        "Choose the faster, lower-cost option when tests show it meets the same quality bar.",
+        "For complex reasoning, such as interlocking schedule constraints, raise effort or turn on thinking and retest the failing cases.",
+        "Be able to explain why the chosen option beats the alternatives on quality, speed and cost.",
+        "Anti-patterns: running everything at the highest setting by default, or switching models without testing on the cases that matter."
+      ],
+      "questions": [
+        "ccao-f-021",
+        "ccao-f-022"
+      ]
+    },
+    {
+      "id": "3.3",
+      "title": "Context and Memory Management",
+      "summary": "Long or repeated work raises the question of what Claude should remember and what it should forget. This task covers when to start a new chat, when to summarize and carry on, when to keep material in a Project and when to rely on memory. It also covers keeping memory accurate: reviewing and editing saved memory, deleting what is wrong, and using incognito chats or turning memory off for a single chat. Projects have their own memory, and a project can be set not to draw on your account memory.",
+      "points": [
+        "Fix a stale detail by editing the memory topic that holds it; the correction applies from then on and other topics stay as they were.",
+        "Turning memory off for a chat before the first message keeps the chat in your history but stops it using or adding to memory; an incognito chat is not saved.",
+        "To keep a project's memory fully separate, turn off its use of account memory.",
+        "Move material that many chats need into a Project instead of pasting it again each time.",
+        "Anti-patterns: wiping all memory to fix one wrong fact, choosing incognito when you need to come back to the chat, or letting unrelated work streams share memory."
+      ],
+      "questions": [
+        "ccao-f-023",
+        "ccao-f-024",
+        "ccao-f-025"
+      ]
+    },
+    {
+      "id": "4.1",
+      "title": "End-to-End Deliverable Workflows",
+      "summary": "This task covers using Claude through the whole life of a research, analysis or planning deliverable. A typical sequence is to pin down the requirements, gather sources with citations, analyze data with code execution and then turn the findings into a plan whose recommendations trace back to evidence. Each stage should produce something you can check before the next stage relies on it. Research can draw on connected sources as well as the web, but you may need to name the source you want it to use.",
+      "points": [
+        "Settle the requirements before research starts, so the sources gathered answer the real question.",
+        "Steer Research to a connected source by naming it in the request; run it on the web or desktop app, since mobile searches only the web.",
+        "Calculate figures from the data with code and review them before planning on top of them.",
+        "Link each recommendation to the passage that supports it, so stakeholders can check it.",
+        "Anti-patterns: drafting recommendations before the numbers have been checked, or delivering a conclusion with no trail back to its sources."
+      ],
+      "questions": [
+        "ccao-f-026",
+        "ccao-f-027",
+        "ccao-f-028"
+      ]
+    },
+    {
+      "id": "4.2",
+      "title": "Delegation and Workflow Redesign",
+      "summary": "This task asks you to go through an existing workflow step by step and decide which steps Claude does, which a person keeps and which Claude does with a person reviewing. The deciding factors are whether the step can be undone, how much is at stake, whether it needs human judgment or empathy, and who is accountable. Over-delegation, such as letting an unattended task buy supplies or send replies that need a human decision, is the common failure. Low-risk steps such as summarizing are good first candidates for automation.",
+      "points": [
+        "Rate each step for reversibility, stakes, need for human judgment and accountability.",
+        "Automate low-risk, reversible steps such as summaries first.",
+        "Keep hard-to-undo actions, such as purchases and outgoing messages, with a person or behind an approval.",
+        "Let Claude prepare the input for a human decision, such as a case summary, while the person makes the decision.",
+        "Anti-patterns: automating a whole workflow because one step is safe, or scheduling unattended tasks that spend money or contact people."
+      ],
+      "questions": [
+        "ccao-f-029",
+        "ccao-f-030"
+      ]
+    },
+    {
+      "id": "4.3",
+      "title": "Repeatable Workflow Design",
+      "summary": "Recurring tasks done with ad hoc prompts give different results each time and depend on whoever remembers the steps. This task covers turning such work into a repeatable setup with Projects, Skills, connectors and code-executed steps, so results stay consistent across runs and across people. It also covers handing a workflow to a colleague who will own it from then on, and sharing it in a way that keeps the right person in control.",
+      "points": [
+        "Package a procedure people keep pasting as a Skill; it loads only when relevant and works across Claude.",
+        "Keep the material for one ongoing body of work in a Project.",
+        "On Team and Enterprise plans, share a Skill with named colleagues to keep control of it; publishing makes it available to the organization.",
+        "Use code-executed steps for calculations that must come out the same on every run.",
+        "Anti-patterns: putting a task-specific procedure in account-wide instructions, copying the same long prompt into every chat, or publishing to the whole organization when two people need access."
+      ],
+      "questions": [
+        "ccao-f-031",
+        "ccao-f-032"
+      ]
+    },
+    {
+      "id": "4.4",
+      "title": "Capability Communication",
+      "summary": "People with little AI experience often expect too much or too little from Claude. This task covers explaining, for a proposed use case, what Claude can do reliably, what it cannot, what human oversight stays in place and what results are realistic. Two common misunderstandings are that citations make output error-free and that a connector gives everyone access to everything behind it. A good explanation is accurate in both directions: it neither oversells nor dismisses the tool.",
+      "points": [
+        "Citations make claims easier to check; they do not make them correct, so staff still verify critical facts.",
+        "Connectors reach only the content each user can already see in the source system.",
+        "State the oversight that remains: who reviews the output and who signs it off.",
+        "Describe expected results in terms the stakeholder can test, such as time saved on first drafts, rather than \"perfect answers\".",
+        "Anti-patterns: promising error-free output, implying that Claude bypasses existing permissions, or playing down real strengths out of caution."
+      ],
+      "questions": [
+        "ccao-f-033",
+        "ccao-f-034"
+      ]
+    },
+    {
+      "id": "5.1",
+      "title": "Project Configuration",
+      "summary": "A Project groups chats that share instructions, knowledge files and memory for one recurring use case. This task covers setting one up and deciding where each requirement belongs: Project instructions for how Claude should behave, project knowledge for reference material, and a Skill for a procedure that applies in many places. It also covers keeping unrelated work streams in separate Projects so their material does not mix.",
+      "points": [
+        "Files in project knowledge are used as context in every chat in that Project.",
+        "Put scoped reference material, such as plans for one venue, in the Project; put a procedure used everywhere in a Skill.",
+        "Project instructions apply only to chats inside that Project.",
+        "Give each separate work stream, such as each client, its own Project.",
+        "Anti-patterns: attaching shared reference files to a single chat, copying one procedure into many Projects, or keeping two clients' material in the same Project."
+      ],
+      "questions": [
+        "ccao-f-035",
+        "ccao-f-036"
+      ]
+    },
+    {
+      "id": "5.2",
+      "title": "Connector and Knowledge Management",
+      "summary": "This task covers getting the right sources into a workflow and keeping them clean. Connectors such as Google Drive and Gmail link live content, while uploads are fixed copies; a Drive document added through the connector keeps syncing with its latest version, and an uploaded copy does not. Curating knowledge means removing outdated or duplicate files and giving files clear names, which helps Claude find the right one.",
+      "points": [
+        "Link a document that changes often through its connector instead of uploading a copy.",
+        "Give knowledge files clear, descriptive names, and name the document you mean in your question.",
+        "Remove retired or duplicate files so they cannot be retrieved by mistake.",
+        "Connectors respect each user's own permissions in the source system.",
+        "Anti-patterns: working from a manual copy of a live document, keeping two files with the same generic name, or loading whole folders of unrelated files into a Project."
+      ],
+      "questions": [
+        "ccao-f-037",
+        "ccao-f-038"
+      ]
+    },
+    {
+      "id": "5.3",
+      "title": "Persistent-Instruction Design",
+      "summary": "Persistent instructions shape every chat in their scope without being repeated. This task covers deciding what belongs in them and what belongs in each request. Account-wide instructions apply to all your conversations and Project instructions apply only within one Project, so a rule should sit at the narrowest level that covers every chat that needs it. Good persistent instructions anticipate the recurring cases and limits so outputs stay uniform, while details that change from task to task stay in the prompt.",
+      "points": [
+        "Put stable rules that every chat in a scope needs in persistent instructions, and task-specific details in the request.",
+        "Use Project instructions for a convention that belongs to one Project; account-wide instructions apply everywhere.",
+        "Review persistent instructions after organizational changes, since a stale rule keeps applying in every chat it covers.",
+        "Cover the recurring cases and limits in the instructions, so different people get consistent results.",
+        "Anti-patterns: adding a project-specific rule to account instructions, repeating the same standing rule in every prompt, or leaving retired wording in instructions that every chat still follows."
+      ],
+      "questions": [
+        "ccao-f-039",
+        "ccao-f-041"
+      ]
+    },
+    {
+      "id": "5.4",
+      "title": "Configuration Lifecycle and Degradation",
+      "summary": "A configuration that once worked well can start producing worse results. This task asks you to work out which layer changed: the instructions, the freshness of the knowledge files, a Skill and its description, or what has built up in memory. Each layer tends to leave its own symptom; outdated facts usually point to a stale knowledge file, and content carried over from unrelated work points to memory. The fix goes to the responsible layer rather than to everything at once.",
+      "points": [
+        "Start from the symptom and check the layers that could cause it; a layer that has not changed cannot explain a change in output.",
+        "Claude decides when to use a Skill from its description, so a vague description can stop it from triggering.",
+        "Account instructions apply to all conversations, so a stale rule there shows up across Projects.",
+        "Replace outdated knowledge files and delete memories that carry details from unrelated work.",
+        "Anti-patterns: switching models or raising effort to fix stale content, rewriting instructions that were never edited, or removing a working Skill instead of fixing its description."
+      ],
+      "questions": [
+        "ccao-f-040",
+        "ccao-f-041"
+      ]
+    },
+    {
+      "id": "6.1",
+      "title": "Use-Case Appropriateness",
+      "summary": "Before Claude is used for a task, someone should judge whether it is appropriate. This task covers classifying a proposed use case as appropriate, appropriate with safeguards, or inappropriate, and recording the reason. The judgment weighs whether the task suits Claude, how far delegation should go, whether third-party Skills and connectors can be trusted, and what the Anthropic Usage Policy allows. Safeguards can include reviewing a Skill's scripts before enabling it and narrowing what an unattended task may do.",
+      "points": [
+        "Install Skills only from trusted sources, and read the bundled files, especially scripts, before enabling a less-trusted one.",
+        "If Claude unexpectedly asks for sensitive data or unrelated resources during a task, stop the task and report it.",
+        "For tasks that browse, name the sites to use and the information to collect there.",
+        "Check the use case against the Anthropic Usage Policy and your organization's rules, and write down why you decided as you did.",
+        "Anti-patterns: running an unreviewed community Skill on internal files, letting a scheduled task browse freely, or approving a use case with no recorded rationale."
+      ],
+      "questions": [
+        "ccao-f-042",
+        "ccao-f-043",
+        "ccao-f-044"
+      ]
+    },
+    {
+      "id": "6.2",
+      "title": "Data Protection in Practice",
+      "summary": "This task covers handling sensitive, confidential or regulated information when working with Claude. In practice that means classifying the data, removing or masking what policy says must not be shared, giving Claude access only to the files it needs, and knowing what memory and incognito settings do and do not protect. Incognito affects history and memory but not what you disclose, and on Team and Enterprise plans incognito chats are included in organizational data exports. Turning off sandbox network access does not close every outbound channel, because connectors and artifacts can still send data.",
+      "points": [
+        "Redact or de-identify data before it is uploaded; removing details afterwards does not undo the disclosure.",
+        "Give Cowork a dedicated folder that holds only the files the task needs.",
+        "On Team and Enterprise plans, incognito chats appear in organizational exports available to Owners and are kept for at least 30 days.",
+        "With sandbox network access off, connectors and artifacts can still send data, so review them as well.",
+        "Anti-patterns: uploading a full export and relying on incognito to protect it, granting access to a parent folder that also holds payroll files, or assuming one setting closes every channel."
+      ],
+      "questions": [
+        "ccao-f-045",
+        "ccao-f-046",
+        "ccao-f-047"
+      ]
+    },
+    {
+      "id": "6.3",
+      "title": "Policy, Ethics, and Diligence",
+      "summary": "This task covers comparing how people actually use Claude with the organization's AI policy and closing the gaps. A gap can be a compliance problem, an ethical risk such as bias or a lack of transparency, or a lapse in Diligence, the AI Fluency competency about using AI responsibly and owning the result. A key distinction is between a policy gap, where the rule or control is missing, and a training gap, where the rule exists but people do not follow it. When training has already failed more than once, a technical control is often the better fix.",
+      "points": [
+        "Decide whether the problem is a missing rule or control, or a rule people are not following, and choose the fix that matches.",
+        "Enforce a read-only rule with connector controls: Team and Enterprise Owners can set connector tools to always allow, always ask or blocked.",
+        "Every published output, including output from scheduled tasks, needs a named accountable owner.",
+        "Never hardcode passwords or API keys in Skills; remove them rather than hiding them.",
+        "Anti-patterns: running the same training again when a control is missing, treating unattended output as nobody's responsibility, or hiding a policy breach instead of removing it."
+      ],
+      "questions": [
+        "ccao-f-048",
+        "ccao-f-049",
+        "ccao-f-050"
+      ]
+    }
+  ],
+  "questions": {
+    "ccao-f-001": {
+      "scenario": "You edit a museum newsletter in Claude. Asking for an exhibit summary produces technical prose that families cannot use.",
+      "question": "Which revision best targets the audience?",
+      "options": {
+        "A": "Describe the preferred formal tone of the museum newsletter",
+        "B": "Supply the curator's full biography",
+        "C": "Request exactly eighty words",
+        "D": "Ask for two activities in plain language for parents"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "Professional could still mean technical.",
+        "B": "Background about the writer leaves the audience undefined.",
+        "C": "Length alone permits dense jargon.",
+        "D": "Correct: it names the audience, reading level and deliverable. Anthropic's guidance says to treat Claude like a capable new employee lacking your context and to be specific about the output and constraints you want."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+          "section": "Be clear and direct"
+        }
+      ]
+    },
+    "ccao-f-002": {
+      "scenario": "You coordinate a choir and paste last week's minutes beside today's notes in Claude. Items from the example keep appearing as new decisions.",
+      "question": "Which change clarifies the role of each input?",
+      "options": {
+        "A": "Repeat the old minutes after the current notes",
+        "B": "Wrap both documents in one notes tag",
+        "C": "Tag examples and live notes separately",
+        "D": "Ask for fewer decisions"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "Repetition supplies no distinction between sources.",
+        "B": "A single category preserves the ambiguity.",
+        "C": "Correct: the XML-tags guidance says wrapping each type of content (instructions, context, examples, inputs) in its own descriptive tag lets Claude parse mixed prompts unambiguously, so example minutes stop being read as live decisions.",
+        "D": "A shorter list can still contain stale items."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+          "section": "Structure prompts with XML tags"
+        }
+      ]
+    },
+    "ccao-f-003": {
+      "scenario": "You prepare captions for a silent lobby display. Claude keeps writing directions that assume visitors can hear a narrator.",
+      "question": "Which detail should you add first?",
+      "options": {
+        "A": "Explain the sound is always off",
+        "B": "Include the recording date",
+        "C": "Ask for a cinematic style",
+        "D": "List the narrator's credentials"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Correct: the guidance says explaining why an instruction matters lets Claude generalize; its example explains that output is read by a text-to-speech engine. Stating that sound is always off works the same way.",
+        "B": "Timing of production does not describe the viewing environment.",
+        "C": "Style leaves the audio assumption intact.",
+        "D": "Expertise says nothing about playback conditions."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+          "section": "Add context to improve performance"
+        }
+      ]
+    },
+    "ccao-f-004": {
+      "scenario": "You plan a festival with Claude. Volunteers must sign off on room assignments before invitations are drafted, yet a single request produces both together.",
+      "question": "Which workflow enforces the review point?",
+      "options": {
+        "A": "Request two headings in one response",
+        "B": "Request assignments first and submit the approved list in a second request",
+        "C": "Generate invitations first and infer assignments",
+        "D": "Ask for an internal critique before drafting"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "Both sections still arrive before review.",
+        "B": "Correct: splitting the work into sequential requests is prompt chaining, which the docs say remains useful when you need to inspect intermediate outputs or enforce a specific pipeline structure, here the volunteers' sign-off.",
+        "C": "The dependency runs in the wrong direction.",
+        "D": "Claude cannot stand in for the volunteers."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+          "section": "Chain complex prompts"
+        }
+      ]
+    },
+    "ccao-f-005": {
+      "scenario": "You assemble a heritage trail from interview notes. A polished narrative hides which quotations were actually recorded, and editors need to inspect them before writing begins.",
+      "question": "What should you do first?",
+      "options": {
+        "A": "Have Claude rank three finished drafts",
+        "B": "Have editors verify attributed excerpts first",
+        "C": "Add a bibliography after layout",
+        "D": "Ask Claude to flag uncertain passages in its final narrative"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "All three bypass the required checkpoint.",
+        "B": "Correct: chaining lets editors inspect an intermediate output before writing, and the hallucination guide recommends extracting word-for-word quotes first so later work is grounded in the actual text.",
+        "C": "A source list comes too late for prewriting review.",
+        "D": "Careful wording leaves the quotations unchecked."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+          "section": "Chain complex prompts"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations.md",
+          "section": "Basic hallucination minimization strategies"
+        }
+      ]
+    },
+    "ccao-f-006": {
+      "scenario": "You manage packaging copy. Claude follows the length limit but misses the house style on unusual product names despite several prose revisions.",
+      "question": "Which change most directly demonstrates the missing convention?",
+      "options": {
+        "A": "Show approved edits for unusual names",
+        "B": "Add more ordinary product descriptions",
+        "C": "Repeat the character limit",
+        "D": "Provide examples from several brands with conflicting rules"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Correct: the docs call examples one of the most reliable ways to steer format and style, and say they should be relevant and diverse, covering edge cases; 3-5 examples are recommended.",
+        "B": "They omit the failing cases.",
+        "C": "Length already passes.",
+        "D": "The target convention becomes less clear."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+          "section": "Use examples effectively"
+        }
+      ]
+    },
+    "ccao-f-007": {
+      "scenario": "You maintain a radio script. The prompt forbids bullets, yet Claude returns tables that the presenter cannot read aloud.",
+      "question": "Which change best fixes the format?",
+      "options": {
+        "A": "Request short spoken paragraphs",
+        "B": "Extend the ban to numbered lists and nested bullets",
+        "C": "Ask for a formal script title",
+        "D": "Set a maximum reading time"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Correct: Anthropic's first formatting tip is to tell Claude what to do instead of what not to do, for example asking for smoothly flowing prose paragraphs rather than banning markdown.",
+        "B": "Tables remain possible.",
+        "C": "The title leaves the body unconstrained.",
+        "D": "A short table still fails the format requirement."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+          "section": "Control the format of responses"
+        }
+      ]
+    },
+    "ccao-f-008": {
+      "scenario": "You index donor interviews in Claude. A required birthplace field contains plausible guesses whenever the interview skips that topic.",
+      "question": "Which instruction addresses the cause?",
+      "options": {
+        "A": "Use the donor's current city",
+        "B": "Choose the first city mentioned",
+        "C": "Request a confidence score beside each city",
+        "D": "Permit “not stated” when the interview gives no birthplace"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "Residence is a different fact.",
+        "B": "Mention does not establish birthplace.",
+        "C": "A scored guess still supplies an unsupported value.",
+        "D": "Correct: the hallucination guide's first strategy is explicitly allowing Claude to say it does not know or lacks enough information, which it says can drastically reduce false information."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations.md",
+          "section": "Basic hallucination minimization strategies"
+        }
+      ]
+    },
+    "ccao-f-009": {
+      "scenario": "You review a Claude draft for a ceramics workshop. It lists every material but omits the required firing schedule.",
+      "question": "What should you do before approving it?",
+      "options": {
+        "A": "Approve because the materials are accurate",
+        "B": "Request the missing schedule and check it against the brief",
+        "C": "Rate only the prose quality",
+        "D": "Ask for a shorter supply list"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "One passing requirement cannot compensate for the omission.",
+        "B": "Correct: success criteria should be specific and measurable, and task fidelity (how well the output performs the task) is a listed criterion; a missing required schedule fails it regardless of other strengths.",
+        "C": "Clarity does not measure coverage.",
+        "D": "Compression leaves the schedule missing."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests.md",
+          "section": "Define your success criteria"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests.md",
+          "section": "Common success criteria"
+        }
+      ]
+    },
+    "ccao-f-010": {
+      "scenario": "You manage a catalog and need Claude to preserve every accession code exactly. Reviewers approve fluent entries even when digits change.",
+      "question": "Which check directly measures acceptance?",
+      "options": {
+        "A": "Match each code to its source",
+        "B": "Check that every code has eight characters",
+        "C": "Ask a reviewer to score readability",
+        "D": "Count the number of codes"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Correct: code-based grading with exact match (output == golden answer) is described as the fastest, most reliable and most scalable method, and suits a fixed identifier that must not change.",
+        "B": "A substitution preserves length.",
+        "C": "Readable codes can be incorrect.",
+        "D": "Equal counts can hide different digits."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests.md",
+          "section": "Define your success criteria"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests.md",
+          "section": "Grade your evaluations"
+        }
+      ]
+    },
+    "ccao-f-011": {
+      "scenario": "You edit a multilingual visitor guide. The Claude draft is accurate but assumes readers know staff abbreviations, contrary to the public style brief.",
+      "question": "Which correction should precede release?",
+      "options": {
+        "A": "Approve after checking dates again",
+        "B": "Translate the same unexplained shorthand literally",
+        "C": "Sort abbreviations alphabetically",
+        "D": "Expand the shorthand for visitors"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "Date accuracy was already established.",
+        "B": "The audience still lacks definitions.",
+        "C": "Ordering does not explain their meaning.",
+        "D": "Correct: 'Tone and style', meaning language appropriate for the target audience, is a listed success criterion, and the prompting guide says to be clear and give context such as who the readers are."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests.md",
+          "section": "Common success criteria"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+          "section": "Be clear and direct"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+          "section": "Add context to improve performance"
+        }
+      ]
+    },
+    "ccao-f-012": {
+      "scenario": "You check a Claude report on library attendance. A footnote names a real annual report, but the stated weekend total looks unfamiliar.",
+      "question": "What should you verify first?",
+      "options": {
+        "A": "Locate the supporting passage and compare its period and figure",
+        "B": "Check that the report title exists",
+        "C": "Accept the number if the citation is well formatted",
+        "D": "Ask Claude to repeat the figure from memory"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Correct: the guide's 'verify with citations' strategy has Claude find a supporting quote for each claim and retract claims it cannot support; a real report must actually contain the stated period and figure.",
+        "B": "Existence alone establishes no total.",
+        "C": "Formatting establishes no factual link.",
+        "D": "Repetition adds no independent evidence."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations.md",
+          "section": "Basic hallucination minimization strategies"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations.md",
+          "section": "Advanced techniques"
+        }
+      ]
+    },
+    "ccao-f-013": {
+      "scenario": "You audit a Claude summary of rehearsal logs. Repeated drafts disagree on which performance was canceled, and the original log is available.",
+      "question": "Which action resolves the conflict?",
+      "options": {
+        "A": "Use the most frequent answer",
+        "B": "Merge both cancellations into the summary",
+        "C": "Keep the latest generated date",
+        "D": "Consult the cancellation log"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "Agreement can repeat a shared error.",
+        "B": "Disagreement does not establish two events.",
+        "C": "Generation order has no evidentiary value.",
+        "D": "Correct: the guide treats inconsistencies across repeated runs (best-of-N) as a hallucination signal, not proof, and says to always validate critical information, so the original log should decide."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations.md",
+          "section": "Advanced techniques"
+        }
+      ]
+    },
+    "ccao-f-014": {
+      "scenario": "You compile a biography from a closed archive. Claude adds an award that no supplied record mentions, and outside evidence is forbidden.",
+      "question": "Which revision restores the evidence standard?",
+      "options": {
+        "A": "Ask Claude to infer awards from seniority",
+        "B": "Retain it with a confidence label",
+        "C": "Drop the unsupported award",
+        "D": "Search public profiles for confirmation"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "Seniority cannot document an award.",
+        "B": "Uncertainty does not establish support.",
+        "C": "Correct: the guide recommends restricting Claude to the provided documents and retracting any claim with no supporting quote; an award absent from the archive must be removed.",
+        "D": "Outside material is excluded."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations.md",
+          "section": "Basic hallucination minimization strategies"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations.md",
+          "section": "Advanced techniques"
+        }
+      ]
+    },
+    "ccao-f-015": {
+      "scenario": "You approve a print run for a trade fair. Claude condensed the delivery instructions and a wrong dock number would waste the entire shipment.",
+      "question": "Which review deserves priority?",
+      "options": {
+        "A": "Approve after a spelling pass",
+        "B": "Compare the typography with last year",
+        "C": "Generate five versions and select the clearest",
+        "D": "Check the dock and delivery window against the signed booking"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "A valid but incorrect number can pass.",
+        "B": "Visual consistency cannot establish the destination.",
+        "C": "Clarity is independent of factual correctness.",
+        "D": "Correct: the guide notes its techniques reduce but do not eliminate hallucinations and says to always validate critical information, especially for high-stakes decisions such as a shipment's destination."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations.md",
+          "section": "Advanced techniques"
+        }
+      ]
+    },
+    "ccao-f-016": {
+      "scenario": "You oversee a Cowork task preparing public grant announcements. A staff member wants automatic release even though the awards officer must certify the winners.",
+      "question": "Which handoff preserves accountability?",
+      "options": {
+        "A": "Require a second generated draft as approval",
+        "B": "Have the officer inspect a sample after posting",
+        "C": "Require officer signoff on Cowork drafts",
+        "D": "Let Cowork certify its own list"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "Another draft supplies no authorized signoff.",
+        "B": "The checkpoint comes after disclosure.",
+        "C": "Correct: Anthropic states you remain responsible for all actions Claude takes on your behalf, including published content, and advises validating critical information, so the officer must certify before release.",
+        "D": "The required officer never approves."
+      },
+      "sources": [
+        {
+          "url": "https://support.claude.com/en/articles/13364135-use-claude-cowork-safely",
+          "section": "Your responsibility"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations.md",
+          "section": "Advanced techniques"
+        },
+        {
+          "url": "https://support.claude.com/en/articles/13364135-use-claude-cowork-safely",
+          "section": "Protect yourself from malicious attackers"
+        }
+      ]
+    },
+    "ccao-f-017": {
+      "scenario": "You analyze a CSV of venue bookings in Claude. The prose summary gives conflicting totals and you need a reproducible grouping by room.",
+      "question": "Which change best supports verification?",
+      "options": {
+        "A": "Ask for the busiest room only",
+        "B": "Group by room with a Python script",
+        "C": "Generate a chart from the disputed totals",
+        "D": "Request rounded totals in prose"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "The other groups remain unchecked.",
+        "B": "Correct: Claude's file creation and data analysis feature can create Python scripts for data analysis and process CSV files, giving a rerunnable calculation instead of prose totals.",
+        "C": "The chart inherits the original errors.",
+        "D": "Rounding obscures the discrepancy."
+      },
+      "sources": [
+        {
+          "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+          "section": "Advanced data analysis"
+        }
+      ]
+    },
+    "ccao-f-018": {
+      "scenario": "You revise a long Claude document artifact with a colleague. Regenerating the whole document for each change keeps disturbing approved paragraphs.",
+      "question": "Which editing approach best narrows the change?",
+      "options": {
+        "A": "Highlight the paragraph and request an edit",
+        "B": "Ask for a full stylistic rewrite",
+        "C": "Export a copy before requesting another rewrite",
+        "D": "Start a new draft using the title"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Correct: in a doc or Markdown artifact you can highlight text, click 'Edit with Claude' and type the request; Claude edits only where you marked it, so other paragraphs stay untouched.",
+        "B": "That explicitly opens every paragraph to change.",
+        "C": "A backup aids recovery but leaves the edit scope broad.",
+        "D": "The approved text is missing from that request."
+      },
+      "sources": [
+        {
+          "url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them",
+          "section": "Edit and iterate"
+        }
+      ]
+    },
+    "ccao-f-019": {
+      "scenario": "You manage a gallery desk. Claude's offline answer gives last season's opening time for one nearby attraction, and a visitor needs today's posted hours.",
+      "question": "Which capability best fits this narrow lookup?",
+      "options": {
+        "A": "Search your old chats for the same answer",
+        "B": "Search the web for today's hours",
+        "C": "Create a project with last season's timetable",
+        "D": "Increase reasoning on last season's text"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "Earlier discussions predate the change.",
+        "B": "Correct: Anthropic recommends web search for straightforward factual queries answerable in one or two tool calls, such as up-to-date details; one attraction's current hours fits exactly.",
+        "C": "Persistence preserves the stale input.",
+        "D": "Reasoning cannot supply today's posting."
+      },
+      "sources": [
+        {
+          "url": "https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research",
+          "section": "Web search"
+        }
+      ]
+    },
+    "ccao-f-020": {
+      "scenario": "You prepare a regional market overview in Claude. A quick lookup missed several public tenders and related notes in connected sources, and the team wants a cited synthesis.",
+      "question": "Which capability best fits the next pass?",
+      "options": {
+        "A": "Use Research across public and connected sources",
+        "B": "Ask for a single public headline",
+        "C": "Convert the current summary into slides",
+        "D": "Use thinking with only the first result"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Correct: Research is meant for comprehensive gathering needing five or more tool calls over 1-3 minutes across the web and your integrations, and it synthesizes sources into a report with proper citations.",
+        "B": "One headline cannot cover the required sources.",
+        "C": "Presentation work leaves the evidence gap.",
+        "D": "Reasoning cannot inspect missing sources by itself."
+      },
+      "sources": [
+        {
+          "url": "https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research",
+          "section": "Research"
+        },
+        {
+          "url": "https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research",
+          "section": "Use research and extended thinking together"
+        },
+        {
+          "url": "https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research",
+          "section": "Web search"
+        }
+      ]
+    },
+    "ccao-f-021": {
+      "scenario": "You coordinate a daily Claude task rewriting short labels. Trials at lower effort met the same acceptance tests, but the current high setting delays work.",
+      "question": "Which adjustment reduces unnecessary effort at equal measured quality?",
+      "options": {
+        "A": "Choose the tested lower effort",
+        "B": "Increase effort for every label",
+        "C": "Keep high effort and request a longer rationale",
+        "D": "Run each rewrite twice at high effort"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Correct: higher effort takes longer and uses more tokens, while Low and Medium work well for routine tasks and stretch usage further; tests showed equal quality, so the lower level wins.",
+        "B": "More thinking adds work to a simple task.",
+        "C": "The extra explanation serves no acceptance criterion.",
+        "D": "Duplicating accepted work adds processing."
+      },
+      "sources": [
+        {
+          "url": "https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings",
+          "section": "Choose an effort level"
+        },
+        {
+          "url": "https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings",
+          "section": "Choose the right settings for your task"
+        }
+      ]
+    },
+    "ccao-f-022": {
+      "scenario": "You use Claude to reconcile a puzzle tournament schedule. All constraints are supplied, yet the default effort misses interlocking dependencies and speed is secondary.",
+      "question": "Which setting should you test first?",
+      "options": {
+        "A": "Enable a house writing style",
+        "B": "Search for other tournaments' schedules",
+        "C": "Lower effort to shorten each attempt",
+        "D": "Raise reasoning effort and retest the conflicting schedules"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "Tone leaves the constraint problem unchanged.",
+        "B": "They do not encode this event's dependencies.",
+        "C": "The bottleneck is reasoning quality.",
+        "D": "Correct: for complex tasks such as multi-step technical problems, the help article says to raise the effort level, turn on thinking, or both; retesting the failing schedules confirms the effect."
+      },
+      "sources": [
+        {
+          "url": "https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings",
+          "section": "Choose the right settings for your task"
+        }
+      ]
+    },
+    "ccao-f-023": {
+      "scenario": "You moved from exhibitions to education. Claude keeps assuming your former role across chats, and you found that role in a saved memory topic.",
+      "question": "Which change fixes the stale detail while retaining useful memory?",
+      "options": {
+        "A": "Correct the saved role",
+        "B": "Correct only today's draft",
+        "C": "Disable all memory indefinitely",
+        "D": "Change the name of the current chat"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Correct: in memory settings you can open any topic and edit it; a fix in one topic applies to every conversation from then on, while other remembered topics remain intact.",
+        "B": "Other chats can still consult the old topic.",
+        "C": "That also suppresses useful personalization.",
+        "D": "The saved topic remains unchanged."
+      },
+      "sources": [
+        {
+          "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+          "section": "View and manage your memory"
+        }
+      ]
+    },
+    "ccao-f-024": {
+      "scenario": "You facilitate a one-off brainstorming session in Claude. You want to reopen the chat later but keep it from using or updating memory.",
+      "question": "Which setup meets both requirements?",
+      "options": {
+        "A": "Delete the chat immediately afterward",
+        "B": "Turn off memory for this chat before the first message",
+        "C": "Use an incognito chat",
+        "D": "Leave memory on and rename the chat"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "You lose the required record.",
+        "B": "Correct: turning off 'Memory' in the '+' menu before the first message stops Claude from using or adding to memory, yet the chat stays in history; an incognito chat is not saved.",
+        "C": "Incognito omits the conversation from history.",
+        "D": "The title does not disable memory."
+      },
+      "sources": [
+        {
+          "url": "https://support.claude.com/en/articles/12260368-use-incognito-chats",
+          "section": "What's the difference between an incognito chat and a chat with memory turned off?"
+        }
+      ]
+    },
+    "ccao-f-025": {
+      "scenario": "You run two unrelated editorial projects in Claude. A project with memory enabled draws on your general account preferences, and the team wants its memory fully separate.",
+      "question": "Which project change addresses the crossover?",
+      "options": {
+        "A": "Rename the project after the client",
+        "B": "Create another chat under the same settings",
+        "C": "Add more examples to project knowledge",
+        "D": "Disable account memory in that project"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "A name change leaves sharing intact.",
+        "B": "It inherits the same project memory policy.",
+        "C": "Examples do not change the memory boundary.",
+        "D": "Correct: each project has its own memory but also draws on your non-project memory; turning off 'Use account memory' on the project's page keeps that project's memory fully separate."
+      },
+      "sources": [
+        {
+          "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+          "section": "Project memory"
+        }
+      ]
+    },
+    "ccao-f-026": {
+      "scenario": "You research suppliers in Claude Desktop. The approved procurement connector works in chat, but the research report cites public sources alone.",
+      "question": "Which change should you try first?",
+      "options": {
+        "A": "Ask for more public citations",
+        "B": "Limit research to supplier websites",
+        "C": "Name the connector in the request",
+        "D": "Remove the connector before running research"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "Those still exclude internal findings.",
+        "B": "The scope now excludes internal records.",
+        "C": "Correct: the Research FAQ says to start research on web or Desktop (mobile searches only the web) and to steer Claude to pull context from the named internal knowledge source.",
+        "D": "That removes the required access path."
+      },
+      "sources": [
+        {
+          "url": "https://support.claude.com/en/articles/11088861-use-research-on-claude",
+          "section": "Research isn’t pulling from my connectors. What should I do?"
+        }
+      ]
+    },
+    "ccao-f-027": {
+      "scenario": "You prepare a staffing plan in Claude. Recommendations depend on a CSV of shifts, yet the draft proposes changes before anyone can verify coverage gaps.",
+      "question": "Which sequence fixes the workflow?",
+      "options": {
+        "A": "Draft proposals first and request matching figures",
+        "B": "Review computed gaps before planning",
+        "C": "Use a chart of proposed hires as input",
+        "D": "Review only the final narrative"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "This reverses the evidence dependency.",
+        "B": "Correct: Claude can process CSVs with Python scripts, and chaining lets you inspect an intermediate output before the next step, so computed coverage gaps are checked before planning begins.",
+        "C": "Proposed hires do not measure actual coverage.",
+        "D": "The calculation remains hidden until after planning."
+      },
+      "sources": [
+        {
+          "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+          "section": "Advanced data analysis"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+          "section": "Chain complex prompts"
+        }
+      ]
+    },
+    "ccao-f-028": {
+      "scenario": "You write a site selection memo in Claude. Stakeholders need to trace each recommendation to several public studies, but the draft contains only a conclusion.",
+      "question": "How should you restructure the work?",
+      "options": {
+        "A": "Request more detailed conclusions without sources",
+        "B": "List study titles without mapping claims",
+        "C": "Collect cited research and link each recommendation to supporting passages",
+        "D": "Rank sites from memory before gathering evidence"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "Extra detail does not create traceability.",
+        "B": "Readers still cannot locate the evidence for each decision.",
+        "C": "Correct: Research synthesizes multiple sources with proper citations, and the hallucination guide recommends having Claude cite supporting quotes for each claim, making every recommendation auditable.",
+        "D": "The ranking would lack verified support."
+      },
+      "sources": [
+        {
+          "url": "https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research",
+          "section": "Use research and extended thinking together"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations.md",
+          "section": "Basic hallucination minimization strategies"
+        }
+      ]
+    },
+    "ccao-f-029": {
+      "scenario": "You manage a Cowork schedule for a print shop. A proposed unattended task would summarize stock and order supplies automatically, but purchases are hard to reverse.",
+      "question": "Which redesign retains useful automation with lower risk?",
+      "options": {
+        "A": "Add a spending reminder to each order prompt",
+        "B": "Split purchases across two unattended tasks",
+        "C": "Automate only the summary",
+        "D": "Schedule orders and review receipts later"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "Purchases still happen without a buyer.",
+        "B": "Both still make commitments.",
+        "C": "Correct: Anthropic advises starting scheduled tasks with low-risk work like generating summaries and not scheduling purchases or other hard-to-undo actions, since nobody watches them run.",
+        "D": "Money is already committed at review."
+      },
+      "sources": [
+        {
+          "url": "https://support.claude.com/en/articles/13364135-use-claude-cowork-safely",
+          "section": "Protect yourself from malicious attackers"
+        }
+      ]
+    },
+    "ccao-f-030": {
+      "scenario": "You coordinate a neighborhood association. Cowork drafts replies to complaints, but policy requires a committee member to decide the remedy before sending.",
+      "question": "Which division of work meets the policy?",
+      "options": {
+        "A": "Let Cowork decide when its confidence is high",
+        "B": "Let Cowork summarize and a member decide",
+        "C": "Ask a member to review the template annually",
+        "D": "Have Cowork send and flag difficult cases afterward"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "Confidence cannot authorize the required decision.",
+        "B": "Correct: you remain responsible for messages Claude sends on your behalf, and Anthropic's prompting guidance says to have Claude ask before hard-to-reverse or externally visible actions such as sending messages.",
+        "C": "Template approval does not decide individual cases.",
+        "D": "The remedy may already be communicated."
+      },
+      "sources": [
+        {
+          "url": "https://support.claude.com/en/articles/13364135-use-claude-cowork-safely",
+          "section": "Your responsibility"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+          "section": "Balancing autonomy and safety"
+        }
+      ]
+    },
+    "ccao-f-031": {
+      "scenario": "You coordinate multiple Claude projects. Staff repeatedly paste the same exhibit-label workflow, which should activate only for labeling tasks across projects.",
+      "question": "Which mechanism fits this reuse pattern?",
+      "options": {
+        "A": "Put the steps in account-wide instructions",
+        "B": "Create a task-specific skill",
+        "C": "Store one example in a single project's files",
+        "D": "Keep a single conversation open for everyone"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "The workflow would apply too broadly.",
+        "B": "Correct: skills are task-specific procedures that load only when relevant and work everywhere across Claude, whereas custom instructions apply to all conversations and project knowledge stays in one project.",
+        "C": "That leaves other projects without the procedure.",
+        "D": "This ties reuse to one conversation."
+      },
+      "sources": [
+        {
+          "url": "https://support.claude.com/en/articles/12512176-what-are-skills",
+          "section": "Skills vs. projects"
+        },
+        {
+          "url": "https://support.claude.com/en/articles/12512176-what-are-skills",
+          "section": "Skills vs. custom instructions"
+        }
+      ]
+    },
+    "ccao-f-032": {
+      "scenario": "You maintain a Claude Team skill for two proofreaders. They need access while you keep control, and publishing to the whole organization is out of scope.",
+      "question": "How should you distribute the skill?",
+      "options": {
+        "A": "Publish to the organization library",
+        "B": "Send only the last corrected manuscript",
+        "C": "Share directly with those two colleagues",
+        "D": "Distribute the skill to the full department"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "That broadens availability beyond the pilot.",
+        "B": "An output omits the reusable procedure.",
+        "C": "Correct: on Team and Enterprise plans you can share a skill with specific colleagues; sharing keeps the skill under your control and view-only for recipients, while publishing hands it to the organization.",
+        "D": "Access exceeds the named group."
+      },
+      "sources": [
+        {
+          "url": "https://support.claude.com/en/articles/12512180-use-skills-in-claude",
+          "section": "Share a skill"
+        },
+        {
+          "url": "https://support.claude.com/en/articles/12512180-use-skills-in-claude",
+          "section": "Publish a skill to your organization"
+        }
+      ]
+    },
+    "ccao-f-033": {
+      "scenario": "You lead a Claude pilot for an archive. A sponsor wants to advertise error-free summaries because every draft includes citations.",
+      "question": "Which expectation should you set?",
+      "options": {
+        "A": "Agreement across drafts certifies accuracy",
+        "B": "Citations offer no review benefit",
+        "C": "Every cited sentence is automatically true",
+        "D": "Citations aid checking and staff still verify critical facts"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "Repeated responses can share an error.",
+        "B": "They give reviewers places to check.",
+        "C": "A citation can fail to support a claim.",
+        "D": "Correct: citations make answers auditable, but Anthropic notes its techniques reduce hallucinations without eliminating them and says to always validate critical information."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations.md",
+          "section": "Advanced techniques"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations.md",
+          "section": "Basic hallucination minimization strategies"
+        }
+      ]
+    },
+    "ccao-f-034": {
+      "scenario": "You introduce a connected knowledge base to editors. A manager expects every editor to see restricted collections through Claude.",
+      "question": "Which clarification should you give first?",
+      "options": {
+        "A": "More specific prompts unlock restricted collections",
+        "B": "Each editor's source rights still apply",
+        "C": "Only the connector name determines visibility",
+        "D": "Everyone inherits the manager's access"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "Wording cannot grant source permissions.",
+        "B": "Correct: connectors only sync content a user has permission to view in the original source, and on Team and Enterprise plans access permissions are enforced at the user level.",
+        "C": "The underlying user's access also matters.",
+        "D": "The manager's rights do not establish another user's access."
+      },
+      "sources": [
+        {
+          "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+          "section": "Security and privacy"
+        }
+      ]
+    },
+    "ccao-f-035": {
+      "scenario": "You onboard a team to a Claude project. A reference glossary is attached to one discussion and other chats lack a common source.",
+      "question": "Where should the glossary go?",
+      "options": {
+        "A": "Add an account preference to use correct terms",
+        "B": "Rename the original discussion after the glossary",
+        "C": "Paste it only into the closing report",
+        "D": "Upload it to project knowledge"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "A preference does not supply the actual glossary.",
+        "B": "A title supplies no definitions.",
+        "C": "Other conversations still lack a shared source.",
+        "D": "Correct: files uploaded to a project's knowledge base are used as context for every chat within that project, giving all conversations the same glossary."
+      },
+      "sources": [
+        {
+          "url": "https://support.claude.com/en/articles/9517075-what-are-projects",
+          "section": "Project knowledge"
+        }
+      ]
+    },
+    "ccao-f-036": {
+      "scenario": "You maintain separate Claude workspaces for touring exhibitions. Curators confuse venue-specific floor plans with a standard inspection procedure used everywhere.",
+      "question": "Which arrangement separates these requirements?",
+      "options": {
+        "A": "Keep both in one venue's chat",
+        "B": "Use only account instructions listing venue names",
+        "C": "Include every venue's floor plan in the shared inspection skill",
+        "D": "Use project files for plans and a skill for inspections"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "Other venues cannot reuse the procedure directly.",
+        "B": "Names supply neither plans nor inspection steps.",
+        "C": "Unrelated venues enter a common workflow.",
+        "D": "Correct: project knowledge is static background loaded in that project's chats, so venue plans stay scoped, while skills are procedures that activate when needed and work everywhere across Claude."
+      },
+      "sources": [
+        {
+          "url": "https://support.claude.com/en/articles/12512176-what-are-skills",
+          "section": "Skills vs. projects"
+        },
+        {
+          "url": "https://support.claude.com/en/articles/9517075-what-are-projects",
+          "section": "Project knowledge"
+        },
+        {
+          "url": "https://support.claude.com/en/articles/12512176-what-are-skills",
+          "section": "Skills vs. custom instructions"
+        }
+      ]
+    },
+    "ccao-f-037": {
+      "scenario": "You edit a daily run sheet in Google Docs. Claude chat still references a manual copy made before today's changes, and you want ongoing updates.",
+      "question": "Which change fixes freshness at the source?",
+      "options": {
+        "A": "Upload yesterday's export again",
+        "B": "Ask for the latest date in the heading",
+        "C": "Save the old text as a skill",
+        "D": "Attach the Drive document"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "It contains the same stale snapshot.",
+        "B": "A date change cannot retrieve edits.",
+        "C": "A procedure containing stale data still lacks live updates.",
+        "D": "Correct: adding a file via 'Add from Google Drive' links the live document; Anthropic states it keeps syncing with the most up-to-date version in Drive, unlike an uploaded copy."
+      },
+      "sources": [
+        {
+          "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
+          "section": "Add Google Drive files to chats"
+        },
+        {
+          "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
+          "section": "What happens if I update a Google Doc after adding it to a chat?"
+        }
+      ]
+    },
+    "ccao-f-038": {
+      "scenario": "You manage a Claude project using retrieval. Two handbooks are both called Manual, and answers keep citing the wrong region despite correct file contents.",
+      "question": "Which change helps target the right handbook?",
+      "options": {
+        "A": "Give files region-specific names and reference the required one",
+        "B": "Upload duplicate copies with the same name",
+        "C": "Merge the manuals without region labels",
+        "D": "Ask for a more authoritative tone"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Correct: the project RAG guidance says clear, descriptive filenames help Claude retrieve the right information, and naming a specific document in your question helps focus its search.",
+        "B": "The ambiguity persists.",
+        "C": "The distinguishing information disappears.",
+        "D": "Tone cannot identify the intended source."
+      },
+      "sources": [
+        {
+          "url": "https://support.claude.com/en/articles/11473015-retrieval-augmented-generation-rag-for-projects",
+          "section": "Use clear, descriptive filenames"
+        },
+        {
+          "url": "https://support.claude.com/en/articles/11473015-retrieval-augmented-generation-rag-for-projects",
+          "section": "Reference specific documents"
+        }
+      ]
+    },
+    "ccao-f-039": {
+      "scenario": "You prepare conservation notes for one Claude project. Its mandatory condition scale now appears in unrelated chats after you added it to account instructions.",
+      "question": "Which change confines the convention?",
+      "options": {
+        "A": "Repeat the rule at both levels",
+        "B": "Add a new project for unrelated chats without moving the rule",
+        "C": "Move it to project instructions",
+        "D": "Rename the project after the scale"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "The account copy still affects other chats.",
+        "B": "Account guidance still reaches them.",
+        "C": "Correct: account-wide instructions apply to all your conversations, whereas project instructions only apply to chats within that project, so moving the rule confines it.",
+        "D": "The global rule remains active."
+      },
+      "sources": [
+        {
+          "url": "https://support.claude.com/en/articles/10185728-use-claude-s-personalization-features",
+          "section": "Project instructions"
+        },
+        {
+          "url": "https://support.claude.com/en/articles/10185728-use-claude-s-personalization-features",
+          "section": "Instructions for Claude"
+        }
+      ]
+    },
+    "ccao-f-040": {
+      "scenario": "You maintain an enabled Claude skill. Since its description became “Office helpers,” requests to reconcile seating plans no longer trigger it, although the steps are unchanged.",
+      "question": "What should you revise first?",
+      "options": {
+        "A": "Ask users to increase effort globally",
+        "B": "Replace the sample seating data",
+        "C": "Add more steps after activation",
+        "D": "Describe when the skill applies"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "That leaves the ambiguous description unchanged.",
+        "B": "Data quality cannot explain the missing activation cue.",
+        "C": "The failure happens before the steps run.",
+        "D": "Correct: the description field is required metadata (max 200 characters) that Claude uses to decide when to invoke a skill; troubleshooting advice is to make it clearly explain when to use it."
+      },
+      "sources": [
+        {
+          "url": "https://support.claude.com/en/articles/12512180-use-skills-in-claude",
+          "section": "Claude isn’t using a skill"
+        },
+        {
+          "url": "https://support.claude.com/en/articles/12512198-how-to-create-custom-skills",
+          "section": "Required metadata fields"
+        }
+      ]
+    },
+    "ccao-f-041": {
+      "scenario": "You audit a Claude account after a rebrand. The saved memory is correct, but account instructions still require the retired slogan and it appears across projects.",
+      "question": "Which repair addresses the responsible layer?",
+      "options": {
+        "A": "Remove the slogan from one generated file",
+        "B": "Update the stale account instruction",
+        "C": "Edit a single project's reference sheet",
+        "D": "Delete the accurate memory entry"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "This repairs only one output.",
+        "B": "Correct: instructions set under Settings are account-wide and applied to all conversations, so the retired slogan must be changed there; the accurate memory needs no change.",
+        "C": "The account-wide source remains.",
+        "D": "The explicit old rule survives."
+      },
+      "sources": [
+        {
+          "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+          "section": "View and manage your memory"
+        },
+        {
+          "url": "https://support.claude.com/en/articles/10185728-use-claude-s-personalization-features",
+          "section": "Instructions for Claude"
+        }
+      ]
+    },
+    "ccao-f-042": {
+      "scenario": "You evaluate a community skill for Claude. Its author is unknown and no one has reviewed the included scripts, but a colleague wants to run it on internal files.",
+      "question": "What should you do first?",
+      "options": {
+        "A": "Verify trust and review scripts first",
+        "B": "Enable it after reading its display name",
+        "C": "Treat a polished example as a security review",
+        "D": "Ask the skill to certify itself"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Correct: Anthropic says to install skills only from trusted sources and, for less-trusted ones, read the bundled files before enabling, especially scripts, dependencies and calls to external network sources.",
+        "B": "A label cannot establish what scripts do.",
+        "C": "One example leaves other behavior unchecked.",
+        "D": "The untrusted component would judge its own trustworthiness."
+      },
+      "sources": [
+        {
+          "url": "https://support.claude.com/en/articles/12512180-use-skills-in-claude",
+          "section": "What are the primary risks of using skills?"
+        },
+        {
+          "url": "https://support.claude.com/en/articles/12512198-how-to-create-custom-skills",
+          "section": "Security considerations"
+        }
+      ]
+    },
+    "ccao-f-043": {
+      "scenario": "You manage Cowork for a small studio. During a photo-sorting task it unexpectedly asks for unrelated private records.",
+      "question": "Which response best limits immediate exposure?",
+      "options": {
+        "A": "Ask for a shorter activity summary while it continues",
+        "B": "Wait for the next scheduled run",
+        "C": "Stop the task and report the unexpected request",
+        "D": "Allow access and review the final album"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "Summarization does not contain the behavior.",
+        "B": "The suspicious task remains active.",
+        "C": "Correct: Cowork guidance says that if Claude requests sensitive information unprompted or reaches for unexpected resources, stop the task and report it via the in-app feedback button or security email.",
+        "D": "That exposes records before review."
+      },
+      "sources": [
+        {
+          "url": "https://support.claude.com/en/articles/13364135-use-claude-cowork-safely",
+          "section": "Protect yourself from malicious attackers"
+        }
+      ]
+    },
+    "ccao-f-044": {
+      "scenario": "You design a scheduled Cowork digest using public cultural listings. A test wanders onto unrelated sites, and the digest must use only the venue network's notices.",
+      "question": "Which change best narrows the task instructions?",
+      "options": {
+        "A": "Ask for more independent sources",
+        "B": "Name the permitted sites and the exact information to collect",
+        "C": "Remove the venue list to encourage discovery",
+        "D": "Require a longer summary"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "That expands scope beyond the network.",
+        "B": "Correct: for scheduled tasks that browse, Anthropic advises naming the sites Claude should use and the actions to take there, lowering the chance it follows misleading page instructions.",
+        "C": "This discards the critical scope information.",
+        "D": "Length does not define allowed sites."
+      },
+      "sources": [
+        {
+          "url": "https://support.claude.com/en/articles/13364135-use-claude-cowork-safely",
+          "section": "Protect yourself from malicious attackers"
+        },
+        {
+          "url": "https://support.claude.com/en/articles/13364135-use-claude-cowork-safely",
+          "section": "Understanding the risks"
+        }
+      ]
+    },
+    "ccao-f-045": {
+      "scenario": "You prepare photos for Cowork to rename locally. The parent folder contains confidential payroll exports, and the task needs only public photos.",
+      "question": "Which setup minimizes file exposure?",
+      "options": {
+        "A": "Back up the parent before connecting it",
+        "B": "Connect a folder of approved photos",
+        "C": "Rename payroll files with a private prefix",
+        "D": "Connect the parent and request discretion"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "Backups help recovery but leave access unchanged.",
+        "B": "Correct: you control which local files Cowork can access, and Anthropic recommends a dedicated working folder rather than broad access, especially near financial or personal records.",
+        "C": "A label does not narrow file access.",
+        "D": "Sensitive files remain within reach."
+      },
+      "sources": [
+        {
+          "url": "https://support.claude.com/en/articles/13364135-use-claude-cowork-safely",
+          "section": "Protect yourself from malicious attackers"
+        }
+      ]
+    },
+    "ccao-f-046": {
+      "scenario": "You administer an Enterprise workspace. Policy prohibits putting a particular dataset into any conversation available in owner exports, and a colleague suggests incognito.",
+      "question": "Which decision meets the policy?",
+      "options": {
+        "A": "Keep that dataset out of the proposed chat",
+        "B": "Proceed because the chat disappears from history",
+        "C": "Close the chat right after upload",
+        "D": "Use an anonymous chat title"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Correct: on Team and Enterprise plans incognito chats are included in organizational data exports available to Owners and retained at least 30 days, so incognito does not satisfy the policy.",
+        "B": "History visibility and organizational export differ.",
+        "C": "Closing it does not establish an export exclusion.",
+        "D": "Renaming leaves the dataset inside the conversation."
+      },
+      "sources": [
+        {
+          "url": "https://support.claude.com/en/articles/12260368-use-incognito-chats",
+          "section": "Important information for Team and Enterprise plans"
+        }
+      ]
+    },
+    "ccao-f-047": {
+      "scenario": "You oversee Claude file analysis. The team disabled sandbox network access and now assumes that every possible outbound channel is closed.",
+      "question": "Which control gap should you examine first?",
+      "options": {
+        "A": "Retest only a blocked script download",
+        "B": "Require shorter analysis scripts",
+        "C": "Check connectors and artifacts",
+        "D": "Rename confidential columns"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "That exercises just the sandbox control.",
+        "B": "Script length leaves other channels untouched.",
+        "C": "Correct: Anthropic states that disabling network access stops code in the sandbox from sending data out, but connectors and artifacts can still send data, so those channels need review.",
+        "D": "Column names do not disable outbound channels."
+      },
+      "sources": [
+        {
+          "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+          "section": "How does disabling network access address security concerns with code execution and file creation?"
+        }
+      ]
+    },
+    "ccao-f-048": {
+      "scenario": "You manage a Team workspace where policy allows a connector to search but forbids writes. Repeated training has failed to prevent users from requesting updates.",
+      "question": "Which corrective action enforces the existing policy?",
+      "options": {
+        "A": "Restrict the connector to reads",
+        "B": "Add another reminder to onboarding",
+        "C": "Disable the entire connector permanently",
+        "D": "Ask users to check results after updates"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Correct: Team and Enterprise Owners can set connector tools to Always allow, Always ask or Blocked, for example allowing reads while blocking writes; it applies org-wide and users cannot override it.",
+        "B": "Awareness still leaves writes available.",
+        "C": "That also removes the required search function.",
+        "D": "The forbidden change has already occurred."
+      },
+      "sources": [
+        {
+          "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+          "section": "Restrict actions within connected services"
+        }
+      ]
+    },
+    "ccao-f-049": {
+      "scenario": "You review a Cowork rollout. The team treats scheduled publications as nobody's responsibility because they run unattended, yet every publication requires an accountable owner.",
+      "question": "Which operating rule closes this gap?",
+      "options": {
+        "A": "Assign responsibility only for manual runs",
+        "B": "Track the number of posts without ownership",
+        "C": "Name an owner for each publication",
+        "D": "Record Cowork as the sole approver"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "Scheduled publications remain uncovered.",
+        "B": "Volume does not establish accountability.",
+        "C": "Correct: Anthropic states you remain responsible for all actions Claude takes on your behalf, explicitly including published content and actions by scheduled tasks, so each publication needs a named owner.",
+        "D": "That removes the required human owner."
+      },
+      "sources": [
+        {
+          "url": "https://support.claude.com/en/articles/13364135-use-claude-cowork-safely",
+          "section": "Your responsibility"
+        }
+      ]
+    },
+    "ccao-f-050": {
+      "scenario": "You review custom Claude skills against a rule forbidding embedded passwords. Authors keep pasting credentials into scripts and propose hiding the scripts from the instructions page.",
+      "question": "Which correction addresses the violation?",
+      "options": {
+        "A": "Obscure the script's filename",
+        "B": "Move passwords into a bundled example",
+        "C": "Remove the embedded passwords",
+        "D": "Add a warning above the credential"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "The password remains embedded.",
+        "B": "The credential still ships with the skill.",
+        "C": "Skill guidance says not to hardcode sensitive information such as API keys or passwords; removing them is the only option that takes the credential out of the shipped files.",
+        "D": "A warning leaves the prohibited content intact."
+      },
+      "sources": [
+        {
+          "url": "https://support.claude.com/en/articles/12512198-how-to-create-custom-skills",
+          "section": "Security considerations"
+        }
+      ]
+    }
+  }
+}

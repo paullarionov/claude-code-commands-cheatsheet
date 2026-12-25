@@ -6,12 +6,57 @@
     <atom:link href="https://claude-guides.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Practical guides, field reports, and research on Claude Code, AI agents, prompt engineering, and automation.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 24 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 00:00:00 GMT</lastBuildDate>
     <image>
       <url>https://claude-guides.com/og-image.png</url>
       <title>Claude Guides Blog</title>
       <link>https://claude-guides.com/blog/</link>
     </image>
+
+    <item>
+      <title>MCP in Production: What Breaks and How to Fix It</title>
+      <link>https://claude-guides.com/blog/mcp-production-failures.html</link>
+      <guid isPermaLink="true">https://claude-guides.com/blog/mcp-production-failures.html</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <category>Engineering</category>
+      <description>Eight ways MCP servers fail in production, from vague tool descriptions and the wrong error channel to stdout logging, expiring OAuth tokens, missing timeouts and too many tools, each with the fix from the MCP spec and Anthropic docs, a checklist and two practice questions.</description>
+    </item>
+
+    <item>
+      <title>tool_choice and Forced Tool Use: When to Force a Tool and When Not To</title>
+      <link>https://claude-guides.com/blog/tool-choice-forced-tool-use.html</link>
+      <guid isPermaLink="true">https://claude-guides.com/blog/tool-choice-forced-tool-use.html</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <category>Engineering</category>
+      <description>What tool_choice auto, any, tool and none actually do, the models that return a 400 for forced tool use, why a forced call skips explanation and thinking, why forcing does not fix malformed arguments, and when strict tool use or structured outputs are the right tool. Checklist and two practice questions.</description>
+    </item>
+
+    <item>
+      <title>Context Window and Prompt Caching: What Silently Costs Money or Quality</title>
+      <link>https://claude-guides.com/blog/context-window-prompt-caching-budget.html</link>
+      <guid isPermaLink="true">https://claude-guides.com/blog/context-window-prompt-caching-budget.html</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <category>Cost Optimization</category>
+      <description>Eight context and prompt caching mistakes that never raise an error: breakpoints on changing content, early-prefix edits, prompts below the cache minimum, expiring entries, the 20-block lookback, caching mistaken for context savings, context rot and wrong token estimates. Checklist and two practice questions.</description>
+    </item>
+
+    <item>
+      <title>Agentic Loops in Production: stop_reason, Human Approval and Runaway Loops</title>
+      <link>https://claude-guides.com/blog/agentic-loop-stop-reason-human-approval.html</link>
+      <guid isPermaLink="true">https://claude-guides.com/blog/agentic-loop-stop-reason-human-approval.html</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <category>Engineering</category>
+      <description>Eight ways agent loops fail in production: exiting on text instead of stop_reason, malformed tool results, treating HTTP 200 as done, retry storms, no turn or budget ceiling, unchecked result subtypes, and approval steps that do not gate. With the documented fixes, a checklist and two practice questions.</description>
+    </item>
+
+    <item>
+      <title>Structured Outputs in Production: Schema Validation, Retries and Idempotency</title>
+      <link>https://claude-guides.com/blog/structured-outputs-validation-retries-idempotency.html</link>
+      <guid isPermaLink="true">https://claude-guides.com/blog/structured-outputs-validation-retries-idempotency.html</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <category>Engineering</category>
+      <description>Eight reliability failures around structured outputs: prompt-only schemas, parsing before checking stop_reason, repaired truncated JSON, schema_enforcement_failed, unenforced constraints, retrying the wrong errors, retries that repeat side effects, and streaming pitfalls. Checklist and two practice questions.</description>
+    </item>
 
     <item>
       <title>Free Claude Certification Exams for Global Premier Partners: Book by December 31</title>

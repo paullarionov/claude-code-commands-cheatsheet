@@ -88,5 +88,8 @@
   "lang-switch-label": "اللغة",
   "lang-suggest": "هذه الصفحة متاحة بالعربية.",
   "lang-suggest-go": "افتحها",
-  "lang-suggest-close": "لا، شكرًا"
+  "lang-suggest-close": "لا، شكرًا",
+  "footer-team": "للفرق",
+  "footer-contributors": "المساهمون",
+  "footer-changelog": "سجل التغييرات"
 }

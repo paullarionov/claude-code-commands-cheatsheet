@@ -88,5 +88,8 @@
   "lang-switch-label": "Язык",
   "lang-suggest": "Эта страница есть на русском.",
   "lang-suggest-go": "Открыть",
-  "lang-suggest-close": "Нет, спасибо"
+  "lang-suggest-close": "Нет, спасибо",
+  "footer-team": "Для команд",
+  "footer-contributors": "Участники",
+  "footer-changelog": "Изменения"
 }

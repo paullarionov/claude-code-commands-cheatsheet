@@ -1,0 +1,1669 @@
+{
+  "_source": "Task statements are the skill names in the official CCDV-F exam guide (version 1.1, effective December 7, 2026); summaries and points are in our own words. The guide does not number its skills, so they are numbered domain.task in blueprint order, as exams/ccdv-f/README.md does. Question ids per task from that README, and the questions copied from exams/ccdv-f/questions.en.json, both in https://github.com/paullarionov/claude-certified-architect; each task lists the questions mapped to it there, and a few questions also appear under a second task they test (015 and 013 under 6.4, 020 under 7.2). changed is empty: the guide re-issued in December 2026 has the same skills as the one the free questions were written against (only an accommodations link differs).",
+  "exam": "ccdv-f",
+  "version": "1.1",
+  "changed": [],
+  "changedNote": "",
+  "tasks": [
+    {
+      "id": "1.1",
+      "title": "Architecture and Runtime Selection",
+      "summary": "This task is about choosing the right shape for a Claude system and where it runs. A fixed workflow, where your code calls Claude in set steps, fits work that must follow a known order and leave an audit trail; an agent that chooses its own steps fits open-ended work. You also decide how to split work between an orchestrator and subagents, and whether the loop runs in your own harness or on a managed, sandboxed runtime such as Claude Managed Agents. Business requirements, tolerance for errors, audit needs and who can operate the infrastructure decide the choice.",
+      "points": [
+        "Enforce the order in code (separate, sequential calls) when a check must always pass before the next stage starts.",
+        "Use subagents to keep verbose intermediate work, such as long logs, out of the main context; only a subagent's final message returns to the parent.",
+        "Independent investigations can run as parallel subagents.",
+        "If nobody can operate worker infrastructure, a Managed Agents cloud environment runs an isolated container for each session; self-hosted sandboxes are for tools that must run on your own infrastructure.",
+        "Anti-patterns: letting an autonomous planner decide whether a mandatory check runs, passing every worker's raw logs back to the coordinator, or self-hosting workers that no one on the team can maintain."
+      ],
+      "questions": [
+        "ccdv-f-001",
+        "ccdv-f-002",
+        "ccdv-f-003"
+      ]
+    },
+    {
+      "id": "1.2",
+      "title": "Agent SDK Construction and Hooks",
+      "summary": "This task covers building agents with the Claude Agent SDK: agent definitions, the agent loop and its limits, custom harnesses and hooks. A subagent's description tells the parent when to delegate to it, while its prompt shapes how it works once chosen. Hooks run your code at fixed points in the loop, such as just before or just after a tool call, so a required action happens every time instead of depending on the model. Loop options such as a turn limit or a budget cap control how long a run may go.",
+      "points": [
+        "Write the AgentDefinition description as a clear statement of when to use the agent; a vague one such as \"helper\" is rarely chosen.",
+        "PreToolUse fires before a tool runs and PostToolUse after it returns, so read tool results in PostToolUse.",
+        "max_turns caps the number of turns and ends the run with error_max_turns; max_budget_usd stops at an estimated spend, so the number of turns it allows varies.",
+        "Put actions that must always happen, such as logging or validation, in hooks rather than in the prompt.",
+        "Anti-patterns: putting routing guidance only in the agent's prompt, expecting a result inside a PreToolUse callback, or using a cost cap when you need a fixed turn ceiling."
+      ],
+      "questions": [
+        "ccdv-f-004",
+        "ccdv-f-005",
+        "ccdv-f-006"
+      ]
+    },
+    {
+      "id": "1.3",
+      "title": "Agent Pattern Diagnosis",
+      "summary": "Given a trace or a description of an agent behaving badly, this task asks you to name the design pattern that is missing or misapplied and choose the fix. Common cases are a loop that never stops or retries forever, a subagent that lacks information because it does not share the parent's history, a parent that acts before a background worker has reported, and context that grows until earlier content is lost. The fix targets the pattern, not the symptom.",
+      "points": [
+        "A background subagent first returns async_launched and delivers its report in a later turn; wait for the report before using it.",
+        "After a tool_result with is_error set to true, Claude may call the tool again, so cap retries in your loop and then report the failure.",
+        "A non-forked subagent does not see the parent's conversation; the delegation prompt must carry every decision it needs.",
+        "When an agent forgets earlier instructions late in a long run, check how the context window is being managed.",
+        "Anti-patterns: raising the timeout to hide a retry loop, assuming a subagent knows what the parent discussed, or composing a result while a worker is still running."
+      ],
+      "questions": [
+        "ccdv-f-007",
+        "ccdv-f-008",
+        "ccdv-f-009"
+      ]
+    },
+    {
+      "id": "2.1",
+      "title": "Messages API Mechanics",
+      "summary": "This task covers how requests and responses work in the Messages API and how to use them correctly in code. The API is stateless, so each request carries the conversation so far, with Claude's previous content sent back unchanged as the assistant turn. Tool use, streaming, images, thinking, prompt caching, structured output and stop reasons each come with rules about message order and content. You also choose between realtime requests and the Message Batches API for work that does not need an immediate answer.",
+      "points": [
+        "Send the full history each time, appending the response content unchanged, including thinking and tool_use blocks.",
+        "In the user message that returns tool results, the tool_result blocks come first and any text comes after them.",
+        "When streaming tool input, collect the partial_json fragments and parse them once content_block_stop arrives.",
+        "Use Message Batches for work with no interactive deadline; batch usage is billed at 50 percent of standard API prices.",
+        "Anti-patterns: sending only the latest user message, placing a note before the tool results, or parsing each streamed fragment on its own."
+      ],
+      "questions": [
+        "ccdv-f-010",
+        "ccdv-f-011",
+        "ccdv-f-012"
+      ]
+    },
+    {
+      "id": "2.2",
+      "title": "Application Boundary and Surface Behavior",
+      "summary": "This task looks at what crosses the line between your application and Claude, and at how Claude treats content depending on where it appears. You check whether one user's data can reach another user, whether untrusted input ends up somewhere it should not, and whether the schema and session design meet the stated requirements. For example, files uploaded with the Files API belong to the workspace, not to the user who uploaded them, so your backend must check ownership. In citation requests, only a document's source text can be cited, not its title or context fields.",
+      "points": [
+        "Files API files are scoped to the workspace, so authorize every file ID against the requesting user and never accept file IDs from untrusted sources.",
+        "Only text inside a document's source can be cited; title and context reach the model but cannot be cited.",
+        "Keep third-party content out of the system prompt; deliver it in tool results with its source labeled.",
+        "Check that the session design keeps each user's data out of other users' requests.",
+        "Anti-patterns: assuming uploads are private to the uploader, putting an important caveat in non-citable metadata, or trusting identifiers supplied by the client."
+      ],
+      "questions": [
+        "ccdv-f-014",
+        "ccdv-f-015"
+      ]
+    },
+    {
+      "id": "2.3",
+      "title": "Configuration and SDLC Integration",
+      "summary": "This task covers reading a Claude system's configuration and working out what it will do in each environment. The artifacts include CLAUDE.md files, Claude Code settings.json files, pinned model versions, versioned prompts, plugin dependencies and CI setup. In Claude Code, settings come from several levels and the highest level that sets a key wins, so a local file can override what the team committed. Pinning model versions and versioning prompts makes every change deliberate and testable.",
+      "points": [
+        "Commit shared hooks and permissions in .claude/settings.json; .claude/settings.local.json is personal and kept out of commits.",
+        "Settings precedence runs managed, command line, project local, shared project, then user.",
+        "Record the exact model ID each environment uses and change it only after the regression suite passes.",
+        "Version prompts alongside the code, so a change can be reviewed, tested and rolled back.",
+        "Anti-patterns: keeping a team hook in a local settings file, debugging a setting without checking higher-precedence sources, or changing the model in one environment without rerunning the tests."
+      ],
+      "questions": [
+        "ccdv-f-016",
+        "ccdv-f-017"
+      ]
+    },
+    {
+      "id": "2.4",
+      "title": "Integration Resilience",
+      "summary": "This task asks you to read failing integration code and its error output, find the defect and choose a fix that matches how the API defines its errors. Some errors are worth retrying, such as rate limits (429), overloaded (529) and other server errors, while a 400 invalid request fails the same way until the request itself is fixed. Streaming clients must handle the whole event sequence, including event types added later, and file ingestion must use the right content block for each file type.",
+      "points": [
+        "Fix the request after a 400 invalid_request_error; the SDK does not retry 400s, only 408, 409, 429, 500 and above, and connection errors.",
+        "Map PDFs to document blocks and PNG, JPEG, GIF and WebP images to image blocks.",
+        "Handle unknown streaming event types gracefully instead of aborting.",
+        "Separate failures worth retrying from those that need a code or input change, and cap the retries.",
+        "Anti-patterns: resending identical bytes after a validation error, applying one retry policy to every error, or sending every file as a document block."
+      ],
+      "questions": [
+        "ccdv-f-018",
+        "ccdv-f-019"
+      ]
+    },
+    {
+      "id": "3.1",
+      "title": "Claude Code Operation",
+      "summary": "This task covers using Claude Code correctly on each of its surfaces: the terminal CLI, the desktop app, IDE extensions, the web and mobile. It includes managing sessions, knowing how CLAUDE.md files at different levels combine, configuring settings.json, picking a permission mode, and running Claude Code headless in scripts and CI with the right output format. Built-in commands cover common operations inside a session.",
+      "points": [
+        "dontAsk mode denies any tool call that would need a prompt, while pre-approved tools still run; the docs suggest it for CI pipelines.",
+        "--output-format json returns one JSON object with the result, session ID and metadata; stream-json emits newline-delimited events; text is the default.",
+        "When several settings files set the same key, precedence decides which value wins.",
+        "Put team conventions in the project's CLAUDE.md and personal preferences in your user-level file.",
+        "Anti-patterns: running an unattended job in a mode that waits for approval, parsing a stream of events when one result object is needed, or putting personal preferences in the shared project file."
+      ],
+      "questions": [
+        "ccdv-f-020",
+        "ccdv-f-021"
+      ]
+    },
+    {
+      "id": "3.2",
+      "title": "Claude Code Customization and Extension",
+      "summary": "Teams extend Claude Code so their workflows run the same way every time. This task covers picking the right mechanism and packaging it: a Skill for a procedure Claude loads when relevant, a hook for an action that must run every time, a subagent for work that needs its own context, a slash command for a prompt people run by name, a rules file for conventions, and a plugin to bundle several of these for distribution. The choice depends on whether the behavior must happen every time, how often it is needed and who will install it.",
+      "points": [
+        "Use a hook when something must happen on every matching event, such as a PostToolUse hook that runs the formatter after each Edit.",
+        "Keep SKILL.md short and link supporting files from it; Claude loads them only when needed.",
+        "Bundle skills, agents, hooks and MCP servers in a plugin when teams need to install them together.",
+        "Use a subagent when the work would flood the main conversation with detail.",
+        "Anti-patterns: relying on a wiki checklist or a skill for a step that must always run, or packing a long reference dictionary into the main skill file."
+      ],
+      "questions": [
+        "ccdv-f-022",
+        "ccdv-f-023"
+      ]
+    },
+    {
+      "id": "4.1",
+      "title": "Evaluation Design",
+      "summary": "This task covers building an evaluation that measures the quality goal that actually matters for a Claude feature. You start with specific, measurable success criteria, build a test set that mirrors real traffic including edge cases, and choose graders: exact code checks where there is one right answer, LLM-as-judge graders calibrated against human labels where judgment is needed, and people only where nothing else will do. Regression tests and behavioral checks then stop quality from slipping as prompts and models change.",
+      "points": [
+        "Measure what the release depends on, such as the rate of exactly preserved names, not just speed.",
+        "Mirror the production distribution, including blank, irrelevant and ambiguous inputs.",
+        "Prefer code-based grading, such as exact match, when there is one right answer; it is the fastest and most reliable method.",
+        "Calibrate LLM graders against human-labeled examples before relying on them.",
+        "Anti-patterns: testing only clean inputs, tracking an operational metric in place of a quality one, or using slow human review for checks that code can do."
+      ],
+      "questions": [
+        "ccdv-f-024",
+        "ccdv-f-025",
+        "ccdv-f-026"
+      ]
+    },
+    {
+      "id": "4.2",
+      "title": "Failure-Mode Diagnosis",
+      "summary": "This task asks you to read a trace or reproduce a problem, name the failure mode and decide whether it comes from your integration code or from the model's output. Failure modes include hallucination, refusal, doing too little, losing context, drifting from the required format and giving inconsistent answers. A refusal arrives as a normal HTTP 200 response with stop_reason refusal, so code that treats every 200 as an answer misreports it. The recovery should deal with the cause rather than hide the symptom.",
+      "points": [
+        "Branch on stop_reason; an HTTP 200 does not mean an answer exists.",
+        "A client that aborts on an unfamiliar streaming event has an integration defect, not a model problem.",
+        "Compare the request that was sent with what the model returned to decide which side is at fault.",
+        "Check for a refusal before parsing structured output, since a refusal may not match the schema.",
+        "Anti-patterns: retrying a refusal as if it were a transient error, blaming the model for a parser bug, or patching the output text instead of fixing the cause."
+      ],
+      "questions": [
+        "ccdv-f-027",
+        "ccdv-f-028"
+      ]
+    },
+    {
+      "id": "5.1",
+      "title": "Generation Mechanics and Model Options",
+      "summary": "This task covers the mechanics behind what Claude produces: tokens, context windows, sampling and non-determinism, and options such as adaptive thinking and effort levels. Understanding them lets you predict and control behavior, for example why a request with tools and images uses far more input tokens than its user text suggests. Effort is set per request and trades thoroughness against speed and token use.",
+      "points": [
+        "Count tokens for the whole request, including the system prompt, tools, images and PDFs; the token-counting endpoint takes the complete request.",
+        "Set effort per request with output_config.effort, and lower it for simple tasks once your own tests confirm quality.",
+        "The default effort level differs between models, so check what applies when you do not set it.",
+        "Output can vary between runs, so judge behavior over several runs rather than one.",
+        "Anti-patterns: estimating request size from the length of the user's text, keeping a higher setting that tests show is unnecessary, or treating a single sample as fixed behavior."
+      ],
+      "questions": [
+        "ccdv-f-029",
+        "ccdv-f-030"
+      ]
+    },
+    {
+      "id": "5.2",
+      "title": "Model Tier Selection and Release Planning",
+      "summary": "This task covers choosing a model tier by weighing quality, latency and cost against the task's requirements, and planning for behavior changes when new models are released. Start by ruling out every option that misses a hard limit, then choose the cheapest of those that remain. Before an upgrade, benchmark both versions on your real prompts and representative data, because public benchmarks may not reflect your workload.",
+      "points": [
+        "Treat measured floors and ceilings as filters, then compare cost among the options that pass.",
+        "Benchmark the current and the new version on your own prompts and data before switching.",
+        "Keep a regression suite so each new release can be compared with the current one.",
+        "Consider combining models, with a cheaper model for bulk work and a stronger one where it is needed.",
+        "Anti-patterns: upgrading because a public benchmark improved, or choosing the cheapest tier without checking the latency or quality limit."
+      ],
+      "questions": [
+        "ccdv-f-031",
+        "ccdv-f-032"
+      ]
+    },
+    {
+      "id": "5.3",
+      "title": "Cost Diagnosis and Optimization",
+      "summary": "Given usage or cost data, this task asks you to find what drives most of the spend, choose the fix that targets it and estimate the saving. Options include prompt caching, with breakpoints placed so stable content is reused, the Message Batches API for work without a deadline, token budgets, and keeping large intermediate data out of the conversation. The right fix depends on where the tokens actually go.",
+      "points": [
+        "Message Batches suit work with no interactive deadline and are billed at 50 percent of standard prices.",
+        "Programmatic tool calling lets Claude run tools from a script in the code execution sandbox, so intermediate results never enter the conversation.",
+        "Place cache breakpoints after stable content; you can set up to 4 to cache sections that change at different rates.",
+        "Estimate the saving from the same usage data that showed the problem, and measure it again after the change.",
+        "Anti-patterns: optimizing a minor cost while the main driver goes untouched, paying full price for work that has no deadline, or passing every intermediate result through the model."
+      ],
+      "questions": [
+        "ccdv-f-033",
+        "ccdv-f-034"
+      ]
+    },
+    {
+      "id": "6.1",
+      "title": "Context Management for Long-Running Sessions",
+      "summary": "Long sessions and agents gather old tool output, outdated instructions and unneeded definitions until behavior degrades. This task covers diagnosing that bloat or drift and choosing the technique that fixes it: compaction, clearing old tool results with context editing, keeping work inside subagents, deferring tool definitions with tool search, or starting a fresh session when the history is no longer useful. The right choice depends on what is filling the space: stale tool output calls for clearing it, a large tool catalog calls for deferring definitions, and a history full of abandoned work calls for a new session.",
+      "points": [
+        "Context editing removes old tool_result blocks once they have served their purpose, while recent discussion stays.",
+        "Tools marked defer_loading: true are still sent in tools but enter context only when tool search finds them.",
+        "Subagents keep verbose intermediate work in their own context.",
+        "Start a fresh session when the history is mostly abandoned work.",
+        "Anti-patterns: restarting and losing the current task when only old results are the problem, or loading a large tool catalog into every request."
+      ],
+      "questions": [
+        "ccdv-f-035",
+        "ccdv-f-036"
+      ]
+    },
+    {
+      "id": "6.2",
+      "title": "Prompt Revision",
+      "summary": "This task starts from a regression evaluation that shows a gap between what a prompt should produce and what it does. You revise the prompt with clearer instructions, better placement between the system prompt and the user turn, examples, output constraints and cleaned-up input, and then rerun the evaluation so the fix holds. For long documents, prompts work better with the documents first and the question at the end.",
+      "points": [
+        "For long inputs, put the documents at the top and the query last; Anthropic reports up to 30 percent better responses in its tests.",
+        "When prose rules fail on edge cases, add matched examples in <example> tags; 3 to 5 work best.",
+        "Use XML tags to separate documents, instructions and input.",
+        "Keep the failing cases in the regression suite so the gap stays closed.",
+        "Anti-patterns: rewording instructions without rerunning the evaluation, burying the question in front of a large document bundle, or fixing one case while breaking others."
+      ],
+      "questions": [
+        "ccdv-f-037",
+        "ccdv-f-038"
+      ]
+    },
+    {
+      "id": "6.3",
+      "title": "Structured Output and Defensive Parsing",
+      "summary": "Downstream code needs model output in a predictable shape. This task covers using structured outputs with strict schemas, validating each response, and handling the cases where output does not match, such as a refusal or a free-text fallback. JSON outputs constrain Claude's response, strict tool use validates the parameters of tool calls, and the two can be combined in one request.",
+      "points": [
+        "Check stop_reason before parsing; on a refusal the output may not match the schema.",
+        "JSON outputs cover only Claude's direct response; use strict tool use to validate tool-call parameters.",
+        "Still check business rules, such as totals that must add up, in your own code.",
+        "Give responses that cannot be parsed a defined path, such as logging and a retry or a human review queue.",
+        "Anti-patterns: parsing before checking why the response ended, assuming a response schema also constrains tool calls, or crashing on the first malformed reply."
+      ],
+      "questions": [
+        "ccdv-f-039",
+        "ccdv-f-040"
+      ]
+    },
+    {
+      "id": "6.4",
+      "title": "Grounding and Source Citation",
+      "summary": "This task covers requests that must answer only from supplied documents, cite where each answer came from and say \"not found\" when the documents do not contain the answer. It also covers deciding whether to put the whole document set in context or to retrieve only the relevant passages, based on corpus size, cost and how often the content changes. With the citations feature, only a document's source text can be cited.",
+      "points": [
+        "Tell Claude to use only the supplied documents and to answer \"not found\" when they do not contain the answer.",
+        "Put any text that must be citable in the document's source, not in its title or context.",
+        "Retrieve relevant passages when the corpus is large or changes often; put the full set in context when it is small and stable.",
+        "PDF citation page numbers are 1-indexed with an exclusive end page, so a citation from page 3 to page 5 covers pages 3 and 4.",
+        "Anti-patterns: letting general knowledge fill gaps in a closed-book task, or loading a large corpus into every request."
+      ],
+      "questions": [
+        "ccdv-f-041",
+        "ccdv-f-015",
+        "ccdv-f-013"
+      ]
+    },
+    {
+      "id": "7.1",
+      "title": "Prompt Injection and Jailbreak Defense",
+      "summary": "An agent that reads untrusted content, such as emails, web pages or uploaded files, can be redirected by instructions hidden in that content. This task covers assessing that exposure and choosing layered defenses that prevent data leaks and unintended actions while the agent still does its job. A core step is to keep third-party content out of the system prompt, deliver it in tool results with its source labeled, and state the trust policy in the system prompt.",
+      "points": [
+        "Deliver third-party content in tool_result blocks, label where it came from, and state the trust policy in the system prompt.",
+        "Wrap untrusted strings in a JSON object rather than concatenating them, so the boundaries are unambiguous.",
+        "Limit the tools available to an agent that reads untrusted input.",
+        "Monitor for successful injections and turn them into test cases.",
+        "Anti-patterns: concatenating retrieved content into the system instructions, relying on a single prompt-level defense, or giving a content-reading agent tools it does not need."
+      ],
+      "questions": [
+        "ccdv-f-042"
+      ]
+    },
+    {
+      "id": "7.2",
+      "title": "Deterministic Guardrails and Least Privilege",
+      "summary": "A prompt can tell an agent what not to do, but only code can make sure it cannot. This task covers layering guardrails, granting each agent only the permissions it needs, and using hooks so destructive actions are blocked even under adversarial instructions. In the Agent SDK, a PreToolUse hook can inspect a call and deny it before the tool runs.",
+      "points": [
+        "Check the target in a PreToolUse callback and return a deny decision for protected records.",
+        "Set onFailure to block on the matcher, so a guard that crashes blocks the call instead of letting it through.",
+        "In unattended Claude Code runs, dontAsk mode denies anything that has not been pre-approved.",
+        "Give each agent the smallest set of tools and permissions its task needs.",
+        "Anti-patterns: relying on a prompt rule to protect sealed records, writing guards that fail open, or granting broad permissions to save configuration time."
+      ],
+      "questions": [
+        "ccdv-f-043",
+        "ccdv-f-020"
+      ]
+    },
+    {
+      "id": "7.3",
+      "title": "API Key and Credential Handling",
+      "summary": "This task covers keeping Anthropic API keys and other credentials safe in development and production. Keys stay on the server: client apps call your backend, which calls the API, so no key ships to users. Scope each key to the workspace that needs it, keep environments separate, rotate keys and monitor how they are used. If a key leaks, disable or delete it at once, because removing the place where it was exposed does not stop copies from working.",
+      "points": [
+        "Proxy API calls through your server instead of embedding keys in client code.",
+        "Disable or delete a leaked key; Disable can be undone with Re-enable, while Delete is permanent.",
+        "Give a service that needs one workspace a key scoped to that workspace; an organization-scoped key works across several.",
+        "Use separate keys for test and production, and rotate them.",
+        "Anti-patterns: shipping a key inside a mobile or browser app, deleting the transcript instead of the key, or giving a test service an organization-wide credential."
+      ],
+      "questions": [
+        "ccdv-f-044",
+        "ccdv-f-045"
+      ]
+    },
+    {
+      "id": "8.1",
+      "title": "Tool Design and Response Shaping",
+      "summary": "This task covers building a tool for an integration: its schema, a description that tells Claude when and how to call it, results trimmed to what Claude needs, error handling, whether it runs on the client or the server, and whether a person must approve calls. Descriptions matter more than anything else for tool performance and should state limits and caveats. Errors should come back as tool results flagged with is_error and a message that says what to try next.",
+      "points": [
+        "Write detailed descriptions that include what the tool does not return, such as forecasts rather than measurements.",
+        "Return failures with is_error set to true and guidance for a corrected retry.",
+        "Return a small, actionable result instead of a raw dump.",
+        "Assemble a tool set that fits the task; a large catalog can be deferred with tool search.",
+        "Anti-patterns: one-line descriptions, reporting failures as normal empty results, or returning whole records when Claude needs one field."
+      ],
+      "questions": [
+        "ccdv-f-046",
+        "ccdv-f-047"
+      ]
+    },
+    {
+      "id": "8.2",
+      "title": "MCP Server Development and Integration",
+      "summary": "This task covers building, deploying and connecting an MCP server. A server can expose tools, which are actions Claude can call, resources, which are read-only data identified by URI, and prompts. You choose a transport, stdio for a local process or HTTP for a remote server, and set up authentication. With stdio, stdout carries only protocol messages, so logs go to stderr.",
+      "points": [
+        "With stdio, never write anything to stdout that is not an MCP message; send logs to stderr.",
+        "Expose reference data as resources, which clients list and read with resources/list and resources/read.",
+        "Expose actions as tools, which clients discover with tools/list and run with tools/call.",
+        "The Messages API MCP connector needs a server reachable over HTTP; it cannot connect a local stdio server directly.",
+        "Anti-patterns: printing a startup banner to stdout, modeling read-only data as executable tools, or exposing a remote server without authentication."
+      ],
+      "questions": [
+        "ccdv-f-048",
+        "ccdv-f-049"
+      ]
+    },
+    {
+      "id": "8.3",
+      "title": "Capability Mechanism Selection",
+      "summary": "Claude can gain abilities through built-in tools, custom tools, Skills and MCP servers. This task asks you to choose the right one for a use case, based on where the capability has to live, who will maintain it and how Claude finds and calls it. Skills give Claude procedural knowledge, while tools and MCP servers give it a working connection to systems and data.",
+      "points": [
+        "Use an MCP server when several clients need the same callable connection to a service.",
+        "Use a Skill when Claude needs to know how to do a task, not new access.",
+        "Use a custom tool for an operation that belongs to one application.",
+        "Use a built-in tool when one already does the job.",
+        "Anti-patterns: writing a Skill to provide access it cannot give, rebuilding one integration as custom tools in every client, or writing a custom tool for something a built-in tool covers."
+      ],
+      "questions": [
+        "ccdv-f-050"
+      ]
+    }
+  ],
+  "questions": {
+    "ccdv-f-001": {
+      "scenario": "You build a Managed Agents prototype for public datasets. Nobody on the team can operate worker infrastructure, and each session needs isolated code execution.",
+      "question": "Which environment fits the ownership constraint?",
+      "options": {
+        "A": "Share a team-managed shell for all sessions",
+        "B": "Run a self-hosted worker per user",
+        "C": "Replace execution with a request for sample code",
+        "D": "Choose an Anthropic-managed cloud environment"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "That loses isolation and requires maintenance.",
+        "B": "The team would operate those workers.",
+        "C": "Suggested code does not perform the work.",
+        "D": "In a cloud environment (the default) Anthropic runs an isolated container for each session, and the comparison lists \"Nothing\" under what you operate; self-hosted sandboxes are only for tools that must run on your own infrastructure."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/choosing-an-environment.md",
+          "section": "Start with a cloud environment"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/choosing-an-environment.md",
+          "section": "Compare the options"
+        }
+      ]
+    },
+    "ccdv-f-002": {
+      "scenario": "You build a glossary importer. Every submission must pass the same external terminology check before Claude drafts definitions, but an autonomous planner occasionally skips it.",
+      "question": "Which workflow makes the sequence dependable?",
+      "options": {
+        "A": "Increase the planner's reasoning effort",
+        "B": "Ask another agent to critique finished definitions",
+        "C": "Put the checker last in a suggested plan",
+        "D": "Gate drafting in code on checker success"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "More reasoning leaves the check discretionary.",
+        "B": "That checks work after drafting.",
+        "C": "Drafting may precede validation.",
+        "D": "The docs say explicit prompt chaining (separate, sequential API calls) is still useful when you must enforce a specific pipeline structure; making drafting a later call that runs only after the checker passes guarantees the order."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+          "section": "Chain complex prompts"
+        }
+      ]
+    },
+    "ccdv-f-003": {
+      "scenario": "You develop a build assistant for independent mobile and desktop packages. Both investigations produce extensive logs and sharing them crowds out the final comparison.",
+      "question": "Which split best preserves relevant evidence?",
+      "options": {
+        "A": "Have each worker rerun both builds",
+        "B": "Return failure references from isolated workers",
+        "C": "Replace the comparison with the first passing build",
+        "D": "Interleave both logs in one prompt"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "The redundant tests fail to partition the work.",
+        "B": "Each subagent runs in its own conversation, so its intermediate tool calls and results (the verbose logs) stay inside it and only its final message returns to the parent; independent subagents can also run in parallel.",
+        "C": "One success cannot describe both targets.",
+        "D": "The comparator still processes every line."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+          "section": "Subagent orchestration"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+          "section": "Benefits of using subagents"
+        }
+      ]
+    },
+    "ccdv-f-004": {
+      "scenario": "You create an SDK specialist for checking translation placeholders. It is rarely chosen because its routing field says only “helper,” although its internal prompt is detailed.",
+      "question": "Which field should describe when to delegate?",
+      "options": {
+        "A": "The agent definition's description",
+        "B": "The worker's output footer",
+        "C": "The tools array",
+        "D": "The parent session ID"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "In AgentDefinition, the required `description` field is the natural-language description of when to use the agent; the `prompt` only shapes behaviour after delegation, so a vague description like \"helper\" rarely gets chosen.",
+        "B": "The footer arrives after selection.",
+        "C": "It defines capabilities rather than the routing description.",
+        "D": "Identity does not describe the specialty."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+          "section": "AgentDefinition configuration"
+        }
+      ]
+    },
+    "ccdv-f-005": {
+      "scenario": "You add SDK timing instrumentation for a rendering tool. The current callback runs before execution and records no completed result.",
+      "question": "Which event should capture the returned result?",
+      "options": {
+        "A": "Session initialization",
+        "B": "PreToolUse for the render tool",
+        "C": "Subagent start",
+        "D": "PostToolUse for render"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "The render may happen much later.",
+        "B": "The tool has yet to execute.",
+        "C": "The launch says nothing about a particular return value.",
+        "D": "The SDK fires PostToolUse after a tool has returned a result, so a callback there receives the completed output; PreToolUse fires when a tool is about to be called, before any result exists."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/hooks.md",
+          "section": "How hooks work"
+        }
+      ]
+    },
+    "ccdv-f-006": {
+      "scenario": "You implement a Python Agent SDK loop for a classroom demo. The instructor needs a fixed ceiling on turns regardless of spending, but a cost cap yields variable run lengths.",
+      "question": "Which option directly controls that ceiling?",
+      "options": {
+        "A": "Ask the agent to stop when satisfied",
+        "B": "Set max_turns",
+        "C": "Lower max_budget_usd",
+        "D": "Shorten the initial prompt"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "Completion remains discretionary.",
+        "B": "`max_turns` caps the number of turns (default: no limit) and ends the run with `error_max_turns`; `max_budget_usd` stops at an estimated spend, so the number of turns it allows varies with each turn's cost.",
+        "C": "Cost per turn can vary.",
+        "D": "Input brevity imposes no turn ceiling."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop.md",
+          "section": "Turns and budget"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop.md",
+          "section": "Turns and messages"
+        }
+      ]
+    },
+    "ccdv-f-007": {
+      "scenario": "You integrate an SDK research worker. The parent starts composing a comparison as soon as the tool returns async_launched and one report is missing.",
+      "question": "Which change addresses the trace?",
+      "options": {
+        "A": "Wait for the actual worker report before comparing",
+        "B": "Parse the acknowledgement as the final report",
+        "C": "Immediately launch another copy",
+        "D": "Remove the missing source from the comparison"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "A spawned subagent runs in the background by default: the Agent tool result has status \"async_launched\" and the report arrives in a later turn, so the comparison must wait for that report (or a blocking call returning \"completed\").",
+        "B": "It indicates launch only.",
+        "C": "Duplication supplies no completion check.",
+        "D": "The task still requires its report."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+          "section": "Choose whether Claude waits for subagents"
+        }
+      ]
+    },
+    "ccdv-f-008": {
+      "scenario": "You operate a custom API loop. A failed lookup returns is_error and Claude repeatedly requests the same unavailable service until the host times out.",
+      "question": "Which guard should you add?",
+      "options": {
+        "A": "Increase the host timeout without bounding retries",
+        "B": "Bound retries and report failure",
+        "C": "Strip the error flag and return empty data",
+        "D": "Repeat the error message twice per attempt"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "The cycle can continue longer.",
+        "B": "After a tool_result with `is_error: true`, Claude might call the tool again with a new tool_use block, so the docs tell you to limit how many retries your loop allows; then report the failure instead of looping.",
+        "C": "That conceals the service failure.",
+        "D": "A longer message does not bound execution."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls.md",
+          "section": "Handling errors with is_error"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls.md",
+          "section": "Handling results from client tools"
+        }
+      ]
+    },
+    "ccdv-f-009": {
+      "scenario": "You debug a non-forked SDK worker. It can read the specified file, but applies a rule that the parent had replaced during discussion.",
+      "question": "Which change fixes the handoff most directly?",
+      "options": {
+        "A": "Include the final rule in delegation",
+        "B": "Repeat the old rule in the parent chat",
+        "C": "Let the worker infer policy from the filename",
+        "D": "Grant file editing access"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "A non-fork subagent starts without the parent's conversation history; the Agent tool's prompt string is the only content passed from parent to subagent, so decisions it needs must be written into that prompt.",
+        "B": "The worker still lacks the final decision.",
+        "C": "The filename does not encode the discussion.",
+        "D": "The missing fact is a decision, not a permission."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+          "section": "What subagents inherit"
+        }
+      ]
+    },
+    "ccdv-f-010": {
+      "scenario": "You build a stateless Messages client for a word game. Follow-up requests send only the latest guess, so Claude loses earlier clues.",
+      "question": "Which request construction maintains continuity?",
+      "options": {
+        "A": "Add only the newest assistant sentence",
+        "B": "Include prior turns with unchanged assistant content before the new guess",
+        "C": "Send the previous HTTP request ID as the only clue",
+        "D": "Reuse the same network connection"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "That discards earlier clues.",
+        "B": "The Messages API is stateless, so every request carries the full history: append the response `content` unchanged as an `assistant` message (thinking and tool_use blocks included), then add the next `user` message.",
+        "C": "A request identifier contains no conversation content.",
+        "D": "Connection reuse supplies no message history."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages.md",
+          "section": "Multiple conversational turns"
+        }
+      ]
+    },
+    "ccdv-f-011": {
+      "scenario": "You maintain a synchronous client tool integration. A note precedes the tool_result block in the next user message, and the API rejects the sequence.",
+      "question": "Which edit preserves the note and fixes ordering?",
+      "options": {
+        "A": "Insert a separate note between tool use and result",
+        "B": "Put results inside an assistant message",
+        "C": "Send only the note with the result ID",
+        "D": "Move the note after the result blocks"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "That interrupts the required adjacency.",
+        "B": "Client results belong in the user turn.",
+        "C": "The expected result block is missing.",
+        "D": "In the user message that carries tool results, the `tool_result` blocks must come first in the content array and any text must come after all of them; the results must also directly follow the tool_use message."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls.md",
+          "section": "Handling results from client tools"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages.md",
+          "section": "Multiple conversational turns"
+        }
+      ]
+    },
+    "ccdv-f-012": {
+      "scenario": "You stream a map tool call through raw API events. Your client tries to decode every partial_json fragment independently and fails on split strings.",
+      "question": "Which parsing strategy fixes this?",
+      "options": {
+        "A": "Parse accumulated input at content_block_stop",
+        "B": "Keep just the final fragment",
+        "C": "Add a closing brace to each fragment",
+        "D": "Decode each input fragment into its own complete object"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Tool input streams as `input_json_delta` events whose `partial_json` values are fragments of one JSON string; the docs say to accumulate them and parse once `content_block_stop` arrives, or use the SDK streaming helpers.",
+        "B": "That loses the beginning of the object.",
+        "C": "Artificial closings cannot reconstruct split values.",
+        "D": "String boundaries can cross events."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/streaming.md",
+          "section": "Input JSON delta"
+        }
+      ]
+    },
+    "ccdv-f-013": {
+      "scenario": "You build a PDF citation viewer. A citation with start_page_number 3 and end_page_number 5 highlights three pages instead of the referenced span.",
+      "question": "Which pages should the viewer highlight?",
+      "options": {
+        "A": "Pages 3 through 5",
+        "B": "Page 3 only",
+        "C": "Pages 3 and 4",
+        "D": "Pages 4 and 5"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "That treats the end as inclusive.",
+        "B": "Page 4 is also before the exclusive end.",
+        "C": "Citation page numbers are 1-indexed with an exclusive end page, so `start_page_number` 3 with `end_page_number` 5 covers pages 3 and 4 only.",
+        "D": "That shifts a one-based start forward."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/citations.md",
+          "section": "Citation indices"
+        }
+      ]
+    },
+    "ccdv-f-014": {
+      "scenario": "You design a multi-user file summarizer in one API workspace. The backend accepts arbitrary client-supplied file IDs and mistakenly assumes each upload is private to its uploader.",
+      "question": "Which boundary should you enforce?",
+      "options": {
+        "A": "Ask Claude to infer the owner from the document",
+        "B": "Require a descriptive filename",
+        "C": "Trust any ID that resolves successfully",
+        "D": "Authorize each file ID against the user"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "That exposes content before authorization.",
+        "B": "A name does not authorize access.",
+        "C": "Other users' files can resolve in that workspace.",
+        "D": "Files are scoped to the workspace they were uploaded in and any request in that workspace can reference them, so the docs say never to accept file IDs from untrusted sources; your app must check ownership per user."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/files.md",
+          "section": "File lifecycle"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/secure-deployment.md",
+          "section": "Keep untrusted input away from powerful tools"
+        }
+      ]
+    },
+    "ccdv-f-015": {
+      "scenario": "You develop a cited answer service. An important caveat appears only in document context metadata, so the interface cannot cite that caveat directly.",
+      "question": "Which change makes it citable?",
+      "options": {
+        "A": "Ask for more citations without changing the document",
+        "B": "Copy it into the title",
+        "C": "Expand the context metadata",
+        "D": "Put the caveat in the document source text"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "The caveat remains ineligible.",
+        "B": "Title metadata is outside the citable source.",
+        "C": "More metadata leaves the caveat outside the source.",
+        "D": "Only text inside a document's `source` content can be cited; `title` and `context` are passed to the model but not used toward cited content, so the caveat must move into the source text."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/citations.md",
+          "section": "Citable versus non-citable content"
+        }
+      ]
+    },
+    "ccdv-f-016": {
+      "scenario": "You maintain a Claude Code project whose shared hook works only on your machine. It lives in settings.local.json and fresh clones lack it.",
+      "question": "Which change distributes the default through Git?",
+      "options": {
+        "A": "Keep it local and rename the hook",
+        "B": "Move it to personal global settings",
+        "C": "Commit the hook in .claude/settings.json",
+        "D": "Add the hook's name to release notes"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "The file remains outside shared configuration.",
+        "B": "Other users do not receive those settings.",
+        "C": "Committing `.claude/settings.json` gives everyone who clones the repository the same permissions, hooks and plugin settings, while `.claude/settings.local.json` is personal and Claude Code keeps it out of commits.",
+        "D": "Release notes do not install a hook."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/settings.md",
+          "section": "Share settings with your team"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/settings.md",
+          "section": "Keep personal settings out of a repository"
+        }
+      ]
+    },
+    "ccdv-f-017": {
+      "scenario": "You debug a scalar Claude Code setting. User and shared project values agree, but a conflicting project-local value takes effect with no managed or CLI override.",
+      "question": "Which change restores the shared value for that developer?",
+      "options": {
+        "A": "Remove the conflicting project-local override",
+        "B": "Rewrite the same user value",
+        "C": "Delete the user setting alone",
+        "D": "Recommit the unchanged project value"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Precedence runs managed, command line, project local (`.claude/settings.local.json`), shared project, then user, and the highest level that sets a key wins; removing the local value lets the shared project value apply.",
+        "B": "User settings rank below local settings.",
+        "C": "The higher-priority conflict remains.",
+        "D": "The local override still wins."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/settings.md",
+          "section": "Settings precedence"
+        }
+      ]
+    },
+    "ccdv-f-018": {
+      "scenario": "You integrate uploaded PDFs and PNGs into a Messages application. The adapter sends every file as a document block and image requests fail.",
+      "question": "Which mapping corrects the adapter?",
+      "options": {
+        "A": "Use document blocks with PNG filenames ending in .pdf",
+        "B": "Pass the file IDs as ordinary question text",
+        "C": "Use image blocks for PNG and document blocks for PDF",
+        "D": "Use image blocks for both formats"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "Renaming leaves the media unchanged.",
+        "B": "Text alone supplies no file content block.",
+        "C": "The Files API maps PDFs (`application/pdf`) to a `document` content block and PNG, JPEG, GIF and WebP images to an `image` block, so the block type must follow the file's media type.",
+        "D": "PDF input belongs in a document block."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/files.md",
+          "section": "File types and content blocks"
+        }
+      ]
+    },
+    "ccdv-f-019": {
+      "scenario": "You operate a raw HTTP client. A malformed request gets a 400 validation error naming an invalid field, yet the worker keeps resending identical bytes.",
+      "question": "What should the worker do first?",
+      "options": {
+        "A": "Correct the invalid field before resubmitting",
+        "B": "Retry with exponential delays but identical content",
+        "C": "Move the same malformed payload to another queue",
+        "D": "Rotate credentials after each attempt"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "A 400 `invalid_request_error` means a problem with the format or content of the request itself; the SDK does not even retry 400s (only 408, 409, 429, 500+ and connection errors), so resending identical bytes cannot succeed.",
+        "B": "Waiting cannot repair the invalid field.",
+        "C": "Queue placement leaves validation unchanged.",
+        "D": "The reported error concerns the payload."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/api/errors.md",
+          "section": "HTTP errors"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/api/errors.md",
+          "section": "Retries"
+        }
+      ]
+    },
+    "ccdv-f-020": {
+      "scenario": "You run Claude Code without an operator or approval extensions. Preauthorized tools should run, but anything requiring a prompt must be denied automatically.",
+      "question": "Which permission mode fits?",
+      "options": {
+        "A": "acceptEdits",
+        "B": "bypassPermissions",
+        "C": "default with a reminder to avoid prompts",
+        "D": "dontAsk"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "Automatic edit acceptance is a different policy.",
+        "B": "Skipping checks removes the required restriction.",
+        "C": "A reminder does not impose automatic denial.",
+        "D": "`dontAsk` auto-denies every tool call that would otherwise prompt, while pre-approved calls (`permissions.allow` rules, PreToolUse hook approvals) and no-approval actions such as reads still run; the docs suggest it for CI pipelines."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/permission-modes.md",
+          "section": "Deny tool calls that need approval with dontAsk mode"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/permission-modes.md",
+          "section": "Available modes"
+        }
+      ]
+    },
+    "ccdv-f-021": {
+      "scenario": "You add a Claude Code step to a build. A consumer expects one JSON result with session metadata, but the job currently emits a sequence of events.",
+      "question": "Which output format should you request?",
+      "options": {
+        "A": "Ask for prose containing the session name",
+        "B": "--output-format json",
+        "C": "--output-format stream-json",
+        "D": "--output-format text"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "Prose cannot supply the specified machine-readable envelope.",
+        "B": "`--output-format json` returns one structured JSON object with the result, session ID and metadata; `stream-json` emits newline-delimited JSON events and `text`, the default, is plain text.",
+        "C": "It produces multiple event lines.",
+        "D": "Plain text omits the structured metadata envelope."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/headless.md",
+          "section": "Get structured output"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/headless.md",
+          "section": "Stream responses"
+        }
+      ]
+    },
+    "ccdv-f-022": {
+      "scenario": "You maintain a Claude Code skill with a lengthy field dictionary. Most runs need only a few instructions and the dictionary makes the main skill file difficult to scan.",
+      "question": "Which package change preserves access on demand?",
+      "options": {
+        "A": "Delete the dictionary and retain its title",
+        "B": "Link a supporting file from SKILL.md",
+        "C": "Copy the dictionary into every example",
+        "D": "Move all definitions into global startup guidance"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "The reference material is lost.",
+        "B": "A skill directory can hold extra files; referencing them from SKILL.md tells Claude what each contains and when to load it, so large reference docs load only when needed rather than on every run.",
+        "C": "That expands the main file further.",
+        "D": "Unrelated tasks would receive the same bulk text."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/skills.md",
+          "section": "Add supporting files"
+        }
+      ]
+    },
+    "ccdv-f-023": {
+      "scenario": "You automate formatting after successful edits in Claude Code. A wiki checklist is often missed and the formatter must run on each matching edit event.",
+      "question": "Which extension should trigger the formatter?",
+      "options": {
+        "A": "An optional formatting skill invoked manually",
+        "B": "A review agent started weekly",
+        "C": "A longer paragraph in CLAUDE.md",
+        "D": "A PostToolUse hook matching Edit"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "Invocation can still be skipped.",
+        "B": "Weekly review misses the required timing.",
+        "C": "Guidance alone does not attach a callback.",
+        "D": "Hooks run your own command at fixed points in Claude's loop; a `PostToolUse` hook with an Edit matcher runs after every matching edit whether or not Claude remembers the rule, which a checklist or skill cannot guarantee."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/best-practices.md",
+          "section": "Enforce steps with hooks"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/hooks-guide.md",
+          "section": "Auto-format code after edits"
+        }
+      ]
+    },
+    "ccdv-f-024": {
+      "scenario": "You evaluate a translation assistant. The dashboard tracks speed alone, although the release decision depends on preserving named entities.",
+      "question": "Which metric should you add first?",
+      "options": {
+        "A": "Average output length",
+        "B": "Average time per translation",
+        "C": "Exact name preservation rate",
+        "D": "Percentage of requests returning text"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "Length cannot identify name substitutions.",
+        "B": "Speed already appears on the dashboard.",
+        "C": "Good success criteria are specific and measurable and match the task's fidelity needs; a quantitative rate of exactly preserved names measures what the release depends on, while speed is only an operational metric.",
+        "D": "A completed translation can still change names."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests.md",
+          "section": "Define your success criteria"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests.md",
+          "section": "Common success criteria"
+        }
+      ]
+    },
+    "ccdv-f-025": {
+      "scenario": "You maintain a classifier test suite. Accuracy is excellent on clean inputs but the live queue includes many blank and ambiguous submissions that cause mistakes.",
+      "question": "Which test change addresses the discrepancy?",
+      "options": {
+        "A": "Score only the fastest responses",
+        "B": "Duplicate clean cases until the suite doubles",
+        "C": "Include labeled blank and ambiguous cases reflecting production traffic",
+        "D": "Drop failed live submissions from analysis"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "Speed selection does not represent live input variety.",
+        "B": "Volume alone leaves the missing cohort absent.",
+        "C": "The first eval design principle is to mirror your real-world task distribution and include edge cases, such as irrelevant or nonexistent input and ambiguous cases where even humans would disagree.",
+        "D": "That hides the reported defect."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests.md",
+          "section": "Eval design principles"
+        }
+      ]
+    },
+    "ccdv-f-026": {
+      "scenario": "You test a Claude export whose only acceptance rule is exact agreement with a known sequence of category codes. Human review is slowing every build.",
+      "question": "Which grader should you use first?",
+      "options": {
+        "A": "A programmatic comparison with the expected sequence",
+        "B": "A human panel ranking readability",
+        "C": "A count of output elements",
+        "D": "A model scoring semantic similarity"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "The docs rank code-based grading, such as an exact match `output == golden_answer`, as the fastest, most reliable and most scalable method, and say to avoid slow, expensive human grading when possible.",
+        "B": "Readability is outside the contract.",
+        "C": "Matching lengths can hide reordering.",
+        "D": "Close meanings can mask unequal codes."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests.md",
+          "section": "Grade your evaluations"
+        }
+      ]
+    },
+    "ccdv-f-027": {
+      "scenario": "You debug a raw streaming client after an event type is added. Known text events are still valid, but the client aborts on an unfamiliar optional event.",
+      "question": "Which change addresses the integration defect?",
+      "options": {
+        "A": "Append unknown payloads to the displayed text",
+        "B": "Ask Claude to avoid new event names",
+        "C": "Classify every unfamiliar event as completion",
+        "D": "Tolerate unknown event types"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "They are not necessarily text deltas.",
+        "B": "The failure is in protocol handling.",
+        "C": "Later output may still arrive.",
+        "D": "Under the API versioning policy new streaming event types may be added, and the docs say your code should handle unknown event types gracefully rather than abort."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/streaming.md",
+          "section": "Other events"
+        }
+      ]
+    },
+    "ccdv-f-028": {
+      "scenario": "You debug a service recording every HTTP 200 result as an answer. One trace has stop_reason refusal and the answer pipeline reports a misleading empty-answer defect.",
+      "question": "Which branch should handle this case?",
+      "options": {
+        "A": "Treat it as network loss",
+        "B": "Retry as a rate limit",
+        "C": "Handle refusal separately",
+        "D": "Mark the requested answer complete"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "The server returned a classified response.",
+        "B": "The trace contains no throttling signal.",
+        "C": "Safety classifiers return `stop_reason: \"refusal\"` as a normal HTTP 200 response, not an error, so a 200 status does not mean an answer exists; the client must branch on `stop_reason`.",
+        "D": "The model declined to produce it."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons.md",
+          "section": "refusal"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons.md",
+          "section": "Stop reasons versus errors"
+        }
+      ]
+    },
+    "ccdv-f-029": {
+      "scenario": "You estimate request size from user text length. Requests with client tools and diagrams are systematically underestimated before generation.",
+      "question": "Which preflight method should replace the estimate?",
+      "options": {
+        "A": "Count the complete request's input tokens",
+        "B": "Use the requested output ceiling",
+        "C": "Count only the assistant's previous answer",
+        "D": "Use the number of characters in the question"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "The token-counting endpoint takes the whole request (system prompt, tools, base64 images and PDFs), so it counts what the model will actually receive.",
+        "B": "An output allowance does not measure inputs.",
+        "C": "That is a different payload.",
+        "D": "That still omits diagrams and tools."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting.md",
+          "section": "How to count message tokens"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting.md",
+          "section": "Count tokens in messages with tools"
+        }
+      ]
+    },
+    "ccdv-f-030": {
+      "scenario": "You benchmark a supported Claude API configuration for simple tag extraction. Lower effort preserved all reference labels, yet production still uses the higher default.",
+      "question": "Which change applies the tested tradeoff directly?",
+      "options": {
+        "A": "Reduce max_tokens below the required answer length",
+        "B": "Set output_config.effort to the tested value",
+        "C": "Add a demand for detailed analysis",
+        "D": "Cut the reference taxonomy in half"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "The response would risk truncation.",
+        "B": "Effort is set per request with `output_config.effort`; the API defaults to `high` (`medium` on Opus 5.5 and Haiku 5.5), and the docs recommend low effort for simple tasks once your own tests confirm quality.",
+        "C": "That asks for extra work on a simple task.",
+        "D": "That changes the task inputs."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/effort.md",
+          "section": "Set the effort level"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/effort.md",
+          "section": "Best practices"
+        }
+      ]
+    },
+    "ccdv-f-031": {
+      "scenario": "You choose a model for search suggestions. Internal tests require at least 95% acceptance and at most 400 ms, and the existing model misses latency.",
+      "question": "Which measured candidate qualifies at lowest relative cost?",
+      "options": {
+        "A": "94%, 200 ms, cost index 1",
+        "B": "98%, 450 ms, cost index 1",
+        "C": "96%, 360 ms, cost index 3",
+        "D": "96%, 350 ms, cost index 2"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "Acceptance is below the floor.",
+        "B": "Latency exceeds the ceiling.",
+        "C": "It qualifies but costs more at equal acceptance.",
+        "D": "The docs say to weigh speed and cost alongside measured performance on your own tests; only C and D clear both the 95% acceptance floor and the 400 ms ceiling, and D has the lower cost index."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model.md",
+          "section": "Establish key criteria"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model.md",
+          "section": "Decide whether to upgrade or change models"
+        }
+      ]
+    },
+    "ccdv-f-032": {
+      "scenario": "You prepare a model upgrade for a poetry search API. Public benchmarks improved, but your product has unusual multilingual queries and no comparison of the two versions.",
+      "question": "What should you do before switching?",
+      "options": {
+        "A": "Use only the published aggregate ranking",
+        "B": "Approve on a single English demonstration",
+        "C": "Benchmark both on the same real prompts and representative multilingual data",
+        "D": "Rewrite the prompts only for the new model and compare unrelated queries"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "It omits workload-specific evidence.",
+        "B": "The demonstration misses the stated workload.",
+        "C": "The documented upgrade process starts with benchmark tests specific to your use case, run with your actual prompts and data, then compares accuracy, quality and edge-case handling across models before weighing cost.",
+        "D": "Multiple changes obscure the model effect."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model.md",
+          "section": "Decide whether to upgrade or change models"
+        }
+      ]
+    },
+    "ccdv-f-033": {
+      "scenario": "You process independent archive descriptions with no interactive deadline. Identical tests on a batch-supported model show equal quality, and standard requests cost 80 billing units with no other discounts.",
+      "question": "Which plan has the lowest documented usage cost?",
+      "options": {
+        "A": "Run twice synchronously for 160 units",
+        "B": "Run two complete batches for 80 units",
+        "C": "One Message Batch for 40 units",
+        "D": "Process once synchronously for 80 units"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "This doubles the original usage.",
+        "B": "Duplicate processing consumes the savings.",
+        "C": "Message Batches process requests asynchronously for work that needs no immediate results, and all batch usage is charged at 50 percent of standard API prices, so one batch run costs 40 units instead of 80.",
+        "D": "The standard price exceeds the discounted run."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing.md",
+          "section": "How the Message Batches API works"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing.md",
+          "section": "Pricing"
+        }
+      ]
+    },
+    "ccdv-f-034": {
+      "scenario": "You develop a reporting agent that reads large tables through many compatible tools. Most tokens come from intermediate rows, and only the computed sum matters to Claude.",
+      "question": "Which technique keeps those rows out of conversation history?",
+      "options": {
+        "A": "Cache the descriptions for every table lookup function",
+        "B": "Ask for a shorter final answer",
+        "C": "Aggregate via programmatic tool calling",
+        "D": "Add more table examples to the prompt"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "The large rows are results rather than definitions.",
+        "B": "The intermediate rows already entered history.",
+        "C": "With programmatic tool calling, Claude writes one script that Anthropic's code execution sandbox runs, calling the tools from inside it; the intermediate results never enter the conversation history.",
+        "D": "Extra examples add context without filtering rows."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context.md",
+          "section": "Programmatic tool calling"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context.md",
+          "section": "Prompt caching"
+        }
+      ]
+    },
+    "ccdv-f-035": {
+      "scenario": "You maintain a long-running file assistant. Old search results dominate context, but recent discussion and the current task must remain available.",
+      "question": "Which change targets obsolete results?",
+      "options": {
+        "A": "Enable selective clearing of stale tool results",
+        "B": "Increase the number of search tools",
+        "C": "Cache the old results as a prefix",
+        "D": "Restart without carrying any context"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Context editing removes old `tool_result` blocks from the conversation history once they have served their purpose, trimming spent results without restarting, so recent discussion and the current task stay.",
+        "B": "That leaves existing results intact.",
+        "C": "Caching does not remove them from context.",
+        "D": "That loses the recent discussion too."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context.md",
+          "section": "Context editing"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context.md",
+          "section": "Prompt caching"
+        }
+      ]
+    },
+    "ccdv-f-036": {
+      "scenario": "You support a large tool catalog through the Messages API. Only a few definitions are needed per session, but sending everything into model context consumes space before work begins.",
+      "question": "Which change preserves discoverability with less initial context?",
+      "options": {
+        "A": "Cache all definitions without deferral",
+        "B": "Use tool search with deferred loading",
+        "C": "Repeat the catalog in system text",
+        "D": "Omit all rare tools from the request entirely"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "Caching retains their context footprint.",
+        "B": "Tools marked `defer_loading: true` are still sent in `tools` but enter context only when Claude finds them through the tool search tool, trading one extra lookup turn for much lower baseline context use.",
+        "C": "That adds another copy.",
+        "D": "The server cannot discover definitions it never receives."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context.md",
+          "section": "Tool search"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool.md",
+          "section": "Deferred tool loading"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context.md",
+          "section": "Prompt caching"
+        }
+      ]
+    },
+    "ccdv-f-037": {
+      "scenario": "You maintain a long policy-comparison prompt. The question is buried before a large source bundle and regression runs miss the specific comparison requested.",
+      "question": "Which layout should you test first?",
+      "options": {
+        "A": "Replace the question with a generic summary request",
+        "B": "Delete the second policy",
+        "C": "Put the question halfway through an unmarked document",
+        "D": "Put the documents first and the query last"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "That changes the target task.",
+        "B": "The comparison requires both documents.",
+        "C": "That blurs its role with source content.",
+        "D": "For long inputs (20k+ tokens) the docs advise putting documents at the top, above the query and instructions; queries at the end improved response quality by up to 30 percent in tests, especially with multiple documents."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+          "section": "Long context prompting"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+          "section": "Structure prompts with XML tags"
+        }
+      ]
+    },
+    "ccdv-f-038": {
+      "scenario": "You tune a prompt that converts informal addresses to house style. Prose instructions work on simple streets but fail on apartment suffixes and rural routes.",
+      "question": "Which revision best targets the failing cases?",
+      "options": {
+        "A": "Include examples in conflicting regional formats",
+        "B": "Provide matched examples for suffixes and rural routes",
+        "C": "Repeat only an ordinary street example",
+        "D": "Raise the minimum answer length"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "The desired convention becomes ambiguous.",
+        "B": "Examples are among the most reliable ways to steer output format; the docs say to make them relevant and diverse enough to cover edge cases, wrapped in `<example>` tags, with 3 to 5 examples for best results.",
+        "C": "It omits both difficult forms.",
+        "D": "Length does not specify normalization."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+          "section": "Use examples effectively"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+          "section": "Be clear and direct"
+        }
+      ]
+    },
+    "ccdv-f-039": {
+      "scenario": "You parse a schema-constrained response before checking termination. A safety refusal triggers an exception because the returned text lacks the expected fields.",
+      "question": "Which change prevents misclassification?",
+      "options": {
+        "A": "Insert default values and report success",
+        "B": "Increase the token allowance for every refusal",
+        "C": "Check for refusal before parsing",
+        "D": "Make every field optional and always parse"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "That misrepresents a declined request.",
+        "B": "The stop reason is unrelated to truncation.",
+        "C": "On a safety refusal the response has `stop_reason: \"refusal\"` with a 200 status, and the output might not match your schema because the refusal message takes precedence over schema constraints; check `stop_reason` before parsing.",
+        "D": "Refusal text can still fall outside the schema."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting.md",
+          "section": "Claude refuses the request"
+        }
+      ]
+    },
+    "ccdv-f-040": {
+      "scenario": "You design an agent that passes typed arguments and returns a machine-readable final manifest. A valid final manifest still follows malformed tool calls, and both boundaries need constraints.",
+      "question": "Which configuration covers both?",
+      "options": {
+        "A": "Combine strict tool use with JSON outputs",
+        "B": "Require a tool call on every turn",
+        "C": "Use only the manifest schema",
+        "D": "Use only strict tool inputs"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "JSON outputs control the format of Claude's response, while strict tool use validates the parameters of its tool calls; the docs say the response schema covers only Claude's direct output, not tool calls, and that the two can be used together in the same request.",
+        "B": "Selection does not enforce both schemas.",
+        "C": "Tool parameters remain unconstrained by that schema.",
+        "D": "The final response remains outside that constraint."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md",
+          "section": "When to use structured outputs"
+        }
+      ]
+    },
+    "ccdv-f-041": {
+      "scenario": "You answer questions from an approved maintenance handbook. Claude fills undocumented service intervals from general knowledge, even though unsupported answers must be withheld.",
+      "question": "Which prompt revision best enforces the evidence policy at the instruction level?",
+      "options": {
+        "A": "Request the most likely industry interval",
+        "B": "Ask for confidence beside each estimate",
+        "C": "Require handbook evidence or “not found”",
+        "D": "Require a numeric interval on every request"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "That explicitly invites external assumptions.",
+        "B": "Confidence cannot substitute for handbook support.",
+        "C": "The docs list explicitly allowing Claude to say \"I don't know\" and restricting it to the provided documents instead of general knowledge as hallucination reducers; requiring handbook evidence or \"not found\" does both.",
+        "D": "Mandatory numbers encourage guesses when evidence is absent."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations.md",
+          "section": "Basic hallucination minimization strategies"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations.md",
+          "section": "Advanced techniques"
+        }
+      ]
+    },
+    "ccdv-f-042": {
+      "scenario": "You integrate an email summarizer. Retrieved email bodies are concatenated into the system instructions and occasionally redirect the task.",
+      "question": "Which change restores a clearer trust boundary?",
+      "options": {
+        "A": "Put the original email in the system prompt before the trust rules",
+        "B": "Treat email headings as application directives",
+        "C": "Place trusted policy only inside the retrieved email",
+        "D": "Use attributed tool results with a system trust policy"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "Untrusted text still occupies the instruction channel.",
+        "B": "A sender controls those headings.",
+        "C": "That mixes policy with untrusted data.",
+        "D": "Against indirect prompt injection the docs say to deliver third-party content only in `tool_result` blocks, never the system prompt, label its source, and state the trust policy in the system prompt."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks.md",
+          "section": "Indirect prompt injection"
+        }
+      ]
+    },
+    "ccdv-f-043": {
+      "scenario": "You protect an SDK archive operation exposed through one custom tool. The SDK supports fail-closed hooks and a prompt forbids changing sealed records, but a test still reaches the tool with a sealed ID.",
+      "question": "Which control blocks that path deterministically?",
+      "options": {
+        "A": "Check record state in PreToolUse and deny sealed IDs",
+        "B": "Rename the tool to emphasize caution",
+        "C": "Require the model to explain its intention",
+        "D": "Audit records in PostToolUse alone"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "A PreToolUse callback runs before the tool executes and can return `permissionDecision: \"deny\"` to stop the call; setting `onFailure: \"block\"` on the matcher makes a crashing guard block the call instead of letting it through.",
+        "B": "Naming cannot enforce a state check.",
+        "C": "A rationale cannot substitute for the state check.",
+        "D": "The mutation can precede the audit."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/hooks.md",
+          "section": "Add context and block a tool"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/hooks.md",
+          "section": "How hooks work"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/hooks.md",
+          "section": "Block the action when a callback fails"
+        }
+      ]
+    },
+    "ccdv-f-044": {
+      "scenario": "You administer an API service. A key appears in a shared transcript and deleting the transcript cannot establish who copied it.",
+      "question": "Which action should you take first to stop reuse?",
+      "options": {
+        "A": "Disable or delete the exposed key",
+        "B": "Delete the transcript and keep using the key",
+        "C": "Rename the key in inventory",
+        "D": "Create a replacement while leaving the exposed key active"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "The docs say to disable or delete any key you think has leaked: Disable can be undone with Re-enable and Delete is permanent, but either stops the credential itself, so copies of it stop working too.",
+        "B": "Existing copies still work.",
+        "C": "The credential remains usable.",
+        "D": "The old credential still grants access."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/manage-claude/api-keys.md",
+          "section": "Keep a key safe"
+        }
+      ]
+    },
+    "ccdv-f-045": {
+      "scenario": "You operate separate test and production workspaces. A testing service uses an organization-scoped credential even though it should have access to one workspace only.",
+      "question": "Which credential change most directly reduces scope?",
+      "options": {
+        "A": "Keep the broad key and name it testing",
+        "B": "Give the service a key scoped solely to the testing workspace",
+        "C": "Use a different organization-wide key for each build",
+        "D": "Add a prompt rule to avoid production"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "A label does not narrow permissions.",
+        "B": "A key scoped to one workspace works only in that workspace, and stops working if its owner loses access or the workspace is archived; an organization-scoped key works across several workspaces.",
+        "C": "Rotation leaves the broad scope.",
+        "D": "The credential remains broader than required."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/manage-claude/api-keys.md",
+          "section": "Scope"
+        }
+      ]
+    },
+    "ccdv-f-046": {
+      "scenario": "You implement a tide table tool. It returns predictions only, but Claude treats its results as measured water levels when writing reports.",
+      "question": "Which interface correction addresses the confusion?",
+      "options": {
+        "A": "Require a longer station identifier in the tool schema",
+        "B": "Document that only forecasts are returned",
+        "C": "Use a neutral field name such as value",
+        "D": "Add more decimal places"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "That changes input syntax without explaining the data.",
+        "B": "Detailed descriptions are by far the most important factor in tool performance, and they should state caveats and limitations, such as what the tool does not return; saying it returns forecasts only prevents the misreading.",
+        "C": "A generic name hides the distinction.",
+        "D": "Precision does not distinguish forecasts from observations."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md",
+          "section": "Best practices for tool definitions"
+        }
+      ]
+    },
+    "ccdv-f-047": {
+      "scenario": "You implement a client lookup for a training app. When a lesson code is invalid the adapter sends normal text saying nothing was found, and Claude treats the failure as a valid empty lesson.",
+      "question": "Which return format supports recovery?",
+      "options": {
+        "A": "Drop the result and continue with another question",
+        "B": "Invent the nearest valid lesson code",
+        "C": "Return is_error with correction guidance",
+        "D": "Return a successful empty lesson object"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "The requested call remains unresolved.",
+        "B": "That silently changes the requested lesson.",
+        "C": "When a client tool fails or a call is invalid, send a `tool_result` with `is_error: true`; the docs advise instructive messages saying what went wrong and what to try next, so Claude can retry with a corrected input.",
+        "D": "That still describes success."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls.md",
+          "section": "Handling errors with is_error"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls.md",
+          "section": "Handling results from client tools"
+        }
+      ]
+    },
+    "ccdv-f-048": {
+      "scenario": "You maintain a local stdio MCP server. A startup banner printed on stdout causes the client to reject the first line before any tool call.",
+      "question": "Which logging change fixes the protocol stream?",
+      "options": {
+        "A": "Prefix the banner with INFO on stdout",
+        "B": "Log to stderr instead",
+        "C": "Print the banner between responses instead",
+        "D": "Pretty-print each message across several lines"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "The line remains outside the protocol.",
+        "B": "In the stdio transport the server MUST NOT write anything to stdout that is not a valid MCP message, but MAY write UTF-8 logging to stderr, which clients should not treat as an error signal.",
+        "C": "Its position does not make it an MCP message.",
+        "D": "The transport uses one message per line."
+      },
+      "sources": [
+        {
+          "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/stdio.md",
+          "section": "stdio"
+        }
+      ]
+    },
+    "ccdv-f-049": {
+      "scenario": "You implement an MCP service for a map editor. The host needs to browse and read named legend documents as contextual data, but the prototype exposes only executable actions.",
+      "question": "Which primitive matches the requested data interface?",
+      "options": {
+        "A": "A tool that rewrites the legend",
+        "B": "A tool description listing document titles",
+        "C": "Resources identified by URI",
+        "D": "A prompt template for drawing maps"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "That adds an unwanted mutation.",
+        "B": "Titles do not provide readable document content.",
+        "C": "MCP resources are passive, read-only data sources that the application retrieves as context; each has a unique URI, and clients find and read them with `resources/list` and `resources/read`.",
+        "D": "A template supplies instructions instead of the named documents."
+      },
+      "sources": [
+        {
+          "url": "https://modelcontextprotocol.io/docs/2026-07-28/learn/server-concepts.md",
+          "section": "Core Server Features"
+        },
+        {
+          "url": "https://modelcontextprotocol.io/docs/2026-07-28/learn/server-concepts.md",
+          "section": "Resources"
+        }
+      ]
+    },
+    "ccdv-f-050": {
+      "scenario": "You support several MCP clients. They already know the procedure for requesting room bookings but lack a shared callable connection to the scheduling service.",
+      "question": "Which addition supplies the missing capability?",
+      "options": {
+        "A": "A reusable prompt for confirmation text",
+        "B": "A skill repeating the existing procedure",
+        "C": "A static resource listing past bookings",
+        "D": "An MCP server exposing a booking tool"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "Formatting confirmation cannot reserve a room.",
+        "B": "Procedure alone supplies no service connection.",
+        "C": "Past data cannot submit a booking.",
+        "D": "MCP connects Claude to external services, while skills only provide procedural knowledge; an MCP server's tools are schema-defined operations that clients discover with `tools/list` and run with `tools/call`."
+      },
+      "sources": [
+        {
+          "url": "https://support.claude.com/en/articles/12512176-what-are-skills",
+          "section": "Skills vs. MCP (Model Context Protocol)"
+        },
+        {
+          "url": "https://modelcontextprotocol.io/docs/2026-07-28/learn/server-concepts.md",
+          "section": "Core Server Features"
+        },
+        {
+          "url": "https://modelcontextprotocol.io/docs/2026-07-28/learn/server-concepts.md",
+          "section": "Tools"
+        }
+      ]
+    }
+  }
+}

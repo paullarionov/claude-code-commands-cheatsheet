@@ -88,5 +88,8 @@
   "lang-switch-label": "भाषा",
   "lang-suggest": "यह पेज हिन्दी में भी उपलब्ध है।",
   "lang-suggest-go": "खोलें",
-  "lang-suggest-close": "नहीं, धन्यवाद"
+  "lang-suggest-close": "नहीं, धन्यवाद",
+  "footer-team": "टीमों के लिए",
+  "footer-contributors": "योगदानकर्ता",
+  "footer-changelog": "बदलावों की सूची"
 }

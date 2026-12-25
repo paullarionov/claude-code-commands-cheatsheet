@@ -7,15 +7,17 @@
  *   node scripts/generate-feeds.mjs          write the files
  *   node scripts/generate-feeds.mjs --check  exit 1 if the files are stale
  */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import { LANGS, homePath } from '../i18n/langs.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://claude-guides.com';
-// The CCAR-F task statement pages, /exams/ccar-f/topics/<id>/, built by scripts/build-exams.mjs.
-const topics = JSON.parse(readFileSync(resolve(root, 'i18n/ccar-f-topics.json'), 'utf8'));
+const EXAMS = ['ccao-f', 'ccdv-f', 'ccdv-p', 'ccar-f', 'ccar-p'];
+// The task statement pages, /exams/<exam>/topics/<id>/, built by scripts/build-exams.mjs for each exam with a topics file.
+const topicSets = EXAMS.map((code) => resolve(root, `i18n/${code}-topics.json`)).filter(existsSync)
+  .map((file) => JSON.parse(readFileSync(file, 'utf8')));
 
 /** Pages that live outside the blog and aren't listed in blog-posts.json. */
 const STATIC_PAGES = [
@@ -23,8 +25,11 @@ const STATIC_PAGES = [
   { path: '/practice/', priority: '0.9', changefreq: 'weekly' },
   { path: '/blog/', priority: '0.9', changefreq: 'weekly' },
   { path: '/exams/', priority: '0.9', changefreq: 'monthly' },
-  ...['ccao-f', 'ccdv-f', 'ccdv-p', 'ccar-f', 'ccar-p'].map((code) => ({ path: `/exams/${code}/`, priority: '0.8', changefreq: 'monthly' })),
-  ...topics.tasks.map((t) => ({ path: `/exams/${topics.exam}/topics/${t.id.replace('.', '-')}/`, priority: '0.6', changefreq: 'monthly' })),
+  ...EXAMS.map((code) => ({ path: `/exams/${code}/`, priority: '0.8', changefreq: 'monthly' })),
+  ...topicSets.flatMap((topics) => topics.tasks.map((t) => ({ path: `/exams/${topics.exam}/topics/${t.id.replace('.', '-')}/`, priority: '0.6', changefreq: 'monthly' }))),
+  { path: '/team/', priority: '0.7', changefreq: 'monthly' },
+  { path: '/changelog/', priority: '0.5', changefreq: 'weekly' },
+  { path: '/contributors/', priority: '0.4', changefreq: 'monthly' },
   { path: '/about.html', priority: '0.4', changefreq: 'yearly' },
   { path: '/privacy.html', priority: '0.2', changefreq: 'yearly' },
   { path: '/terms.html', priority: '0.2', changefreq: 'yearly' },

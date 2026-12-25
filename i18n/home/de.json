@@ -88,5 +88,8 @@
   "lang-switch-label": "Sprache",
   "lang-suggest": "Diese Seite gibt es auch auf Deutsch.",
   "lang-suggest-go": "Öffnen",
-  "lang-suggest-close": "Nein, danke"
+  "lang-suggest-close": "Nein, danke",
+  "footer-team": "Für Teams",
+  "footer-contributors": "Mitwirkende",
+  "footer-changelog": "Änderungen"
 }
