@@ -10,7 +10,7 @@
 <!-- With scripts on, the static exam list in <main> is never painted: the app draws its own view in its place. -->
 <script>document.documentElement.classList.add('js');</script>
 <title>Claude Certification Practice Tests: Free and Premium Mock Exams</title>
-<meta name="description" content="Practice tests for all five Claude certification exams: 260 free questions with explained answers, plus Premium with 500 more scenario questions and full-length 70-question mock exams. Works offline.">
+<meta name="description" content="Practice tests for all five Claude certification exams: 260 free questions with explained answers, plus Premium with 500 more scenario questions and full-length mock exams. Works offline.">
 <link rel="canonical" href="https://claude-guides.com/practice/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://claude-guides.com/practice/">
@@ -437,7 +437,7 @@ dialog .row { justify-content: flex-end; }
   "premium-format": "70 questions in 120 minutes (60 for CCAR-F), like the real exams",
   "premium-li-questions-count": { "one": "{n} more scenario question across all five exams, harder than the free set, each explained and linked to the official documentation.", "other": "{n} more scenario questions across all five exams, harder than the free set, each explained and linked to the official documentation." },
   "premium-li-questions": "Hundreds more scenario questions across all five exams, harder than the free set, each explained and linked to the official documentation.",
-  "premium-li-mock": "Full-length mock exams, {format}: you walk into the real exam having sat it at full length, on questions you have not seen. Each mock is drawn by the official domain weights.",
+  "premium-li-mock": "Full-length mock exams, {format}: you walk into the real exam having sat it at full length. Each mock is a new draw from all the questions, free and Premium, by the official domain weights.",
   "premium-li-value": "One purchase covers all five exams, about {per} each: less than a quarter of a single $125 exam fee. Lifetime access, including new questions and new exams. No subscription, no account.",
   "premium-li-devices": "Use your license key on up to 3 browsers or devices at a time; you can move it from one to another.",
   "premium-buy": "Get Premium for {price}",
@@ -955,7 +955,8 @@ async function loadAll() {
   loading = false;
   render();
   tick();
-  if (location.hash === '#premium' || location.hash === '#team') showPremium(location.hash === '#team' && 'team');   // links from the rest of the site land on the offer
+  if (location.hash === '#team') openTeam('link');   // links from the rest of the site land on the offer
+  else if (location.hash === '#premium') showPremium();
 }
 
 async function reload() {
@@ -1195,10 +1196,11 @@ function recoverForm() {
 const teamSizes = () => [['2-5', t('team-size-2-5')], ['6-20', t('team-size-6-20')], ['21-50', t('team-size-21-50')], ['51+', t('team-size-51')]];   // the worker accepts these values only
 function teamForm() {
   const input = emailField('team-email', mail.teamEmail);
-  const size = h('select', { id: 'team-size', name: 'size', required: true },
+  input.addEventListener('input', () => { mail.teamEmail = input.value; });   // a redraw (a timer, another tab) rebuilds the form
+  const size = h('select', { id: 'team-size', name: 'size', required: true, onchange: event => { mail.teamSize = event.currentTarget.value; } },
     h('option', { value: '', selected: !mail.teamSize }, '—'),
     teamSizes().map(([value, label]) => h('option', { value, selected: mail.teamSize === value }, label)));
-  const note = h('textarea', { id: 'team-note', name: 'note', maxlength: '1000', rows: '3' }, mail.teamNote);
+  const note = h('textarea', { id: 'team-note', name: 'note', maxlength: '1000', rows: '3', oninput: event => { mail.teamNote = event.currentTarget.value; } }, mail.teamNote);
   const trap = h('input', { type: 'text', name: 'website', cls: 'hp', tabindex: '-1', autocomplete: 'off', 'aria-hidden': 'true' });
   const submit = async event => {
     event.preventDefault();
@@ -1211,12 +1213,14 @@ function teamForm() {
     track('team_request_sent', { ok: !mail.team.bad, size: mail.teamSize, from: mail.teamFrom });
     render({ focusId: 'team-status' });
   };
-  const toggle = event => {
-    mail.teamOpen = event.currentTarget.open;
-    if (mail.teamOpen) track('team_request_opened', { from: mail.teamFrom });
+  // The summary's click (a key press on it clicks too) runs before the form opens or closes. State is kept here, not on toggle:
+  // toggle fires later, also for a form a redraw has just rebuilt open. Opening a closed form here is a real open from the panel.
+  const flip = event => {
+    mail.teamOpen = !event.currentTarget.parentElement.open;
+    if (mail.teamOpen) { mail.teamFrom = 'offer'; track('team_request_opened', { from: 'offer' }); }
   };
-  return h('details', { id: 'team-details', cls: 'team', open: mail.teamOpen || !!mail.team, ontoggle: toggle },
-    h('summary', null, t('team-summary')),
+  return h('details', { id: 'team-details', cls: 'team', open: mail.teamOpen },
+    h('summary', { onclick: flip }, t('team-summary')),
     h('p', { cls: 'muted' }, t('team-lede')),
     h('form', { onsubmit: submit },
       h('label', { for: 'team-email' }, t('team-email-label')),
@@ -1788,6 +1792,14 @@ function premiumPanel() {
         h('div', { cls: 'row' }, input, h('button', { type: 'submit', cls: 'btn' }, t('premium-unlock')))),
       recoverForm()),
     teamForm());
+}
+
+// Opens the team request from outside the panel: from is 'results', 'payer' (the who-pays answer) or 'link' (a #team address).
+function openTeam(from) {
+  if (!premiumOn()) return;
+  mail.teamFrom = from === 'link' ? 'offer' : 'results';   // the worker accepts offer and results only
+  track('team_request_opened', { from });
+  showPremium('team');
 }
 
 // Scrolls to the Premium panel on the practice home; open: true (a returning buyer) opens the key form, 'team' the team request.
@@ -2383,11 +2395,7 @@ function payerSection(exam, result) {
     render({ focusId: 'payer-thanks' });
   };
   if (justAnswered) {
-    const team = payer === 'employer' && premiumOn() && !license && h('button', { type: 'button', cls: 'linkish', onclick: () => {
-      mail.teamFrom = 'results';
-      track('team_request_opened', { from: 'payer' });
-      showPremium('team');
-    } }, t('team-button'));
+    const team = payer === 'employer' && premiumOn() && !license && h('button', { type: 'button', cls: 'linkish', onclick: () => openTeam('payer') }, t('team-button'));
     return h('section', { cls: 'payer' }, h('p', { id: 'payer-thanks', tabindex: '-1', role: 'status' }, t('payer-thanks'), team ? [' ', team] : null));
   }
   return h('section', { cls: 'payer', 'aria-labelledby': 'payer-title' },
@@ -2454,11 +2462,7 @@ function resultsOffer(exam, result) {
     h('p', null, days ? [h('strong', null, tp('offer-days', days)), ' '] : null, text[1]),
     h('div', { cls: 'row' }, buyLink('results', t('premium-buy', { price: PREMIUM.price }), { cls: 'btn primary' }, { offer: offer.kind })),
     h('p', { cls: 'muted small fine' }, t('premium-trust', { price: PREMIUM.price })),
-    h('p', { cls: 'small team-line' }, h('button', { type: 'button', cls: 'linkish', onclick: () => {
-      mail.teamFrom = 'results';
-      track('team_request_opened', { from: 'results' });
-      showPremium('team');
-    } }, t('team-summary'))));
+    h('p', { cls: 'small team-line' }, h('button', { type: 'button', cls: 'linkish', onclick: () => openTeam('results') }, t('team-summary'))));
 }
 
 function viewResults(exam) {
@@ -2634,13 +2638,15 @@ document.getElementById('skip').addEventListener('click', event => {
 document.addEventListener('keydown', onKey);
 window.addEventListener('hashchange', () => {
   premium.notice = null;
-  if ((location.hash === '#premium' || location.hash === '#team') && !loading) return showPremium(location.hash === '#team' && 'team');
+  if (location.hash === '#team' && !loading) return openTeam('link');
+  if (location.hash === '#premium' && !loading) return showPremium();
   render({ top: true });
 });
 window.addEventListener('storage', event => {
   if (loading || (event.key && !event.key.startsWith(STORE))) return;   // key is null when storage was cleared
   if (dialog.open) dialog.close();   // it was asking about a session that may be gone
   loadSaved();
+  payer = read('payer');   // answered in another tab: not asked here again
   render();
 });
 setInterval(tick, 1000);

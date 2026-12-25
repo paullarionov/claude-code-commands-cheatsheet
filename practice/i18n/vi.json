@@ -51,7 +51,7 @@
   "premium-format": "70 câu trong 120 phút (60 câu với CCAR-F), giống kỳ thi thật",
   "premium-li-questions-count": { "other": "Thêm {n} câu hỏi tình huống cho cả năm kỳ thi, khó hơn bộ miễn phí, mỗi câu đều có giải thích và dẫn link đến tài liệu chính thức." },
   "premium-li-questions": "Thêm hàng trăm câu hỏi tình huống cho cả năm kỳ thi, khó hơn bộ miễn phí, mỗi câu đều có giải thích và dẫn link đến tài liệu chính thức.",
-  "premium-li-mock": "Đề thi thử đầy đủ, {format}: bạn bước vào kỳ thi thật khi đã làm trọn một bài như thế với những câu chưa từng gặp. Mỗi đề được chọn theo tỷ trọng lĩnh vực chính thức.",
+  "premium-li-mock": "Đề thi thử đầy đủ, {format}: bạn bước vào kỳ thi thật khi đã làm trọn một bài như thế. Mỗi đề được rút mới từ toàn bộ câu hỏi, cả miễn phí lẫn Premium, theo tỷ trọng lĩnh vực chính thức.",
   "premium-li-value": "Một lần mua cho cả năm kỳ thi, khoảng {per} mỗi kỳ: chưa bằng một phần tư lệ phí $125 của một kỳ thi. Truy cập trọn đời, gồm cả câu hỏi mới và kỳ thi mới. Không thuê bao, không cần tài khoản.",
   "premium-li-devices": "Dùng khóa bản quyền trên tối đa 3 trình duyệt hoặc thiết bị cùng lúc; bạn có thể chuyển từ thiết bị này sang thiết bị khác.",
   "premium-buy": "Mua Premium với giá {price}",

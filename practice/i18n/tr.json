@@ -51,7 +51,7 @@
   "premium-format": "gerçek sınavlardaki gibi 120 dakikada 70 soru (CCAR-F için 60)",
   "premium-li-questions-count": { "one": "Beş sınavın tümü için {n} senaryo sorusu daha: ücretsiz setten daha zor, açıklamalı ve resmî dokümantasyona bağlantılı.", "other": "Beş sınavın tümü için {n} senaryo sorusu daha: ücretsiz setten daha zor, her biri açıklamalı ve resmî dokümantasyona bağlantılı." },
   "premium-li-questions": "Beş sınavın tümü için yüzlerce senaryo sorusu daha: ücretsiz setten daha zor, her biri açıklamalı ve resmî dokümantasyona bağlantılı.",
-  "premium-li-mock": "Tam uzunlukta deneme sınavları ({format}): gerçek sınava, onu görmediğiniz sorularla tam uzunlukta çözmüş olarak girersiniz. Sorular resmî alan ağırlıklarına göre seçilir.",
+  "premium-li-mock": "Tam uzunlukta deneme sınavları ({format}): gerçek sınava, onu bir kez tam uzunlukta çözmüş olarak girersiniz. Her deneme, ücretsiz ve Premium tüm sorulardan resmî alan ağırlıklarına göre yeniden seçilir.",
   "premium-li-value": "Tek satın alım beş sınavın tümünü kapsar, sınav başına yaklaşık {per}: tek bir $125'lık sınav ücretinin dörtte birinden az. Yeni sorular ve yeni sınavlar dahil ömür boyu erişim. Abonelik yok, hesap yok.",
   "premium-li-devices": "Lisans anahtarınızı aynı anda en fazla 3 tarayıcı veya cihazda kullanabilir, bir cihazdan diğerine taşıyabilirsiniz.",
   "premium-buy": "{price} karşılığında Premium'u alın",

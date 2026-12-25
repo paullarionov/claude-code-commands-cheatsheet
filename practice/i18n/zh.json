@@ -51,7 +51,7 @@
   "premium-format": "120 分钟 70 道题（CCAR-F 为 60 道），与真实考试一致",
   "premium-li-questions-count": { "other": "覆盖全部五门考试的 {n} 道额外场景题，比免费题更难，每道都有解析并链接到官方文档。" },
   "premium-li-questions": "覆盖全部五门考试的数百道额外场景题，比免费题更难，每道都有解析并链接到官方文档。",
-  "premium-li-mock": "完整模拟考试：{format}。用没见过的题目先完整考一遍，再走进真实考场。按官方领域权重抽题。",
+  "premium-li-mock": "完整模拟考试：{format}。先完整考一遍，再走进真实考场。每次都从全部题目（免费与 Premium）中按官方领域权重重新抽题。",
   "premium-li-value": "一次购买覆盖全部五门考试，每门约 {per}：不到单门 $125 考试费的四分之一。终身访问，包括新增题目和新考试。无订阅，无需账号。",
   "premium-li-devices": "许可证密钥可同时在最多 3 个浏览器或设备上使用，也可以在设备之间转移。",
   "premium-buy": "以 {price} 获取 Premium",

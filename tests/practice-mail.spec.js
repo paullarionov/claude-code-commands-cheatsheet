@@ -92,6 +92,25 @@ test.describe('practice page email', () => {
     await expect(page).toHaveURL(/#\/ccao-f\/results$/);
   });
 
+  test('team: what was typed survives a redraw, and a closed form stays closed after sending', async ({ page }) => {
+    await withPremium(page);
+    const seen = await mockNetwork(page);
+    await page.goto('/practice/#team');
+    await page.locator('#team-email').fill('lead@acme.io');
+    await page.getByLabel('Team size').selectOption('51+');
+    await page.getByLabel('Anything we should know (optional)').fill('Two offices');
+    await page.evaluate(() => window.dispatchEvent(new StorageEvent('storage', { key: null })));   // another tab: the page redraws
+    await expect(page.locator('#team-email')).toHaveValue('lead@acme.io');
+    await expect(page.getByLabel('Team size')).toHaveValue('51+');
+    await expect(page.getByLabel('Anything we should know (optional)')).toHaveValue('Two offices');
+    await page.getByRole('button', { name: 'Ask for a team price' }).click();
+    await expect(page.locator('#team-status')).toContainText('lead@acme.io');
+    expect(bodyOf(seen, '/v1/team')).toMatchObject({ size: '51+', note: 'Two offices', source: 'offer' });
+    await page.locator('#team-details summary').click();
+    await page.evaluate(() => window.dispatchEvent(new StorageEvent('storage', { key: null })));
+    await expect(page.locator('#team-details')).not.toHaveAttribute('open', '');
+  });
+
   test('team: in German the request goes out with the language and the form is translated', async ({ page }) => {
     await withPremium(page);
     const seen = await mockNetwork(page);

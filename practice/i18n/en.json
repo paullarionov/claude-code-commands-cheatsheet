@@ -51,7 +51,7 @@
   "premium-format": "70 questions in 120 minutes (60 for CCAR-F), like the real exams",
   "premium-li-questions-count": { "one": "{n} more scenario question across all five exams, harder than the free set, each explained and linked to the official documentation.", "other": "{n} more scenario questions across all five exams, harder than the free set, each explained and linked to the official documentation." },
   "premium-li-questions": "Hundreds more scenario questions across all five exams, harder than the free set, each explained and linked to the official documentation.",
-  "premium-li-mock": "Full-length mock exams, {format}: you walk into the real exam having sat it at full length, on questions you have not seen. Each mock is drawn by the official domain weights.",
+  "premium-li-mock": "Full-length mock exams, {format}: you walk into the real exam having sat it at full length. Each mock is a new draw from all the questions, free and Premium, by the official domain weights.",
   "premium-li-value": "One purchase covers all five exams, about {per} each: less than a quarter of a single $125 exam fee. Lifetime access, including new questions and new exams. No subscription, no account.",
   "premium-li-devices": "Use your license key on up to 3 browsers or devices at a time; you can move it from one to another.",
   "premium-buy": "Get Premium for {price}",

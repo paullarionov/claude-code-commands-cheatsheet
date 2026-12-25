@@ -51,7 +51,7 @@
   "premium-format": "70 preguntas en 120 minutos (60 para CCAR-F), como en los exámenes reales",
   "premium-li-questions-count": { "one": "{n} pregunta de escenario más para los cinco exámenes, más difícil que las gratuitas, explicada y enlazada a la documentación oficial.", "many": "{n} preguntas de escenario más para los cinco exámenes, más difíciles que las gratuitas, cada una explicada y enlazada a la documentación oficial.", "other": "{n} preguntas de escenario más para los cinco exámenes, más difíciles que las gratuitas, cada una explicada y enlazada a la documentación oficial." },
   "premium-li-questions": "Cientos de preguntas de escenario más para los cinco exámenes, más difíciles que las gratuitas, cada una explicada y enlazada a la documentación oficial.",
-  "premium-li-mock": "Simulacros completos, {format}: llegas al examen real habiéndolo hecho ya completo, con preguntas que no has visto. Cada simulacro sigue los pesos oficiales de los dominios.",
+  "premium-li-mock": "Simulacros completos, {format}: llegas al examen real habiéndolo hecho ya completo. Cada simulacro se saca de nuevo de todas las preguntas, gratuitas y Premium, según los pesos oficiales de los dominios.",
   "premium-li-value": "Una sola compra cubre los cinco exámenes, unos {per} por examen: menos de una cuarta parte de la tasa de un solo examen de $125. Acceso de por vida, incluidas las preguntas y los exámenes nuevos. Sin suscripción ni cuenta.",
   "premium-li-devices": "Usa tu clave de licencia en hasta 3 navegadores o dispositivos a la vez; puedes pasarla de uno a otro.",
   "premium-buy": "Consigue Premium por {price}",

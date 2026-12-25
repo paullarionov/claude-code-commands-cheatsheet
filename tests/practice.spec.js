@@ -174,6 +174,18 @@ test.describe('practice page', () => {
     await expect(page.locator('.payer')).toHaveCount(0);
   });
 
+  test('results: an answer given in another tab stops the question here too', async ({ page }) => {
+    await withPremium(page);
+    await mockNetwork(page);
+    await sampleResults(page);
+    await expect(page.locator('.payer')).toHaveCount(1);
+    await page.evaluate(() => {
+      localStorage.setItem('claude-cert-practice:payer', '"self"');
+      window.dispatchEvent(new StorageEvent('storage', { key: 'claude-cert-practice:payer' }));
+    });
+    await expect(page.locator('.payer')).toHaveCount(0);
+  });
+
   test('exam page: an optional exam date shows the days left and the pace for the free set', async ({ page }) => {
     await withPremium(page);
     await mockNetwork(page);
@@ -550,6 +562,33 @@ test.describe('cookieless analytics', () => {
     // Each offer on the page counts one view, however often the page redraws.
     const views = seen.filter(call => call[1] === 'premium_offer_viewed').map(call => call[2].placement).sort();
     expect(views).toEqual(['offer', 'strip']);
+  });
+
+  test('a team request open is counted once per real open and names where it came from', async ({ page, baseURL }) => {
+    await asLiveSite(page, baseURL);
+    await withPremium(page);
+    await mockNetwork(page);
+    await page.goto('https://claude-guides.com/practice/#/ccao-f');
+    await page.getByRole('button', { name: 'Try a Premium question' }).click();
+    await page.locator('label.opt').first().click();
+    await page.getByRole('button', { name: 'Check answer' }).click();
+    await page.getByRole('button', { name: 'See results' }).click();
+    await page.locator('.premium.offer').getByRole('button', { name: 'Buying for a team?' }).click();
+    const team = page.locator('#team-details');
+    await expect(team).toHaveAttribute('open', '');
+    await page.waitForTimeout(1500);   // the page redraws every second: a rebuilt open form must not count again
+    const summary = team.locator('summary');
+    await summary.click();   // closed: not an open
+    await expect(team).not.toHaveAttribute('open', '');
+    await summary.click();   // opened again from the panel itself
+    await expect(team).toHaveAttribute('open', '');
+    await page.locator('#team-email').fill('lead@acme.io');
+    await page.getByLabel('Team size').selectOption('21-50');
+    await page.getByRole('button', { name: 'Ask for a team price' }).click();
+    await expect(page.locator('#team-status')).toContainText('lead@acme.io');
+    const seen = await calls(page);
+    expect(seen.filter(call => call[1] === 'team_request_opened').map(call => call[2])).toEqual([{ from: 'results' }, { from: 'offer' }]);
+    expect(seen.filter(call => call[1] === 'team_request_sent').map(call => call[2])).toEqual([{ ok: true, size: '21-50', from: 'offer' }]);
   });
 
   test('the who-pays answer is recorded with the exam and whether the reader bought, nothing else', async ({ page, baseURL }) => {
