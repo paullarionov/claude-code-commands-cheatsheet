@@ -121,6 +121,16 @@ pre code { padding: 0; background: none; }
 .premium form .row { margin-top: .5rem; }
 .premium input[type=email], .updates input[type=email] { flex: 1 1 16rem; min-height: 2.75rem; padding: .5rem .75rem; border: 1px solid var(--line-strong); border-radius: .5rem; background: var(--bg); color: var(--ink); font: inherit; }
 .premium form.recover { margin-top: 1.25rem; }
+.premium select, .premium textarea { min-height: 2.75rem; padding: .5rem .75rem; border: 1px solid var(--line-strong); border-radius: .5rem; background: var(--bg); color: var(--ink); font: inherit; }
+.premium textarea { display: block; width: 100%; min-height: 5rem; resize: vertical; }
+.team form { margin-top: .75rem; }
+.team form label { display: block; margin-top: .75rem; }
+.team form label:first-child { margin-top: 0; }
+.team form > select, .team form > textarea { margin-top: .375rem; }
+.team form .send { margin-top: .75rem; }
+.offer .team-line { margin-top: .5rem; }
+.payer .row { margin-top: .5rem; }
+.payer .btn { width: auto; margin-top: 0; }
 .updates { max-width: 38rem; }
 .updates form { margin-top: .75rem; }
 .updates form .row { margin-top: .5rem; }
@@ -461,6 +471,22 @@ dialog .row { justify-content: flex-end; }
   "recover-label": "Lost your key? Enter the email you paid with and we will send it again.",
   "recover-button": "Email my key",
   "recover-sent": "If this address bought Premium, the license key is on its way. It can take a minute; check your spam folder too.",
+  "team-summary": "Buying for a team?",
+  "team-lede": "Premium for several people, paid by your company. Tell us the team size and we will reply by email with a price for the team.",
+  "team-email-label": "Work email",
+  "team-size-label": "Team size",
+  "team-size-2-5": "2–5 people",
+  "team-size-6-20": "6–20 people",
+  "team-size-21-50": "21–50 people",
+  "team-size-51": "More than 50 people",
+  "team-note-label": "Anything we should know (optional)",
+  "team-button": "Ask for a team price",
+  "team-sent": "Thanks. We will reply to {email}.",
+  "payer-title": "Who pays for your exam?",
+  "payer-self": "I do",
+  "payer-employer": "My employer",
+  "payer-undecided": "Not decided yet",
+  "payer-thanks": "Thanks, this helps us decide what to build next.",
   "mail-sending": "Sending…",
   "mail-slow-down": "Please wait a few minutes before trying again.",
   "mail-bad-email": "That does not look like an email address.",
@@ -929,7 +955,7 @@ async function loadAll() {
   loading = false;
   render();
   tick();
-  if (location.hash === '#premium') showPremium(false);   // links from the rest of the site land on the offer
+  if (location.hash === '#premium' || location.hash === '#team') showPremium(location.hash === '#team' && 'team');   // links from the rest of the site land on the offer
 }
 
 async function reload() {
@@ -990,8 +1016,8 @@ function buyLink(placement, text, attrs, props) {
 // An offer counts as seen once per page load and place, so clicks can be read against views.
 const offersSeen = new Set();
 function offerSeen(placement, kind) {
-  const view = location.hash.replace(/^#\/?/, '');   // '', '#/' and '#premium' all show the home page
-  const key = `${placement}:${kind || ''}:${view === 'premium' ? '' : view}`;
+  const view = location.hash.replace(/^#\/?/, '');   // '', '#/', '#premium' and '#team' all show the home page
+  const key = `${placement}:${kind || ''}:${view === 'premium' || view === 'team' ? '' : view}`;
   if (offersSeen.has(key)) return;
   offersSeen.add(key);
   track('premium_offer_viewed', kind ? { placement, kind } : { placement });
@@ -1115,7 +1141,7 @@ function removeLicense() {
 
 /* ---------- Email: a lost license key and the updates list (double opt-in), sent by the cert-prep-api worker ---------- */
 
-const mail = { recover: null, updates: null, recoverEmail: '', updatesEmail: '' };
+const mail = { recover: null, updates: null, team: null, recoverEmail: '', updatesEmail: '', teamEmail: '', teamSize: '', teamNote: '', teamOpen: false, teamFrom: 'offer' };
 const MAIL_ERRORS = { 400: () => t('mail-bad-email'), 429: () => t('mail-slow-down') };
 
 // Posts a form to the worker and returns the line to show under it (ok: the text for a success).
@@ -1163,6 +1189,44 @@ function recoverForm() {
     h('label', { for: 'recover-email' }, t('recover-label')),
     h('div', { cls: 'row' }, input, h('button', { type: 'submit', cls: 'btn' }, t('recover-button'))),
     mailStatus(mail.recover, 'recover-status'));
+}
+
+// "Buying for a team?" inside the Premium panel: the worker emails the request to support; the reply comes from a person.
+const teamSizes = () => [['2-5', t('team-size-2-5')], ['6-20', t('team-size-6-20')], ['21-50', t('team-size-21-50')], ['51+', t('team-size-51')]];   // the worker accepts these values only
+function teamForm() {
+  const input = emailField('team-email', mail.teamEmail);
+  const size = h('select', { id: 'team-size', name: 'size', required: true },
+    h('option', { value: '', selected: !mail.teamSize }, '—'),
+    teamSizes().map(([value, label]) => h('option', { value, selected: mail.teamSize === value }, label)));
+  const note = h('textarea', { id: 'team-note', name: 'note', maxlength: '1000', rows: '3' }, mail.teamNote);
+  const trap = h('input', { type: 'text', name: 'website', cls: 'hp', tabindex: '-1', autocomplete: 'off', 'aria-hidden': 'true' });
+  const submit = async event => {
+    event.preventDefault();
+    const button = event.currentTarget.querySelector('button[type=submit]');
+    button.disabled = true;
+    button.textContent = t('mail-sending');
+    Object.assign(mail, { teamEmail: input.value.trim(), teamSize: size.value, teamNote: note.value.trim() });
+    const email = mail.teamEmail;
+    mail.team = await sendMailForm('/v1/team', { email, size: mail.teamSize, note: mail.teamNote, lang, source: mail.teamFrom, website: trap.value }, () => t('team-sent', { email }));
+    track('team_request_sent', { ok: !mail.team.bad, size: mail.teamSize, from: mail.teamFrom });
+    render({ focusId: 'team-status' });
+  };
+  const toggle = event => {
+    mail.teamOpen = event.currentTarget.open;
+    if (mail.teamOpen) track('team_request_opened', { from: mail.teamFrom });
+  };
+  return h('details', { id: 'team-details', cls: 'team', open: mail.teamOpen || !!mail.team, ontoggle: toggle },
+    h('summary', null, t('team-summary')),
+    h('p', { cls: 'muted' }, t('team-lede')),
+    h('form', { onsubmit: submit },
+      h('label', { for: 'team-email' }, t('team-email-label')),
+      h('div', { cls: 'row' }, input, trap),
+      h('label', { for: 'team-size' }, t('team-size-label')),
+      size,
+      h('label', { for: 'team-note' }, t('team-note-label')),
+      note,
+      h('div', { cls: 'row send' }, h('button', { type: 'submit', cls: 'btn' }, t('team-button')))),
+    mailStatus(mail.team, 'team-status'));
 }
 
 // On the practice home, below the exams: the updates list. The worker sends a confirmation email first.
@@ -1722,22 +1786,25 @@ function premiumPanel() {
       h('form', { onsubmit: unlock },
         h('label', { for: 'license-key' }, t('premium-key-label')),
         h('div', { cls: 'row' }, input, h('button', { type: 'submit', cls: 'btn' }, t('premium-unlock')))),
-      recoverForm()));
+      recoverForm()),
+    teamForm());
 }
 
-// Scrolls to the Premium panel on the practice home and, for a returning buyer, opens the key form.
-function showPremium(openKey) {
+// Scrolls to the Premium panel on the practice home; open: true (a returning buyer) opens the key form, 'team' the team request.
+function showPremium(open) {
   if (!premiumOn()) return;
   // From an exam or results page Back should return there; a #premium link is replaced, or Back would land on it again.
   const from = location.hash.replace(/^#\/?/, '');
-  if (from) { history[from === 'premium' ? 'replaceState' : 'pushState'](null, '', '#/'); render(); }
+  if (from) { history[from === 'premium' || from === 'team' ? 'replaceState' : 'pushState'](null, '', '#/'); render(); }
   const title = document.getElementById('premium-title'), details = document.getElementById('license-details');
   if (!title) { announce(t('announce-premium-active')); return; }
-  const key = openKey && details ? document.getElementById('license-key') : null;
-  if (key) details.open = true;
-  // The key field sits at the end of the panel: on a phone the panel's top would leave it a screen below.
-  (key || title).scrollIntoView({ block: key ? 'center' : 'start' });
-  (key || title).focus({ preventScroll: true });
+  const team = document.getElementById('team-details');
+  let field = null;
+  if (open === 'team' && team) { team.open = mail.teamOpen = true; field = document.getElementById('team-email'); }
+  else if (open && details) { details.open = true; field = document.getElementById('license-key'); }
+  // Both forms sit at the end of the panel: on a phone the panel's top would leave them a screen below.
+  (field || title).scrollIntoView({ block: field ? 'center' : 'start' });
+  (field || title).focus({ preventScroll: true });
 }
 
 // One line at the top of the practice home; the full offer sits below the exam list.
@@ -2303,6 +2370,34 @@ async function copyText(text, button) {
   setTimeout(() => { button.textContent = t('share-copy'); }, 2500);
 }
 
+// One question, asked once per browser: who pays for the exam. The answer tells whether team access is worth building.
+let payer = read('payer'), payerAnsweredOn = null;   // the result it was answered on: the thanks stays there only
+function payerSection(exam, result) {
+  const justAnswered = payer && payerAnsweredOn === result;
+  if (payer && !justAnswered) return null;
+  const answer = value => () => {
+    payer = value;
+    payerAnsweredOn = result;
+    try { localStorage.setItem(STORE + 'payer', JSON.stringify(value)); } catch (err) { /* asked again next time */ }
+    track('payer_answered', { payer: value, exam: slug(exam), licensed: !!license });
+    render({ focusId: 'payer-thanks' });
+  };
+  if (justAnswered) {
+    const team = payer === 'employer' && premiumOn() && !license && h('button', { type: 'button', cls: 'linkish', onclick: () => {
+      mail.teamFrom = 'results';
+      track('team_request_opened', { from: 'payer' });
+      showPremium('team');
+    } }, t('team-button'));
+    return h('section', { cls: 'payer' }, h('p', { id: 'payer-thanks', tabindex: '-1', role: 'status' }, t('payer-thanks'), team ? [' ', team] : null));
+  }
+  return h('section', { cls: 'payer', 'aria-labelledby': 'payer-title' },
+    h('h2', { id: 'payer-title' }, t('payer-title')),
+    h('div', { cls: 'row', role: 'group', 'aria-labelledby': 'payer-title' },
+      h('button', { type: 'button', cls: 'btn', onclick: answer('self') }, t('payer-self')),
+      h('button', { type: 'button', cls: 'btn', onclick: answer('employer') }, t('payer-employer')),
+      h('button', { type: 'button', cls: 'btn', onclick: answer('undecided') }, t('payer-undecided'))));
+}
+
 function shareSection(exam, sum) {
   const canvas = h('canvas', { role: 'img', 'aria-label': t('share-card-label', { code: exam.code, percent: percent(sum), correct: sum.correct, total: sum.total, date: sum.date }) });
   drawCard(canvas, exam, sum);
@@ -2358,7 +2453,12 @@ function resultsOffer(exam, result) {
     h('h2', { id: 'offer-title' }, text[0]),
     h('p', null, days ? [h('strong', null, tp('offer-days', days)), ' '] : null, text[1]),
     h('div', { cls: 'row' }, buyLink('results', t('premium-buy', { price: PREMIUM.price }), { cls: 'btn primary' }, { offer: offer.kind })),
-    h('p', { cls: 'muted small fine' }, t('premium-trust', { price: PREMIUM.price })));
+    h('p', { cls: 'muted small fine' }, t('premium-trust', { price: PREMIUM.price })),
+    h('p', { cls: 'small team-line' }, h('button', { type: 'button', cls: 'linkish', onclick: () => {
+      mail.teamFrom = 'results';
+      track('team_request_opened', { from: 'results' });
+      showPremium('team');
+    } }, t('team-summary'))));
 }
 
 function viewResults(exam) {
@@ -2383,6 +2483,7 @@ function viewResults(exam) {
           h('div', null, h('span', null, d.name), h('span', { cls: 'num' }, domainScore(d))),
           h('span', { cls: 'bar' }, h('i', { style: `width:${percent(d)}%` })))))) : null,
       resultsOffer(exam, result),
+      payerSection(exam, result),
       shareSection(exam, sum),
       h('section', null,
         h('h2', null, sum.missed.length ? t('results-missed-count', { n: sum.missed.length }) : t('results-missed')),
@@ -2533,7 +2634,7 @@ document.getElementById('skip').addEventListener('click', event => {
 document.addEventListener('keydown', onKey);
 window.addEventListener('hashchange', () => {
   premium.notice = null;
-  if (location.hash === '#premium' && !loading) return showPremium(false);
+  if ((location.hash === '#premium' || location.hash === '#team') && !loading) return showPremium(location.hash === '#team' && 'team');
   render({ top: true });
 });
 window.addEventListener('storage', event => {

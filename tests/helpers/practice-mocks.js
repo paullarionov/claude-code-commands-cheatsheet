@@ -63,7 +63,7 @@ async function mockNetwork(page, { keys = { 'KEY-GOOD': 'ok' }, bankStatus = 200
     }
     if (path === '/v1/deactivate') return route.fulfill({ json: { ok: true }, headers: cors });
     // Email routes: mail[path] is a status to answer with (200 by default).
-    if (['/v1/recover', '/v1/subscribe', '/v1/subscribe/confirm', '/v1/unsubscribe'].includes(path)) {
+    if (['/v1/recover', '/v1/subscribe', '/v1/subscribe/confirm', '/v1/unsubscribe', '/v1/team'].includes(path)) {
       const status = mail[path] || 200;
       return route.fulfill({ status, json: status === 200 ? { ok: true } : { error: 'x' }, headers: cors });
     }

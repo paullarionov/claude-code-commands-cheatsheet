@@ -41,6 +41,68 @@ test.describe('practice page email', () => {
     expect(bodyOf(seen, '/v1/subscribe')).toEqual({ email: 'reader@example.com', website: '' });
   });
 
+  test('team: the request posts the address, size, note, language and where it was asked from', async ({ page }) => {
+    await withPremium(page);
+    const seen = await mockNetwork(page);
+    await page.goto('/practice/');
+    const team = page.locator('#team-details');
+    await expect(team).not.toHaveAttribute('open', '');
+    await team.getByText('Buying for a team?').click();
+    await team.getByLabel('Work email').fill(' lead@acme.io ');
+    await team.getByLabel('Team size').selectOption('6-20');
+    await team.getByLabel('Anything we should know (optional)').fill('We are a partner, 12 engineers');
+    await team.getByRole('button', { name: 'Ask for a team price' }).click();
+    await expect(page.locator('#team-status')).toHaveText('Thanks. We will reply to lead@acme.io.');
+    await expect(page.locator('#team-status')).toBeFocused();
+    await expect(team).toHaveAttribute('open', '');   // still open after the redraw
+    expect(bodyOf(seen, '/v1/team')).toEqual({ email: 'lead@acme.io', size: '6-20', note: 'We are a partner, 12 engineers', lang: 'en', source: 'offer', website: '' });
+  });
+
+  test('team: the size is required, and a server refusal gets its own message', async ({ page }) => {
+    await withPremium(page);
+    const seen = await mockNetwork(page, { mail: { '/v1/team': 429 } });
+    await page.goto('/practice/#team');
+    await expect(page.locator('#team-email')).toBeFocused();
+    await page.locator('#team-email').fill('lead@acme.io');
+    await page.getByRole('button', { name: 'Ask for a team price' }).click();
+    expect(seen.some(s => s.path === '/v1/team')).toBe(false);   // the browser stops it: no size picked
+    await page.getByLabel('Team size').selectOption('51+');
+    await page.getByRole('button', { name: 'Ask for a team price' }).click();
+    await expect(page.locator('#team-status')).toContainText('wait a few minutes');
+    await expect(page.locator('#team-status')).toHaveClass(/bad/);
+  });
+
+  test('team: the link on the results offer opens the request and remembers where it came from', async ({ page }) => {
+    await withPremium(page);
+    const seen = await mockNetwork(page);
+    await page.goto('/practice/#/ccao-f');
+    await page.getByRole('button', { name: 'Try a Premium question' }).click();
+    await page.locator('label.opt').first().click();
+    await page.getByRole('button', { name: 'Check answer' }).click();
+    await page.getByRole('button', { name: 'See results' }).click();
+    await page.locator('.premium.offer').getByRole('button', { name: 'Buying for a team?' }).click();
+    await expect(page.locator('#team-details')).toHaveAttribute('open', '');
+    await expect(page.locator('#team-email')).toBeFocused();
+    await page.locator('#team-email').fill('lead@acme.io');
+    await page.getByLabel('Team size').selectOption('2-5');
+    await page.getByRole('button', { name: 'Ask for a team price' }).click();
+    await expect(page.locator('#team-status')).toContainText('lead@acme.io');
+    expect(bodyOf(seen, '/v1/team').source).toBe('results');
+    await page.goBack();
+    await expect(page).toHaveURL(/#\/ccao-f\/results$/);
+  });
+
+  test('team: in German the request goes out with the language and the form is translated', async ({ page }) => {
+    await withPremium(page);
+    const seen = await mockNetwork(page);
+    await page.goto('/practice/?lang=de#team');
+    await page.locator('#team-email').fill('lead@acme.de');
+    await page.getByLabel('Teamgröße').selectOption('21-50');
+    await page.getByRole('button', { name: 'Teampreis anfragen' }).click();
+    await expect(page.locator('#team-status')).toHaveText('Danke. Wir antworten an lead@acme.de.');
+    expect(bodyOf(seen, '/v1/team').lang).toBe('de');
+  });
+
   test('updates: the list needs the worker, so the free-only page has no form', async ({ page }) => {
     await withoutPremium(page);
     await mockNetwork(page);

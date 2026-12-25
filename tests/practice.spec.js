@@ -146,6 +146,34 @@ test.describe('practice page', () => {
     await expect(page.locator('.lede')).toContainText('50 practice questions');
   });
 
+  const sampleResults = async page => {
+    await page.goto('/practice/#/ccao-f');
+    await page.getByRole('button', { name: 'Try a Premium question' }).click();
+    await page.locator('label.opt').first().click();
+    await page.getByRole('button', { name: 'Check answer' }).click();
+    await page.getByRole('button', { name: 'See results' }).click();
+  };
+
+  test('results: who pays for the exam, asked once; "My employer" leads to the team request', async ({ page }) => {
+    await withPremium(page);
+    await mockNetwork(page);
+    await sampleResults(page);
+    const group = page.getByRole('group', { name: 'Who pays for your exam?' });
+    await expect(group.getByRole('button')).toHaveText(['I do', 'My employer', 'Not decided yet']);
+    await group.getByRole('button', { name: 'My employer' }).click();
+    await expect(page.locator('#payer-thanks')).toBeFocused();
+    await expect(page.locator('#payer-thanks')).toContainText('Thanks, this helps us decide what to build next.');
+    expect(await page.evaluate(() => Object.entries(localStorage).find(([k]) => k.endsWith('payer'))[1])).toBe('"employer"');
+    await page.locator('#payer-thanks').getByRole('button', { name: 'Ask for a team price' }).click();
+    await expect(page.locator('#team-details')).toHaveAttribute('open', '');
+    await expect(page.locator('#team-email')).toBeFocused();
+    // Answered once: after a reload the results page does not ask again.
+    await page.goto('/practice/#/ccao-f/results');
+    await page.reload();
+    await expect(page.locator('h1.score')).toBeVisible();
+    await expect(page.locator('.payer')).toHaveCount(0);
+  });
+
   test('exam page: an optional exam date shows the days left and the pace for the free set', async ({ page }) => {
     await withPremium(page);
     await mockNetwork(page);
@@ -522,6 +550,22 @@ test.describe('cookieless analytics', () => {
     // Each offer on the page counts one view, however often the page redraws.
     const views = seen.filter(call => call[1] === 'premium_offer_viewed').map(call => call[2].placement).sort();
     expect(views).toEqual(['offer', 'strip']);
+  });
+
+  test('the who-pays answer is recorded with the exam and whether the reader bought, nothing else', async ({ page, baseURL }) => {
+    await asLiveSite(page, baseURL);
+    await withPremium(page);
+    await mockNetwork(page);
+    await page.goto('https://claude-guides.com/practice/#/ccao-f');
+    await page.getByRole('button', { name: 'Try a Premium question' }).click();
+    await page.locator('label.opt').first().click();
+    await page.getByRole('button', { name: 'Check answer' }).click();
+    await page.getByRole('button', { name: 'See results' }).click();
+    await page.getByRole('button', { name: 'Not decided yet' }).click();
+    await expect(page.locator('#payer-thanks')).toBeVisible();
+    await expect(page.locator('#payer-thanks button')).toHaveCount(0);   // no team link unless an employer pays
+    const seen = await calls(page);
+    expect(seen.filter(call => call[1] === 'payer_answered').map(call => call[2])).toEqual([{ payer: 'undecided', exam: 'ccao-f', licensed: false }]);
   });
 
   test('landing on #premium counts each offer once, like any other view of the home page', async ({ page, baseURL }) => {
