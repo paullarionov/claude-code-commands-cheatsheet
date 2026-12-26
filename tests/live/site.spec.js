@@ -22,6 +22,12 @@ const homeOf = code => (code === 'en' ? '/' : `/${code}/`);
 async function guard(page) {
   const analytics = [], errors = [], failed = [];
   await page.route('https://us.i.posthog.com/**', route => { analytics.push(route.request()); return route.abort(); });
+  // The site's own PostHog proxy (claude-guides.com/ingest): the SDK under /ingest/static/ loads, events and flags are dropped.
+  await page.route(`${SITE}/ingest/**`, route => {
+    if (/\/ingest\/(static|array)\//.test(new URL(route.request().url()).pathname)) return route.continue();
+    analytics.push(route.request());
+    return route.abort();
+  });
   await page.route('https://checkout.dodopayments.com/**', route => route.abort());
   page.on('pageerror', e => errors.push(e.message));
   page.on('console', m => { if (m.type() === 'error' && !/posthog|ERR_FAILED|net::|Failed to load resource/i.test(m.text())) errors.push(m.text()); });
@@ -143,9 +149,9 @@ test.describe('the live site', () => {
       window.__captured = [];
       const capture = window.posthog.capture.bind(window.posthog);
       window.posthog.capture = (event, props, options) => { window.__captured.push({ event, props }); return capture(event, props, options); };
-      return { cookieless: c.cookieless_mode, profiles: c.person_profiles, recording: c.disable_session_recording, surveys: c.disable_surveys };
+      return { api: c.api_host, cookieless: c.cookieless_mode, profiles: c.person_profiles, recording: c.disable_session_recording, surveys: c.disable_surveys };
     });
-    expect(config).toEqual({ cookieless: 'always', profiles: 'identified_only', recording: true, surveys: true });
+    expect(config).toEqual({ api: '/ingest', cookieless: 'always', profiles: 'identified_only', recording: true, surveys: true });
     await page.getByRole('button', { name: /Start practice/ }).click();
     await page.locator('label.opt').first().click();
     await page.getByRole('button', { name: 'Check answer' }).click();

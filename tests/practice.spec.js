@@ -520,8 +520,9 @@ test.describe('cookieless analytics', () => {
       const url = new URL(route.request().url());
       return route.fulfill({ response: await route.fetch({ url: baseURL + url.pathname + url.search }) });
     });
-    await page.route('https://us-assets.i.posthog.com/**', route => route.fulfill({ contentType: 'text/javascript', headers: { 'access-control-allow-origin': '*' }, body: 'window.__phLoaded = true;' }));
-    await page.route('https://us.i.posthog.com/**', route => route.fulfill({ json: {} }));
+    // PostHog goes through the site's own /ingest proxy; routes added later win over the one above.
+    await page.route('https://claude-guides.com/ingest/**', route => route.fulfill({ json: {} }));
+    await page.route('https://claude-guides.com/ingest/static/**', route => route.fulfill({ contentType: 'text/javascript', body: 'window.__phLoaded = true;' }));
   }
   const calls = page => page.evaluate(() => Array.from(window.posthog || []).map(call => JSON.parse(JSON.stringify(call))));
 
@@ -534,6 +535,8 @@ test.describe('cookieless analytics', () => {
     await expect.poll(() => page.evaluate(() => window.__phLoaded)).toBe(true);
 
     const [, config] = await page.evaluate(() => window.posthog._i[0]);
+    expect(config.api_host).toBe('/ingest');
+    expect(config.ui_host).toBe('https://us.posthog.com');
     expect(config.cookieless_mode).toBe('always');
     expect(config.disable_session_recording).toBe(true);
     let seen = await calls(page);
@@ -636,7 +639,7 @@ test.describe('cookieless analytics', () => {
 
   test('local copies of the site send nothing', async ({ page }) => {
     const posthog = [];
-    page.on('request', request => /posthog\.com/.test(request.url()) && posthog.push(request.url()));
+    page.on('request', request => /posthog\.com|\/ingest\//.test(request.url()) && posthog.push(request.url()));
     await mockNetwork(page);
     await withPremium(page);
     await page.goto('/practice/');
